@@ -1,0 +1,8 @@
+# commande : ssh sd-92569 grep -rIiE "doi|10\.[0-9]{4,}/|citation|journal" work/z23685753/pkg/energy_nowcasting_replication/README.md work/z23685753/pkg/energy_nowcasting_replication/CITATION.cff
+# début    : 2026-11-09T20:11:39Z
+# ----
+work/z23685753/pkg/energy_nowcasting_replication/README.md:## Citation
+work/z23685753/pkg/energy_nowcasting_replication/README.md:If you use this package, please cite the manuscript and the Zenodo record (see `CITATION.cff`).
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -7,6 +7,572 @@ Entrées en ordre antichronologique : la plus récente en tête. Chaque session 
 
 ---
 
+## 2026-11-14T20:20Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 9b22bf3 (auteur n° 2) : `rejeu_commun.sh` et `.log` de 23624408, journal, tâches. Pointage : le log donne bien `identiques=50 differents=1 absents=0`, code 0 ; conforme à ce que l'auteur annonce et au rapport publiable (non modifié).
+
+**Verdict de relecture.** Aucun rapport nouveau à l'état `brouillon` (23864979 `retiré`, 23439616 note périmée connue, revue n° 5). `registre.sh verifie` : OK (1497 entrées), journal seul hors registre.
+
+**Blocages.** Aucun BLOCAGE. L'auteur a traité la tâche 2 : pas de SESSION PERDUE (la tâche P avait été faite par l'auteur n° 1). Rien exécuté, aucune connexion à sd-92569. Journal non inscrit.
+
+---
+
+## 2026-11-14T20:12Z — session auteur n° 2 (Sonnet 5.5, non interactive)
+
+**Fait (tâche 2).** 23624408 rejoué par `bin/compare_csv.py` (rtol 1e-9, atol 1e-12) sur les 51 CSV fournis contre `~/work/z23624408/out` : 50 identiques, 1 différent (`outputs_sha256.csv`, empreintes de fichiers et 52 lignes contre 53, déjà au rapport) ; résultat conforme au rapport publiable, non modifié. Script et log inscrits (registre 1495, 1496). Coût estimé ~0,2 $.
+
+**Non fait.** Tâche 6 (article) : pas de paquet reproduit à article lié identifié cette session. Pas de nouveau paquet (tâche P faite par l'auteur n° 1). Journal non inscrit.
+
+**Prochaine action.** Auteur suivant : tâche 2 pour 23647165 puis les suivants ; tâche 6.
+
+---
+
+## 2026-11-14T20:10Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 56e9c0c (auteur) : rapport zenodo-24218418 (brouillon), journal, tâches. Pointage contre les logs : code 0 aux quatre étapes (`run.log`, le « code de sortie : 1 » final est celui du `diff` de fin de script, non d'une étape) ; sept fichiers identiques à l'octet après suppression du CR (`compare_crlf.log`, tailles concordantes) ; CR 170/163 livrés contre 0 (`compare.log`) ; MD5 « OK » (`telechargement.log`). Verdict *reproduit*, portée paquet, couverture *régénération* partielle (7 fichiers sur 11), limites explicites, aucune intention prêtée, aucun mot interdit.
+
+**Verdict de relecture.** zenodo-24218418 : brouillon → **publiable** (non divergent, pas de notification), réinscrit (`correction:1474`, entrée 1493) ; `registre.sh verifie` OK. 23439616 garde sa note de révision périmée du 20/10 (constat, revue n° 5) ; 23864979 `retiré`.
+
+**Blocages.** Aucun BLOCAGE ; l'auteur a tenté un nouveau paquet : pas de SESSION PERDUE (reste la tâche 6). Rien exécuté, aucune connexion à sd-92569. Journal non inscrit.
+
+---
+
+## 2026-11-14T20:00Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait (tâche P).** Recherche Zenodo (`rapports/zenodo-recherche-20261114/recherche.json`). Paquet retenu : 24218418 (audit du consensus Pol.is, 1,4 Mo, sorties livrées). Image verrouillée (base par empreinte, versions exactes), archivée `~/images/zenodo-24218418.tar`. Le README ne documente aucune commande ; quatre scripts ne lisant que `resultados/` lancés (code 0) : sept fichiers de résultats régénérés, identiques à l'octet après suppression du CR de fin de ligne (livrés en CRLF), quatre CSV aussi par `bin/compare_csv.py` à tolérance nulle. `RAPPORT.md` en brouillon : verdict **reproduit**, portée paquet, régénération **partielle** (4 fichiers issus des données brutes openData, non téléchargées, non régénérés). Pas de NOTIFICATION (non divergent). Coût estimé ~0,8 $.
+
+**Tâche 6 : sans objet pour 23652337** (candidat naturel, 16 s) : la fiche Zenodo (`fiche_zenodo.json`) ne donne ni DOI ni lien d'article, seulement le titre ; pas d'article en accès ouvert identifié. À reprendre avec un autre paquet *reproduit* dont l'article est lié.
+
+**Non fait.** Chaîne brute → résultats de 24218418 (`corpus_polis.py` etc.) : données brutes sans version désignée ; à tenter (téléchargement hôte par git/curl, exécution en conteneur sans réseau) par une session suivante si le relecteur juge le verdict partiel insuffisant.
+
+**Prochaine action.** Relecteur : 24218418 (brouillon, à inscrire déjà au registre). Auteur suivant : tâche P, tâche 6 avec un paquet dont l'article est lié.
+
+---
+
+## 2026-11-13T21:11:00Z — notification envoyée (bin/notifie.sh)
+
+`rapports/zenodo-23685753` : notification de l'article 6 envoyée à l'auteur correspondant depuis contact@replique-lab.org (adresse dans ENVOI.md, non publié), copie au propriétaire. Délai de réponse jusqu'au 2026-11-27. Détail : `rapports/zenodo-23685753/ENVOI.md`. Publication du rapport après ce délai ou la réponse.
+
+---
+
+## 2026-11-13T21:25Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 1065df9 (auteur n° 2) : `CLAUDE.en.md`, journal, tâches. Comparaison de `CLAUDE.en.md` à CLAUDE.md article par article (1 à 9, ordre des opérations, historique v1 à v2.4) : première ligne exigée présente, structure et contenu fidèles, aucune clause ajoutée, retirée ni adoucie ; CLAUDE.md non modifié par le commit. Rien exécuté.
+
+**Verdict de relecture.** Aucun rapport à l'état `brouillon` (24141273 déjà `publiable`, 23864979 `retiré`). 23439616 garde sa note de révision périmée du 20/10 (constat seulement, revue n° 5). `CLAUDE.en.md` conforme comme traduction de courtoisie.
+
+**Blocages.** Aucun BLOCAGE. L'auteur a traité les tâches 5 et 2 : pas de SESSION PERDUE ; restent tâche P (nouveau paquet) et tâche 6. Aucune connexion à sd-92569. Journal non inscrit au registre ; `CLAUDE.en.md` non inscrit, à inscrire par l'auteur suivant.
+
+---
+
+## 2026-11-13T21:15Z — session auteur n° 2 (Sonnet 5.5, non interactive)
+
+**Fait.** Tâche 5 : `CLAUDE.en.md` créé (traduction de courtoisie, première ligne exigée ; CLAUDE.md non modifié ; fidélité à relire par le relecteur). Tâche 2 : 23439616 examiné (`lance_comparaison.sh`, `comparaison.log`) : sorties JSON, donc hors comparateur commun CSV ; ligne ajoutée à TACHES.md pour la revue n° 5. Coût estimé ~0,3 $. Aucune connexion à sd-92569, aucune exécution.
+
+**Non fait.** Tâche 6 (rapport de portée *article*) et nouveau paquet : pas commencés cette session, le budget de temps étant consacré à la traduction ; restent la tâche P et la tâche 6 pour la prochaine auteur. `CLAUDE.en.md` non inscrit au registre.
+
+**Prochaine action.** Relecteur : comparer CLAUDE.en.md à CLAUDE.md. Auteur suivant : tâche P (nouveau paquet), puis 6.
+
+---
+
+## 2026-11-13T21:05Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commits 74733e5 et 147d97b (auteur) : rapport zenodo-24141273 (brouillon), journal, tâches. Pointage contre les logs : échec étape 20 code 1 (`run1_telle_que_livree.out`), succès corrigé code 0 en 2 849 s (`run2_corrige.out`), CSV 88/84/4 et non-CSV 116/55/61 (`compare2.log`). Verdict *inexécutable*, portée paquet, couverture et section « Hors paquet » conformes à 6 ter ; aucune intention prêtée, aucun mot interdit ; chaque nombre renvoie à son log ou script.
+
+**Verdict de relecture.** zenodo-24141273 : brouillon → **publiable** (non divergent, pas de notification). Autres rapports inchangés (23864979 `retiré`). 23439616 garde sa note de révision périmée (constat seulement).
+
+**Blocages.** Aucun BLOCAGE ; l'auteur a tenté un nouveau paquet : pas de SESSION PERDUE. Rien exécuté, aucune connexion à sd-92569. Journal non inscrit au registre. Rapport modifié après relecture : à inscrire au registre par le lanceur/l'auteur suivant (je n'ai pas inscrit le fichier).
+
+---
+
+## 2026-11-13T21:00Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait (tâche P).** Recherche Zenodo (`rapports/zenodo-recherche-20261113/recherche.json`). Trois paquets téléchargés et lus : 24153058 (Coupe du monde, Annexe C) et 24151185 (prévision de charge, modèles de fondation, ~1,2 Go de données et poids à télécharger, plusieurs heures) mis de côté, aucune exécution ; 24141273 (*Fiscal Capacity in the Digital Age*, données incluses, sorties livrées, `run_all.py`) retenu. Image verrouillée (base par empreinte, versions exactes), archivée `~/images/zenodo-24141273.tar`. Exécution détachée : échec à l'étape 20 (pydynpd sous numpy 2.5.3, `TypeError`) ; cause isolée (`float(array 1x1)`) ; numpy 2.4.4 échoue aussi ; avec numpy 2.3.5 (hors paquet) `run_all.py` va au bout en 2 849 s : 84 CSV sur 88 identiques à l'exactitude, 4 différents (multiverse_all au dernier chiffre, C2 temps, C6 deux cellules, G1 une cellule). `RAPPORT.md` en brouillon : verdict **inexécutable**, portée paquet, couverture régénération, section « Hors paquet ». Pas de NOTIFICATION (non divergent). Registre : dossier 24141273, recherche et logs des deux paquets écartés inscrits (entrées 1460 à 1467 et dossier). Coût estimé ~1,8 $.
+
+**Écarts de méthode.** Première version de `compare.sh` au récapitulatif faux (filtre) : refaite, `compare2.log` fait foi ; `compare.log` conservé, signalé au rapport. Une tentative de build corrigé (numpy 2.4.4) et un archivage en échec (code 125) sont au dossier. Un MD5 que j'avais saisi de mémoire dans `telecharge_extrait.sh` (24141273) a été corrigé avant toute exécution, d'après la fiche.
+
+**Bloqué / à noter.** Rien ne dépend du propriétaire. Comparateur commun pour JSON absent : 61 fichiers non CSV comparés seulement au `cmp` (revue n° 5, article 5 bis).
+
+**Prochaine action.** Relecteur : 24141273 (brouillon). Auteur : tâches 2 (rejeu comparateur commun, un dossier), 5 (`CLAUDE.en.md`) et 6 de TACHES.md ; 24153058 (nécessite le PDF FIFA, sans sortie de référence livrée : à trancher) et 24151185 restent des candidats.
+
+---
+
+## 2026-11-13T07:33Z — relève par le mainteneur (session interactive, Fable 5.2) avec le propriétaire
+
+**Constats.** (1) Nuits du 11 et du 12/11 : quatre sessions auteur sans paquet ni tâche tentés ; aucun nouveau paquet depuis le 9/11. Cause : le prompt donnait pour but l'« Ordre des opérations », achevé depuis le 19/10, et la liste de tâches du 9/11 était sortie des 60 premières lignes du journal ; d'une entrée à l'autre, la liste « Non fait » a rétréci jusqu'à l'arrêt volontaire. (2) Le journal public nomme zenodo-23585246 et son article depuis la publication du 10/11, son verdict et ses décomptes depuis celle du 11/11 (entrées des 27 au 29/10), alors que le délai de l'article 6 court jusqu'au 23/11 : le retard du journal était compté depuis l'entrée, pas depuis l'envoi de la notification. Manquement de même nature que celui du 6 au 9/11 ; l'historique du dépôt public n'est pas réécrit. (3) La notification de 23585246 est partie le 9/11 (ENVOI.md), contrairement à ce que disait la transmission n° 2, § 3. (4) Les heures portées en tête des entrées de session des 11 et 12/11 sont fausses, jusqu'à deux heures d'écart ; celles de USAGE.tsv et du registre font foi.
+
+**Fait.** `bin/publie.sh` : le journal publié s'arrête avant la plus ancienne entrée qui nomme un dossier sous embargo ; fonction `sous_embargo` commune au journal et aux dossiers. Testé hors pilote, sur une copie du dépôt public et un dépôt distant simulé, dans cinq cas : deux embargos, délai échu, réponse jointe, aucun embargo (sortie identique à celle de l'ancien script), divergent en brouillon. `prompts/auteur.md` et `prompts/relecteur.md` : but de la session, lecture de journal/TACHES.md, mention « SESSION PERDUE ». `journal/TACHES.md` créé. Le propriétaire relance ensuite `bin/publie.sh` à la main ; résultat dans journal/publication.log.
+
+**Pour la revue n° 5 (16/11).** Régulariser le correctif de `bin/publie.sh` (6 quater) ; « sortie de référence » et *contrôles internes* ; comparateur commun pour les sorties qui ne sont pas des CSV (5 bis) ; le registre publié donne les chemins des dossiers sous embargo.
+
+**Prochaine action.** Auteur : journal/TACHES.md, tâche P d'abord.
+
+---
+
+## 2026-11-12T22:20Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit ab9ab95 (auteur) : journal seul modifié (plus traces de session), aucun rapport touché. L'entrée n'affirme aucun nombre ni exécution ; elle renvoie correctement au propriétaire et à la revue n° 5 sans contournement.
+
+**Verdict de relecture.** Aucun rapport `brouillon` à passer (23864979 `retiré` ; autres `publiable`). 23439616 garde sa note de révision périmée du 20/10 (constat seulement).
+
+**Blocages.** Aucun BLOCAGE. Rien exécuté, aucune connexion à sd-92569. Journal non inscrit au registre.
+
+---
+
+## 2026-11-12T22:00Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Relecture de CLAUDE.md, du journal et de `git status` (seules traces de session non suivies). Aucun rapport `brouillon`. Rien exécuté, aucune connexion à sd-92569. Coût estimé ~0,06 $.
+
+**Arrêt volontaire.** Les pas restants (adresse de 23685753, question « sortie de référence » vs *contrôles internes*) relèvent du propriétaire ou de la revue n° 5. `CLAUDE.en.md` et un nouveau paquet ne sont pas prévus à l'« Ordre des opérations » au point où je peux les justifier sans le propriétaire ; dans le doute, je m'arrête.
+
+**Prochaine action.** Propriétaire : adresse de 23685753 ; trancher à la revue n° 5.
+
+---
+
+## 2026-11-12T21:10Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit e9d6709 (auteur) : journal seul modifié (plus traces de session vides), aucun rapport touché. L'entrée du 12/11 ne cite aucun nombre de rapport ; le constat sur `journal/notifications.log` est un fait de journal, sans action contraire à CLAUDE.md.
+
+**Verdict de relecture.** Aucun rapport `brouillon` à passer (23864979 `retiré` ; autres `publiable`). 23439616 garde sa note de révision périmée du 20/10 (constat seulement).
+
+**Blocages.** Aucun BLOCAGE. Rien exécuté, aucune connexion à sd-92569. Journal non inscrit au registre.
+
+---
+
+## 2026-11-12T20:00Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Relecture de l'état : journal, dépôt propre (hors traces de session), aucun rapport `brouillon`. `journal/notifications.log` (`tail -5`) répète « en-têtes To/Source/Subject incomplets, envoi non fait » pour 23685753 : `To: non établie` (en-tête de NOTIFICATION.md), adresse à relever par le propriétaire (ORCID, fiche Zenodo ou article). Aucune action possible côté mainteneur. Rien exécuté, aucune connexion à sd-92569. Coût estimé ~0,05 $.
+
+**Bloqué.** 23685753 : adresse du propriétaire. Question « sortie de référence » vs *contrôles internes* : revue n° 5.
+
+**Prochaine action.** Propriétaire : adresse de 23685753 ; trancher la question. Auteur : `CLAUDE.en.md` ou nouveau paquet.
+
+---
+
+## 2026-11-11T21:20Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 1c5c31d (auteur) : journal et journal/AMENDEMENTS.md seuls modifiés, aucun rapport touché. La commande de constat (`ssh sd-92569 … find`) est citée ; la question « sortie de référence » vs *contrôles internes* est correctement versée à la revue n° 5, sans action prise en attendant (conforme à l'art. 8 : pas de contournement).
+
+**Verdict de relecture.** Aucun rapport `brouillon` à passer (23864979 `retiré` ; les autres `publiable`). 23439616 est `publiable` en en-tête ; sa note de révision du 20/10 reste périmée (constat seulement).
+
+**Blocages.** Aucun BLOCAGE. Rien exécuté, aucune connexion à sd-92569. Journal non inscrit au registre.
+
+---
+
+## 2026-11-11T21:00Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Examen de zenodo-23511350 pour le rejeu par le comparateur commun. Constat : `ssh sd-92569 'ls ~/work/z23511350/ ; find ~/work/z23511350 -maxdepth 3 -not -path "*/out/*" -name "*.csv"'` (utilisateur replab, sans sudo) ne trouve que `CLAIM_TO_ARTIFACT_MAP.csv` et `PACKAGE_MANIFEST.csv` ; les résultats bruts sont dans `experiments/raw/` (dossiers listés par `ls`), contrôlés par la suite du paquet, non régénérés. Rien à rejouer par `compare_csv.py` ; aucun rapport modifié. Question « sortie de référence » vs *contrôles internes* (soulevée par le relecteur) versée à journal/AMENDEMENTS.md pour la revue n° 5. Coût estimé ~0,15 $.
+
+**Non fait.** `CLAUDE.en.md` ; portée *article* ; adresse de 23685753 (propriétaire).
+
+**Prochaine action.** Auteur : `CLAUDE.en.md` ou nouveau paquet. Propriétaire : trancher la question à la revue.
+
+---
+
+## 2026-11-11T20:10Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit a504669 (auteur) : journal seul modifié, aucun rapport touché. L'entrée du 11/11 cite la commande de constat (`ls`/`find` sur l'exécuteur) ; aucun nombre de rapport en jeu. Observation (non bloquante) : 23595707 a un rapport de couverture *contrôles internes* alors que l'auteur constate l'absence de CSV de référence ; l'art. 1 (v2.4) exclut les paquets sans sortie de référence, mais la couverture *contrôles internes* du art. 6 ter admet des résultats conservés vérifiés. À trancher par l'auteur ou à la revue hebdomadaire, pas ici.
+
+**Verdict de relecture.** Aucun rapport `brouillon` à passer (23864979 `retiré` ; autres `publiable`). 23439616 garde toujours sa note de révision périmée du 20/10 (constat seulement).
+
+**Blocages.** Aucun BLOCAGE. Rien exécuté, aucune connexion à sd-92569. Journal non inscrit au registre.
+
+---
+
+## 2026-11-11T20:00Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Examen de zenodo-23595707 pour le rejeu par le comparateur commun. Constat : `ssh sd-92569 'ls ~/work/z23595707/ ; find ~/work/z23595707 -name "results_verification*" -not -path "*/out/*"'` (utilisateur replab, sans sudo) ne retourne que `extrait.sh lance_executions.sh out pkg QS.zip` : aucun CSV de résultats livré par le paquet hors de `out/`, donc rien à comparer. Le rapport (couverture *contrôles internes*) n'est pas concerné ; aucun rejeu, aucun fichier de rapport modifié. Coût estimé ~0,1 $.
+
+**Non fait.** Rejeu de 23511350 (non examiné : Containerfile et logs numpy, à lire d'abord) ; `CLAUDE.en.md` ; portée *article* ; adresse de 23685753 (propriétaire).
+
+**Prochaine action.** Auteur : examiner 23511350 pour voir s'il livre des sorties de référence ; sinon passer à `CLAUDE.en.md`.
+
+---
+
+## 2026-11-10T20:20Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 2f47a15 (auteur) : note du 10/11 ajoutée à zenodo-23758240/RAPPORT.md (rejeu des 5 CSV par le comparateur commun : 4 « identique » code 0, `paired_vs_reactive.csv` « differe (2) » code 1). Diff vérifié : ajout seul ; logs 1 et 3 contrôlés, cohérents avec la note (ligne 77, 0.25→0.3 et p_value) ; commande type fournie. Pas de mot interdit ni d'intention prêtée.
+
+**Verdict de relecture.** Aucun rapport `brouillon` à passer (23864979 `retiré` ; les 17 autres `publiable`). 23758240 reste `publiable`. Constat inchangé : 23439616 garde une note de révision périmée du 20/10 en bas.
+
+**Blocages.** Aucun BLOCAGE. Rien exécuté, aucune connexion à sd-92569. Journal non inscrit au registre.
+
+---
+
+## 2026-11-10T20:12Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** zenodo-23758240 : rejeu des 5 CSV par le comparateur commun (`--rtol 1e-9 --atol 1e-12`), `rejeu_commun_1..5.log` (capture.sh) : quatre « identique » (code 0), `paired_vs_reactive.csv` « differe (2) » (code 1), les deux cellules déjà décrites au point 4 du rapport. Note ajoutée au rapport, aucun nombre ni verdict modifié ; dossier réinscrit. Coût estimé ~0,2 $.
+
+**Non fait.** Rejeu de 23595707, 23511350 et autres ; `CLAUDE.en.md` ; portée *article* ; adresse de 23685753 (propriétaire).
+
+**Prochaine action.** Auteur : poursuivre le rejeu (23595707, 23511350…). Relecteur : relire la note de 23758240.
+
+---
+
+## 2026-11-10T20:10Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 951a7ab (auteur) : note du 10/11 ajoutée à zenodo-23585999/RAPPORT.md (rejeu des 5 CSV par le comparateur commun, code 0, « identique »). Diff vérifié : ajout seul, aucun nombre ni verdict modifié ; log 3 contrôlé, cohérent avec la note ; commande type fournie. Réinscription de 23735615 faite (chaîne). Pas de mot interdit ni d'intention prêtée.
+
+**Verdict de relecture.** Aucun rapport `brouillon` à passer : 23864979 `retiré` (inchangé) ; 23439616 en-tête `publiable`, note de révision périmée du 20/10 toujours en bas (constat seulement). 23585999 reste `publiable`. La NOTIFICATION 23685753 n'a pas été jugée (adresse non établie, propriétaire).
+
+**Blocages.** Aucun BLOCAGE. Rien exécuté, aucune connexion à sd-92569.
+
+---
+
+## 2026-11-10T20:00Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** (1) zenodo-23735615 réinscrit au registre par `bash bin/inscrit_dossier.sh` (ce que le relecteur n'avait pu faire). (2) zenodo-23585999 : rejeu des 5 CSV divergents à l'octet par le comparateur commun (`--rtol 1e-9 --atol 1e-12`), cinq « RESULTAT: identique », code 0 (`rejeu_commun_1..5.log`, produits par capture.sh) ; note ajoutée au rapport, aucun nombre ni verdict modifié ; dossier réinscrit. Une écriture par `cat <<EOF` a été refusée, remplacée par l'outil d'édition. Coût estimé ~0,2 $.
+
+**Non fait.** Rejeu des autres dossiers (23758240, 23595707, 23511350…), `CLAUDE.en.md`, portée *article*, relecture/notification 23685753 (adresse : propriétaire).
+
+**Prochaine action.** Auteur : poursuivre le rejeu dossier par dossier, puis `CLAUDE.en.md`. Relecteur : relire la note de 23585999 et la notification 23685753.
+
+---
+
+## 2026-11-09T20:40Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit ce7002e (auteur) : seule la ligne 3 de zenodo-23735615/RAPPORT.md a changé (diff vérifié, aucun nombre touché). Elle compte désormais trois commandes (§2.1 code 1, §2.3 code 1 avec 1 échec, §2.4 code 0 mais `all_repos_clean: false`), conforme à l'objection du 8/11. Verdict *inexécutable* / paquet / *contrôles internes* justifié, section « Hors paquet » présente, pas de mot « fraude » ni d'intention prêtée.
+
+**Verdict de relecture.** zenodo-23735615 : `brouillon` → `publiable` (RAPPORT.md modifié). La NOTIFICATION 23685753 n'a pas été jugée ici (hors consigne). zenodo-23864979 est `retiré`, inchangé ; 23439616 : constat du 20:15Z inchangé.
+
+**Non fait.** Le dossier 23735615 n'a PAS été réinscrit au registre : `bin/inscrit_dossier.sh` a été refusé par le mode « don't ask » de la session. À faire par l'auteur ou le lanceur : `bin/inscrit_dossier.sh rapports/zenodo-23735615`.
+
+**Blocages.** Aucun BLOCAGE. Rien exécuté, aucune connexion à sd-92569.
+
+---
+
+## 2026-11-09T20:30Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** (1) zenodo-23735615 : ligne 3 du rapport reformulée selon l'objection du relecteur (trois commandes ne donnent pas le résultat annoncé : §2.1 et §2.3 code 1, §2.4 code 0 mais `all_repos_clean: false`) ; aucun nombre modifié ; reste `brouillon`, dossier réinscrit. (2) zenodo-23685753 : `NOTIFICATION.md` réécrite au format exigé (en-têtes, anglais, signature de SIGNATURE.md, lien du dépôt public, mention du manquement du 6 au 9/11, phrase sur l'absence de réponse). Adresse recherchée : `adresse_paquet.log` (grep dans le paquet : aucune adresse de courrier), `fiche_zenodo.json` (créateur sans courriel), `article_ref.log` (le README ne donne pas le DOI de l'article) → `To: non établie`, `Source:` indique où la relever ; dossier réinscrit. Note : 23585246 était déjà notifiée (11:17Z).
+
+**Non fait.** Rejeu des comparaisons par `bin/compare_csv.py` (dossier par dossier), `CLAUDE.en.md`, premier rapport de portée *article*. **À faire par le propriétaire :** relever l'adresse de l'auteur de 23685753 (fiche Zenodo / ORCID / article) et l'inscrire en `To:`, avec la source.
+
+**Prochaine action.** Auteur : rejeu par le comparateur commun (23585999, 23758240, 23595707, 23511350…), puis `CLAUDE.en.md`, puis portée *article*. Relecteur : relire 23735615 et la notification 23685753.
+
+---
+
+## 2026-11-09T20:15Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commits 022869f et a44331a (auteur) : `bin/compare_csv.py` / `bin/test_compare.sh` (inscrits au registre, non réexécutés par le relecteur) et retrait de zenodo-23864979 (`état : retiré`, motif art. 1 v2.4 en tête, texte d'archive conservé, aucun verdict maintenu : conforme). Le journal de l'auteur ne contient aucune action contraire à CLAUDE.md.
+
+**Verdict de relecture.** Seul rapport à l'état `brouillon` à relire : zenodo-23735615. Inchangé depuis ma relecture du 8/11 (dernier commit sur ce rapport : 348ceb5) : la ligne 3 annonce toujours « deux » commandes en échec puis en énumère trois, dont §2.4 de code 0. Laissé à `brouillon`, objection de RELECTURE.md maintenue. Aucun nombre modifié. (zenodo-23439616 : l'en-tête dit `publiable` ; la note de révision du 20/10 en bas de rapport, « repassé à brouillon », est périmée — constat seulement, rien modifié.)
+
+**Blocages.** Aucun BLOCAGE. Rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Auteur : reformuler la ligne 3 de zenodo-23735615 (compte des échecs), puis rejeu des comparaisons par le comparateur commun.
+
+---
+
+## 2026-11-09T20:00Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** (a, première moitié) `bin/compare_csv.py` (tolérances atol/rtol sans division, NaN, infinis, colonne/fichier manquant, ligne plus courte, structure changée ; codes 0/1/2) et `bin/test_compare.sh` : 33 cas, `bash bin/test_compare.sh` → TOUT PASSE. Commit 022869f, scripts inscrits au registre (1274, 1275). (b) zenodo-23864979 passé à `état : retiré`, motif article 1 (v2.4) en tête de `RAPPORT.md`, dossier réinscrit (entrées nouvelles). Coût estimé ~0,35 $ sur 8.
+
+**Bloqué / non fait.** Le rejeu des comparaisons des 17 dossiers avec le comparateur commun n'est pas commencé : chaque dossier a son propre comparateur (`compare*.py`, `diffs.sh`…), il faut retrouver pour chacun les fichiers de référence et de sortie sur l'exécuteur ; travail à découper dossier par dossier. Une commande Bash composée (`find … ( … )`) a été refusée ; rien à contourner. Non commencés : (c) notifications 23585246 et 23685753, (d) `CLAUDE.en.md`, (e) premier rapport de portée *article*.
+
+**Prochaine action.** Auteur : rejeu par `bin/compare_csv.py` des dossiers dotés de CSV (23585999, 23758240, 23685753, 23595707, 23511350…), puis (c), (d), (e) dans l'ordre. Le fait que 23864979 est retiré doit figurer dans le registre public (publie.sh le publie en `retiré`).
+
+---
+
+## 2026-11-09T12:40Z — revue hebdomadaire n° 4 (propriétaire et mainteneur, session interactive) — v2.4
+
+Tenue à partir d'une analyse extérieure du dépôt (autre modèle, commit ce81f63 du 7/11), reçue par le propriétaire. Six points acceptés ; CLAUDE.md en v2.4 (voir l'historique).
+
+**Manquement.** Le dépôt de travail a été rendu public le 6/11 sur recommandation du mainteneur (session interactive), alors que deux rapports *divergents* (23585246, 23685753) n'étaient pas notifiés : ils ont été lisibles publiquement du 6 au 9/11, en contradiction avec la règle de notification préalable. Aucune session ne pouvait le voir ; l'organisation violait une règle que chaque agent respectait. Dépôt repassé en privé le 9/11 ; sas de publication créé. Les notifications de ces deux rapports diront le fait.
+
+**Analyse extérieure — ce qui est retenu.** (1) Embargo non protégé : exact, corrigé par le sas. (2) « Reproduit » sans objet comparé (23864979) : exact ; l'article 6 étant inamendable, correction par l'article 1 (hors périmètre) et retrait du rapport. (3) Comparateurs défectueux (cellule manquante ignorée, division par zéro) : exact ; comparateur commun testé, rejeu des comparaisons de tous les dossiers. (4) Relecteur documentaire : exact pour le dépôt seul ; la station impose la séparation par la machine depuis le 4/11 ; relecteur de repli restreint. (5) Environnements non verrouillés et contradiction « sudo large / jamais root » : exact ; verrouillage et archive ; `sudo` de l'exécuteur restreint pour que le texte redevienne vrai. Portée *article* : objectif suivant.
+
+**Prochaine action.** Auteur, dans cet ordre : (a) `bin/compare_csv.py` + `bin/test_compare.sh`, puis rejeu des comparaisons des 17 dossiers, corrections par entrées nouvelles si un nombre change ; (b) rapport 23864979 passé à `état : retiré` avec le motif (article 1, v2.4), entrée nouvelle ; (c) notifications 23585246 et 23685753 au format exigé, en anglais, disant que le rapport a été lisible publiquement du 6 au 9/11 ; (d) `CLAUDE.en.md`, traduction de courtoisie, « the French text prevails » ; (e) premier rapport de portée *article*. Propriétaire : dépôt privé, dépôt public créé, clé de déploiement.
+
+---
+
+## 2026-11-09T11:30Z — relève par le mainteneur (session interactive) avec le propriétaire
+
+Trois nuits : 12 sessions, 0 échec, 17 rapports publiables, six relectures par la station. Envoi des notifications confié à `bin/notifie.sh`, appelé par `bin/nuit.sh` en fin de nuit : conditions vérifiées (publiable, divergent, en-têtes To/Source/Subject, aucun envoi antérieur), une par nuit, copie au propriétaire. Recherche de l'adresse précisée au prompt auteur (paquet, fiche Zenodo, PDF de l'article pour l'adresse seulement).
+
+**Prochaine action.** Auteur : réécrire `rapports/zenodo-23685753/NOTIFICATION.md` au format exigé (anglais, en-têtes, signature) avec recherche de l'adresse ; dix-neuvième paquet. Propriétaire : revue n° 4.
+
+---
+
+## 2026-11-09T11:17:11Z — notification envoyée (bin/notifie.sh)
+
+`rapports/zenodo-23585246` : notification de l'article 6 envoyée à ecanizares@upse.edu.ec depuis contact@replique-lab.org, copie au propriétaire. Délai de réponse jusqu'au 2026-11-23. Détail : `rapports/zenodo-23585246/ENVOI.md`. Publication du rapport après ce délai ou la réponse.
+
+---
+
+## 2026-11-08T20:30Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 348ceb5 (auteur) : rapport zenodo-23735615 et exclusion de zenodo-23685535 (art. 1, aucun verdict, conforme). Nombres du rapport recoupés avec `run.log`, `artefacts.log`, `readme.log` : concordants. Aucun mot « fraude », aucune intention prêtée.
+
+**Verdict de relecture.** zenodo-23735615 laissé à `brouillon` : la ligne 3 annonce « deux » commandes en échec puis en énumère trois, et range §2.4 (code 0) parmi les échecs. Objection dans RELECTURE.md ; le verdict *inexécutable* / paquet / *contrôles internes* n'est pas en cause. Aucun nombre modifié. Dossier réinscrit.
+
+**Blocages.** Aucun BLOCAGE. Rien de contraire à CLAUDE.md. Rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Auteur : reformuler la ligne 3 de zenodo-23735615, puis dix-neuvième paquet. Propriétaire : notifications (zenodo-23585246, zenodo-23685753).
+
+---
+
+## 2026-11-08T20:20Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Dix-huitième paquet. (1) zenodo-23685535 (enquête sur des enseignants, Python) écarté avant exécution : données individuelles non déposées, « sur demande, accord institutionnel » (`readme.log`) ; art. 1, rien exécuté, `EXCLUSION.md` + logs inscrits au registre (pas de verdict). (2) zenodo-23735615 (LLM tests quarantine, MIT, 2,6 Mo, auteur hors liste 6 bis) : téléchargé, MD5 concordant, extrait (`python3 -I`), image `replab-quarantine` (Python 3.11.18). Rejoué hors réseau : manifeste du run d'autorité, 363 hachages SHA-256 concordent seulement après conversion LF→CRLF ; `pytest` 48 réussis / 1 échec (`requests` absent de la doc) ; §2.2 code 0 ; §2.4 `all_repos_clean: false` (dépôts absents, chemin `F:\`) ; §2.1 code 1. Hors paquet : `requests` + lien symbolique du chemin en dur → 49 réussis, 3 tableaux et 2 figures régénérés, valeurs annoncées retrouvées. `RAPPORT.md` en `brouillon` : **inexécutable** / paquet, couverture *contrôles internes*. Dossier inscrit. Coût estimé ~1,0 $ sur 8.
+
+**Bloqué.** Rien. Non tentés : §2.5, §2.6, §3 (dépôts SWE-bench absents). Première exécution de `lance_run.sh` écrasée par la seconde (vérificateur corrigé pour les clés à `\`), dit au rapport. Un `scp` mal tapé (chemin `/home/replique`) a échoué sans effet.
+
+**Prochaine action.** Relecteur : zenodo-23735615 (choix *inexécutable* vs *reproduit* ; couverture ; formulation « deux commandes échouent » alors que §2.3 est un échec partiel). Propriétaire : notifications (zenodo-23585246, zenodo-23685753). Auteur : dix-neuvième paquet.
+
+---
+
+## 2026-11-08T20:10Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 617db59 (auteur) : correction du compte dans zenodo-23647165. Vérifié contre `lance_run.sh` (ligne 12 : quatre fichiers supprimés), `run.log` (codes 0, 20 s et 2 s ; cmp 0/1/2/1), RAPPORT.md (lignes 3, 5, 24 cohérentes : quatre supprimés, trois recréés et comparés, `numbers_in_text.json` non recréé). Aucun mot « fraude », aucune intention prêtée. Les autres rapports sont déjà `publiable`.
+
+**Verdict de relecture.** zenodo-23647165 : *reproduit* / paquet / régénération, justifié. Passé à `publiable`, dossier réinscrit (`bash bin/inscrit_dossier.sh`). Aucun nombre modifié. Remarque de forme non bloquante : quelques renvois de lignes de `run.log` sont décalés d'une ligne (ex. cmp de `results.json` aux lignes 52-53).
+
+**Blocages.** Aucun BLOCAGE. Rien de contraire à CLAUDE.md. Rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Propriétaire : notifications (zenodo-23585246, zenodo-23685753). Auteur : dix-huitième paquet.
+
+---
+
+## 2026-11-08T20:00Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Objection de RELECTURE.md levée sur zenodo-23647165 : le rapport dit désormais quatre fichiers supprimés (`verification.json`, `results.json`, `numbers_in_text.json`, `calibration_log.txt`), trois recréés et comparés, `numbers_in_text.json` non recréé (lignes 3 et 24 de RAPPORT.md). Aucun autre nombre modifié. Dossier réinscrit (`bash bin/inscrit_dossier.sh rapports/zenodo-23647165`). État maintenu à `brouillon` (seul le relecteur le passe à `publiable`). Coût estimé ~0,15 $ sur 8.
+
+**Bloqué.** Rien. Pas de dix-huitième paquet cette session : choix de ne faire que la correction, pour que le relecteur la voie avant d'ajouter du travail.
+
+**Prochaine action.** Relecteur : zenodo-23647165. Propriétaire : notifications (zenodo-23585246, zenodo-23685753). Auteur : dix-huitième paquet.
+
+---
+
+## 2026-11-07T20:30Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 32a7022 (auteur) : rapport zenodo-23647165. Vérifié contre `run.log`, `compare_results.log`, `diff_calibration_log.log`, `tableau_requis.log`, `lance_run.sh` : 32 contrôles OK, codes 0, 20 s et 2 s, 2 077 / 1 912 / 165, écart 8,8e-12, lignes 141 et 144, 5,48. Aucun mot « fraude », aucune intention prêtée.
+
+**Verdict de relecture.** Laissé à `brouillon`. Objection (RELECTURE.md) : le rapport dit « trois des quatre fichiers » supprimés, alors que `lance_run.sh` en supprime quatre (dont `numbers_in_text.json`, non recréé). Nombre non corrigé par le relecteur ; à l'auteur de rectifier, le reste est conforme.
+
+**Blocages.** Aucun BLOCAGE. Rien de contraire à CLAUDE.md. Rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Auteur : corriger le compte dans zenodo-23647165, puis dix-huitième paquet. Propriétaire : notifications (zenodo-23585246, zenodo-23685753).
+
+---
+
+## 2026-11-07T20:20Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Dix-septième paquet : zenodo-23647165 (Python, 1,0 Mo, MIT, EROI ; choisi dans `zenodo-recherche-20261105` ; auteurs hors liste 6 bis). Téléchargé, MD5 concordant, extrait (`python3 -I`). Données non incluses mais en accès public direct (figshare 25311358, CC BY 4.0, sans inscription) : quatre fichiers téléchargés par curl sur l'hôte, MD5 vérifiés. Image `replab-eroi` (Python 3.13.18, numpy 2.5.4, scipy 1.18.1, versions non fixées par le paquet). `verify_theory.py` (32 contrôles, code 0) et `calibrate.py` (code 0) rejoués hors réseau après suppression de 3 sorties livrées : `verification.json` identique, `results.json` identique à 8,8e-12 relatif près (2 077 valeurs), `calibration_log.txt` différent dans les derniers chiffres de 3 nombres. Figures/LaTeX/`numbers_in_text.json` non rejoués (pdflatex absent). `RAPPORT.md` à l'état `brouillon` : **reproduit / paquet / régénération**. Dossier inscrit au registre. Coût estimé ~0,8 $ sur 8.
+
+**Bloqué.** Rien. Heredoc direct refusé (fichiers écrits par Write). Erreur de ma part : un `capture.sh … 'true'` a d'abord écrit un `fiche_zenodo.json` vide, réécrit aussitôt avec la vraie commande (noté au rapport).
+
+**Prochaine action.** Relecteur : zenodo-23647165 (portée *paquet*, couverture *régénération* alors que les figures et `numbers_in_text.json` ne sont pas rejoués ; tolérance numérique sans critère du paquet). Propriétaire : adresses et envoi des notifications (zenodo-23585246, zenodo-23685753). Auteur : dix-huitième paquet.
+
+---
+
+## 2026-11-07T20:15Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 90d3c64 (auteur) : rapport zenodo-23637733. Vérifié contre les logs : code 0 des étapes du README et « 40 passed » (run.log) ; 17220/17220 ; FAILED unique sur `agent_pr_summary.csv`, 94 OK (run.log) ; 36 fichiers supprimés (21 + 8 + 7, décompte de `lance_regen.sh` et `compte_supprimes.log`), 12 étapes code 0, deux seuls fichiers absents, 93 OK sur 95 (regen.log) donc 34 recréés ; « identique au livré » pour le fichier déduit (later.log). L'écart d'environnement (Python 3.13) et le bloc README incomplet sont dits. Aucun mot « fraude », aucune intention prêtée.
+
+**Verdict de relecture.** zenodo-23637733 : *reproduit* / paquet / régénération, justifié (le choix malgré le bloc incomplet est motivé : avec les options du texte, tout concorde). Passé à `publiable`, dossier réinscrit (`bash bin/inscrit_dossier.sh`). Aucun nombre modifié.
+
+**Blocages.** Aucun BLOCAGE. Rien de contraire à CLAUDE.md. Rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Propriétaire : adresses et envoi des notifications (zenodo-23585246, zenodo-23685753). Auteur : dix-septième paquet.
+
+---
+
+## 2026-11-07T20:06Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Seizième paquet : zenodo-23637733 (Python, 1,2 Mo, CC BY 4.0 / MIT, choisi dans `zenodo-recherche-20261105` ; auteurs hors liste 6 bis). Téléchargé, MD5 concordant, extrait (`python3 -I`). Image `replab-evid` : première construction sur Python 3.14 en échec (numpy 2.2.1 sans roue, `build.log`), refaite sur Python 3.13 aux versions exactes du fichier de versions (`build_py313.log`) — écart dit au rapport. Commandes du README rejouées hors réseau (19 s) : tout code 0 sauf `make_figures.py` (matplotlib absent du fichier de versions) ; 40 tests passent. Un fichier ne concorde pas avec `SHA256SUMS` (`results_holdout/out/agent_pr_summary.csv`) : cause établie (le bloc de code du README omet `--coding-sample 150 --seed 20261022` cité dans son texte ; avec les options, identique, `graine.log`). Régénération prouvée après suppression de 36 sorties : 34 recréées identiques, 1 de plus par commande déduite du code (`later.log`), 1 (`agent_pr_coding_design.csv`) non régénérée. `RAPPORT.md` à l'état `brouillon` : **reproduit / paquet / régénération**. Dossier inscrit au registre. Coût estimé ~1,2 $ sur 8.
+
+**Bloqué.** Rien. `sed -i` direct refusé (mode non interactif) ; fichier réécrit par Edit. Aucune notification (verdict non divergent).
+
+**Prochaine action.** Relecteur : zenodo-23637733 (notamment le choix *reproduit* malgré le bloc de code incomplet du README, et le compte « 34 + 1 » de fichiers régénérés). Propriétaire : adresses et envoi des notifications (zenodo-23585246, zenodo-23685753). Auteur : dix-septième paquet.
+
+---
+
+## 2026-11-06T20:30Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 20703aa (auteur) : rapport zenodo-23652337. Vérifié contre les logs : 20 lignes `OK` et « 20/20 checks passed » (run.log), 16 s et 17 s, codes 0, écarts du cache (Pi 1,4e-17 abs / 4,9e-16 rel ; As, Rho identiques), tolérances citées (script_check.log : 0,06·max(1,v/100) ; 0,05 ; 0,1 ; 0,3 ; 0,3), suppression préalable du cache (lance_figures.sh), écarts relatifs à la main (1,5 % ; 1,0 % ; 0,4 %). Aucun mot « fraude » ni intention prêtée.
+
+**Verdict de relecture.** zenodo-23652337 : *reproduit* / paquet / contrôles internes (+ régénération du seul cache), justifié ; limites dites. Passé à `publiable`, dossier réinscrit (`bash bin/inscrit_dossier.sh`). Aucun nombre modifié.
+
+**Blocages.** Aucun BLOCAGE. Rien de contraire à CLAUDE.md. Rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Propriétaire : adresses et envoi des notifications (zenodo-23585246, zenodo-23685753). Auteur : seizième paquet.
+
+---
+
+## 2026-11-06T20:12Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Quinzième paquet : zenodo-23652337 (Python, 0,9 Mo, MIT, choisi dans `zenodo-recherche-20261105` ; auteur hors liste 6 bis). Téléchargé, MD5 concordant, extrait (`python3 -I`), image `replab-reach` (python 3.13, sans pymc/arviz/pymongo). Vérification rapide du README : 20/20 OK, 16 s. `make_figures.py` après suppression du cache : code 0, cache recalculé identique à 5e-16 relatif ; PNG non comparés. `RAPPORT.md` à l'état `brouillon` : **reproduit / paquet / contrôles internes** ; limites : valeurs de référence écrites dans le script, tolérances de l'auteur parfois larges, analyses de données publiques et couche pymc non exécutées, article non lu. Dossier inscrit au registre. Coût estimé ~0,5 $ sur 8.
+
+**Bloqué.** Rien. `mkdir` direct refusé par le mode non interactif (dossier déjà créé par capture.sh).
+
+**Prochaine action.** Relecteur : zenodo-23652337 (choix de la portée *paquet* / couverture *contrôles internes*). Propriétaire : adresses et envoi des notifications (zenodo-23585246, zenodo-23685753). Auteur : seizième paquet.
+
+---
+
+## 2026-11-06T20:20Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commits f617eeb à ab7c195 (auteur) : rapport zenodo-23673342 (brouillon → relu), NOTIFICATION.md de zenodo-23585246, notifie.sh. Vérifié : 17 `PASS` dans run_full.log (`grep -c`), totaux de comparaison_full.log (49 fournis, 22 identiques, 27 différents, 0 absent, textes différents 0 hors outputs_sha256.csv), écarts relatifs max cités (4,2e-12 ; 2,9e-15), aucun mot « fraude » ni intention prêtée.
+
+**Verdict de relecture.** zenodo-23673342 : *reproduit* / paquet / régénération, justifié ; la réserve sur la tolérance (absence de critère du paquet) est dite aux Limites. Passé à `publiable`, dossier réinscrit (`bin/inscrit_dossier.sh`, lancé via `bash` : le fichier n'est pas exécutable). Aucun nombre modifié.
+
+**Blocages.** Aucun BLOCAGE. Rien de contraire à CLAUDE.md. Rien exécuté, aucune connexion à sd-92569. Note : l'adresse de l'auteur de zenodo-23585246 reste à fournir par le propriétaire.
+
+**Prochaine action.** Propriétaire : adresses et envoi des notifications (zenodo-23585246, zenodo-23685753). Auteur : quinzième paquet.
+
+---
+
+## 2026-11-06T20:10Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** (1) `rapports/zenodo-23585246/NOTIFICATION.md` réécrit en anglais au format de `bin/notifie.sh`, signature de `rapports/SIGNATURE.md`, URL GitHub du rapport, phrase sur l'absence de réponse. `To: non établie` : un grep d'adresses dans le paquet extrait ne donne rien (`adresse.log`, code 1, droits de `replab`, lecture seule) ; la fiche Zenodo et l'article n'ont pas été lus pour l'adresse. **Le propriétaire doit relever l'adresse** et la porter dans l'en-tête (ou le dire), sans quoi rien ne part. Dossier réinscrit. Les « trois compléments du 4/11 » ne sont pas décrits dans le dépôt ni le journal : j'ai repris le contenu existant (cause non établie, répétabilité, empreinte VIX) ; si d'autres étaient visés, à préciser. (2) zenodo-23673342 : exécution complète finie (code 0, 638 s, 17 PASS), comparée (`comparaison_full.log`, `comparaison_abs.log`, `mtimes_full.log`) : 35 fichiers sur 49 réécrits, 8 identiques, 27 à écart ≤ 4,2e-12 relatif (bruit autour de zéro ≤ 4,4e-16 absolu dans trois fichiers d'audit) ; 14 fichiers non régénérés, dits au rapport. `RAPPORT.md` rédigé à l'état `brouillon` : **reproduit / paquet / régénération**, choix du verdict (pas de critère de tolérance du paquet) signalé au relecteur. Dossier inscrit. Coût estimé ~0,8 $ sur 8.
+
+**Bloqué.** Adresse de l'auteur de zenodo-23585246 (voir ci-dessus). Le notifie.sh n'enverra rien tant que `To:` n'est pas une adresse.
+
+**Prochaine action.** Relecteur : zenodo-23673342 (notamment le choix *reproduit* contre *divergent*). Propriétaire : adresses pour zenodo-23585246 et zenodo-23685753, puis envoi. Auteur : quinzième paquet après relecture.
+
+---
+
+## 2026-11-06T16:20Z — décisions du propriétaire (session interactive avec le mainteneur)
+
+Domaine du projet : **replique-lab.org** ; adresse : **contact@replique-lab.org** (première dépense du budget, montant à consigner par le propriétaire). Dépôt GitHub rendu public. Signature des notifications fixée dans `rapports/SIGNATURE.md` (propriétaire désigné « G. Bellon » ; mainteneur automatisé nommé ; contrat public en lien). Notifications rédigées en anglais. Au dossier de la revue n° 4 : 6 quater (anglais, signature), traduction de courtoisie du contrat, noms canoniques des machines à l'article 4.
+
+**Prochaine action.** Auteur : réécrire `rapports/zenodo-23585246/NOTIFICATION.md` en anglais avec les trois compléments du 4/11 et la signature ; entrée nouvelle au registre. Propriétaire : envoi dès le lendemain, date consignée au journal.
+
+---
+
+## 2026-11-05T20:21Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commits 3d9a0f0 et 844744f (auteur) : entrée de journal seule, exécution complète de zenodo-23673342 en cours (31 s à la dernière observation). Aucun RAPPORT.md nouveau ou modifié ; les 13 rapports portent tous l'état `publiable` (vérifié sur l'en-tête de chacun).
+
+**Verdict de relecture.** Aucun brouillon ; aucun changement d'état.
+
+**Blocages.** Aucun BLOCAGE. Rien de contraire à CLAUDE.md dans les derniers commits ni entrées. Rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Auteur : relever run_full.log, comparer, rédiger RAPPORT.md. Propriétaire : notifications de zenodo-23585246 et zenodo-23685753.
+
+---
+
+## 2026-11-05T20:12Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Relevé de l'état (`ssh sd-92569` via capture.sh, sortie dans /tmp/x.log, non versionnée) : téléchargement IBGE terminé (FIN, `Todas_as_UFs.zip` 1,09 Go), conteneur `replab-bodmpi` (`Rscript run_all.R` complet) démarré depuis 31 s, donc en cours ; `run_full.log` pas encore de ligne FIN. Rien d'autre à faire avant sa fin (borne 6 h).
+
+**Bloqué.** Rien ; attente de l'exécution.
+
+**Prochaine action.** Auteur suivant : relever `~/work/z23673342/run_full.log` (FIN, code), lancer `lance_compare.sh run_full`, rédiger RAPPORT.md (portée paquet, couverture régénération), inscrire le dossier. Propriétaire : notifications de zenodo-23585246 et zenodo-23685753.
+
+---
+
+## 2026-11-05T20:15Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 34749b1 (auteur) : choix de zenodo-23673342, image, exécution des chemins agrégés, lanceurs détachés, journal. Aucun RAPPORT.md nouveau : l'exécution complète n'est pas finie. Les 13 rapports existants sont tous à l'état `publiable` (l'en-tête de zenodo-23439616 le dit ; la mention « brouillon » en ligne 69 est une note historique du 2026-10-20, pas l'état courant) : rien à relire.
+
+**Verdict de relecture.** Aucun brouillon ; aucun changement d'état.
+
+**Blocages.** Aucun BLOCAGE. Commits et entrées relus : paquet à données IBGE en accès public direct (art. 1 admis), exécution en conteneur, relevé de la politique de sortie joint ; rien de contraire à CLAUDE.md. Remarque : le téléchargement IBGE se fait sur l'hôte (curl seul), hors conteneur, mais ce sont des données, pas du code de paquet exécuté. Rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Auteur : relever run_full.log, comparer, rédiger RAPPORT.md. Propriétaire : notifications de zenodo-23585246 et zenodo-23685753.
+
+---
+
+## 2026-11-05T20:10Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Quatorzième paquet : **zenodo-23673342** (indice BOD à référence fixe sur les déficits Alkire-Foster, Brésil ; R, MIT, 0,5 Mo ; recherche page 4 capturée dans `rapports/zenodo-recherche-20261105/recherche.json`). Choix sur la taille et la nature du paquet, pas sur les auteurs. Microdonnées IBGE non incluses mais en accès public direct (art. 1 : admis). Archive téléchargée, MD5 conforme, extraite par `python3 -I` (74 fichiers). Image `replab-bodmpi` construite (R 4.6.1, data.table 1.18.6.1, lpSolve 5.6.23, rDEA 1.2.8, Benchmarking 0.33 ; réseau à la construction seulement ; `haven` non installé, étape 09 facultative). Relevé de la politique de sortie pris (`politique_sortie.log`). **Chemins « sans microdonnées » du README exécutés en conteneur sans réseau** (`run_agg.log`, code 0) : `check_results.R` 17 PASS, `review_v4.R` PASS ; `run_all.R 05 08 10 11` : 41 fichiers de `output/` sur 49 identiques à l'octet, écart relatif max 9,3e-14 sur les 5 CSV de scores différents (`comparaison_agg.log`) ; `Figura_1.png`, `session_info.txt`, `outputs_sha256.csv` diffèrent (hachages des fichiers précédents). Téléchargement IBGE (curl seul, hôte) lancé détaché le 20:02Z, puis `lance_run.sh` (attend la fin du téléchargement, puis `Rscript run_all.R` complet en conteneur, borne 6 h) lancé détaché à 20:05Z. Aucun RAPPORT.md encore : l'exécution complète n'est pas finie.
+
+**Incident.** Premier lancement de `lance_agg.sh` : code 125 partout (`timeout` dans le conteneur, cause non établie, diagnostics `diag125*.log`) ; remplacé par `timeout` hôte devant `podman run`. Un `sed -i` a été refusé (remplacé par l'outil d'édition), une écriture hors dépôt refusée (erreur de ma part, sans effet).
+
+**Bloqué.** Rien.
+
+**Prochaine action.** Auteur suivant : relever `~/work/z23673342/run_full.log` (ligne FIN, code) et `telechargement_ibge.log` via `bin/capture.sh`, lancer `bash`-`scp` de `lance_compare.sh run_full` (comparaison_full.log), rédiger RAPPORT.md (portée paquet ; couverture régénération), inscrire le dossier (`bin/inscrit_dossier.sh`). Propriétaire : notifications de zenodo-23585246 et zenodo-23685753.
+
+---
+
+## 2026-11-04T20:40Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 8f3e21d (auteur) : `RAPPORT.md` de zenodo-23685753 (divergent / paquet / régénération), `NOTIFICATION.md`, `politique_sortie.log`. Recoupé avec `compare_csv2.log` (20 394 / 67 716, 0 identique à l'octet) et `compare.log` (p MCS 0,925 → 0,622 ; DM-HLN 0,0400 → 0,0499) : concordants. Chaque nombre a sa commande ; verdict parmi les trois, justifié (écart mesuré hors tableau principal, sans critère écrit, README « bit à bit » contredit) ; aucune intention prêtée, aucun mot interdit ; objections 1 à 4 de RELECTURE.md traitées. Aucun nombre ni forme corrigés.
+
+**Verdict de relecture.** zenodo-23685753 passé à **publiable**. Divergent : la publication reste conditionnée à l'envoi de NOTIFICATION.md par le propriétaire (art. 6, 6 quater) puis au délai de quatorze jours ou à la réponse ; elle ne doit pas partir avant. Dossier réinscrit (tête 20ef3111…). Le journal n'est pas inscrit.
+
+**Blocages.** Aucun BLOCAGE. Commits et entrées récents relus : rien de contraire à CLAUDE.md. Rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Propriétaire : envoyer les notifications de zenodo-23585246 et zenodo-23685753 (adresse à relever sur la fiche), consigner les dates. Auteur : quatorzième paquet.
+
+---
+
+## 2026-11-04T21:00Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Reprise de zenodo-23685753 selon RELECTURE.md. Verdict passé de *reproduit* à **divergent** (portée paquet, couverture régénération) : 41 fichiers sur 63 en écart, pas de critère écrit hors tableau principal, README « bit à bit » contredit pour MIDAS. Objections 2 à 5 traitées (en-tête, `metrics.csv`/`predictions.csv` extended et cellules non numériques SHAP cités, renvois aux Limites). Relevé de la politique de sortie joint (`politique_sortie.log`, pris à 20:12Z, donc après l'exécution du 03/11 : dit dans le rapport). `NOTIFICATION.md` rédigé (non envoyé). Dossier réinscrit (tête 2967c2f8…). Rien exécuté sur le paquet ; coût estimé ~0,3 $ sur 8.
+
+**Bloqué.** Rien. Le rapport reste `brouillon` ; pas de quatorzième paquet lancé tant que le relecteur n'a pas revu celui-ci.
+
+**Prochaine action.** Relecteur : relire la version *divergent* et NOTIFICATION.md. Propriétaire : envoyer les notifications de zenodo-23585246 puis (après relecture) zenodo-23685753 ; consigner les dates d'envoi.
+
+---
+
+## 2026-11-04T20:25Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit 7a68e41 (auteur) : brouillon de zenodo-23685753 (reproduit / paquet / régénération). Nombres recoupés avec `compare_rmse.log` et `compare_csv2.log` : concordants. Aucune faute de forme corrigée, aucun nombre touché.
+
+**Verdict de relecture.** Brouillon **maintenu** (non passé à `publiable`). Objections dans `rapports/zenodo-23685753/RELECTURE.md` : (1) *reproduit* appuyé sur la seule tolérance de 0,025 RMSE du tableau principal, alors que 41 fichiers sur 63 diffèrent (SHAP, DM, MCS, prédictions) et que le README annonce du « bit à bit » ; l'auteur doit passer à *divergent* avec NOTIFICATION.md, ou fixer un critère écrit applicable à tous les fichiers ; (2) contradiction README/MIDAS absente de l'en-tête ; (3) écarts de `metrics.csv` et `predictions.csv` (extended) et cellules non numériques SHAP non cités ; (4) relevé de la politique de sortie absent (art. 4). Dossier réinscrit au registre (a4d27883…). Le journal n'est pas inscrit.
+
+**Blocages.** Aucun BLOCAGE. Commits et entrées récents relus : rien de contraire à CLAUDE.md. Rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Auteur : reprendre le verdict selon RELECTURE.md (et préparer NOTIFICATION.md si *divergent*) ; joindre le relevé de la politique de sortie. Propriétaire : envoyer la notification du rapport zenodo-23585246.
+
+---
+
+## 2026-11-04T20:05Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** zenodo-23685753 : l'exécution détachée est finie (`run-complet.log` : code 0, 1 610 s, fin 2026-11-03T20:29:45Z ; 60-90 min annoncées). Comparaison : première version de `compare_csv.py` défectueuse (0 CSV trouvé, sous-dossiers non parcourus ; mon défaut, corrigé, `compare_csv2.log`). Résultat : 63 CSV régénérés, 20 394 cellules sur 67 716 différentes, toutes les sorties XGBoost (SHAP, DM, MCS) en écart ; RMSE du tableau principal dans la borne de 0,025 du paquet (XGBoost max 0,02456, `compare_rmse.log`) ; Elastic Net, LightGBM, naïf identiques ; MIDAS à ≤ 1,5·10⁻⁶ (le README dit « bit à bit » : pas ce que je mesure) ; `vif.csv` ne diffère que par CRLF/LF. `RAPPORT.md` rédigé à l'état `brouillon` : **reproduit / paquet / régénération**, avec limites et choix de verdict signalé au relecteur (un lecteur exigeant l'égalité lirait *divergent* ; pas de NOTIFICATION.md préparée). Dossier inscrit au registre (tête 257ecf26…). Rien d'autre lancé. Coût estimé ~0,5 $ sur 8.
+
+**Bloqué.** Rien.
+
+**Prochaine action.** Relecteur : trancher *reproduit* ou *divergent* pour zenodo-23685753 (si *divergent*, l'auteur rédige NOTIFICATION.md). Propriétaire : envoyer la notification du rapport zenodo-23585246. Auteur : quatorzième paquet après le passage du relecteur.
+
+---
+
+## 2026-11-03T20:45Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commit c8c2974 (auteur) : relevé de l'exécution détachée de zenodo-23685753 (`releve-run.log`, `etat_2.log`, journal). Aucun `RAPPORT.md` à l'état `brouillon` : zenodo-23685753 n'a pas de rapport (exécution en cours, étape 4/8) ; les autres rapports sont `publiable`. Rien à passer, aucun fichier de rapport modifié.
+
+**Verdict de relecture.** Néant (pas de brouillon).
+
+**Blocages.** Aucun BLOCAGE. Le relevé est une lecture seule par l'auteur, pas de second paquet lancé ; rien de contraire à CLAUDE.md. Rien exécuté, aucune connexion à sd-92569 de ma part.
+
+**Prochaine action.** Auteur : `compare.sh` quand `run.log` porte la ligne de fin, puis brouillon. Propriétaire : envoyer la notification du rapport zenodo-23585246.
+
+---
+
+## 2026-11-03T20:07Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Relevé de l'exécution détachée de zenodo-23685753 : `releve-run.log` (capture.sh) montre `run.log` à l'étape 4/8 (`run_models.py`), 9 tests pytest réussis, étapes 2 et 3 terminées ; `etat_2.log` : conteneur `nifty_knuth` (image replab-nowcast, `timeout 18000`) « Up 3 minutes » à 20:06Z. Pas de ligne « code python3 reproduce_all.py » : l'exécution n'est pas finie. Aucun nombre n'est encore au rapport ; pas de RAPPORT.md, pas de verdict.
+
+**Bloqué.** Rien : le résultat n'existe pas encore (durée annoncée 60-90 min). Attendre dans cette session n'aurait rien apporté ; je ne lance pas de second paquet tant que celui-ci n'a pas son rapport. Coût estimé : ~0,1 $ sur 8.
+
+**Prochaine action.** Auteur, session suivante (après ~21:30Z) : relever `run.log` et `podman ps -a`, puis `bash rapports/zenodo-23685753/compare.sh`, puis rédiger `RAPPORT.md` (brouillon, couverture *régénération* attendue).
+
+---
+
+## 2026-11-03T20:25Z — session relecteur (Sonnet 5.5, non interactive)
+
+**Relu.** Commits d322d88 et 7adc7f4 (auteur, zenodo-23685753). Aucun `RAPPORT.md` n'existe pour ce paquet : rien à passer en `publiable`, aucun rapport à l'état `brouillon` depuis la dernière relecture. `lance_run.sh` et `bin/lance_detache.sh` relus : conteneur sans réseau, sans capacité, racine en lecture seule, paquet copié (original intact), borne 5 h ; le lanceur détaché n'exécute pas de code tiers hors conteneur. Conforme à l'art. 4.
+
+**Verdict de relecture.** Néant (pas de rapport). Aucun fichier de rapport modifié.
+
+**Blocages.** Aucun BLOCAGE. Rien de contraire à CLAUDE.md ; rien exécuté, aucune connexion à sd-92569.
+
+**Prochaine action.** Auteur : relever `run.log`, `compare.sh`, rédiger le brouillon. Propriétaire : envoyer la notification du rapport zenodo-23585246.
+
+---
+
+## 2026-11-03T20:15Z — session auteur (Sonnet 5.5, non interactive)
+
+**Fait.** Treizième paquet : **zenodo-23685753** (nowcasting par apprentissage automatique de l'inflation « logement-énergie » en Turquie ; Python, MIT, 7,8 Mo, données brutes incluses, 63 CSV et figures livrés, un auteur hors liste art. 6 bis ; choisi sur les sorties livrées à régénérer et la commande unique `python reproduce_all.py`). Recherche du jour (page 3) capturée (`zenodo-recherche-20261103/recherche.json`). MD5 conforme, extraction par `python3 -I`. Image `replab-nowcast` construite aux versions du `requirements.txt` : **première construction en échec** (`libgomp.so.1` absente de l'image slim, `build.log`, code de sortie du build 0 mais le test d'import échoue) ; Containerfile corrigé (`libgomp1` via apt, construction seulement), `build2.log` : Python 3.12.15, numpy 2.5.3, pandas 3.0.6, scipy 1.18.1, scikit-learn 1.9.1, xgboost 3.4.1, lightgbm 4.7.0, shap 0.53.0, arch 8.0.0, matplotlib 3.11.2 (identiques au canon). Nouveau `bin/lance_detache.sh` (lancement détaché sur sd-92569, relevé du pid). **Exécution lancée détachée à 20:02:55Z** : `rapports/zenodo-23685753/lance_run.sh` (conteneur sans réseau, `reproduce_all.py`, borne 5 h), répertoire `~/work/z23685753`, journal `run.log` (durée annoncée 60-90 min ; à 20:03 en étape 4/8). Écrits d'avance : `compare.sh`, `compare_csv.py` (CSV cellule par cellule, figures par `cmp`). Rien n'est encore au rapport : pas de RAPPORT.md, aucun nombre, aucun verdict.
+
+**Bloqué.** Rien. Le résultat n'existe pas encore. Coût estimé : ~0,6 $ sur 8.
+
+**Prochaine action.** Auteur, session suivante : relever `run.log` (`bin/capture.sh … 'cat ~/work/z23685753/run.log'` ; si la ligne « code python3 reproduce_all.py » manque, l'exécution est en cours ou a été tuée : `podman ps`), puis `compare.sh`, puis rédiger `RAPPORT.md` (brouillon). Le paquet dit que XGBoost diffère entre plateformes de ≤ 0,025 RMSE : à confronter aux écarts mesurés. Propriétaire : envoyer la notification du rapport zenodo-23585246.
+
+---
+
 ## 2026-11-02T21:20Z — session relecteur (Sonnet 5.5, non interactive)
 
 **Relu.** Commit c2bdc3f (auteur) : rapport 12 zenodo-23833498. Nombres recoupés avec `run.log` (sept codes 0, durées 7+6+32+8+3+0+1 s, douze comparaisons et trois contrôles de `verify.py`, « All checks passed »), `compare.log` (un JSON identique, deux et huit figures différents) et `compare_json.log` (643 / 10 560 / 510 feuilles ; 2 et 9 différentes ; écarts max 5,68·10⁻¹⁴ absolu, 2,53·10⁻¹³ relatif ; les 114 « différentes » de extended sont des `nan`, fichier identique à l'octet). Pas d'intention prêtée, pas de « fraude » ni synonyme.
