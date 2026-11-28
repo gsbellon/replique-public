@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 grep -rIioE '[a-z0-9._-]+@[a-z0-9.-]+' ~/work/z23758240/pkg
+# début    : 2026-11-28T20:13:15Z
+# ----
+# ----
+# code de sortie : 1
+# durée (s)      : 0
