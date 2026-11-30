@@ -8,12 +8,24 @@
 set -uo pipefail
 cd "$HOME/replique" || exit 2
 PUB="$HOME/publication"; DEPOT_PUBLIC="git@github-public:gsbellon/replique-public.git"
-# Sous embargo : rapport divergent, sans réponse jointe, et non notifié ou notifié depuis quatorze jours au plus.
+# Divergent : le rapport le dit sur sa ligne de verdict, ou une NOTIFICATION.md existe (elle ne s'écrit que pour un divergent).
+# La seconde condition date du 30/11 : un rapport corrigé en divergent sans reprendre la ligne de verdict avait été publié.
+est_divergent() { [ -f "$1/NOTIFICATION.md" ] || grep -qi 'verdict[^:]*: \*\*divergent\*\*' "$1/RAPPORT.md" 2>/dev/null; }
+# Conforme : RAPPORT.md est tel que sa dernière inscription au registre (6 quater).
+conforme() { [ "$(awk -F'\t' -v p="$1/RAPPORT.md" '$4==p{h=$5} END{print h}' registre/chaine.tsv)" = "$(sha256sum "$1/RAPPORT.md" | cut -d' ' -f1)" ]; }
+# Sous embargo : rapport divergent, sans réponse jointe, et non notifié, ou notifié depuis quatorze jours au plus,
+# ou dont la notification est revenue non remise depuis l'envoi.
 sous_embargo() {
-  local d="$1" fin
-  grep -qi 'verdict[^:]*: \*\*divergent\*\*' "$d/RAPPORT.md" 2>/dev/null || return 1
+  local d="$1" fin envoi nr
+  est_divergent "$d" || return 1
   [ -f "$d/REPONSE.md" ] && return 1
   [ -f "$d/ENVOI.md" ] || return 0
+  envoi="$(grep -m1 'Date (UTC)' "$d/ENVOI.md" | grep -o '[0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}' | head -1 | tr -d -)"
+  for nr in "$d"/RECU-*-non-remise.eml; do
+    [ -f "$nr" ] || continue
+    nr="${nr##*/RECU-}"; nr="${nr%%-*}"
+    [ -n "$envoi" ] && [ "$nr" -ge "$envoi" ] 2>/dev/null && return 0
+  done
   fin="$(grep -m1 "jusqu" "$d/ENVOI.md" | grep -o '[0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}' | tail -1)"
   [ -n "$fin" ] && [ "$(date -u +%F)" \> "$fin" ] && return 1
   return 0
@@ -58,7 +70,8 @@ for d in rapports/zenodo-*/; do
   d="${d%/}"; r="$d/RAPPORT.md"; [ -f "$r" ] || continue
   grep -q 'état : publiable\|état : retiré' "$r" || continue
   sous_embargo "$d" && continue
-  mkdir -p "$PUB/$d" && cp -r "$d/." "$PUB/$d/" && rm -f "$PUB/$d/NOTIFICATION.md" "$PUB/$d/ENVOI.md" "$PUB/$d/AVIS.md" "$PUB/$d/REPONSE.brouillon.md" "$PUB/$d"/RECU-*
+  conforme "$d" || { echo "$(date -u +%FT%TZ) $d : RAPPORT.md non conforme à sa dernière inscription, non publié"; continue; }
+  mkdir -p "$PUB/$d" && cp -r "$d/." "$PUB/$d/" && rm -f "$PUB/$d/NOTIFICATION.md" "$PUB/$d"/ENVOI* "$PUB/$d/AVIS.md" "$PUB/$d/REPONSE.brouillon.md" "$PUB/$d"/RECU-*
 done
 cd "$PUB" && git add -A
 if ! git diff --cached --quiet; then git -c user.name=replab -c user.email=replab@replique-pilote commit -qm "publication $(date -u +%FT%TZ)" && git push -q -u origin main && echo "$(date -u +%FT%TZ) publication poussée"; else echo "$(date -u +%FT%TZ) rien à publier"; fi

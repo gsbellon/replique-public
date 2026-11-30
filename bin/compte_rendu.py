@@ -35,7 +35,10 @@ def rapports():
         d = os.path.dirname(r)
         etat = (re.search(r"état : (\S+)", t.split("\n", 1)[0]) or [None, "?"])[1]
         v = re.search(r"\*\*(reproduit|divergent|inexécutable)\*\*", t)
-        out.append({"dossier": os.path.basename(d), "chemin": d, "etat": etat, "verdict": v.group(1) if v else "?",
+        # comme bin/publie.sh : une NOTIFICATION.md fait un divergent, quelle que soit la forme de la ligne de verdict
+        verdict = "divergent" if os.path.isfile(os.path.join(d, "NOTIFICATION.md")) else (v.group(1) if v else "?")
+        out.append({"dossier": os.path.basename(d), "chemin": d, "etat": etat, "verdict": verdict,
+                    "non_remise": len(glob.glob(os.path.join(d, "RECU-*-non-remise.eml"))),
                     "fiche": lit(os.path.join(d, "FICHE.md")).strip(),
                     "envoi": os.path.isfile(os.path.join(d, "ENVOI.md")),
                     "recu": len(glob.glob(os.path.join(d, "RECU-*.eml"))),
@@ -135,7 +138,7 @@ def etat():
         if r in neufs:
             marque.append("NOUVEAU")
         if r["verdict"] == "divergent" and r["etat"] == "publiable":
-            marque.append("réponse reçue" if r["reponse"] else ("notifié" if r["envoi"] else "NON NOTIFIÉ, adresse à établir"))
+            marque.append("réponse reçue" if r["reponse"] else ("NOTIFICATION NON REMISE" if r["non_remise"] else ("notifié" if r["envoi"] else "NON NOTIFIÉ, adresse à établir")))
         L.append("=== %s — %s, %s%s" % (r["dossier"], r["etat"], r["verdict"], (" — " + ", ".join(marque)) if marque else ""))
         L.append(r["fiche"] if r["fiche"] else "(fiche à venir)")
         L.append("")

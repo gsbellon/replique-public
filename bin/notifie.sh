@@ -13,7 +13,7 @@ for d in rapports/zenodo-*/; do
   [ -f "$r" ] && [ -f "$n" ] || continue
   [ -f "$d/ENVOI.md" ] && continue
   grep -q 'état : publiable' "$r" || continue
-  grep -qi 'verdict[^:]*: \*\*divergent\*\*' "$r" || continue
+  # Depuis le 30/11 : la NOTIFICATION.md, relue avec le rapport, suffit à dire qu'il est divergent ; la forme de la ligne de verdict n'est plus exigée.
   to="$(grep -m1 '^To: ' "$n" | sed 's/^To: //; s/[[:space:]]*$//')"
   src="$(grep -m1 '^Source: ' "$n" | sed 's/^Source: //')"
   subject="$(grep -m1 '^Subject: ' "$n" | sed 's/^Subject: //')"

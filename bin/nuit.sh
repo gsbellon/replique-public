@@ -6,6 +6,27 @@ cd "$HOME/replique" || exit 2
 # Le journal modifié par un script (relève, notification) s'inscrit au registre ici, par comparaison à la chaîne, comme dans bin/session.sh.
 inscrit_journal() { [ "$(awk -F'\t' '$4=="journal/JOURNAL.md"{h=$5} END{print h}' registre/chaine.tsv)" = "$(sha256sum journal/JOURNAL.md | cut -d' ' -f1)" ] || bash bin/registre.sh ajoute journal journal/JOURNAL.md >/dev/null 2>&1; }
 pousse() { if [ -n "$(git status --porcelain)" ]; then git add -A; git commit -qm "nuit $(date -u +%F) : $1"; git push -q origin main; fi; }
+# Une seule nuit à la fois, et une seule par soirée même si le pilote redémarre (rattrapage, article 5).
+exec 9>"$HOME/.replique-nuit.verrou"
+flock -n 9 || { echo "$(date -u +%FT%TZ) nuit : déjà en cours, rien lancé"; exit 0; }
+soir="$(date -d '12 hours ago' +%F)"
+hors_nuit() { local h=$((10#$(date +%H%M))); [ "$h" -ge 500 ] && [ "$h" -lt 2100 ]; }
+if [ "${1:-}" = rattrapage ]; then
+  hors_nuit && exit 0
+  [ "$(cat "$HOME/.replique-nuit.soir" 2>/dev/null)" = "$soir" ] && exit 0
+  echo "$(date -u +%FT%TZ) nuit : rattrapage après démarrage du pilote"
+fi
+# Sans réseau, aucune session ne peut partir : on attend son retour, et à 5 h on renonce.
+reseau_ok() { curl -sS -m 10 -o /dev/null -w '%{http_code}' https://api.anthropic.com/ 2>/dev/null | grep -qE '^[0-9]{3}$' && { ssh -o ConnectTimeout=10 -o BatchMode=yes -T git@github.com 2>&1 || true; } | grep -q 'successfully authenticated'; }
+attendu=0
+until reseau_ok; do
+  [ "$attendu" = 0 ] && echo "$(date -u +%FT%TZ) nuit : réseau indisponible, attente de son retour (jusqu'à 5 h)"
+  attendu=1
+  if hors_nuit; then echo "$(date -u +%FT%TZ) nuit : pas de réseau avant 5 h, rien lancé"; exit 0; fi
+  sleep 300
+done
+[ "$attendu" = 1 ] && echo "$(date -u +%FT%TZ) nuit : réseau revenu"
+echo "$soir" > "$HOME/.replique-nuit.soir"
 # Courrier (article 4), puis veto (article 3) : la relève passe d'abord, pour qu'un STOP reçu dans la journée arrête cette nuit.
 git pull -q --ff-only origin main 2>/dev/null
 bash bin/releve.sh >> journal/releve.log 2>&1

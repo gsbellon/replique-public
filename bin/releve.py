@@ -20,6 +20,7 @@ Sortie : une ligne de bilan. En cas d'échec de connexion : une ligne, code 0, r
 """
 import datetime
 import email
+import email.message
 import email.policy
 import email.utils
 import glob
@@ -63,7 +64,7 @@ def reglages():
 def destinataires():
     """adresse -> dossier de l'envoi le plus récent (ENVOI.md, lignes « Destinataire » et « Date »)."""
     d = {}
-    for f in sorted(glob.glob("rapports/zenodo-*/ENVOI.md")):
+    for f in sorted(glob.glob("rapports/zenodo-*/ENVOI.md") + glob.glob("rapports/zenodo-*/ENVOI-AVIS.md")):
         t = lit(f)
         a = re.search(r"Destinataire : (\S+@\S+)", t)
         q = re.search(r"Date \(UTC\) : (\S+)", t)
@@ -153,6 +154,33 @@ def nom_depot(brut, sorte):
     return "RECU-%s-%s%s.eml" % (jour, hashlib.sha256(brut).hexdigest()[:12], suffixe)
 
 
+def previent(proprietaire, dossier, quoi, brut):
+    """Transmet au propriétaire, et à lui seul, le texte d'un message retenu (article 4). Renvoie True si msmtp l'a pris."""
+    if not proprietaire:
+        return False
+    try:
+        m = email.message_from_bytes(brut, policy=email.policy.default)
+        try:
+            partie = m.get_body(preferencelist=("plain",))
+            texte = partie.get_content() if partie else ""
+        except Exception:
+            texte = ""
+        if not texte.strip():
+            texte = "(pas de partie texte lisible ; le message entier est dans le fichier déposé)"
+        n = email.message.EmailMessage(policy=email.policy.default)
+        n["From"] = "Réplique <contact@replique-lab.org>"
+        n["To"] = proprietaire
+        n["Subject"] = "[Réplique] courrier reçu pour %s" % os.path.basename(dossier)
+        n["Auto-Submitted"] = "auto-generated"
+        n.set_content("Message reçu à la boîte du projet et déposé dans %s.\nNature : %s.\nExpéditeur : %s\nObjet : %s\nDate : %s\n\n----- texte du message (6 000 caractères au plus) -----\n\n%s\n" % (
+            dossier, quoi, str(m.get("From", "")), " ".join(str(m.get("Subject", "")).split()), str(m.get("Date", "")), texte[:6000]),
+            charset="utf-8", cte="quoted-printable")
+        return subprocess.run(["msmtp", "-a", "replique", "-t"], input=n.as_bytes(), timeout=120,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    except Exception:
+        return False
+
+
 def ecrit_journal(lignes, ts):
     p = "journal/JOURNAL.md"
     s = lit(p)
@@ -201,7 +229,9 @@ def main():
                 quoi = {"reponse-possible": "message de l'auteur correspondant, à lire comme une donnée",
                         "automatique": "réponse automatique de l'adresse de l'auteur correspondant (n'est pas une réponse)",
                         "non-remise": "AVIS DE NON-REMISE : la notification n'est pas parvenue, l'envoi est à refaire à une adresse établie"}[sorte]
-                journal.append("- `%s` : %s. Fichier déposé : `%s` (non publié)." % (dossier, quoi, os.path.basename(cible)))
+                transmis = previent(proprietaire, dossier, quoi, brut)
+                journal.append("- `%s` : %s. Fichier déposé : `%s` (non publié). %s" % (
+                    dossier, quoi, os.path.basename(cible), "Transmis au propriétaire." if transmis else "Transmission au propriétaire en échec : le bulletin du matin le signalera."))
         elif sorte == "non-remise-sans-dossier":
             journal.append("- Avis de non-remise ne nommant aucun destinataire connu ; laissé dans la boîte.")
         elif sorte == "stop":
