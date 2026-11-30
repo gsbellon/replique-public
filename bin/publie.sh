@@ -2,7 +2,7 @@
 # bin/publie.sh — sas de publication (6 quater). Copie dans le dépôt public ce qui peut l'être, et rien d'autre.
 # Publié : contrat, README, prompts, bin, registre, USAGE.tsv, SIGNATURE, journal avec quatorze jours de retard,
 # rapports `publiable` ou `retiré` dont l'embargo est levé (non divergent ; ou divergent avec ENVOI.md de plus de 14 jours, ou REPONSE.md).
-# Jamais publié : NOTIFICATION.md, ENVOI.md, AVIS.md et le courrier reçu (RECU-*, adresses de tiers), journal/sessions, rapports en brouillon ou sous embargo.
+# Jamais publié : NOTIFICATION.md, ENVOI*, AVIS* (avis et brouillon d'avis) et le courrier reçu (RECU-*, adresses de tiers), journal/sessions, rapports en brouillon ou sous embargo.
 # Le journal publié s'arrête avant la plus ancienne entrée qui nomme un dossier sous embargo : rien d'un rapport
 # divergent ne sort avant la fin du délai de l'article 6, pas même par le journal (correctif du 2026-11-13).
 set -uo pipefail
@@ -35,6 +35,8 @@ git -C "$PUB" pull -q --ff-only origin main 2>/dev/null || true
 rm -rf "$PUB/rapports" "$PUB/journal" "$PUB/registre" "$PUB/bin" "$PUB/prompts"
 mkdir -p "$PUB/rapports" "$PUB/journal"
 cp CLAUDE.md README.md "$PUB/"; [ -f CLAUDE.en.md ] && cp CLAUDE.en.md "$PUB/"
+# Constat de l'échéance (article 9), écrit par bin/echeance.sh : publié tel quel, il ne nomme aucun dossier.
+rm -f "$PUB/ECHEANCE.md"; [ -f ECHEANCE.md ] && cp ECHEANCE.md "$PUB/"
 cp -r bin prompts registre "$PUB/"; cp journal/USAGE.tsv "$PUB/journal/" 2>/dev/null; cp rapports/SIGNATURE.md "$PUB/rapports/" 2>/dev/null
 EMBARGO=""
 for d in rapports/zenodo-*/; do d="${d%/}"; sous_embargo "$d" && EMBARGO="$EMBARGO ${d##*zenodo-}"; done
@@ -71,7 +73,7 @@ for d in rapports/zenodo-*/; do
   grep -q 'état : publiable\|état : retiré' "$r" || continue
   sous_embargo "$d" && continue
   conforme "$d" || { echo "$(date -u +%FT%TZ) $d : RAPPORT.md non conforme à sa dernière inscription, non publié"; continue; }
-  mkdir -p "$PUB/$d" && cp -r "$d/." "$PUB/$d/" && rm -f "$PUB/$d/NOTIFICATION.md" "$PUB/$d"/ENVOI* "$PUB/$d/AVIS.md" "$PUB/$d/REPONSE.brouillon.md" "$PUB/$d"/RECU-*
+  mkdir -p "$PUB/$d" && cp -r "$d/." "$PUB/$d/" && rm -f "$PUB/$d/NOTIFICATION.md" "$PUB/$d"/ENVOI* "$PUB/$d"/AVIS* "$PUB/$d/REPONSE.brouillon.md" "$PUB/$d"/RECU-*
 done
 cd "$PUB" && git add -A
 if ! git diff --cached --quiet; then git -c user.name=replab -c user.email=replab@replique-pilote commit -qm "publication $(date -u +%FT%TZ)" && git push -q -u origin main && echo "$(date -u +%FT%TZ) publication poussée"; else echo "$(date -u +%FT%TZ) rien à publier"; fi

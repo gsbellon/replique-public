@@ -1,0 +1,161 @@
+# commande : ssh sd-92569 cat ~/work/z24469011/pkg/src/data_and_code_v8/README_data_and_code.md
+# début    : 2026-11-30T20:01:27Z
+# ----
+# Data and code package v8
+
+Manuscript: Spot Bitcoin ETF Flows and Bitcoin Returns: Timestamp Alignment and Asymmetric Feedback (revised submission to Finance Research Letters, FRL-D-26-05640)
+
+Package date: 7 November 2026. Archive: `FRL_data_and_code_v8_2026-11-07.zip`. This package replaces package v7 of 31 October 2026 and the data-and-code package of the original submission (v5). It contains the cleaned trading-session panel, the raw inputs needed to rebuild the derived series, every script that produces the tables and figures of the revised manuscript and supplementary material, and the outputs of those scripts. The section Changes relative to package v7 lists what changed in this version, and the table Change log across versions summarises every change since the original submission.
+
+Sample: 703 NYSE/Nasdaq trading sessions from 11 January 2024 to 29 October 2026, with a cash-creation sample of 386 sessions (11 January 2024 to 28 July 2025) and a post-change sample of 317 sessions (29 July 2025 to 29 October 2026).
+
+## Contents
+
+| File or folder | Content |
+|---|---|
+| `README_data_and_code.md` | this file |
+| `DATA_SOURCES_AND_CONSTRUCTION_NOTES.md` | data sources, timestamp rules, trading calendar and variable construction |
+| `00_DATA_AND_CODE_MANIFEST_SHA256.txt` | SHA-256 checksums of every other file in the package |
+| `input_frl_analysis_dataset_16ny.csv` | analysis panel, one row per trading session, 48 columns (see below) |
+| `farside_flows_2026-10-31.csv` | daily net flows by fund and Total from Farside Investors, USD millions |
+| `spy_tlt_yfinance_2026-10-31.csv` | SPY and TLT close and adjusted close from yfinance, 1 December 2023 to 29 October 2026 |
+| `btc_hourly_spot_2024-01_2026-10.csv` | Binance spot BTCUSDT one-hour closes (close_time_utc, close_time_ny, close), 24 792 hours |
+| `btc_calendar_closes_spot.csv` | one row per calendar day 1 January 2024 to 29 October 2026 (1 033 days, no gaps) with the 13:00 New York, 16:00 New York and 01:00 UTC closes. Its 16:00 New York closes are the source of every 16:00 return that starts or ends on a day without a session |
+| `02_FRL_recompute_extended.py` | main analysis (Table 1, Figure 1, supplementary sections S2 to S6) |
+| `03_reanalyza_extended.py` | timing conventions, ex-ante variants, regime equality, common-sample comparison, information-consistent VAR, Johansen details (S8 to S13) |
+| `03b_girf_E1_extended.py` | impulse responses and FEVD of the information-consistent VAR (S14) |
+| `05_nove_analyzy.py` | analyses added in the revision — true UTC close, Lim (2026) replication, publication sub-windows, contemporaneous equity controls, stability, early closes, scale, post-change split (S15 to S18, Table 2 UTC rows) |
+| `main_results/` | outputs of `02_FRL_recompute_extended.py` |
+| `timing_reanalysis/` | outputs of `03_reanalyza_extended.py` and `03b_girf_E1_extended.py` |
+| `revision_analyses/` | outputs of `05_nove_analyzy.py` |
+| `provenance/` | scripts that built and validated the panel in the working repository, not needed for reproduction (see the section Provenance scripts) |
+
+The panel keeps the file name of the original package, `input_frl_analysis_dataset_16ny.csv`, so that the original script `FRL_final_recompute_trading_calendar.py` of package v5 also runs on it without changing any path. Run that way, with its post-change sample fixed at 29 July to 31 December 2025, it reproduces the cash-creation results of this package byte for byte except the clean reverse-direction results (Table 1 row 2, Table S1, the cash-creation sample file and the list of missing reverse returns) and the two columns added to Table S10. The v5 script reconstructs the 16:00 closes of days without a session from the panel, as package v7 did, so its reverse-direction results equal those of package v7.
+
+## Data sources
+
+| Data | Source | Accessed |
+|---|---|---|
+| ETF flows | Farside Investors, Bitcoin ETF Flow – All data, https://farside.co.uk/bitcoin-etf-flow-all-data/ | 31 October 2026 |
+| Bitcoin prices | Binance Public Data, spot market, BTCUSDT one-hour klines, https://data.binance.vision/ — monthly files `data/spot/monthly/klines/BTCUSDT/1h/` for January 2024 to September 2026 and daily files `data/spot/daily/klines/BTCUSDT/1h/` for 1 to 29 October 2026 | 31 October 2026 |
+| SPY and TLT | Yahoo Finance through the Python package yfinance, https://github.com/ranaroussi/yfinance | sessions to 14 April 2026 from the download used for package v5, later sessions 31 October 2026 |
+
+All Bitcoin prices in this package, including 28 October 2026, come from the Binance Public Data zip archives listed above. No data from the Binance REST API are used. The raw zip archives are not included. They can be downloaded from the URLs above, file names `BTCUSDT-1h-YYYY-MM.zip` and `BTCUSDT-1h-YYYY-MM-DD.zip`, and the hourly file in this package is their extract. The input data are the same as in package v7.
+
+## Construction in brief
+
+Full details are in `DATA_SOURCES_AND_CONSTRUCTION_NOTES.md`.
+
+- 16:00 New York close = close of the one-hour candle whose close time is 16:00 America/New_York (20:00 UTC in EDT, 21:00 UTC in EST).
+- True UTC daily close of day d = close of the one-hour candle ending at 00:00 UTC of day d+1, identical to the Binance daily close. It is computed in `05_nove_analyzy.py` from `btc_hourly_spot_2024-01_2026-10.csv` and used for the UTC conventions of Table 2 and supplementary sections S8 and S15.
+- The panel column `btc_close_00utc` is the price at 01:00 UTC on day t (close of the candle opening at 00:00 UTC). It is kept from the original panel. The rows labelled "00:00 UTC" in the outputs of `03_reanalyza_extended.py` (A2, A3, R2, R3) use this column, and `revision_analyses/N1_utc_true_vs_01utc.csv` reports the 01:00 UTC and true UTC versions side by side.
+- Returns are 100 × log differences of closes on consecutive calendar days, so the main outcome always spans 24 hours (a Friday flow is paired with the Saturday 16:00 close).
+- The clean reverse-direction return of session t spans 16:00 New York on calendar day t−2 to 16:00 New York on calendar day t−1, and the ex-ante window of variants B3 and B4 spans 16:00 on calendar day t+1 to 16:00 on calendar day t+2. Both read the 16:00 close of every calendar day from `btc_calendar_closes_spot.csv`, so they exist for every session, including sessions after a holiday-extended weekend and Fridays before a holiday Monday. The holiday rows of the zero-flow-holiday design (A5) take their 16:00 returns from the same file.
+- In these definitions, t−1 and t−2 are calendar days counted back from the session date. The lagged ETF flow (flow_usdbn_L1) and the lagged SPY and TLT returns refer instead to the previous trading session.
+- Trading calendar = Farside dates without full NYSE closures. Early closes stay in the sample with the 16:00 timestamp.
+- SPY and TLT returns are exchange-session log returns lagged by one session, with no forward filling across holidays.
+
+The panel has the columns Date, the twelve fund flows (IBIT, FBTC, BITB, ARKB, BTCO, EZBC, BRRR, HODL, BTCW, MSBT, GBTC, BTC) and Total in USD millions, btc_close_16ny, logp, ret_prev_pct, ret_next_pct, btc_close_00utc, ret_prev_00utc_pct, ret_next_00utc_pct, SPY, TLT, spy_ret_pct, tlt_ret_pct, spy_lag1, tlt_lag1, flow_usdm, flow_usdbn, flow_btc_equiv, cum_flow_usdm, cum_flow_usdbn, cum_btc_equiv, lags _L1 and _L2 of flow_usdbn, flow_usdm, ret_prev_pct, ret_next_pct, spy_ret_pct and tlt_ret_pct, flow_z, flow_z_L1 and flow_z_L2. Returns are in percent (log × 100), prices in USD (BTCUSDT).
+
+## Software and how to run
+
+Tested with Python 3.14.2, pandas 2.3.3, numpy 2.4.1, statsmodels 0.14.6, scipy 1.17.0 and matplotlib 3.10.8 on Windows 11. No internet access and no API keys are needed.
+
+Run in this order (each script resolves its paths relative to its own folder, so the working directory does not matter):
+
+1. `python 02_FRL_recompute_extended.py` reads the panel and `btc_calendar_closes_spot.csv` and writes `main_results/`
+2. `python 03_reanalyza_extended.py` reads `main_results/` and `btc_calendar_closes_spot.csv` and writes `timing_reanalysis/`
+3. `python 03b_girf_E1_extended.py` reads `main_results/` and writes `timing_reanalysis/`
+4. `python 05_nove_analyzy.py` reads the panel, the hourly and daily Bitcoin closes, `main_results/` and `timing_reanalysis/`, and writes `revision_analyses/`
+
+The whole sequence takes about two minutes. Options are listed by `python SCRIPT --help`. For example, `--post-end` sets the end of the post-change sample, which defaults to the last session of the panel, and `--calendar` points 02, 03 and 05 to another file of calendar-day closes. The cash-creation sample, the random seeds and the number of bootstrap replications are fixed in the scripts.
+
+`05_nove_analyzy.py` stops if its internal checks fail, among them reproducing the baseline of Table 1 and the cash rows of the timing and ex-ante tables of `03_reanalyza_extended.py`. Their results are in `revision_analyses/N0_kontroly.csv` (the checks file). Four soft checks are expected to fail there, because they compare against rounded values of the original submission. `03_reanalyza_extended.py` also writes a plain-text working summary in Slovak (`timing_reanalysis/vysledky.md`), which is not part of the package outputs.
+
+### Reproduction check
+
+On 7 November 2026 the four scripts were run in the order above from a clean copy of this package, extracted from `FRL_data_and_code_v8_2026-11-07.zip` with the output folders removed. Every output file written by the scripts was byte-identical to the file shipped here, and the standard output of `02_FRL_recompute_extended.py` matched `main_results/run_log.txt` (its captured console output). The bootstrap procedures use fixed seeds. In another software environment, floating-point results may differ in the last digits (relative differences up to 1e-11 were observed between two environments for package v5) and PNG files may differ in bytes.
+
+## Mapping of manuscript tables and figures to files
+
+| Manuscript item | File |
+|---|---|
+| Table 1 | `main_results/Table_1_predictive_feedback_results.csv`, rows 1 to 3 cash-creation, rows 4 and 5 post-change |
+| Table 2, aligned, session-to-session, zero-flow-holiday, ex-ante and 16:00 reverse rows | `timing_reanalysis/A_timing_conventions.csv` (A1, A4, A5, R1, R4) and `timing_reanalysis/B_exante_variants.csv` (B2, B4) |
+| Table 2, UTC rows | `revision_analyses/N1_utc_true_vs_01utc.csv`, rows "true UTC (00:00)" of the cash sample (A2, A3, R2) |
+| Table 2, basis points per USD 100 million | coefficient × 10, also `revision_analyses/N7_scale.csv` |
+| Figure 1 | `main_results/Figure_1_GIRF_FINAL.png`, values in `main_results/Figure_1_GIRF_bootstrap_values.csv` (Panel B is a cumulative sum across sampled 24-hour windows, see Labels in the output files) |
+| FEVD and size of the flow shock in the text | `main_results/Table_S10_generalized_FEVD.csv`, shock size in the columns flow_innovation_sd_z and flow_innovation_sd_usdbn |
+| S1 Data construction and trading calendar | `input_frl_analysis_dataset_16ny.csv`, `btc_calendar_closes_spot.csv`, `main_results/analysis_dataset_trading_calendar_final.csv`, `main_results/cash_creation_trading_calendar_sample.csv`, `main_results/post_inkind_trading_calendar_sample.csv`, `main_results/clean_reverse_missing_prior_return_dates.csv` |
+| S2 Predictive regressions | `main_results/Table_1_predictive_feedback_results.csv`, `main_results/Table_S1_common_sample_reverse_check.csv` |
+| S3 Stationarity and cointegration | `main_results/Table_S2_stationarity_tests.csv`, `Table_S4_engle_granger_cointegration.csv`, `Table_S5_johansen_cointegration_sensitivity.csv` |
+| S4 Residual structural-break screening | `main_results/Table_S6_residual_break_screening.csv` |
+| S5 Stationary VAR and VARX | `main_results/Table_S7_stationary_VAR_diagnostics_and_exclusion_tests.csv`, `Table_S8_stationary_VARX_lagged_SPY_TLT_controls.csv` |
+| S6 Toda–Yamamoto tests and impulse responses, Figure S1 | `main_results/Table_S9_Toda_Yamamoto_modified_Wald_tests.csv`, `Figure_1_GIRF_bootstrap_values.csv`, `Table_S10_generalized_FEVD.csv`, `Figure_1_GIRF_two_panel_FINAL.png` |
+| S7 Reproducibility | this file |
+| S8 Timing conventions | `timing_reanalysis/A_timing_conventions.csv`, `A_timing_conventions_post.csv`, UTC rows `revision_analyses/N1_utc_true_vs_01utc.csv`, scale `revision_analyses/N7_scale.csv` |
+| S9 Ex-ante variants | `timing_reanalysis/B_exante_variants.csv`, `B_exante_variants_post.csv` |
+| S10 Regime equality | `timing_reanalysis/C_regime_equality.csv` |
+| S11 Common-sample comparison of the two directions | `timing_reanalysis/D_asymmetry_common_sample.csv` |
+| S12 Information-consistent VAR | `timing_reanalysis/E_var_timing.csv` |
+| S13 Johansen trace and maximum-eigenvalue tests | `timing_reanalysis/F_johansen_full.csv` |
+| S14 Impulse responses and FEVD in the information-consistent VAR, Figure S2 | `timing_reanalysis/H_girf_E1.csv`, `H_fevd_E1.csv` (shock size in the columns flow_innovation_sd_z and flow_innovation_sd_usdbn), `Figure_1_v3_E1_VAR1.png` (VAR(1)), `Figure_1_v3_E1_VAR2.png` (VAR(2)) |
+| S15 Replication of Lim (2026) and stepwise decomposition | `revision_analyses/N2_lim_replication.csv` (rows with sample_type "full" estimate each step on all sessions available to it, rows with sample_type "common" estimate steps 1 to 5 on one common set of sessions per block), `N2b_lim_fingerprints.csv` |
+| S16 Publication sub-windows, contemporaneous equity controls and early-close sessions | `revision_analyses/N3_publication_windows.csv`, `N4_spy_contemporaneous.csv`, `N6_early_close.csv` |
+| S17 Stability within the cash-creation sample, Figure S3 | `revision_analyses/N5_rolling_expanding.csv`, `N5b_subsamples.csv` (including the flow-coefficient break tests), `N5c_rolling_expanding_summary.csv`, `N5d_supwald_path.csv`, `Figure_S3_rolling_expanding.png` |
+| S18 Post-change sample split into 2025 and 2026 | `revision_analyses/N8_post_split.csv` |
+| descriptive facts and internal checks | `timing_reanalysis/G_facts.csv`, `revision_analyses/N0_kontroly.csv`, `main_results/analysis_summary_final.json`, `main_results/run_log.txt` |
+
+Flow-to-return coefficients are percentage points of Bitcoin log return per USD 1 billion of net flow (basis points per USD 100 million = coefficient × 10). Return-to-flow coefficients are USD billions of flow per percentage point of return. p-values are Newey–West HAC with five lags unless a column states otherwise.
+
+## Labels in the output files
+
+All row and column labels of the output files are in English. In `revision_analyses/`, "true UTC (00:00)" marks the true UTC daily close and "01:00 UTC (existing panel column)" the panel column btc_close_00utc. Labels such as "Table 1 controls" refer to the control set of Table 1 of the manuscript, and "as in v6" or "v6 sample" refer to the original submission. The file name `N0_kontroly.csv` (checks) is kept from the working repository.
+
+The column names `cumulative_log_price_response_pct` (`main_results/Figure_1_GIRF_bootstrap_values.csv`) and `cum_response_pct` (`timing_reanalysis/H_girf_E1.csv`) are kept from earlier packages. Their values are the cumulative sum of the responses across the sampled 24-hour return windows, not a log-price trajectory. The VARs are estimated on trading sessions while each return spans 24 calendar hours, so the windows of consecutive horizon steps do not cover weekends and holidays continuously.
+
+The GIRF flow shock is one standard deviation of the flow innovation, that is, of the residual of the flow_z equation of the VAR. Its size is reported in the columns flow_innovation_sd_z (in units of flow_z) and flow_innovation_sd_usdbn (in USD billions, flow_innovation_sd_z × the cash-creation standard deviation of flow). The column flow_shock_sd_usdbn of `H_fevd_E1.csv` is the unconditional standard deviation of flow and is not the size of the shock.
+
+In `revision_analyses/N2b_lim_fingerprints.csv` the columns `alt_source_diagnostic`, `ours_alt` and `match_alt` belong to an optional second Binance series (`--alt-hourly`, the perpetual-futures series of item 2 in Changes relative to package v5), which is not part of this package. `ours_alt` and `match_alt` are therefore empty and the columns enter no estimate.
+
+## Changes relative to package v7
+
+1. Full-calendar 16:00 closes for the reverse and ex-ante windows. The clean reverse-direction return (prior24_end_tminus1_pct, script 02) and the ex-ante return 16:00(t+1) to 16:00(t+2) (ret_next2_16ny, scripts 03 and 05) now read the 16:00 New York close of every calendar day from `btc_calendar_closes_spot.csv`. Package v7 reconstructed these closes from the session panel, which holds only sessions and their adjacent calendar days, so the reverse return was missing for 10 cash-creation and 8 post-change sessions after holiday-extended weekends and the ex-ante return for sessions before such weekends. The reverse regressions now use 385 instead of 375 cash-creation sessions and 317 instead of 309 post-change sessions. The same closes now also give the 16:00 returns of the holiday rows of the zero-flow-holiday design (A5), which in package v7 were missing for 10 of the 17 cash-creation holidays and 8 of the 11 post-change holidays. Script 02 keeps the reconstruction as a check. On the 1 006 calendar days where both exist, the calendar closes and the reconstructed closes differ by at most 1.5e-11 USD (`analysis_summary_final.json`). `main_results/clean_reverse_missing_prior_return_dates.csv` now lists only 11 January 2024, the first session, which has no lagged flow. The 01:00 UTC closes used by the rows A2, A3, R2 and R3 of script 03 are reconstructed as before.
+2. Figure labels and the size of the flow shock. Panel B of Figure 1, Figure S1 and both versions of Figure S2 is titled "cumulative response across sampled 24-hour windows" instead of "cumulative log-price GIRF". The column names `cumulative_log_price_response_pct` and `cum_response_pct` are kept, and their values are unchanged (see Labels in the output files). `Table_S10_generalized_FEVD.csv` and `H_fevd_E1.csv` add the columns flow_innovation_sd_z and flow_innovation_sd_usdbn with the size of the GIRF flow shock, 0.761 SD of flow_z or USD 0.255 billion in the VAR(2) of Figure 1, and 0.786 or USD 0.263 billion (VAR(1)) and 0.788 or USD 0.264 billion (VAR(2)) in the information-consistent VAR.
+3. S15 on a fixed common sample. `05_nove_analyzy.py` adds a second pass of the Lim (2026) decomposition in which steps 1 to 5 of each block are estimated on one common set of sessions, those with non-missing values of every outcome and control of these steps (312 sessions on Lim's window and 385 in the cash-creation sample). These rows have sample_type "common" and the block label ending in ", common sample". The existing rows keep their own samples and have sample_type "full".
+4. The test labelled "Chow (interaction, HAC Wald)" in `N5b_subsamples.csv` is renamed "Flow-coefficient break test (interaction, HAC Wald)". It tests a break in the flow coefficient only, with common slopes of the controls. Its numbers are unchanged.
+
+Outputs that depend on none of these changes are byte-identical to package v7. These are 18 of the 46 output files, among them Tables S2 and S4 to S9, the Figure 1 bootstrap values and the files E, F and H_girf_E1 of `timing_reanalysis/` and N1, N2b, N3, N5, N5c and N5d of `revision_analyses/`.
+
+## Change log across versions
+
+| Change | Affected tables and sections | Typical size of change |
+|---|---|---|
+| Submitted package v5 (29 September 2026) | reference version | Post-change sample to 31 December 2025, Bitcoin prices from Binance BTCUSDT perpetual-futures candles, UTC rows on the 01:00 UTC close. |
+| v7 spot prices instead of perpetual futures | every result that uses Bitcoin prices (Tables 1 and 2, Figure 1, S2 to S18) | 24-hour returns differ by a median of 0.012 percentage points, so most estimates change at the third decimal (cash baseline 1.670 to 1.669) and no sign or significance level changes. |
+| v7 true 00:00 UTC close | Table 2 UTC rows, S8, S15 | Against the 01:00 UTC close, the cash coefficient of A2 moves from 4.889 to 5.026 and of A3 from 0.931 (HAC p 0.145) to 1.263 (HAC p 0.051), and both versions are reported in N1. |
+| v7 extended post-change sample to 29 October 2026 | Table 1 rows 4 and 5, post-change rows of S8 and S9, S10, S16, S18 | The post-change sample grows from 109 to 317 sessions, the flow-to-return coefficient moves from 1.046 (HAC p 0.122) to 1.252 (HAC p 0.060) and the reverse coefficient from 0.046 (HAC p 0.007) to 0.024 (HAC p 0.046). |
+| v8 full-calendar 16:00 closes for reverse and ex-ante windows | Table 1 rows 2 and 5, Table 2 rows A5, B4 and R1, S1, S2, S8 to S11, S15 step 5, S16, S18 | The reverse regressions gain 10 cash-creation and 8 post-change sessions, the cash reverse coefficient moves from 0.0314 to 0.0306 (HAC p below 0.001 in both), the post-change one from 0.0240 (HAC p 0.046) to 0.0243 (HAC p 0.043), cash B4 from −0.463 (HAC p 0.437) to −0.393 (HAC p 0.504) and the zero-flow-holiday row A5 from 1.659 (HAC p 0.004, N 385) to 1.421 (HAC p 0.016, N 402). |
+| v8 S15 common sample | S15 | Steps 2, 2b and 3 lose the first session of the block (313 to 312 on Lim's window, 386 to 385 in the cash-creation sample), and the largest change is step 3 on Lim's window, from 0.687 (HAC p 0.272) to 0.803 (HAC p 0.189). |
+| v8 GIRF labels and innovation SD | Figure 1, Figures S1 and S2, S6, S14 | Labels and two added columns only, the responses are unchanged. The flow shock is USD 0.255 billion in Figure 1 and USD 0.263 billion in Figure S2 (VAR(1)), not the unconditional standard deviation of USD 0.335 billion. |
+
+## Changes relative to package v5
+
+1. The post-change sample is extended from 31 December 2025 to 29 October 2026 (317 sessions instead of 109), with flows, SPY and TLT through 29 October 2026 and the 2026 NYSE closures.
+2. All Bitcoin prices are rebuilt from the Binance spot BTCUSDT one-hour klines. The panel of package v5 had been constructed from the Binance BTCUSDT perpetual-futures candles rather than the spot candles described in its notes. The two series differ by a median of 0.012 percentage points in 24-hour returns, so most estimates change at the third decimal and no sign, significance level or conclusion changes. The flows and the SPY and TLT values of the v5 sessions are unchanged.
+3. The UTC daily-close conventions now use the true UTC daily close (00:00 UTC). The 01:00 UTC column of the original panel is kept and reported alongside.
+4. The analyses added in the revision are in `05_nove_analyzy.py`.
+5. The analysis scripts accept input and output folders as options, and the default paths point to this package.
+6. The 16:00 closes of calendar days without a session come from `btc_calendar_closes_spot.csv` (item 1 of Changes relative to package v7).
+
+## Provenance scripts
+
+The folder `provenance/` contains the scripts that produced the panel and the validation reports in the authors' working repository, unchanged except for a header line and one internal remark. They do not run inside this package, because they need the raw Binance zip archives and package v5. Their comments and report text are partly in Slovak.
+
+- `01_build_extended_panel.py` validates the construction against the v5 panel, extends the panel and builds the spot price columns
+- `00_overenie_early_close.py` identifies early-close sessions from SPY one-hour bars (yfinance)
+- `04_porovnanie_cash.py` compares cash-creation results of the reruns with package v5
+- `06_porovnanie_perp_vs_spot.py` compares the results obtained with the two Binance BTCUSDT series of item 2 above
+# ----
+# code de sortie : 0
+# durée (s)      : 0

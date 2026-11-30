@@ -1,0 +1,27 @@
+# commande : ssh sd-92569 cd ~/work/z24469011 && bash ecarts_residuels.sh
+# début    : 2026-11-30T20:05:16Z
+# ----
+== rtol 1e-9 atol 0 : main_results/Table_S6_residual_break_screening.csv
+ligne 3, colonne standard_ADF_p_screen_only: '0.0002560799548654526' -> '0.00025607995581247'
+RESULTAT: differe (1)
+== rtol 1e-9 atol 0 : revision_analyses/N0_kontroly.csv
+ligne 15, colonne value: '2.220446049250313e-16' -> '8.326672684688674e-17'
+ligne 16, colonne value: '8.500145032286355e-17' -> '7.45931094670027e-17'
+ligne 19, colonne value: '5.551115123125783e-17' -> '2.220446049250313e-16'
+ligne 20, colonne value: '8.147779326228566e-17' -> '8.326672684688674e-17'
+ligne 21, colonne value: '7.979727989493313e-17' -> '9.82287168271867e-17'
+ligne 22, colonne value: '9.020562075079397e-17' -> '8.673617379884035e-17'
+ligne 23, colonne value: '9.71445146547012e-17' -> '8.326672684688674e-17'
+ligne 35, colonne value: '1.3322676295501878e-15' -> '1.7763568394002505e-15'
+== rtol 1e-6 atol 0 : revision_analyses/N0_kontroly.csv
+ligne 15, colonne value: '2.220446049250313e-16' -> '8.326672684688674e-17'
+ligne 16, colonne value: '8.500145032286355e-17' -> '7.45931094670027e-17'
+ligne 19, colonne value: '5.551115123125783e-17' -> '2.220446049250313e-16'
+ligne 20, colonne value: '8.147779326228566e-17' -> '8.326672684688674e-17'
+ligne 21, colonne value: '7.979727989493313e-17' -> '9.82287168271867e-17'
+ligne 22, colonne value: '9.020562075079397e-17' -> '8.673617379884035e-17'
+ligne 23, colonne value: '9.71445146547012e-17' -> '8.326672684688674e-17'
+ligne 35, colonne value: '1.3322676295501878e-15' -> '1.7763568394002505e-15'
+# ----
+# code de sortie : 0
+# durée (s)      : 2

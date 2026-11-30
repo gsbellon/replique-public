@@ -1,0 +1,77 @@
+# commande : ssh sd-92569 cd ~/work/z24469011 && sh extrait.sh
+# début    : 2026-11-30T20:01:24Z
+# ----
+.
+./data_and_code_v8
+./data_and_code_v8/00_DATA_AND_CODE_MANIFEST_SHA256.txt
+./data_and_code_v8/02_FRL_recompute_extended.py
+./data_and_code_v8/03b_girf_E1_extended.py
+./data_and_code_v8/03_reanalyza_extended.py
+./data_and_code_v8/05_nove_analyzy.py
+./data_and_code_v8/btc_calendar_closes_spot.csv
+./data_and_code_v8/btc_hourly_spot_2024-01_2026-10.csv
+./data_and_code_v8/DATA_SOURCES_AND_CONSTRUCTION_NOTES.md
+./data_and_code_v8/farside_flows_2026-10-31.csv
+./data_and_code_v8/input_frl_analysis_dataset_16ny.csv
+./data_and_code_v8/main_results
+./data_and_code_v8/main_results/analysis_dataset_trading_calendar_final.csv
+./data_and_code_v8/main_results/analysis_summary_final.json
+./data_and_code_v8/main_results/cash_creation_trading_calendar_sample.csv
+./data_and_code_v8/main_results/clean_reverse_missing_prior_return_dates.csv
+./data_and_code_v8/main_results/Figure_1_GIRF_bootstrap_values.csv
+./data_and_code_v8/main_results/Figure_1_GIRF_FINAL.png
+./data_and_code_v8/main_results/Figure_1_GIRF_two_panel_FINAL.png
+./data_and_code_v8/main_results/post_inkind_trading_calendar_sample.csv
+./data_and_code_v8/main_results/run_log.txt
+./data_and_code_v8/main_results/Table_1_predictive_feedback_results.csv
+./data_and_code_v8/main_results/Table_S10_generalized_FEVD.csv
+./data_and_code_v8/main_results/Table_S1_common_sample_reverse_check.csv
+./data_and_code_v8/main_results/Table_S2_stationarity_tests.csv
+./data_and_code_v8/main_results/Table_S4_engle_granger_cointegration.csv
+./data_and_code_v8/main_results/Table_S5_johansen_cointegration_sensitivity.csv
+./data_and_code_v8/main_results/Table_S6_residual_break_screening.csv
+./data_and_code_v8/main_results/Table_S7_stationary_VAR_diagnostics_and_exclusion_tests.csv
+./data_and_code_v8/main_results/Table_S8_stationary_VARX_lagged_SPY_TLT_controls.csv
+./data_and_code_v8/main_results/Table_S9_Toda_Yamamoto_modified_Wald_tests.csv
+./data_and_code_v8/provenance
+./data_and_code_v8/provenance/00_overenie_early_close.py
+./data_and_code_v8/provenance/01_build_extended_panel.py
+./data_and_code_v8/provenance/04_porovnanie_cash.py
+./data_and_code_v8/provenance/06_porovnanie_perp_vs_spot.py
+./data_and_code_v8/README_data_and_code.md
+./data_and_code_v8/revision_analyses
+./data_and_code_v8/revision_analyses/Figure_S3_rolling_expanding.png
+./data_and_code_v8/revision_analyses/N0_kontroly.csv
+./data_and_code_v8/revision_analyses/N1_utc_true_vs_01utc.csv
+./data_and_code_v8/revision_analyses/N2b_lim_fingerprints.csv
+./data_and_code_v8/revision_analyses/N2_lim_replication.csv
+./data_and_code_v8/revision_analyses/N3_publication_windows.csv
+./data_and_code_v8/revision_analyses/N4_spy_contemporaneous.csv
+./data_and_code_v8/revision_analyses/N5b_subsamples.csv
+./data_and_code_v8/revision_analyses/N5c_rolling_expanding_summary.csv
+./data_and_code_v8/revision_analyses/N5d_supwald_path.csv
+./data_and_code_v8/revision_analyses/N5_rolling_expanding.csv
+./data_and_code_v8/revision_analyses/N6_early_close.csv
+./data_and_code_v8/revision_analyses/N7_scale.csv
+./data_and_code_v8/revision_analyses/N8_post_split.csv
+./data_and_code_v8/spy_tlt_yfinance_2026-10-31.csv
+./data_and_code_v8/timing_reanalysis
+./data_and_code_v8/timing_reanalysis/A_timing_conventions.csv
+./data_and_code_v8/timing_reanalysis/A_timing_conventions_post.csv
+./data_and_code_v8/timing_reanalysis/B_exante_variants.csv
+./data_and_code_v8/timing_reanalysis/B_exante_variants_post.csv
+./data_and_code_v8/timing_reanalysis/C_regime_equality.csv
+./data_and_code_v8/timing_reanalysis/D_asymmetry_common_sample.csv
+./data_and_code_v8/timing_reanalysis/E_var_timing.csv
+./data_and_code_v8/timing_reanalysis/Figure_1_v3_E1_VAR1.png
+./data_and_code_v8/timing_reanalysis/Figure_1_v3_E1_VAR2.png
+./data_and_code_v8/timing_reanalysis/F_johansen_full.csv
+./data_and_code_v8/timing_reanalysis/G_facts.csv
+./data_and_code_v8/timing_reanalysis/H_fevd_E1.csv
+./data_and_code_v8/timing_reanalysis/H_girf_E1.csv
+--- fichiers : 62
+./data_and_code_v8/00_DATA_AND_CODE_MANIFEST_SHA256.txt
+./data_and_code_v8/README_data_and_code.md
+# ----
+# code de sortie : 0
+# durée (s)      : 0

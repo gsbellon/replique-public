@@ -1,0 +1,53 @@
+# commande : ssh sd-92569 cd ~/work/z24469011 && bash octets_sans_cr.sh
+# début    : 2026-11-30T20:04:49Z
+# ----
+DIFFERENT sans CR : main_results/analysis_dataset_trading_calendar_final.csv
+DIFFERENT sans CR : main_results/analysis_summary_final.json
+DIFFERENT sans CR : main_results/cash_creation_trading_calendar_sample.csv
+DIFFERENT sans CR : main_results/Figure_1_GIRF_bootstrap_values.csv
+DIFFERENT sans CR : main_results/post_inkind_trading_calendar_sample.csv
+DIFFERENT sans CR : main_results/Table_1_predictive_feedback_results.csv
+DIFFERENT sans CR : main_results/Table_S10_generalized_FEVD.csv
+DIFFERENT sans CR : main_results/Table_S1_common_sample_reverse_check.csv
+DIFFERENT sans CR : main_results/Table_S2_stationarity_tests.csv
+DIFFERENT sans CR : main_results/Table_S4_engle_granger_cointegration.csv
+DIFFERENT sans CR : main_results/Table_S5_johansen_cointegration_sensitivity.csv
+DIFFERENT sans CR : main_results/Table_S6_residual_break_screening.csv
+DIFFERENT sans CR : main_results/Table_S7_stationary_VAR_diagnostics_and_exclusion_tests.csv
+DIFFERENT sans CR : main_results/Table_S8_stationary_VARX_lagged_SPY_TLT_controls.csv
+DIFFERENT sans CR : main_results/Table_S9_Toda_Yamamoto_modified_Wald_tests.csv
+DIFFERENT sans CR : revision_analyses/N0_kontroly.csv
+DIFFERENT sans CR : revision_analyses/N1_utc_true_vs_01utc.csv
+DIFFERENT sans CR : revision_analyses/N2b_lim_fingerprints.csv
+DIFFERENT sans CR : revision_analyses/N2_lim_replication.csv
+DIFFERENT sans CR : revision_analyses/N3_publication_windows.csv
+DIFFERENT sans CR : revision_analyses/N4_spy_contemporaneous.csv
+DIFFERENT sans CR : revision_analyses/N5b_subsamples.csv
+DIFFERENT sans CR : revision_analyses/N5c_rolling_expanding_summary.csv
+DIFFERENT sans CR : revision_analyses/N5d_supwald_path.csv
+DIFFERENT sans CR : revision_analyses/N5_rolling_expanding.csv
+DIFFERENT sans CR : revision_analyses/N6_early_close.csv
+DIFFERENT sans CR : revision_analyses/N7_scale.csv
+DIFFERENT sans CR : revision_analyses/N8_post_split.csv
+DIFFERENT sans CR : timing_reanalysis/A_timing_conventions.csv
+DIFFERENT sans CR : timing_reanalysis/A_timing_conventions_post.csv
+DIFFERENT sans CR : timing_reanalysis/B_exante_variants.csv
+DIFFERENT sans CR : timing_reanalysis/B_exante_variants_post.csv
+DIFFERENT sans CR : timing_reanalysis/C_regime_equality.csv
+DIFFERENT sans CR : timing_reanalysis/D_asymmetry_common_sample.csv
+DIFFERENT sans CR : timing_reanalysis/E_var_timing.csv
+DIFFERENT sans CR : timing_reanalysis/F_johansen_full.csv
+DIFFERENT sans CR : timing_reanalysis/H_fevd_E1.csv
+DIFFERENT sans CR : timing_reanalysis/H_girf_E1.csv
+CSV/JSON : 40 fichiers, 2 identiques à l'octet une fois les CR retirés
+== run_log.txt (livré) contre run/s02.stdout, CR retirés
+run_log DIFFERENT sans CR
+== PNG : signatures et tailles
+./main_results/Figure_1_GIRF_FINAL.png 169979 186197
+./main_results/Figure_1_GIRF_two_panel_FINAL.png 169979 186197
+./revision_analyses/Figure_S3_rolling_expanding.png 179072 212427
+./timing_reanalysis/Figure_1_v3_E1_VAR1.png 147728 163366
+./timing_reanalysis/Figure_1_v3_E1_VAR2.png 152524 167904
+# ----
+# code de sortie : 0
+# durée (s)      : 0

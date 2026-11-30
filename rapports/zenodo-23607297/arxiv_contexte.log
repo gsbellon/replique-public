@@ -1,0 +1,14 @@
+# commande : ssh sd-92569 cd ~/work && pdftotext arxiv_2609.04173.pdf - | grep -i -B3 -A3 "vilda"
+# début    : 2026-11-30T20:13:00Z
+# ----
+contributions. The latest version is LTBv1, containing accepted contributions prior to September 1st 2026, with future releases
+planned as new data is continuously collected.
+
+✉️ last-translation-benchmark@vilda.net
+🌍️ last-translation-benchmark.vilda.net
+🤗 hf.co/datasets/zouhar/last-translation-benchmark
+⚗️ github.com/zouharvi/last-translation-benchmark
+
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -41,6 +41,7 @@ def rapports():
                     "non_remise": len(glob.glob(os.path.join(d, "RECU-*-non-remise.eml"))),
                     "fiche": lit(os.path.join(d, "FICHE.md")).strip(),
                     "envoi": os.path.isfile(os.path.join(d, "ENVOI.md")),
+                    "avis": os.path.isfile(os.path.join(d, "ENVOI-AVIS.md")),
                     "recu": len(glob.glob(os.path.join(d, "RECU-*.eml"))),
                     "reponse": os.path.isfile(os.path.join(d, "REPONSE.md"))})
     return out
@@ -89,8 +90,8 @@ def bulletin():
     attente = [r["dossier"] for r in rs if r["etat"] == "publiable" and r["verdict"] == "divergent" and not r["envoi"]]
     if attente:
         L.append("Divergents non notifiés, adresse à établir : " + ", ".join(attente) + ".")
-    notif = [l for l in lit("journal/notifications.log").split("\n") if l[:20] >= debut_iso and "notification envoyée" in l]
-    L.append("Notifications envoyées cette nuit : " + (" ; ".join(l.split(" : ", 1)[-1] for l in notif) if notif else "aucune") + ".")
+    notif = [l for l in lit("journal/notifications.log").split("\n") if l[:20] >= debut_iso and ("notification envoyée" in l or "avis envoyé" in l)]
+    L.append("Notifications et avis envoyés cette nuit : " + (" ; ".join(l.split(" ", 1)[-1] for l in notif) if notif else "aucun") + ".")
     releve = [l for l in lit("journal/releve.log").split("\n") if l[:20] >= debut_iso]
     L.append("Courrier : " + (releve[-1].split(" ", 1)[-1] if releve else "aucune relève cette nuit") + ".")
     if releve and "en échec" in releve[-1]:
@@ -98,6 +99,8 @@ def bulletin():
     recus = [r["dossier"] + " (%d)" % r["recu"] for r in rs if r["recu"] and not r["reponse"]]
     if recus:
         L.append("Messages reçus en attente de lecture par une session : " + ", ".join(recus) + ".")
+    if os.path.isfile("ECHEANCE.md"):
+        L.append("Échéance (article 9) : constat écrit et publié, voir ECHEANCE.md.")
     v = subprocess.run(["bash", "bin/registre.sh", "verifie"], capture_output=True, text=True)
     vl = [l for l in (v.stdout + v.stderr).strip().split("\n") if l]
     L.append("Registre : " + (vl[-1][:90] if vl else "aucune réponse de verifie") + ("" if v.returncode == 0 else " (%d ligne(s) en défaut)" % len(vl)))
@@ -139,6 +142,8 @@ def etat():
             marque.append("NOUVEAU")
         if r["verdict"] == "divergent" and r["etat"] == "publiable":
             marque.append("réponse reçue" if r["reponse"] else ("NOTIFICATION NON REMISE" if r["non_remise"] else ("notifié" if r["envoi"] else "NON NOTIFIÉ, adresse à établir")))
+        if r["avis"]:
+            marque.append("avis envoyé à l'auteur")
         L.append("=== %s — %s, %s%s" % (r["dossier"], r["etat"], r["verdict"], (" — " + ", ".join(marque)) if marque else ""))
         L.append(r["fiche"] if r["fiche"] else "(fiche à venir)")
         L.append("")

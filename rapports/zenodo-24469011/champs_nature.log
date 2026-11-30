@@ -1,0 +1,33 @@
+# commande : ssh sd-92569 cd ~/work/z24469011 && sh champs_nature.sh
+# début    : 2026-11-30T20:04:22Z
+# ----
+main_results/Table_S6_residual_break_screening.csv : break_date
+main_results/analysis_dataset_trading_calendar_final.csv : Date
+main_results/cash_creation_trading_calendar_sample.csv : Date
+main_results/clean_reverse_missing_prior_return_dates.csv : Date
+main_results/post_inkind_trading_calendar_sample.csv : Date
+revision_analyses/N1_utc_true_vs_01utc.csv : date_first
+date_last
+revision_analyses/N2_lim_replication.csv : date_first
+date_last
+revision_analyses/N2b_lim_fingerprints.csv : date_ours
+revision_analyses/N3_publication_windows.csv : date_first
+date_last
+revision_analyses/N4_spy_contemporaneous.csv : date_first
+date_last
+revision_analyses/N5_rolling_expanding.csv : start_date
+end_date
+revision_analyses/N5b_subsamples.csv : date_first
+date_last
+n_candidates
+break_date_at_max
+revision_analyses/N5d_supwald_path.csv : break_date
+revision_analyses/N6_early_close.csv : date_first
+date_last
+revision_analyses/N8_post_split.csv : date_first
+date_last
+--- json
+--- fin
+# ----
+# code de sortie : 0
+# durée (s)      : 0

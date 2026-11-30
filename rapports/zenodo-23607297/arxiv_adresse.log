@@ -1,0 +1,8 @@
+# commande : ssh sd-92569 cd ~/work && curl -sS -m 60 -L -o arxiv_2609.04173.pdf https://arxiv.org/pdf/2609.04173 && pdftotext arxiv_2609.04173.pdf - | grep -i -o "[a-z0-9._-]*@[a-z0-9.-]*"; echo fin
+# début    : 2026-11-30T20:12:56Z
+# ----
+last-translation-benchmark@vilda.net
+fin
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,22 @@
+# commande : ssh sd-92569 cd ~/work/z24469011 && sh lance_run.sh
+# début    : 2026-11-30T20:02:43Z
+# ----
+début s02 : 2026-11-30T20:02:43Z
+code s02 : 0 ; durée (s) : 32
+début s03 : 2026-11-30T20:03:15Z
+code s03 : 0 ; durée (s) : 2
+début s03b : 2026-11-30T20:03:17Z
+code s03b : 0 ; durée (s) : 10
+début s05 : 2026-11-30T20:03:27Z
+code s05 : 0 ; durée (s) : 45
+==> run/s02.stderr <==
+
+==> run/s03.stderr <==
+
+==> run/s03b.stderr <==
+
+==> run/s05.stderr <==
+62
+# ----
+# code de sortie : 0
+# durée (s)      : 89

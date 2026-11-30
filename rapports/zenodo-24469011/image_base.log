@@ -1,0 +1,16 @@
+# commande : ssh sd-92569 podman pull docker.io/library/python:3.14.2-slim && podman image inspect --format "{{.Digest}} {{.Id}}" docker.io/library/python:3.14.2-slim
+# début    : 2026-11-30T20:01:33Z
+# ----
+Trying to pull docker.io/library/python:3.14.2-slim...
+Getting image source signatures
+Copying blob sha256:d4eb155fb2bb1e64064040956fa750883adc8eaf4427a5925b301879945ca9aa
+Copying blob sha256:0c8d55a45c0dc58de60579b9cc5b708de9e7957f4591fc7de941b67c7e245da0
+Copying blob sha256:e390f4c2bfbaf8c9ff09ccd09b3ee96552b64c56a147752129e838b506564b43
+Copying blob sha256:03a8c32cd3b847db1be29363909de651391766ce2a248ef2a06d3520cc547191
+Copying config sha256:7e37018284e80f2a439703e71b11059f8f30c1e4a4a86811a14f1b6bdd5636f7
+Writing manifest to image destination
+7e37018284e80f2a439703e71b11059f8f30c1e4a4a86811a14f1b6bdd5636f7
+sha256:51f5baff157fee39a31e5b32394dde7ed2977bcea7a0b16a8978a8d23c270f85 7e37018284e80f2a439703e71b11059f8f30c1e4a4a86811a14f1b6bdd5636f7
+# ----
+# code de sortie : 0
+# durée (s)      : 4

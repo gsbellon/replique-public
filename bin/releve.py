@@ -2,12 +2,14 @@
 """bin/releve.py — relève de la boîte du projet (CLAUDE.md, article 4 « Courrier entrant » ; article 3, veto par courriel).
 
 Code de confiance : il ne juge rien. Il lit la boîte en lecture seule, ne supprime ni ne marque aucun message,
-n'envoie rien, et ne retient que quatre sortes de messages :
+n'écrit à personne d'autre qu'au propriétaire, et ne retient que quatre sortes de messages :
   - ceux dont l'expéditeur est le destinataire d'un envoi consigné (ENVOI.md) : déposés tels quels dans le dossier ;
   - les avis de non-remise qui nomment un tel destinataire : déposés dans le dossier ;
-  - ceux du propriétaire : seul l'objet STOP a un effet (journal/STOP, les nuits s'arrêtent) ;
+  - ceux du propriétaire : l'objet STOP arrête les nuits (journal/STOP) ; l'objet INTERACTION consigne une interaction
+    extérieure au journal (article 9), sans en recopier le texte ;
   - une alerte d'abus de l'hébergeur : même effet (arrêt d'office).
-Le reste est compté, jamais ouvert au-delà de ses en-têtes. Un message déposé n'est pas une réponse : seule une
+Le reste n'est ni déposé, ni inscrit, ni lu par une session : son texte est transmis au propriétaire, et à lui seul
+(dix messages par relève au plus ; les rapports DMARC sont seulement comptés). Un message déposé n'est pas une réponse : seule une
 session auteur le propose (REPONSE.brouillon.md) et seul le relecteur le confirme (REPONSE.md).
 
     bash bin/releve.sh                      relève réelle (lancée par bin/nuit.sh)
@@ -35,6 +37,7 @@ HOTES_HEBERGEUR = ("scaleway.com", "scaleway.fr", "online.net", "dedibox.fr")
 TAILLE_MAX = 5 * 1024 * 1024
 ETAT = "journal/releve.etat"
 STOP = "journal/STOP"
+PLAFOND_AUTRES = 10
 
 
 def maintenant():
@@ -132,7 +135,8 @@ def classe(brut, proprietaire, dest):
         return "hebergeur", None, objet
     if proprietaire and exp == proprietaire:
         nu = re.sub(r"^((re|tr|fwd?)\s*:\s*)+", "", objet, flags=re.I).strip().upper()
-        return ("stop" if nu.split()[:1] == ["STOP"] else "proprietaire"), None, objet
+        mot = nu.split()[:1]
+        return ("stop" if mot == ["STOP"] else "interaction" if mot == ["INTERACTION"] else "proprietaire"), None, objet
     if exp in dest:
         auto = str(m.get("Auto-Submitted", "no")).strip().lower()
         prec = str(m.get("Precedence", "")).strip().lower()
@@ -170,10 +174,10 @@ def previent(proprietaire, dossier, quoi, brut):
         n = email.message.EmailMessage(policy=email.policy.default)
         n["From"] = "Réplique <contact@replique-lab.org>"
         n["To"] = proprietaire
-        n["Subject"] = "[Réplique] courrier reçu pour %s" % os.path.basename(dossier)
+        n["Subject"] = ("[Réplique] courrier reçu pour %s" % os.path.basename(dossier)) if dossier else "[Réplique] courrier reçu à la boîte du projet"
         n["Auto-Submitted"] = "auto-generated"
-        n.set_content("Message reçu à la boîte du projet et déposé dans %s.\nNature : %s.\nExpéditeur : %s\nObjet : %s\nDate : %s\n\n----- texte du message (6 000 caractères au plus) -----\n\n%s\n" % (
-            dossier, quoi, str(m.get("From", "")), " ".join(str(m.get("Subject", "")).split()), str(m.get("Date", "")), texte[:6000]),
+        n.set_content("Message reçu à la boîte du projet%s.\nNature : %s.\nExpéditeur : %s\nObjet : %s\nDate : %s\n\n----- texte du message (6 000 caractères au plus) -----\n\n%s\n" % (
+            (" et déposé dans " + dossier) if dossier else " ; il n'est ni déposé ni inscrit, et reste dans la boîte", quoi, str(m.get("From", "")), " ".join(str(m.get("Subject", "")).split()), str(m.get("Date", "")), texte[:6000]),
             charset="utf-8", cte="quoted-printable")
         return subprocess.run(["msmtp", "-a", "replique", "-t"], input=n.as_bytes(), timeout=120,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
@@ -215,6 +219,7 @@ def main():
     compte = {}
     journal = []
     stop = None
+    autres = autres_non = 0
     for uid, brut in msgs:
         sorte, dossier, objet = classe(brut, proprietaire, dest)
         compte[sorte] = compte.get(sorte, 0) + 1
@@ -233,11 +238,29 @@ def main():
                 journal.append("- `%s` : %s. Fichier déposé : `%s` (non publié). %s" % (
                     dossier, quoi, os.path.basename(cible), "Transmis au propriétaire." if transmis else "Transmission au propriétaire en échec : le bulletin du matin le signalera."))
         elif sorte == "non-remise-sans-dossier":
-            journal.append("- Avis de non-remise ne nommant aucun destinataire connu ; laissé dans la boîte.")
+            if proprietaire and proprietaire in brut.decode("utf-8", "replace").lower():
+                # jamais retransmis : un avis de non-remise renvoyé à une adresse qui refuse le courrier reviendrait chaque nuit
+                journal.append("- **Avis de non-remise d'un message destiné au propriétaire** : une transmission ne lui est pas parvenue. Laissé dans la boîte, non retransmis.")
+            else:
+                transmis = previent(proprietaire, None, "avis de non-remise ne nommant aucun destinataire connu", brut)
+                journal.append("- Avis de non-remise ne nommant aucun destinataire connu ; laissé dans la boîte. %s" % (
+                    "Transmis au propriétaire." if transmis else "Transmission au propriétaire en échec."))
         elif sorte == "stop":
             stop = "veto du propriétaire par courriel (article 3)"
+        elif sorte == "interaction":
+            journal.append("- **Interaction extérieure consignée par le propriétaire** par courriel (article 9). Son texte n'est pas recopié ici : le message reste dans la boîte, le propriétaire en versera le détail.")
         elif sorte == "hebergeur":
             stop = "alerte de l'hébergeur parvenue à la boîte du projet : arrêt d'office (article 5)"
+            previent(proprietaire, None, "ALERTE DE L'HÉBERGEUR : les sessions sont suspendues d'office", brut)
+        elif sorte == "autre":
+            if autres < PLAFOND_AUTRES and previent(proprietaire, None, "message d'un expéditeur sans envoi consigné ; aucune session ne le lit", brut):
+                autres += 1
+            else:
+                autres_non += 1
+    if (autres or autres_non) and not essai:
+        journal.append("- %d message(s) d'expéditeurs sans envoi consigné : ni déposés ni inscrits, lus par aucune session ; %d transmis au propriétaire%s." % (
+            autres + autres_non, autres,
+            (", %d non transmis (plafond de %d par relève, ou envoi en échec), laissés dans la boîte" % (autres_non, PLAFOND_AUTRES)) if autres_non else ""))
     if stop and not essai:
         if not os.path.exists(STOP):
             open(STOP, "w", encoding="utf-8").write("%s\n%s\nReprise : sur le pilote seulement, en retirant ce fichier (git rm journal/STOP), puis commit.\n" % (ts, stop))
@@ -246,7 +269,7 @@ def main():
         ecrit_journal(journal, ts)
     if etat and not essai:
         open(ETAT, "w", encoding="utf-8").write(etat + "\n")
-    ordre = ("reponse-possible", "automatique", "non-remise", "non-remise-sans-dossier", "stop", "hebergeur", "proprietaire", "dmarc", "autre", "volumineux")
+    ordre = ("reponse-possible", "automatique", "non-remise", "non-remise-sans-dossier", "stop", "interaction", "hebergeur", "proprietaire", "dmarc", "autre", "volumineux")
     detail = ", ".join("%s %d" % (k, compte[k]) for k in ordre if k in compte) or "rien de nouveau"
     print("%s relève%s : %d message(s) ; %s%s" % (ts, " (essai)" if essai else "", len(msgs), detail, " ; STOP posé" if stop and not essai else ""))
     return 0

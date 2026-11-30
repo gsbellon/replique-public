@@ -1,0 +1,108 @@
+# commande : ssh sd-92569 cd ~/work/z24469011 && bash compare.sh
+# début    : 2026-11-30T20:04:35Z
+# ----
+== fichiers livrés absents du rejeu, puis fichiers du rejeu absents de la livraison
+19d18
+< ./main_results/run_log.txt
+62a62
+> ./timing_reanalysis/vysledky.md
+diff code 1
+CSV main_results/analysis_dataset_trading_calendar_final.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/cash_creation_trading_calendar_sample.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/clean_reverse_missing_prior_return_dates.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Figure_1_GIRF_bootstrap_values.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/post_inkind_trading_calendar_sample.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Table_1_predictive_feedback_results.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Table_S10_generalized_FEVD.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Table_S1_common_sample_reverse_check.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Table_S2_stationarity_tests.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Table_S4_engle_granger_cointegration.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Table_S5_johansen_cointegration_sensitivity.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Table_S6_residual_break_screening.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Table_S7_stationary_VAR_diagnostics_and_exclusion_tests.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Table_S8_stationary_VARX_lagged_SPY_TLT_controls.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV main_results/Table_S9_Toda_Yamamoto_modified_Wald_tests.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N0_kontroly.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N1_utc_true_vs_01utc.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N2b_lim_fingerprints.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N2_lim_replication.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N3_publication_windows.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N4_spy_contemporaneous.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N5b_subsamples.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N5c_rolling_expanding_summary.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N5d_supwald_path.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N5_rolling_expanding.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N6_early_close.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N7_scale.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV revision_analyses/N8_post_split.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/A_timing_conventions.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/A_timing_conventions_post.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/B_exante_variants.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/B_exante_variants_post.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/C_regime_equality.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/D_asymmetry_common_sample.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/E_var_timing.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/F_johansen_full.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/G_facts.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/H_fevd_E1.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV timing_reanalysis/H_girf_E1.csv : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+CSV : 39 comparés, 39 identiques, 0 différents
+JSON main_results/analysis_summary_final.json : RESULTAT: identique (atol=1e-09, rtol=1e-06)
+    RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== octet par octet : tous les fichiers CSV/JSON (information)
+OCTETS-DIFFERENT main_results/analysis_dataset_trading_calendar_final.csv
+OCTETS-DIFFERENT main_results/analysis_summary_final.json
+OCTETS-DIFFERENT main_results/cash_creation_trading_calendar_sample.csv
+OCTETS-DIFFERENT main_results/clean_reverse_missing_prior_return_dates.csv
+OCTETS-DIFFERENT main_results/Figure_1_GIRF_bootstrap_values.csv
+OCTETS-DIFFERENT main_results/post_inkind_trading_calendar_sample.csv
+OCTETS-DIFFERENT main_results/Table_1_predictive_feedback_results.csv
+OCTETS-DIFFERENT main_results/Table_S10_generalized_FEVD.csv
+OCTETS-DIFFERENT main_results/Table_S1_common_sample_reverse_check.csv
+OCTETS-DIFFERENT main_results/Table_S2_stationarity_tests.csv
+OCTETS-DIFFERENT main_results/Table_S4_engle_granger_cointegration.csv
+OCTETS-DIFFERENT main_results/Table_S5_johansen_cointegration_sensitivity.csv
+OCTETS-DIFFERENT main_results/Table_S6_residual_break_screening.csv
+OCTETS-DIFFERENT main_results/Table_S7_stationary_VAR_diagnostics_and_exclusion_tests.csv
+OCTETS-DIFFERENT main_results/Table_S8_stationary_VARX_lagged_SPY_TLT_controls.csv
+OCTETS-DIFFERENT main_results/Table_S9_Toda_Yamamoto_modified_Wald_tests.csv
+OCTETS-DIFFERENT revision_analyses/N0_kontroly.csv
+OCTETS-DIFFERENT revision_analyses/N1_utc_true_vs_01utc.csv
+OCTETS-DIFFERENT revision_analyses/N2b_lim_fingerprints.csv
+OCTETS-DIFFERENT revision_analyses/N2_lim_replication.csv
+OCTETS-DIFFERENT revision_analyses/N3_publication_windows.csv
+OCTETS-DIFFERENT revision_analyses/N4_spy_contemporaneous.csv
+OCTETS-DIFFERENT revision_analyses/N5b_subsamples.csv
+OCTETS-DIFFERENT revision_analyses/N5c_rolling_expanding_summary.csv
+OCTETS-DIFFERENT revision_analyses/N5d_supwald_path.csv
+OCTETS-DIFFERENT revision_analyses/N5_rolling_expanding.csv
+OCTETS-DIFFERENT revision_analyses/N6_early_close.csv
+OCTETS-DIFFERENT revision_analyses/N7_scale.csv
+OCTETS-DIFFERENT revision_analyses/N8_post_split.csv
+OCTETS-DIFFERENT timing_reanalysis/A_timing_conventions.csv
+OCTETS-DIFFERENT timing_reanalysis/A_timing_conventions_post.csv
+OCTETS-DIFFERENT timing_reanalysis/B_exante_variants.csv
+OCTETS-DIFFERENT timing_reanalysis/B_exante_variants_post.csv
+OCTETS-DIFFERENT timing_reanalysis/C_regime_equality.csv
+OCTETS-DIFFERENT timing_reanalysis/D_asymmetry_common_sample.csv
+OCTETS-DIFFERENT timing_reanalysis/E_var_timing.csv
+OCTETS-DIFFERENT timing_reanalysis/F_johansen_full.csv
+OCTETS-DIFFERENT timing_reanalysis/G_facts.csv
+OCTETS-DIFFERENT timing_reanalysis/H_fevd_E1.csv
+OCTETS-DIFFERENT timing_reanalysis/H_girf_E1.csv
+== run_log.txt livré contre sortie standard de 02 (cmp)
+pkg/src/data_and_code_v8/main_results/run_log.txt run/s02.stdout differ: byte 2, line 1
+cmp code 1
+cmp: run/data_and_code_v8/main_results/run_log.txt: No such file or directory
+cmp rejeu code 2
+== PNG (hors verdict, empreintes)
+PNG different main_results/Figure_1_GIRF_FINAL.png (8db1c9c50af664ee / e24d80607f836c01)
+PNG different main_results/Figure_1_GIRF_two_panel_FINAL.png (8db1c9c50af664ee / e24d80607f836c01)
+PNG different revision_analyses/Figure_S3_rolling_expanding.png (691784045837a485 / b8b64760e9a2d76a)
+PNG different timing_reanalysis/Figure_1_v3_E1_VAR1.png (9650126ef689d4b4 / 7aa9cab9ab9e96c7)
+PNG different timing_reanalysis/Figure_1_v3_E1_VAR2.png (baad7e81f7aad934 / 229afa80fab84bc4)
+d9513d524e0806182f0169f33a3068ce17a528ab2c2a8f127237b996683db888  pkg/src/data_and_code_v8/main_results/Table_1_predictive_feedback_results.csv
+2118ae740b3d94621024ccdcf59335eb5c0b4c11818fd32b8a659e8c77cedb5a  run/data_and_code_v8/main_results/Table_1_predictive_feedback_results.csv
+# ----
+# code de sortie : 0
+# durée (s)      : 1

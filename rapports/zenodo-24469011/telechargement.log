@@ -1,0 +1,16 @@
+# commande : ssh sd-92569 sh work/telecharge_liste.sh 24469011 cf0bbc8dd77a5a6a53ce6e513bcf95a8 FRL_data_and_code_package.zip
+# début    : 2026-11-30T20:01:15Z
+# ----
+package.zip: OK
+total 1540
+-rw-rw-r-- 1 replab replab      46 Nov 30 21:01 MD5.txt
+-rw-rw-r-- 1 replab replab 1572450 Nov 30 21:01 package.zip
+Archive:  package.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+  1572042  2026-11-07 02:09   FRL_data_and_code_v8_2026-11-07.zip
+---------                     -------
+  1572042                     1 file
+# ----
+# code de sortie : 0
+# durée (s)      : 2
