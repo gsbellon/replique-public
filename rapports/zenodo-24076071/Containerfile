@@ -1,0 +1,4 @@
+FROM docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+# Image de base : python:3.12-slim (image_base.log). Le README du paquet annonce CPython 3.12.
+# Versions exactes de requirements.txt du paquet (readme.log), recopiées ici ; réseau nécessaire à la construction seulement.
+RUN pip install --no-cache-dir numpy==2.2.6 pandas==2.3.3 scipy==1.17.1 statsmodels==0.14.6 matplotlib==3.10.9

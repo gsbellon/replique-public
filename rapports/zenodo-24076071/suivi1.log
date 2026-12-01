@@ -1,0 +1,23 @@
+# commande : ssh sd-92569 sleep 60; cat ~/work/z24076071/run_total.log; uptime
+# début    : 2026-11-29T20:02:13Z
+# ----
+2026-11-29T20:02:09Z
+8
+Package root : /work
+Output       : /work/output
+Workers      : 8
+
+20:02:10  START [01] Build the Berkeley Earth TMAX analysis file from the raw .txt
+20:02:11  DONE  [01] Build the Berkeley Earth TMAX analysis file from the raw .txt  (0.0 min, exit 0)
+20:02:11  START [02] tpol-MAR real-time forecasts, sea level
+20:02:11  START [03] tpol-MAR real-time forecasts, land TMAX
+20:02:11  START [04] MARST real-time forecasts, sea level
+20:02:11  START [05] MARST real-time forecasts, land TMAX
+20:02:11  START [06] HP-MAR real-time forecasts, sea level
+20:02:11  START [07] HP-MAR real-time forecasts, land TMAX
+20:02:11  START [08] Monte Carlo, DGP 2 (no trend), T=500 and T=1000  {'MARST_DGP': '2'}
+20:02:11  START [09] Monte Carlo, DGP 1 (random-walk trend), T=500 and T=1000  {'MARST_DGP': '1'}
+ 21:03:13 up 44 days,  9:18,  2 users,  load average: 7.87, 2.39, 0.88
+# ----
+# code de sortie : 0
+# durée (s)      : 60

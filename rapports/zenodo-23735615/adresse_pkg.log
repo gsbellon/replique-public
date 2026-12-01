@@ -1,0 +1,56 @@
+# commande : ssh sd-92569 grep -rIioE '[a-z0-9._-]+@[a-z0-9.-]+' ~/work/z23735615/pkg
+# début    : 2026-12-01T20:14:16Z
+# ----
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/data/study_gate3/psf__requests-1921/generated_tests/test_gen_02.py:pass@10.10.1.10
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/data/study_gate3/psf__requests-1921/generated_tests/test_gen_02.py:pass@10.10.1.10
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/data/study_gate3/psf__requests-1921/generated_tests/test_gen_02.py:pass@10.10.1.10
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/data/study_gate3/psf__requests-1921/generated_tests/test_gen_02.py:pass@10.10.1.10
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/data/study_gate3/pallets__flask-5014/generated_tests/test_gen_00.py:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/data/study_gate3/pallets__flask-5014/generated_tests/test_gen_00.py:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/data/cross_model_qwen25/psf__requests-1921/generated_tests/test_gen_01.py:pass@proxy.com
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/data/cross_model_qwen25/psf__requests-1921/generated_tests/test_gen_01.py:pass@proxy.com
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/scripts/verify_all_experiments_sync.py:TODO@invalid.example
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/scripts/verify_sync.py:TODO@invalid.example
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/strategy_pools/pallets__flask-5014/Discard-All-Flaky_main_buggy.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/strategy_pools/pallets__flask-5014/Random-Filtering_main_fixed.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/strategy_pools/pallets__flask-5014/Keep-All_main_fixed.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/strategy_pools/pallets__flask-5014/Discard-All-Flaky_main_fixed.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/strategy_pools/pallets__flask-5014/Random-Filtering_main_buggy.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/strategy_pools/pallets__flask-5014/Keep-All_main_buggy.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/strategy_pools/pallets__flask-5014/Static-Only_main_buggy.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/strategy_pools/pallets__flask-5014/Risk-Aware-Triage_main_buggy.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/strategy_pools/pallets__flask-5014/Risk-Aware-Triage_main_fixed.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/strategy_pools/pallets__flask-5014/Static-Only_main_fixed.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/logs/pallets__flask-5014_06_Discard-All-Flaky_main_fixed.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/logs/pallets__flask-5014_06_Keep-All_main_buggy.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/logs/pallets__flask-5014_06_Random-Filtering_main_buggy.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/logs/pallets__flask-5014_06_Risk-Aware-Triage_main_fixed.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/logs/pallets__flask-5014_06_Static-Only_main_buggy.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/logs/pallets__flask-5014_06_Risk-Aware-Triage_main_buggy.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/logs/pallets__flask-5014_06_Keep-All_main_fixed.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/logs/pallets__flask-5014_06_Static-Only_main_fixed.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/logs/pallets__flask-5014_06_Random-Filtering_main_fixed.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260924_001649/logs/pallets__flask-5014_06_Discard-All-Flaky_main_buggy.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/strategy_pools/pallets__flask-5014/Discard-All-Flaky_main_buggy.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/strategy_pools/pallets__flask-5014/Random-Filtering_main_fixed.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/strategy_pools/pallets__flask-5014/Keep-All_main_fixed.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/strategy_pools/pallets__flask-5014/Discard-All-Flaky_main_fixed.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/strategy_pools/pallets__flask-5014/Random-Filtering_main_buggy.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/strategy_pools/pallets__flask-5014/Keep-All_main_buggy.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/strategy_pools/pallets__flask-5014/Static-Only_main_buggy.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/strategy_pools/pallets__flask-5014/Risk-Aware-Triage_main_buggy.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/strategy_pools/pallets__flask-5014/Risk-Aware-Triage_main_fixed.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/strategy_pools/pallets__flask-5014/Static-Only_main_fixed.json:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/logs/pallets__flask-5014_06_Discard-All-Flaky_main_fixed.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/logs/pallets__flask-5014_06_Keep-All_main_buggy.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/logs/pallets__flask-5014_06_Random-Filtering_main_buggy.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/logs/pallets__flask-5014_06_Risk-Aware-Triage_main_fixed.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/logs/pallets__flask-5014_06_Static-Only_main_buggy.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/logs/pallets__flask-5014_06_Risk-Aware-Triage_main_buggy.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/logs/pallets__flask-5014_06_Keep-All_main_fixed.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/logs/pallets__flask-5014_06_Static-Only_main_fixed.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/logs/pallets__flask-5014_06_Random-Filtering_main_fixed.log:valid_name@123
+/home/replab/work/z23735615/pkg/shiguangzhe666-llm-test-generation-quarantine-754f4c8/results/runs/run_phase4_rerun_20260926_090500/logs/pallets__flask-5014_06_Discard-All-Flaky_main_buggy.log:valid_name@123
+# ----
+# code de sortie : 0
+# durée (s)      : 0

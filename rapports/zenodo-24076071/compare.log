@@ -1,0 +1,112 @@
+# commande : ssh sd-92569 cd ~/work/z24076071 && sh compare.sh
+# début    : 2026-12-01T20:00:24Z
+# ----
+== table1_simulations
+IDENTIQUE table1_simulations
+7dd5adee45c63e9c621dba0ecbef126a32d85099e6dc995a7d2a20de7c8f4d3e  pkg/replication-package/paper/figures/tables/table1_simulations.tex
+7dd5adee45c63e9c621dba0ecbef126a32d85099e6dc995a7d2a20de7c8f4d3e  run/output/tables/table1_simulations.tex
+== table2_forecasts
+IDENTIQUE table2_forecasts
+5843f942a5bdf94a7ec592f29b12571433f665f535c038a6d93290966788becc  pkg/replication-package/paper/figures/tables/table2_forecasts.tex
+5843f942a5bdf94a7ec592f29b12571433f665f535c038a6d93290966788becc  run/output/tables/table2_forecasts.tex
+== sommaire des étapes
+Total wall time: 27.33 h  (8 workers)
+
+OK       0.0 min  Build the Berkeley Earth TMAX analysis file from the raw .txt
+OK     340.1 min  tpol-MAR real-time forecasts, land TMAX
+OK     343.1 min  HP-MAR real-time forecasts, land TMAX
+OK     357.2 min  tpol-MAR real-time forecasts, sea level
+OK     365.7 min  HP-MAR real-time forecasts, sea level
+OK     416.0 min  MARST real-time forecasts, sea level
+OK       0.2 min  ARIMA benchmark, sea level, random walk ARIMA(0,1,0)
+OK       0.3 min  ARIMA benchmark, sea level, ARIMA(1,1,0)
+OK       0.3 min  ARIMA benchmark, land TMAX, random walk ARIMA(0,1,0)
+OK       0.3 min  ARIMA benchmark, land TMAX, ARIMA(1,1,0)
+OK       9.0 min  ARIMA benchmark, land TMAX, order re-selected by BIC
+OK       7.4 min  ARIMA benchmark, sea level, order re-selected by BIC
+OK     457.5 min  MARST real-time forecasts, land TMAX
+OK     146.9 min  Tipping-point test, sea level
+OK     166.7 min  Tipping-point test, land TMAX
+OK     514.4 min  Monte Carlo, DGP 3 (structural break), T=500
+OK     524.3 min  Monte Carlo, DGP 4 (break + deterministic trend), T=500
+OK     696.5 min  Monte Carlo, DGP 4 (break + deterministic trend), T=1000
+OK    1072.6 min  Monte Carlo, DGP 1 (random-walk trend), T=500 and T=1000
+OK     734.8 min  Monte Carlo, DGP 3 (structural break), T=1000
+OK    1639.3 min  Monte Carlo, DGP 2 (no trend), T=500 and T=1000
+OK       0.0 min  Table 1 (main paper): Monte Carlo summary, DGP 1
+OK       0.0 min  Table 1 (main paper): Monte Carlo summary, DGP 2
+OK       0.0 min  Table 1 (main paper): Monte Carlo summary, DGP 3
+OK       0.0 min  Table 1 (main paper): Monte Carlo summary, DGP 4
+OK       0.0 min  Supplement Figures S1-S2: example paths, DGP 1
+OK       0.0 min  Supplement Figures S1-S2: example paths, DGP 2
+OK       0.0 min  Supplement Figures S1-S2: example paths, DGP 3
+OK       0.0 min  Supplement Figures S1-S2: example paths, DGP 4
+OK       0.0 min  Figure 1 (main paper): sea level series, trend and tipping points
+OK       0.0 min  Figure 2 (main paper): land TMAX series, trend and tipping points
+OK       0.0 min  Table 2 (main paper): prediction scores and DM tests, sea level
+OK       0.0 min  Table 2 (main paper): prediction scores and DM tests, land TMAX
+OK       0.0 min  Tables 1 and 2 (main paper): LaTeX source into output/tables/
+== eps (hors verdict) : livrés puis régénérés
+610ea64c8825f541a1063837585e3b5f913fc579b31f7e577aa10d1bbd36724a  ./application/plots/plot_sealevel.eps
+284f0fd106c95c0de29a0260be101b435c76427c55d2983ceb5af17a44b0eb3e  ./application/plots/plot_tmax.eps
+046bfd5b7f7e5dc481a3ee7d817cf78b4a35255bf480c3c7b0eaef87833f855f  ./simulations/plots/dgp1.eps
+d5ee8ad7a3a2070429b1cfffbae823aa428107675867b95365b402431df1deaa  ./simulations/plots/dgp2.eps
+2fe1653b2e105e9f948679dea5b26eeba007f08b79412a47f42f4f234d1fc051  ./simulations/plots/dgp3.eps
+046db1f6d370a553f4726f8d5a5e3d3865e2b3d373a108ee920ff407deb7e270  ./simulations/plots/dgp4.eps
+075b6180da257cb2b6512bedbf607ac45e4a8f2715c3b22511e4d93a4979fdf4  ./simulations/plots/phi_hp_1.eps
+e1d64709ab238b4099145619ce93384999a0bc2ff3f742827d6257d2f0d95191  ./simulations/plots/phi_hp_2.eps
+b750dd7083231fe3eac49c904d2ba763cdda94c9a8c2ced413722848a0bc73f1  ./simulations/plots/phi_hp_3.eps
+d60b6479a55f3de4981e3a2d3713559d8ab83a3f381c365ceac7b5d5ba699265  ./simulations/plots/phi_hp_4.eps
+f7cca31d3d44ec0414c56dfae42d9573c4d833c44a11886f9d484c0227bdc05a  ./simulations/plots/phi_MAR_1.eps
+a0bc001a661bffe677ef99425cc7616d3e7b03480c8467e4c49bdd76c2c79535  ./simulations/plots/phi_MAR_2.eps
+df56d6b246b408f642a1a829bd8de574cf06a32d3825ace40b1eac95e7e69076  ./simulations/plots/phi_MAR_3.eps
+9f0f4c4f1ee90ba2fcb5ed0e44de7b1ab5ab0437e0af554072e3b2d7580c3465  ./simulations/plots/phi_MAR_4.eps
+295737cd3ea1bf78716e6f186d0ebfa4808d813388fdda2466c4a965bc5df08b  ./simulations/plots/phi_tpol_1.eps
+894b78e510ef1f7c826b2affeb249bb6dc0a66eb88c5901615a6bb1782975ad5  ./simulations/plots/phi_tpol_2.eps
+9f952bef6b0a450ec4ddaa8bf1bc853a70947095ada7de5d9a2bef3f20a427c8  ./simulations/plots/phi_tpol_3.eps
+344ed6685caf40848f2ecb8289d20e272ad67dfb45ae77be1aa9e0c7ce419c68  ./simulations/plots/phi_tpol_4.eps
+8ad8e93471acf04e3889199b261606dbccbeb6a197ff7e60564dc491b97d24e1  ./simulations/plots/psi_hp_1.eps
+e55e50f19f9597b6f3e1b239bfcb918e88d205e05f4843c9eb377f9e89ab7176  ./simulations/plots/psi_hp_2.eps
+09dd94434862c05643e2222a20d9b09f398bc464ea0c5e6b46561a75679836d0  ./simulations/plots/psi_hp_3.eps
+528c0d6ef2e7a51bc901e117e0407940674a7df9f908c3895aad639502e2e75e  ./simulations/plots/psi_hp_4.eps
+0d4753516acfe5b0098de00ff03dadf56e6e6bebbbed8b2985addb2f1074a44a  ./simulations/plots/psi_MAR_1.eps
+86b8f9001de0bebac8649845bf118b9c7e0542d145172f0e8b35cc6aaf837e24  ./simulations/plots/psi_MAR_2.eps
+a25b27473aefa9cfb7b9495a0abcdf20e26300233c70868d888b91fb3530760c  ./simulations/plots/psi_MAR_3.eps
+a7ffdbe4233d0a5648d70743f99c3d31e0d3128d74d033bb609748a13c0442f4  ./simulations/plots/psi_MAR_4.eps
+d321b8c3672054d92f7486d94d688cbae562a9f10355f0ca697f288d5a7d5d04  ./simulations/plots/psi_tpol_1.eps
+9909573939a3ca2c9a42d7f99aea64165330beae27891462c431736e9babe9b2  ./simulations/plots/psi_tpol_2.eps
+04d56c6199b02f1c968e81053819313073b35c7af8b67378fea1f7d3b636b4ae  ./simulations/plots/psi_tpol_3.eps
+97be75518d1b4ecb5db07814d3d1307c5b5f21c79b9cd17cd4b7c0af41ebf2a7  ./simulations/plots/psi_tpol_4.eps
+887219a68d7a49144af5a7df59f719a3fec960647a37efb7406419f98c174a16  ./application/plots/plot_sealevel.eps
+09d2bb75ec00135af6c15e113be85457f545af0e77318b128f1547945df44835  ./application/plots/plot_tmax.eps
+6c3da66cc8de31bdfc353abfa6ac6a44d877a74875ca21c3b8a8ea3b9ddb9f7e  ./simulations/plots/dgp1.eps
+f6778c5dcd3d1ddb720fb25d1b50d3e731858780a9e790b1a475e2f05d6bfc21  ./simulations/plots/dgp2.eps
+89d922bb32d158127fd29800a60f7c5dc150354a713045b7f41b11499da951cd  ./simulations/plots/dgp3.eps
+32bbcefc7db69d3c078ac0606b8d59bd099eee0f99659e0ea7068fffba460d47  ./simulations/plots/dgp4.eps
+baed41c1d906bc26ab7950067787955256ab1e8de1bf9d737eab2aca78337d2b  ./simulations/plots/phi_hp_1.eps
+5edd2f7c7cd4f286e90247d119e0a260a09dad94d31cd771aefc77acfcc1b849  ./simulations/plots/phi_hp_2.eps
+fc357a05de5b41b139e588ce81429d8798ecdea523c364d58c47de144a35c19d  ./simulations/plots/phi_hp_3.eps
+1a0225c58f6b4167445da09a115cae462566a6b1ef16040615a0125cd3fdeb79  ./simulations/plots/phi_hp_4.eps
+0fb9d178d3c325e8264cb3029fd9e667c0b557a51029267ec248390648b77a27  ./simulations/plots/phi_MAR_1.eps
+f701c7b9982be8aef800dd53bd9b403f8c0de864956331392a88b3d0e9d9c74a  ./simulations/plots/phi_MAR_2.eps
+381c36e69f6eb0afa49f470fc107146075966b86cd152a3841433a4e8ec32c1e  ./simulations/plots/phi_MAR_3.eps
+26e3f80dca3a7379f3bf1dfa4db0f2a4535b3cc0bd33908034861bb824cb76ac  ./simulations/plots/phi_MAR_4.eps
+daea696662b649890c0cd42d702a6d25e4517f2d21d546500e72a9d22854cfce  ./simulations/plots/phi_tpol_1.eps
+2cb63dec9ceee14d787647b977790554dd1a223e3caacff6a3f53ee5b720d790  ./simulations/plots/phi_tpol_2.eps
+7b68d0d63a78a5d2e259863111f87090641812df5a91b5275fc54a281595153d  ./simulations/plots/phi_tpol_3.eps
+94a2bcd3f3ba0d85bed3f2dfbc9d22c04f741c1086f040b170b87d264cf80717  ./simulations/plots/phi_tpol_4.eps
+c5fe98088eb3c713c75121ef2bbd7140f8cff5692a1d11007430db7a2f6ae4de  ./simulations/plots/psi_hp_1.eps
+db047f69269ccf5350d95ac629d14971dfce26d406385d851c7612fd1959c278  ./simulations/plots/psi_hp_2.eps
+d82224f900cddf0a2990b4e2c05bfd6788427ac99039ccc8e8af6875374f789d  ./simulations/plots/psi_hp_3.eps
+c284572647ff66d6b506700b6b3f1796636cd62fc4533db875b799df9a2e2b0b  ./simulations/plots/psi_hp_4.eps
+a2d00bc3923755c15940968a721888e88bfa515a4f1b1c01d9de7a02bdb980fb  ./simulations/plots/psi_MAR_1.eps
+2235b358193d60dcfa79bb287db5e62fa9a7b043e7dd0822f871dd8e8214a34a  ./simulations/plots/psi_MAR_2.eps
+ceeda931d8016a609fe041da6ffe3bf060eb314a5cceb9ce79e3b6a2bcf43bc4  ./simulations/plots/psi_MAR_3.eps
+d52751013da75780dc44a4049b3dcb59bd23bd1072c1032de5378c2cc6da990b  ./simulations/plots/psi_MAR_4.eps
+ce6503752ccb7ed1d3c7a1d5b582dac8c6c3bc6a12936af7a0c7c08602fdbf35  ./simulations/plots/psi_tpol_1.eps
+72e6b2c4aed943f87cc88d83476ab018a3c734039e13d2b067ce9f250ef93dd0  ./simulations/plots/psi_tpol_2.eps
+5b9d5fa1209dff74edc063d5a818a1f7a880ab8062eb622c3e01b6fcb7dc575c  ./simulations/plots/psi_tpol_3.eps
+573b73c7ae246338df54b9b68f9d114a6219b05ccd7c9ff1fe89c1dc8e2a8a22  ./simulations/plots/psi_tpol_4.eps
+# ----
+# code de sortie : 0
+# durée (s)      : 0

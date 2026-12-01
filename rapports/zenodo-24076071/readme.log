@@ -1,0 +1,590 @@
+# commande : ssh sd-92569 cat work/z24076071/pkg/replication-package/README.tex work/z24076071/pkg/replication-package/requirements.txt
+# début    : 2026-11-29T20:00:43Z
+# ----
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amssymb,amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{seqsplit}
+\usepackage{parskip}
+
+\newcommand{\yes}{$\boxtimes$}
+\newcommand{\nope}{$\square$}
+\newcommand{\code}[1]{\texttt{\seqsplit{#1}}}
+\newcommand{\cmd}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+
+\title{Replication package for\\
+``Explosive Dynamics in Climate Time-Series:\\
+A Mixed Causal Non-Causal Model with Random-Walk Trend''}
+\author{Gabriele Mingoli\thanks{Corresponding author. Aarhus University,
+Universitetsbyen 51, Aarhus, Denmark, and CoRE, Center for Research in Energy.
+\href{mailto:g.mingoli@econ.au.dk}{g.mingoli@econ.au.dk}.}
+\and Francisco Blasques\thanks{Vrije Universiteit Amsterdam, De Boelelaan 1105,
+The Netherlands.}
+\and Siem Jan Koopman\footnotemark[2]}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Overview}
+\addcontentsline{toc}{section}{Overview}
+
+The code in this replication package reproduces every table and figure of the
+manuscript and of its supplementary material. It is written entirely in Python.
+Two publicly available climate series are used as inputs: the NOAA global mean
+sea-level series and the Berkeley Earth global land monthly maximum temperature
+anomaly series. Both are redistributed here, in \code{data/raw/}.
+
+There are two independent blocks of work:
+
+\begin{enumerate}[nosep]
+\item A \textbf{Monte Carlo study} (Table~1 of the main paper, and the figures in
+      Sections~1 and 6 of the supplementary material). Four data generating
+      processes are each simulated $S=500$ times at $T=500$ and $T=1000$, and
+      three estimators are fitted to every replication. This block uses no
+      external data.
+\item An \textbf{empirical application} (Figures~1 and~2 and Table~2 of the main
+      paper). Six models are estimated on an expanding window over a
+      pseudo-out-of-sample test period, one re-estimation per time point, for
+      each of the two climate series.
+\end{enumerate}
+
+A single master script, \code{run\_all.py}, runs both blocks and then the
+figure- and table-producing scripts, in the correct order. Run sequentially,
+the complete package takes about \textbf{four days} of wall-clock
+time on a current laptop; the empirical application accounts for two thirds of
+it. A companion script, \code{run\_parallel.py}, runs the same steps with the
+independent ones in parallel and completed the package in \textbf{13.7
+hours} with 8 workers on the authors' laptop. See \emph{Computational
+requirements}, below.
+
+\paragraph{Contents of the archive.}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.60\linewidth}@{}}
+\toprule
+Path & Contents \\
+\midrule
+\endhead
+\code{README.pdf}, \code{README.tex} & This document. \\
+\code{LICENSE.txt} & Licence terms for the code and for the two redistributed datasets. \\
+\code{requirements.txt} & Python dependencies. \\
+\code{code/config.py} & The single place where every input and output path is defined. \\
+\code{run\_all.py} & Master script (sequential). \\
+\code{run\_parallel.py} & Companion script: the same steps, independent ones run concurrently. \\
+\code{code/MAR\_filter/} & The estimation library: the MARST filter, the mixed causal non-causal likelihood, the simulation-based predictive density and numerical derivatives. \\
+\code{code/mar\_test/} & The real-time bubble / tipping-point test of Blasques, Koopman and Mingoli (2025). \\
+\code{code/simulations/} & The Monte Carlo study. \\
+\code{code/application/} & The empirical application. \\
+\code{data/raw/NOAA/} & NOAA global mean sea-level series. \\
+\code{data/raw/Berkeley/} & Berkeley Earth land \code{TMAX} anomaly series and its codebook. \\
+\code{output/} & Shipped empty. Every result the code produces is written here. \\
+\code{paper/} & \LaTeX\ sources of the main paper and of the online
+      appendix. Every table and figure is \code{\textbackslash input} or
+      \code{\textbackslash includegraphics} from \code{paper/figures/}, a
+      snapshot of the 32 files that \code{run\_all.py} writes to
+      \code{output/} (the tables as \code{.tex} fragments, the figures as
+      \code{.eps}). The folder therefore compiles on its own. After a fresh
+      run, delete \code{paper/figures/} to have the documents read
+      \code{output/} directly, or run \cmd{python collect\_outputs.py}
+      inside \code{paper/} to refresh the snapshot. The two documents
+      cross-reference each other (\code{xr}): compile with \code{latexmk}
+      (\code{latexmkrc} provided) or run \code{pdflatex} and \code{bibtex} on
+      each document, then \code{pdflatex} on each once more. \\
+\bottomrule
+\end{longtable}
+
+\section*{Data Availability and Provenance Statements}
+\addcontentsline{toc}{section}{Data Availability and Provenance Statements}
+
+The paper uses two external datasets. Both are secondary data: they were
+produced by third parties, not by the authors, and both are freely downloadable
+from the providers' websites without registration. No confidential or
+restricted-access data are used. The Monte Carlo study uses no external data;
+its inputs are generated inside the code from seeded pseudo-random number
+generators.
+
+\subsection*{Statement about Rights}
+
+\begin{itemize}[leftmargin=2em,nosep]
+\item[\yes] I certify that the author(s) of the manuscript have legitimate
+      access to and permission to use the data used in this manuscript.
+\item[\yes] I certify that the author(s) of the manuscript have documented
+      permission to redistribute/publish the data contained within this
+      replication package. Appropriate permissions are documented in the
+      \code{LICENSE.txt} file.
+\end{itemize}
+
+\subsection*{License for Data}
+
+The NOAA sea-level series is produced by a U.S.\ federal government agency and
+is in the public domain in the United States. The Berkeley Earth series is
+released by Berkeley Earth under a Creative Commons Attribution-NonCommercial
+4.0 International (CC~BY-NC~4.0) licence. Both permit redistribution as part
+of this non-commercial research archive.
+See \code{LICENSE.txt} for the full statements.
+
+\subsection*{Summary of Availability}
+
+\begin{itemize}[leftmargin=2em,nosep]
+\item[\yes] All data \textbf{are} publicly available.
+\item[\nope] Some data \textbf{cannot be made} publicly available.
+\item[\nope] \textbf{No data can be made} publicly available.
+\end{itemize}
+
+\subsection*{Details on each Data Source}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}@{}}
+\toprule
+Data name & Data files & Location & Provided & Citation \\
+\midrule
+\endhead
+Global mean sea level & \code{sea\_level\_data} & \code{data/raw/NOAA/} & TRUE & NOAA (2024) \\
+Global land monthly maximum temperature anomaly & \code{LandTMAX.txt}, \code{LandTMAX.csv}, \code{Complete\_TMAX\_readme.txt} & \code{data/raw/Berkeley/} & TRUE & Berkeley Earth (2024) \\
+\bottomrule
+\end{longtable}
+
+\paragraph{Global mean sea level (NOAA).}
+Weekly-frequency estimates of global mean sea level from satellite altimetry,
+downloaded from the NOAA Laboratory for Satellite Altimetry, Global Sea Level
+Rise time series,
+\url{https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/LSA_SLR_timeseries_global.php}
+(last accessed 2 July 2024). The data are in the public domain. The file
+provided, \code{data/raw/NOAA/sea\_level\_data}, is the analysis file the
+code reads: a comma-separated file with a row index and two columns,
+\code{Dates}, the observation date expressed as a fraction of a year, and
+\cmd{Sea Level}. It contains 500 observations at an approximately weekly
+frequency, which the code treats as equally spaced, spanning
+2011.7187--2022.8538.
+
+The file was obtained from the raw NOAA download, in which each satellite
+altimetry mission (TOPEX/Poseidon and the Jason and Sentinel-6 missions)
+occupies its own column and only the missions flying at a given date report a
+measurement, by (i)~averaging the available mission measurements of each
+observation, (ii)~dividing by four, and (iii)~restricting to the analysis
+window 2011.7187--2022.8538. The raw file itself is not redistributed: NOAA
+revises the series when missions are reprocessed, so the file currently
+available for download differs slightly from the 2 July 2024 download behind
+the analysis file (values shift by a few tenths of a unit and some
+mission-overlap observations are split differently across rows). The
+\code{sea\_level\_data} provided here is the exact input behind the results
+in the paper; a replicator repeating the derivation on a current download
+should expect those small revision-driven differences.
+
+\paragraph{Global land maximum temperature anomaly (Berkeley Earth).}
+Monthly global land maximum temperature (\code{TMAX}) anomalies, downloaded
+from \url{https://berkeleyearth.org/data/}. Two forms of the same series are
+provided:
+\begin{itemize}[nosep]
+\item \code{data/raw/Berkeley/LandTMAX.txt} is the file exactly as downloaded.
+      It is a fixed-width text file with a commented header; the columns are
+      year, month, and then monthly, annual, five-year, ten-year and twenty-year
+      anomalies each followed by an uncertainty.
+\item \code{data/raw/Berkeley/LandTMAX.csv} is the analysis file the code reads.
+      It has two columns, \code{date} (\code{YYYY-MM}) and \code{value} (the
+      monthly anomaly in degrees Celsius relative to the Berkeley Earth
+      baseline), and contains 2{,}096 monthly observations from 1850-01 to
+      2024-08. It is produced from the \code{.txt} file by
+      \code{code/application/data\_loading.py} and is included so that the
+      package can be run without that step.
+\item \code{data/raw/Berkeley/Complete\_TMAX\_readme.txt} is the Berkeley Earth
+      codebook distributed with the series; it documents the construction of
+      the anomalies, the baseline and the uncertainty estimates.
+\end{itemize}
+
+\subsection*{Dataset list}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}@{}}
+\toprule
+Data file & Source & Notes & Provided \\
+\midrule
+\endhead
+\code{data/raw/NOAA/sea\_level\_data} & NOAA & Derived from the raw NOAA download: average of the available mission measurements, divided by four, sliced to the analysis window (see the Data Availability section). Input to all sea-level scripts. & Yes \\
+\code{data/raw/Berkeley/LandTMAX.txt} & Berkeley Earth & As downloaded. & Yes \\
+\code{data/raw/Berkeley/LandTMAX.csv} & Berkeley Earth & Derived from \code{LandTMAX.txt} by \code{data\_loading.py}. Input to all temperature scripts. & Yes \\
+\code{data/raw/Berkeley/Complete\_TMAX\_readme.txt} & Berkeley Earth & Codebook for the series. & Yes \\
+\bottomrule
+\end{longtable}
+
+No other derived datasets are distributed: every intermediate file is written by
+the code into \code{output/}, which is shipped empty so that a fresh run
+demonstrates reproducibility.
+
+\section*{Computational requirements}
+\label{sec:comp}
+\addcontentsline{toc}{section}{Computational requirements}
+
+\subsection*{Software Requirements}
+
+\begin{itemize}[leftmargin=2em]
+\item[\yes] The replication package contains a program that sets up the
+      necessary directory structure (\code{config.py}, executed automatically on
+      import by every script) and a file listing all dependencies
+      (\code{requirements.txt}).
+\item Python 3.12 (the complete final run was carried out under CPython 3.12;
+      the code was developed under 3.10 and runs unmodified under
+      3.10--3.12). Install the dependencies once with
+      \begin{quote}\cmd{pip install -r requirements.txt}\end{quote}
+\item Third-party packages:
+      \begin{itemize}[nosep]
+      \item \code{numpy} 2.2.6
+      \item \code{pandas} 2.3.3
+      \item \code{scipy} 1.17.1
+      \item \code{statsmodels} 0.14.6
+      \item \code{matplotlib} 3.10.9
+      \end{itemize}
+\item The two libraries the analysis depends on, \code{code/MAR\_filter/}
+      (the MARST estimator) and \code{code/mar\_test/} (the real-time bubble
+      test), are bundled with the package. Neither is on PyPI and neither needs
+      to be installed: the header of every script puts \code{code/} on
+      \code{sys.path}.
+\end{itemize}
+
+No compiled code, no proprietary software and no operating-system-specific
+features are used. The package runs on macOS, Linux and Windows. The
+simulation-based predictive density in \code{code/MAR\_filter/utils.py} uses the
+Python \code{multiprocessing} module with two worker processes.
+
+\subsection*{Controlled Randomness}
+
+\begin{itemize}[leftmargin=2em,nosep]
+\item[\yes] Random seeds are set once at the top of each program that uses a
+      pseudo-random number generator, as listed below. No seed depends on a
+      time stamp.
+\item[\nope] No Pseudo random generator is used in the analysis described here.
+\end{itemize}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\toprule
+Program & Seed & Set at \\
+\midrule
+\endhead
+\code{code/simulations/Simulations.py} & 12347 & \code{np.random.default\_rng} at the top of \code{main()} \\
+\code{code/simulations/SimulationsDeterministic.py} & 12346 & idem \\
+\code{code/simulations/SimulationsPlots.py} & 12346 & idem \\
+\code{code/application/Fitting\_*.py} (all six) & 12345 & idem \\
+\code{code/MAR\_filter/utils.py} & 20240702 & \code{DENSITY\_BASE\_SEED} at module level; combined with a per-call counter and spawned per worker \\
+\code{code/mar\_test/bubble\_test.py} & 20240702 & \code{CRITVAL\_SEED} at module level; a fresh generator per \code{critval} call \\
+\bottomrule
+\end{longtable}
+}
+
+No unseeded generator is used anywhere in the package.
+
+\subsection*{Memory, Runtime, Storage Requirements}
+
+\paragraph{Summary.}
+Approximate time needed to reproduce all the analyses on a standard 2026
+desktop machine:
+
+\begin{itemize}[leftmargin=2em,nosep]
+\item[\nope] $<$10 minutes
+\item[\nope] 10--60 minutes
+\item[\nope] 1--2 hours
+\item[\nope] 2--8 hours
+\item[\nope] 8--24 hours
+\item[\yes] 1--3 days
+\item[\nope] 3--14 days
+\item[\nope] $>$ 14 days
+\end{itemize}
+
+Approximate storage space needed:
+
+\begin{itemize}[leftmargin=2em,nosep]
+\item[\nope] $<$ 25 MBytes
+\item[\yes] 25 MB -- 250 MB
+\item[\nope] 250 MB -- 2 GB
+\item[\nope] 2 GB -- 25 GB
+\item[\nope] 25 GB -- 250 GB
+\item[\nope] $>$ 250 GB
+\item[\nope] Not feasible to run on a desktop machine.
+\end{itemize}
+
+The archive is about 35~MB, almost all of it the figure snapshot in
+\code{paper/figures/}; the code and data take under 1~MB. A complete run
+writes roughly 100--200~MB into \code{output/}, most of it the pickled fitted
+models of the empirical application.
+
+\paragraph{Details.}
+The code was last run on an \textbf{Apple silicon MacBook running macOS}
+26.5.2 with M4 and 16 GB of RAM. Peak memory use is modest
+(well under 4~GB); the binding constraint is CPU time, not memory. The same
+run was repeated on an x86-64 Linux machine (Ubuntu 24.04, 8 vCPUs; 20 h
+38 min with 8 workers) and on an x86-64 Windows machine (Windows Server
+2022, 8 vCPUs), both with the same package versions: the MARST estimates
+agree with the macOS run to $10^{-6}$ in every Monte Carlo replication and
+at every point of the test samples of the application, the detected
+tipping points coincide and the generated \code{.tex} tables are
+byte-identical.
+
+Indicative split of the total runtime:
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+Stage & Share of runtime & Note \\
+\midrule
+\endhead
+\cmd{-{}-stage montecarlo} & Measured on the authors' machine: 6 h 09 min for DGP~1 and 11 h 50 min for DGP~2 (each covering both sample sizes in one invocation); DGP~3: 2 h 37 min ($T=500$) and 4 h 01 min ($T=1000$); DGP~4: 2 h 29 min and 4 h 42 min. \textbf{$\approx$ 32 h in total.} & 4 DGPs $\times$ 2 sample sizes $\times$ 500 replications $\times$ 3 estimators; each replication runs several numerical optimisations (the MARST model is fitted from every start and the best likelihood kept). The six steps are independent and can be run concurrently. \\
+\cmd{-{}-stage application} & Measured on the authors' machine: 10 h 24 min (sea level) and 10 h 09 min (temperature) for the two \code{Fitting\_data} scripts, 10 h 11 min / 9 h 40 min for \code{Fitting\_HP} and 13 h 22 min / 13 h 01 min for \code{Fitting\_tpol}; 2--3 min per series for the BIC-selected $ARIMA^{*}$ and under a minute for each fixed-order ARIMA run; 39 min (sea level) and 47 min (temperature) for the two \code{TippingPoint} scripts. \textbf{$\approx$ 68 h in total.} & Each script re-estimates its model at every point of the estimation grid. Almost all of the cost is the predictive density, which is evaluated by Monte Carlo integration on a grid of 80 points, each grid point drawing $5\times10^{5}$ paths. The \code{TippingPoint} scripts re-simulate the null distribution of the test statistic (25{,}000 paths) at every point. \\
+\cmd{-{}-stage figures} & under one minute & Reads the results already on disk. \\
+\bottomrule
+\end{longtable}
+
+All times are wall-clock measurements of the individual steps during a
+complete run of \code{run\_parallel.py} with 8 workers on the authors'
+machine, which finished in \textbf{13 h 42 min}; because the steps shared
+the machine, a step run on its own is faster, and the sum of the step times
+(about 100 h) is an upper bound for a sequential \code{run\_all.py} run.
+Each application script additionally uses a two-process pool for the
+predictive density, so 8 workers keep a 10-core laptop fully busy; on a
+machine with fewer cores reduce \cmd{-{}-workers} accordingly. Please note
+that on a different machine it may take considerably longer.
+
+\section*{Description of programs/code}
+\addcontentsline{toc}{section}{Description of programs/code}
+
+\begin{itemize}[leftmargin=1.5em]
+\item \code{config.py} defines every input and output path, relative to the package root, creates the output directory tree, and holds the
+      \textbf{sample-window constants} every application script reads. At step $k$ a model is estimated on the sample up to observation $T-k$ and evaluated on observation $T-k+1$. The estimation grids start exactly
+      where the grids of the run behind the results in the paper started, a few observations before the beginning of the test sample to use past estimators as guesses in the initialization of the estimation, and
+      stop at the last model any table or figure reads. All tables and
+      figures are then computed on the test sample. As mentioned, estimation is warm-started
+      along the grid: the first step uses a fresh (seeded) initialisation and
+      each later step starts from the parameters of the previous one. It is the only file
+      that needs to be touched if the data or the results are to live somewhere
+      else; the environment variables \code{MARST\_DATA\_DIR} and
+      \code{MARST\_OUTPUT\_DIR} override the defaults without editing anything.
+\item \code{code/make\_tables.py} writes the LaTeX source of Tables~1
+      and~2 into \code{output/tables/} (\code{table1\_simulations.tex},
+      \code{table2\_forecasts.tex}): complete \code{tabular} blocks laid out
+      exactly as in the paper, computed from the result files with the same
+      conventions as the two viewer scripts, so the manuscript can
+      \code{\textbackslash input} them directly. Significance stars use the
+      two-sided normal critical values ($1.645$, $1.960$, $2.576$); within
+      each score column the best score is set in bold.
+\item \code{run\_all.py} runs the whole package. \cmd{-{}-stage montecarlo},
+      \cmd{-{}-stage application} and \cmd{-{}-stage figures} run one block only;
+      \code{-{}-dry-run} prints the sequence of steps without executing them. It
+      forces the non-interactive \code{Agg} matplotlib backend so that an
+      unattended run is never blocked by a plot window.
+\item \code{run\_parallel.py} runs the same steps, taken from
+      \code{run\_all.py}, with the independent ones concurrently
+      (\cmd{-{}-workers N}, default one per core); it respects the
+      dependencies between steps (data loading first, each tipping-point test
+      after the MARST fit of its series, figures and tables last), pins BLAS
+      to one thread per process, writes the output of every step to
+      \code{output/logs/} and a summary with runtimes and exit codes to
+      \code{output/logs/summary.txt}. It accepts the same \cmd{-{}-stage} and
+      \cmd{-{}-dry-run} options.
+\item \code{code/MAR\_filter/} is the estimation library.
+      \begin{itemize}[nosep]
+      \item \code{MAR\_estimation.py} --- the MARST model: the filter that
+            extracts the random-walk trend and the mixed causal non-causal
+            component, the approximate Student's-$t$ log-likelihood, maximum
+            likelihood estimation, standard errors and the predictive density.
+            The likelihood is maximised by BFGS with central finite-difference
+            gradients over the parameter space of the paper (the
+            stationarity restrictions on the MAR polynomials and a
+            non-negative trend loading $\alpha$, enforced by penalising the
+            likelihood outside it); when the loading is driven to the
+            boundary $\alpha = 0$, the restricted model is estimated as well
+            and the better of the two fits is kept; if the restricted fit
+            wins, the unrestricted optimiser is restarted from it with a
+            small positive loading and the result replaces it when it
+            improves the likelihood.
+      \item \code{MAR.py} --- the mixed causal non-causal autoregression used
+            for the HP-MAR and \textit{tpol}-MAR benchmarks.
+      \item \code{utils.py} --- the simulation-based predictive density of
+            Lanne and Saikkonen, and the non-causal polynomial it needs.
+      \item \code{grad.py} --- two-sided numerical derivatives (by
+            C.S.~Bos and K.~Sheppard; see the file header and
+            \code{LICENSE.txt}).
+      \end{itemize}
+\item \code{code/mar\_test/bubble\_test.py} implements the real-time test
+      for the proximity of a tipping point that is applied to the filtered
+      purely non-causal component: it simulates the null distribution of the
+      test statistic and returns the empirical $p$-value of the observed
+      statistic.
+\item \code{code/simulations/} is the Monte Carlo study. \code{Simulations.py}
+      covers DGP~1 (random-walk trend) and DGP~2 (no trend) and loops internally
+      over $T=500$ and $T=1000$; \code{SimulationsDeterministic.py} covers
+      DGP~3 (structural break) and DGP~4 (break plus deterministic trend),
+      one DGP and one sample size per invocation. In every replication the
+      MARST model is estimated from several starting values (seeded random
+      starts plus five fixed ones) and the fit with the highest likelihood is
+      kept. Each
+      writes one CSV of estimates per estimator, DGP and sample size into
+      \code{output/simulations/results/}. \code{viewSimulations.py} reads those
+      CSVs, prints the means and standard deviations that make up Table~1 and
+      draws the estimate distributions of the supplement.
+      \code{SimulationsPlots.py} draws one example path per DGP.
+\item \code{code/application/} is the empirical application.
+      \begin{itemize}[nosep]
+      \item \code{data\_loading.py} builds \code{LandTMAX.csv} from the
+            downloaded \code{LandTMAX.txt}.
+      \item \code{Fitting\_data\_*.py} estimate the MARST model, and
+            \code{Fitting\_HP\_*.py}, \code{Fitting\_tpol\_*.py},
+            \code{Fitting\_ARIMA\_*.py} the five benchmarks, on an expanding window. Each writes, per time point, the fitted parameters, the fitted model object and the point and density forecasts. At each point \code{Fitting\_data\_TMAX.py} fits five seeded candidates and then one deterministic extra candidate, a refit from the winner with the causal and non-causal coefficients swapped, keeping the better optimum, due to the general issue of local optima for the mixed causal non-causal literature. The two \code{Fitting\_ARIMA} scripts are run three times each, once per ARIMA specification, selected by the environment variable \code{MARST\_ARIMA}: \code{best} re-selects the order $(p, q)$, $p, q \le 3$, by BIC at every point of the test window (the $ARIMA^{*}$ row of Table~2; candidates that do not converge or whose predictive distribution is degenerate are discarded, and the selected order at each point is written next to the forecasts), \code{0\_1\_0} is the random walk and \code{1\_1\_0} is the fixed ARIMA(1,1,0). The same value labels the output files, so a file always describes the model that produced it.
+      \item \code{TippingPoint\_*.py} apply the real-time bubble test to the
+            filtered non-causal component and write the detected tipping points.
+      \item \code{Generate\_Plots\_*.py} produce Figures~1 and~2.
+      \item \code{view\_result\_sea\_level.py}, \code{view\_results\_TMAX.py}
+            compute the MSE and CRPS scores and the Diebold--Mariano statistics
+            of Table~2 and print them.
+      \end{itemize}
+\end{itemize}
+
+\section*{Instructions to Replicators}
+\addcontentsline{toc}{section}{Instructions to Replicators}
+
+\begin{enumerate}[leftmargin=2em]
+\item Unzip the archive anywhere. No path in the package is absolute, so
+      nothing needs to be edited.
+\item Create a Python 3.12 environment and install the dependencies:
+      \begin{quote}
+      \cmd{python -m venv .venv \&\& source .venv/bin/activate}\\
+      \cmd{pip install -r requirements.txt}
+      \end{quote}
+\item Check the plan without running anything:
+      \begin{quote}\cmd{python run\_all.py -{}-dry-run}\end{quote}
+\item Run everything:
+      \begin{quote}\cmd{python run\_all.py}\end{quote}
+      or, on a machine with several cores (recommended; about 14 h with
+      8 workers on the authors' machine instead of about four days):
+      \begin{quote}\cmd{python run\_parallel.py -{}-workers 8}\end{quote}
+      or one block at a time, in this order:
+      \begin{quote}
+      \cmd{python run\_all.py -{}-stage montecarlo}\\
+      \cmd{python run\_all.py -{}-stage application}\\
+      \cmd{python run\_all.py -{}-stage figures}
+      \end{quote}
+\item All results appear under \code{output/}: the Monte Carlo estimates in
+      \code{output/simulations/results/}, the figures of the supplement in
+      \code{output/simulations/plots/}, the forecasts and fitted models in
+      \code{output/application/results/}, and Figures~1 and~2 in
+      \code{output/application/plots/}.
+\end{enumerate}
+
+\subsection*{Details}
+
+\begin{itemize}[leftmargin=1.5em]
+\item The two \code{view*} scripts and \code{viewSimulations.py} print the
+      numbers of Tables~1 and~2 to standard output rather than writing a file;
+      redirect them if a record is wanted, for example
+      \cmd{python run\_all.py -{}-stage figures > tables.txt}.
+\item The six Monte Carlo steps are independent of one another and of the
+      empirical application, and the six \code{Fitting\_*} scripts of the
+      application are independent of each other; \code{run\_parallel.py}
+      launches all of them concurrently, which reduces the wall-clock time of
+      the package roughly to that of its longest single step.
+\item Within the empirical application, each \code{Fitting\_*} script
+      warm-starts every estimation from the parameters it saved at the
+      previous time point, and \code{TippingPoint\_*} and
+      \code{Generate\_Plots\_*} read the fitted model objects the
+      \code{Fitting\_data\_*} scripts pickle. Both drivers respect this
+      order; when running steps by hand, keep it.
+\item To re-run a single step by hand, execute the script directly, for example
+      \begin{quote}\cmd{cd code/simulations \&\& MARST\_DGP=3 MARST\_T=1000 python SimulationsDeterministic.py}\end{quote}
+      or, for one of the ARIMA benchmarks,
+      \begin{quote}\cmd{cd code/application \&\& MARST\_ARIMA=0\_1\_0 python Fitting\_ARIMA\_TMAX.py}\end{quote}
+      With no environment variables set, each script falls back to a default
+      DGP and sample size.
+\item \code{output/} is shipped empty. Delete its contents before a clean run;
+      the scripts overwrite rather than append, but stale files from an earlier
+      partial run can silently feed the table scripts.
+\end{itemize}
+
+\section*{List of tables and figures, and the programs that produce them}
+\addcontentsline{toc}{section}{List of tables and figures}
+
+The provided code reproduces:
+
+\begin{itemize}[leftmargin=2em,nosep]
+\item[\nope] All numbers provided in text in the paper
+\item[\yes] All tables and figures in the paper
+\item[\nope] Selected tables and figures in the paper, as explained and justified below
+\end{itemize}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
+\toprule
+Paper item & Program & Output file & Note \\
+\midrule
+\endhead
+Table 1 & \code{simulations/viewSimulations.py}; \code{code/make\_tables.py} & printed to \code{stdout}; LaTeX source in \code{output/tables/table1\_simulations.tex} & \code{viewSimulations.py} is run once per DGP, \code{MARST\_DGP=1..4}; \code{make\_tables.py} writes the full tabular in one pass. Both read \code{output/simulations/results/}. \\
+Figure 1 & \code{application/Generate\_Plots\_SeaLevel.py} & \code{output/application/plots/plot\_sealevel.eps} & Needs \code{Fitting\_data\_Sea\_Level.py} and \code{TippingPoint\_SeaLevel.py} first. \\
+Figure 2 & \code{application/Generate\_Plots\_TMAX.py} & \code{output/application/plots/plot\_tmax.eps} & Needs \code{Fitting\_data\_TMAX.py} and \code{TippingPoint\_TMAX.py} first. \\
+Table 2, sea level panel & \code{application/view\_result\_sea\_level.py}; \code{code/make\_tables.py} & printed to \code{stdout}; LaTeX source (both panels) in \code{output/tables/table2\_forecasts.tex} & Needs all six \code{Fitting\_*\_Sea\_Level} / \code{Fitting\_data\_Sea\_Level} runs. \\
+Table 2, temperature panel & \code{application/view\_results\_TMAX.py}; \code{code/make\_tables.py} & printed to \code{stdout}; LaTeX source (both panels) in \code{output/tables/table2\_forecasts.tex} & Needs all six \code{*\_TMAX} fitting runs. \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Supplementary material}} \\
+\addlinespace
+Fig.\ ``Example of simulations data generating processes'' (both panels of both figures) & \code{simulations/SimulationsPlots.py} & \code{output/simulations/plots/dgp1.eps} \dots\ \code{dgp4.eps} & Run once per DGP, \code{MARST\_DGP=1..4}, \code{MARST\_T=1000}. \\
+Fig.\ ``Distribution of estimates for the $i$-th data generating process'', $i=1,\dots,4$ & \code{simulations/viewSimulations.py} & \code{output/simulations/plots/} \code{phi\_MAR\_$i$.eps}, \code{psi\_MAR\_$i$.eps}, \code{phi\_hp\_$i$.eps}, \code{psi\_hp\_$i$.eps}, \code{phi\_tpol\_$i$.eps}, \code{psi\_tpol\_$i$.eps} & Same invocation as Table~1. \\
+\bottomrule
+\end{longtable}
+}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{itemize}[leftmargin=1.2em,label={}]
+\item Berkeley Earth. 2024. ``Global Land Monthly Maximum Temperature Anomaly
+      (\code{TMAX}) [dataset].'' Berkeley Earth.
+      \url{https://berkeleyearth.org/data/}. Accessed 22 October 2025.
+\item National Oceanic and Atmospheric Administration (NOAA). 2024. ``Global
+      Sea Level Rise time series [dataset].'' NOAA Laboratory for Satellite
+      Altimetry.
+      \url{https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/LSA_SLR_timeseries_global.php}.
+      Accessed 2 July 2024.
+\end{itemize}
+
+Both datasets are also cited in the reference list of the main manuscript, as
+required by the journal's data citation policy.
+
+
+\end{document}
+# Python dependencies for the replication package of
+#   Mingoli, Blasques and Koopman,
+#   "Explosive Dynamics in Climate Time-Series: A Mixed Causal Non-Causal
+#    Model with Random-Walk Trend"
+#
+# Install with:      pip install -r requirements.txt
+#
+# The code was developed under CPython 3.10; the complete final run was
+# carried out under CPython 3.12 (any version from 3.10 to 3.12 works).
+#
+# THE VERSIONS BELOW ARE EXACT PINS, NOT MINIMA.  numpy 2.3 removed the
+# implicit conversion of a one-element sequence to a scalar, which makes
+# Fitting_ARIMA_Sea_Level.py and Fitting_ARIMA_TMAX.py fail at
+#     point_forecasts[s] = fc.predicted_mean
+# with "ValueError: setting an array element with a sequence".  Verified:
+# the scripts run under numpy 2.2.6 / pandas 2.3.3 and fail under
+# numpy 2.4.4 / pandas 3.0.2.
+
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.17.1
+statsmodels==0.14.6
+matplotlib==3.10.9
+
+# No other third-party package is required.  The two libraries the analysis
+# depends on are bundled with this archive and need no installation:
+#   code/MAR_filter/   the MARST filter and estimator
+#   code/mar_test/     the real-time bubble / tipping-point test
+# Every script puts code/ on sys.path in its header, so both import directly.
+# ----
+# code de sortie : 0
+# durée (s)      : 1

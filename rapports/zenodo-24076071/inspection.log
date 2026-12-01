@@ -1,0 +1,301 @@
+# commande : ssh sd-92569 cd ~/work/z24076071/pkg/replication-package && cat run_parallel.py | head -150 && cat code/config.py
+# début    : 2026-11-29T20:01:47Z
+# ----
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Parallel driver for the replication package (companion to run_all.py).
+
+Runs the same steps as run_all.py, but the independent Monte Carlo and
+application scripts are executed concurrently, N at a time.  The scripts are
+single-threaded (the application scripts add a two-process pool for the
+predictive density), so on a multi-core machine this cuts the wall-clock time
+from the sum of the step runtimes to roughly the longest single step: a
+complete run took 11.7 h with 8 workers on an Apple M4 laptop.
+
+    python run_parallel.py                  # everything, one worker per core
+    python run_parallel.py --workers 8
+    python run_parallel.py --stage montecarlo
+    python run_parallel.py --stage application
+    python run_parallel.py --stage figures  # always sequential (fast)
+    python run_parallel.py --dry-run
+
+Dependencies honoured:
+  * data_loading.py runs first (the TMAX scripts read LandTMAX.csv);
+  * each tipping-point test starts only after the MARST fit of its series
+    (it reads the pickled fitted models);
+  * the figures stage runs after everything else, sequentially.
+
+Each step writes its stdout/stderr to output/logs/<nn>_<label>.log; a summary
+with runtimes and exit codes is printed (and written to output/logs/summary.txt)
+at the end.  BLAS threading is forced to one thread per process so that the
+parallel processes do not oversubscribe the cores (and so that results do not
+depend on the thread count).
+"""
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_all import MONTECARLO, APPLICATION, FIGURES, ROOT, CODE   # noqa: E402
+
+LOGS = ROOT / "output" / "logs"
+
+# Expected runtimes in minutes (user's Mac, original estimator) used only to
+# order the queue longest-first; unknown steps get a default.
+EXPECTED_MIN = {   # measured, 8 workers on an Apple M4 laptop (2026-10-12)
+    "tpol-MAR real-time forecasts, sea level": 700,
+    "tpol-MAR real-time forecasts, land TMAX": 680,
+    "MARST real-time forecasts, sea level": 582,
+    "MARST real-time forecasts, land TMAX": 575,
+    "HP-MAR real-time forecasts, sea level": 574,
+    "HP-MAR real-time forecasts, land TMAX": 552,
+    "Monte Carlo, DGP 2 (no trend), T=500 and T=1000": 185,
+    "Monte Carlo, DGP 1 (random-walk trend), T=500 and T=1000": 172,
+    "Monte Carlo, DGP 4 (break + deterministic trend), T=1000": 93,
+    "Monte Carlo, DGP 3 (structural break), T=1000": 80,
+    "Monte Carlo, DGP 3 (structural break), T=500": 42,
+    "Monte Carlo, DGP 4 (break + deterministic trend), T=500": 40,
+    "Tipping-point test, land TMAX": 34,
+    "Tipping-point test, sea level": 29,
+    "ARIMA benchmark, land TMAX, order re-selected by BIC": 13,
+    "ARIMA benchmark, sea level, order re-selected by BIC": 12,
+}
+
+
+def slug(label):
+    return re.sub(r"[^A-Za-z0-9]+", "_", label).strip("_")[:60]
+
+
+def run(idx, step, dry_run=False):
+    label, script, extra = step
+    env = dict(os.environ)
+    env.update(extra)
+    env.setdefault("MPLBACKEND", "Agg")
+    env["PYTHONUNBUFFERED"] = "1"        # live progress counters in the logs
+    for v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
+              "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
+        env[v] = "1"
+    log = LOGS / f"{idx:02d}_{slug(label)}.log"
+    tag = f"[{idx:02d}] {label}" + (f"  {extra}" if extra else "")
+    if dry_run:
+        print("would run", tag, "->", log.name)
+        return label, 0.0, 0
+    print(f"{time.strftime('%H:%M:%S')}  START {tag}", flush=True)
+    t0 = time.time()
+    with open(log, "w") as fh:
+        fh.write(f"# {label}\n# {script}\n# env: {extra}\n\n")
+        fh.flush()
+        res = subprocess.run([sys.executable, str(script)], cwd=str(script.parent),
+                             env=env, stdout=fh, stderr=subprocess.STDOUT)
+    dt = time.time() - t0
+    print(f"{time.strftime('%H:%M:%S')}  DONE  {tag}  "
+          f"({dt / 60:.1f} min, exit {res.returncode})", flush=True)
+    return label, dt, res.returncode
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--stage", choices=["montecarlo", "application", "figures", "all"],
+                    default="all")
+    ap.add_argument("--workers", type=int, default=os.cpu_count(),
+                    help="number of concurrent steps (default: number of CPUs)")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    sys.path.insert(0, str(CODE))
+    import config
+    config.ensure_dirs()
+    LOGS.mkdir(parents=True, exist_ok=True)
+    print(f"Package root : {ROOT}\nOutput       : {config.OUTPUT_DIR}\n"
+          f"Workers      : {args.workers}\n")
+
+    parallel, first, last = [], [], []
+    if args.stage in ("montecarlo", "all"):
+        parallel += MONTECARLO
+    if args.stage in ("application", "all"):
+        first += [s for s in APPLICATION if s[1].name == "data_loading.py"]
+        parallel += [s for s in APPLICATION if s[1].name != "data_loading.py"]
+    if args.stage in ("figures", "all"):
+        last += FIGURES
+
+    # longest-expected-first so the big fits start immediately
+    parallel.sort(key=lambda s: -EXPECTED_MIN.get(s[0], 20))
+
+    # The tipping-point tests read the pickled MARST models written by the
+    # MARST fitting step of the same series, so each one is started only
+    # once that fit has finished (or after the pool if the fit is not run)
+    tipping = [s for s in parallel if "TippingPoint" in s[1].name]
+    parallel = [s for s in parallel if s not in tipping]
+
+    T0 = time.time()
+    results = []
+    idx = 0
+    for step in first:
+        idx += 1
+        results.append(run(idx, step, args.dry_run))
+
+    with ThreadPoolExecutor(max_workers=args.workers) as ex:
+        futs, by_script = [], {}
+        for step in parallel:
+            idx += 1
+            fut = ex.submit(run, idx, step, args.dry_run)
+            futs.append(fut)
+            by_script[step[1].name] = fut
+        for step in tipping:
+            dep = ("Fitting_data_Sea_Level.py" if "SeaLevel" in step[1].name
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Central path configuration for the replication package of
+
+    Mingoli, G., Blasques, F. and Koopman, S.J.
+    "Explosive Dynamics in Climate Time-Series: A Mixed Causal Non-Causal
+     Model with Random-Walk Trend"
+
+Every script in `code/simulations/` and `code/application/` imports this module
+and takes all of its input and output locations from it.  Nothing else in the
+package contains a machine-specific path, so the archive can be unzipped
+anywhere and run without editing a single line of code.
+
+Layout assumed by this file (relative to the package root):
+
+    <root>/code/                 <- this file lives here
+    <root>/code/MAR_filter/      <- the estimation library
+    <root>/data/raw/             <- read-only source data
+    <root>/output/               <- everything the code writes
+
+Optional environment overrides
+------------------------------
+MARST_DATA_DIR    absolute path used instead of <root>/data/raw
+MARST_OUTPUT_DIR  absolute path used instead of <root>/output
+"""
+
+import os
+from pathlib import Path
+
+# --------------------------------------------------------------------------
+# Roots
+# --------------------------------------------------------------------------
+CODE_DIR = Path(__file__).resolve().parent
+PKG_ROOT = CODE_DIR.parent
+
+DATA_DIR = Path(os.environ.get("MARST_DATA_DIR", PKG_ROOT / "data" / "raw"))
+OUTPUT_DIR = Path(os.environ.get("MARST_OUTPUT_DIR", PKG_ROOT / "output"))
+
+# --------------------------------------------------------------------------
+# Sub-directories
+# --------------------------------------------------------------------------
+SIM_RESULTS = OUTPUT_DIR / "simulations" / "results"
+SIM_PLOTS = OUTPUT_DIR / "simulations" / "plots"
+
+APP_RESULTS = OUTPUT_DIR / "application" / "results"
+APP_PLOTS = OUTPUT_DIR / "application" / "plots"
+
+TABLES = OUTPUT_DIR / "tables"
+
+_APP_SUBDIRS = (
+    APP_RESULTS / "parameters",
+    APP_RESULTS / "models",
+    APP_RESULTS / "densities" / "sea_level" / "marst",
+    APP_RESULTS / "densities" / "sea_level" / "hp",
+    APP_RESULTS / "densities" / "sea_level" / "tpol",
+    APP_RESULTS / "densities" / "sea_level" / "arima",
+    APP_RESULTS / "densities" / "tmax" / "marst",
+    APP_RESULTS / "densities" / "tmax" / "hp",
+    APP_RESULTS / "densities" / "tmax" / "tpol",
+    APP_RESULTS / "densities" / "tmax" / "arima",
+)
+
+
+def ensure_dirs():
+    """Create every output directory the scripts write into."""
+    for d in (SIM_RESULTS, SIM_PLOTS, APP_RESULTS, APP_PLOTS, TABLES) + _APP_SUBDIRS:
+        d.mkdir(parents=True, exist_ok=True)
+
+
+def _s(p):
+    """Return `p` as a string with a trailing separator.
+
+    The analysis scripts build filenames by string concatenation
+    (`path + 'Berkeley/LandTMAX.csv'`), so the exported constants below are
+    strings that already end in a separator.
+    """
+    return str(p) + os.sep
+
+
+# --------------------------------------------------------------------------
+# Exported path strings (all end with a separator)
+# --------------------------------------------------------------------------
+DATA_PATH = _s(DATA_DIR)
+SIM_RESULTS_PATH = _s(SIM_RESULTS)
+SIM_PLOTS_PATH = _s(SIM_PLOTS)
+APP_RESULTS_PATH = _s(APP_RESULTS)
+APP_PLOTS_PATH = _s(APP_PLOTS)
+TABLES_PATH = _s(TABLES)
+
+# --------------------------------------------------------------------------
+# Experiment switches, overridable from the environment by run_all.py
+# --------------------------------------------------------------------------
+def dgp(default):
+    """Data generating process index ('1'-'4') for the Monte Carlo scripts."""
+    return str(os.environ.get("MARST_DGP", default))
+
+
+def sample_size(default):
+    """Sample size T for the Monte Carlo scripts."""
+    return int(os.environ.get("MARST_T", default))
+
+
+# --------------------------------------------------------------------------
+# Sample windows of the empirical application
+# --------------------------------------------------------------------------
+# k indexes the expanding window: at step k the model is estimated on
+# series[:-k] (after the burn-in, where applicable) and evaluated on the
+# pseudo-out-of-sample observation series[-k]. Every application script reads
+# these constants, so the estimation grid, the Table 2 test sample, the
+# tipping-point window of Figures 1-2 and the plots agree by construction.
+#
+# The grid starts a few steps before the test sample, so that the first test
+# observations are already warm-started from previous estimates. Do not change
+# the *_K_MAX constants: the seeded optimiser restarts of each step depend on
+# the step index, so a different start changes the draws at every step.
+
+# Sea level: analysis sample = 500 weekly observations, 2011.7187-2022.8538.
+SEA_SAMPLE_START = 2011.7187
+SEA_SAMPLE_END = 2022.8538
+SEA_K_MAX, SEA_K_MIN = 200, 31          # estimation grid, k = 200..31
+SEA_VIEW_C, SEA_VIEW_IX = 37, 167       # Table 2 test sample: k = 163..34
+SEA_TIP_K_MAX, SEA_TIP_K_MIN = 163, 34  # tipping-point window of Figure 1 (= test sample)
+SEA_PLOT_K = 32                         # Figure 1 draws model{SEA_PLOT_K-1}
+
+# Land TMAX: estimation uses the series from the burn-in (1975-01) onward.
+TMAX_BURNIN = 1500
+TMAX_K_MAX, TMAX_K_MIN = 220, 60            # estimation grid, k = 220..60
+TMAX_VIEW_K_MAX, TMAX_VIEW_K_MIN = 212, 61  # Table 2 test sample and tipping window: 2007-01 - 2019-08
+TMAX_PLOT_K = 59                            # Figure 2 draws model{TMAX_PLOT_K+1}
+
+
+def arima_order(default):
+    """ARIMA specification for the benchmark scripts of the application.
+
+    'best'  -> re-select the order by BIC at every point of the test window
+    'p_d_q' -> fix that order, e.g. '0_1_0' (random walk) or '1_1_0'
+
+    The value is also used as the label in the output file names, so the file
+    written always describes the model that was actually fitted.
+    """
+    return str(os.environ.get("MARST_ARIMA", default))
+
+
+ensure_dirs()
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,22 @@
+# commande : ssh sd-92569 ls -l ~/images/ && sha256sum ~/images/zenodo-24076071.tar; podman image inspect localhost/replab-mixcnc --format "{{.Id}}"
+# début    : 2026-12-01T20:00:36Z
+# ----
+total 10097908
+-rw-r--r-- 1 replab replab  575078912 Nov 29 21:01 zenodo-24076071.tar
+-rw-r--r-- 1 replab replab 1113088512 Nov 13 21:06 zenodo-24141273-corrige.tar
+-rw-r--r-- 1 replab replab 1112391680 Nov 13 21:02 zenodo-24141273.tar
+-rw-r--r-- 1 replab replab  640268288 Nov 15 21:01 zenodo-24182616.tar
+-rw-r--r-- 1 replab replab  509244416 Nov 14 21:01 zenodo-24218418.tar
+-rw-r--r-- 1 replab replab 1583239168 Nov 17 21:02 zenodo-24274262.tar
+-rw-r--r-- 1 replab replab 1249671680 Nov 18 21:06 zenodo-24294269.tar
+-rw-r--r-- 1 replab replab  835024384 Nov 24 21:15 zenodo-24317267.tar
+-rw-r--r-- 1 replab replab  356189184 Nov 20 21:13 zenodo-24331415.tar
+-rw-r--r-- 1 replab replab  447391744 Nov 21 21:01 zenodo-24337499.tar
+-rw-r--r-- 1 replab replab  450022400 Nov 23 21:02 zenodo-24353093.tar
+-rw-r--r-- 1 replab replab  580409856 Nov 30 21:02 zenodo-24469011.tar
+-rw-r--r-- 1 replab replab  888156672 Nov 25 21:05 zenodo-24498719.tar
+e5dae449065811b42fceee1528db7e6dfb42286bf0e53b975fdcf220714c175c  /home/replab/images/zenodo-24076071.tar
+697933f0c77facd28a53f6579d65072ad1543e50638b27de3fe8fa1b9738b3cc
+# ----
+# code de sortie : 0
+# durée (s)      : 1

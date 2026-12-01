@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 grep -rIioE '[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]+' ~/work/z24141273/pkg --exclude-dir=.git -m2
+# début    : 2026-12-01T20:14:26Z
+# ----
+# ----
+# code de sortie : 1
+# durée (s)      : 0
