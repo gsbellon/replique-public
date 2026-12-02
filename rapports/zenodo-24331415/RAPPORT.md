@@ -1,6 +1,8 @@
 # Rapport zenodo-24331415 — état : publiable
 
-Verdict proposé : **reproduit** — portée : **paquet**. Les contrôles rapides que le README du paquet documente (« Regenerate every number of the paper from the shipped results », « Regenerate the feeder graphs from the OpenDSS files »), exécutés dans un conteneur sans réseau avec les versions annoncées par le README (Python 3.11, numpy 2.1.1, scipy 1.13.1), régénèrent à l'octet près les fichiers livrés `paper/gen_results.tex`, `paper/gen_supp.tex`, `notes/numbers_provenance.md`, `notes/numbers_provenance_supp.md` et, à l'égalité exacte, les trois JSON de graphes de feeders (`ieee123_tree.json`, `ieee123_mesh.json`, `ieee8500_tree.json`).
+Verdict : **reproduit** — portée : **paquet**
+
+Les contrôles rapides que le README du paquet documente (« Regenerate every number of the paper from the shipped results », « Regenerate the feeder graphs from the OpenDSS files »), exécutés dans un conteneur sans réseau avec les versions annoncées par le README (Python 3.11, numpy 2.1.1, scipy 1.13.1), régénèrent à l'octet près les fichiers livrés `paper/gen_results.tex`, `paper/gen_supp.tex`, `notes/numbers_provenance.md`, `notes/numbers_provenance_supp.md` et, à l'égalité exacte, les trois JSON de graphes de feeders (`ieee123_tree.json`, `ieee123_mesh.json`, `ieee8500_tree.json`).
 
 Couverture : *régénération*, limitée à ces fichiers dérivés : les macros et notes sont recalculées à partir des fichiers de résultats livrés (`results/round2/`, 227 fichiers selon le README), qui ne sont **pas** régénérés. La réexécution complète (12,5 h sur 64 cœurs selon le README) n'a pas été tentée ; les calculs qui ont produit `results/round2/` n'ont pas été refaits, ni le noyau C, ni les figures, ni les autres auto-tests.
 
@@ -44,3 +46,7 @@ Comparaison (`compare.sh`, `bin/compare_json.py`, `compare.log`) :
 ## Commandes
 
 Appels exacts en tête de chaque script, depuis la racine du dépôt : `telecharge_extrait.sh` → `telechargement.log` ; lectures : `readme.log`, `requirements.log`, `fiche_zenodo.json`, `fiche_article_24331675.json`, `image_base.log`, `avertissement.log` ; `lance_build.sh` + `Containerfile` → `build.log` ; `lance_run.sh` → `run.log` ; `compare.sh` + `bin/compare_json.py` → `compare.log`.
+
+## Historique
+
+- 2026-12-02, réexamen sous le critère du 6 ter (v2.6). Le rapport, rédigé le 20/11 avant l'adoption du critère, ne le citait pas. Critère : celui du contrat (rtol 1e-6, atol 1e-9), le paquet n'annonçant aucune tolérance. Les quatre fichiers texte sont identiques à l'octet (`cmp` et `sha256sum`, `compare.log`) et les trois JSON identiques en égalité exacte (`bin/compare_json.py` à rtol 0, atol 0, `compare.log`), donc a fortiori sous le critère ; aucun écart, aucune exception. Aucun nombre ni verdict modifié ; la ligne de verdict est remise sous la forme canonique. Commande : relecture de `rapports/zenodo-24331415/compare.log`, produit par `ssh sd-92569 'cd ~/work/z24331415 && sh compare.sh'` (appel exact en tête de `compare.sh`).
