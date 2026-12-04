@@ -1,0 +1,70 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-04T20:01:09Z
+# ----
+pkg.zip: OK
+code extraction : 0
+160
+-rw-rw-r-- 1 replab replab     3100 Dec  4 21:01 ./Replication package/Application/build_application_table.py
+-rw-rw-r-- 1 replab replab     4087 Dec  4 21:01 ./Replication package/Application/check_sieve_bounds.py
+-rw-rw-r-- 1 replab replab    29555 Dec  4 21:01 ./Replication package/Application/estimation_ken.py
+-rw-rw-r-- 1 replab replab 57676898 Dec  4 21:01 ./Replication package/Application/GE_HHLevel_ECMA.dta
+-rw-rw-r-- 1 replab replab    15333 Dec  4 21:01 ./Replication package/Application/graph_ken.py
+-rw-rw-r-- 1 replab replab    25406 Dec  4 21:01 ./Replication package/Application/inf_ken.py
+-rw-rw-r-- 1 replab replab     3488 Dec  4 21:01 ./Replication package/Application/iv_ols_slopes.py
+-rw-rw-r-- 1 replab replab   366704 Dec  4 21:01 ./Replication package/Application/kenya.csv
+-rw-rw-r-- 1 replab replab     3026 Dec  4 21:01 ./Replication package/Application/PTH_files/dur_crit.pth
+-rw-rw-r-- 1 replab replab     3146 Dec  4 21:01 ./Replication package/Application/PTH_files/dur_directional_crit.pth
+-rw-rw-r-- 1 replab replab     3136 Dec  4 21:01 ./Replication package/Application/PTH_files/dur_directional_gen.pth
+-rw-rw-r-- 1 replab replab     3016 Dec  4 21:01 ./Replication package/Application/PTH_files/dur_gen.pth
+-rw-rw-r-- 1 replab replab     3036 Dec  4 21:01 ./Replication package/Application/PTH_files/food_crit.pth
+-rw-rw-r-- 1 replab replab     3156 Dec  4 21:01 ./Replication package/Application/PTH_files/food_directional_crit.pth
+-rw-rw-r-- 1 replab replab     3146 Dec  4 21:01 ./Replication package/Application/PTH_files/food_directional_gen.pth
+-rw-rw-r-- 1 replab replab     3026 Dec  4 21:01 ./Replication package/Application/PTH_files/food_gen.pth
+-rw-rw-r-- 1 replab replab     3036 Dec  4 21:01 ./Replication package/Application/PTH_files/ndur_crit.pth
+-rw-rw-r-- 1 replab replab     3156 Dec  4 21:01 ./Replication package/Application/PTH_files/ndur_directional_crit.pth
+-rw-rw-r-- 1 replab replab     3146 Dec  4 21:01 ./Replication package/Application/PTH_files/ndur_directional_gen.pth
+-rw-rw-r-- 1 replab replab     3026 Dec  4 21:01 ./Replication package/Application/PTH_files/ndur_gen.pth
+-rw-rw-r-- 1 replab replab      654 Dec  4 21:01 ./Replication package/Application/read_ken.py
+-rw-rw-r-- 1 replab replab      796 Dec  4 21:01 ./Replication package/environment.yml
+-rw-rw-r-- 1 replab replab      464 Dec  4 21:01 ./Replication package/expected_output/Application/application_table.csv
+-rw-rw-r-- 1 replab replab   154189 Dec  4 21:01 ./Replication package/expected_output/Application/durables.png
+-rw-rw-r-- 1 replab replab    81665 Dec  4 21:01 ./Replication package/expected_output/Application/engel_hist.png
+-rw-rw-r-- 1 replab replab   127771 Dec  4 21:01 ./Replication package/expected_output/Application/food.png
+-rw-rw-r-- 1 replab replab     2041 Dec  4 21:01 ./Replication package/expected_output/Application/inf_results.csv
+-rw-rw-r-- 1 replab replab   130171 Dec  4 21:01 ./Replication package/expected_output/Application/nondurables.png
+-rw-rw-r-- 1 replab replab     2054 Dec  4 21:01 ./Replication package/expected_output/Application/robustness/inf_results_5_10.csv
+-rw-rw-r-- 1 replab replab     3026 Dec  4 21:01 ./Replication package/expected_output/Application/robustness/PTH_files/dur_crit.pth
+-rw-rw-r-- 1 replab replab     3016 Dec  4 21:01 ./Replication package/expected_output/Application/robustness/PTH_files/dur_gen.pth
+-rw-rw-r-- 1 replab replab     3036 Dec  4 21:01 ./Replication package/expected_output/Application/robustness/PTH_files/food_crit.pth
+-rw-rw-r-- 1 replab replab     3026 Dec  4 21:01 ./Replication package/expected_output/Application/robustness/PTH_files/food_gen.pth
+-rw-rw-r-- 1 replab replab     3036 Dec  4 21:01 ./Replication package/expected_output/Application/robustness/PTH_files/ndur_crit.pth
+-rw-rw-r-- 1 replab replab     3026 Dec  4 21:01 ./Replication package/expected_output/Application/robustness/PTH_files/ndur_gen.pth
+-rw-rw-r-- 1 replab replab     6803 Dec  4 21:01 ./Replication package/expected_output/README.txt
+-rw-rw-r-- 1 replab replab     2161 Dec  4 21:01 ./Replication package/expected_output/Simulations/acceptance_prob_table.tex
+-rw-rw-r-- 1 replab replab 19325875 Dec  4 21:01 ./Replication package/expected_output/Simulations/combined_grid_adversarial.csv
+-rw-rw-r-- 1 replab replab 18663072 Dec  4 21:01 ./Replication package/expected_output/Simulations/combined_grid_iterative.csv
+-rw-rw-r-- 1 replab replab   267703 Dec  4 21:01 ./Replication package/expected_output/Simulations/combined_hyp_summary.csv
+-rw-rw-r-- 1 replab replab     1105 Dec  4 21:01 ./Replication package/expected_output/Simulations/rej_prob_table.tex
+-rw-rw-r-- 1 replab replab     1851 Dec  4 21:01 ./Replication package/expected_output/Simulations/rmse_table.tex
+-rw-rw-r-- 1 replab replab   265324 Dec  4 21:01 ./Replication package/expected_output/Simulations/robustness/hyp_summary_B10_Bg20.csv
+-rw-rw-r-- 1 replab replab   133934 Dec  4 21:01 ./Replication package/expected_output/Simulations/robustness/hyp_summary_B4_Bg8.csv
+-rw-rw-r-- 1 replab replab    38044 Dec  4 21:01 ./Replication package/expected_output/Simulations/robustness/mc_summary_B10_Bg20.csv
+-rw-rw-r-- 1 replab replab    37997 Dec  4 21:01 ./Replication package/expected_output/Simulations/robustness/mc_summary_B2_Bg4.csv
+-rw-rw-r-- 1 replab replab    13041 Dec  4 21:01 ./Replication package/intext_numbers.py
+-rw-rw-r-- 1 replab replab     2155 Dec  4 21:01 ./Replication package/LICENSE
+-rw-rw-r-- 1 replab replab   205089 Dec  4 21:01 ./Replication package/pseudocode.pdf
+-rw-rw-r-- 1 replab replab   126056 Dec  4 21:01 ./Replication package/README.pdf
+-rw-rw-r-- 1 replab replab    65592 Dec  4 21:01 ./Replication package/README.txt
+-rw-rw-r-- 1 replab replab      908 Dec  4 21:01 ./Replication package/requirements.txt
+-rw-rw-r-- 1 replab replab    13983 Dec  4 21:01 ./Replication package/run_all.sh
+-rw-rw-r-- 1 replab replab    33355 Dec  4 21:01 ./Replication package/simulation_design.csv
+-rw-rw-r-- 1 replab replab     7201 Dec  4 21:01 ./Replication package/Simulations/build_rmse_table.py
+-rw-rw-r-- 1 replab replab    26778 Dec  4 21:01 ./Replication package/Simulations/grad_mc.py
+-rw-rw-r-- 1 replab replab    19807 Dec  4 21:01 ./Replication package/Simulations/inf_mc_init.py
+-rw-rw-r-- 1 replab replab    36691 Dec  4 21:01 ./Replication package/Simulations/inf_mc.py
+-rw-rw-r-- 1 replab replab     9006 Dec  4 21:01 ./Replication package/Simulations/pool_grid.py
+-rw-rw-r-- 1 replab replab    31350 Dec  4 21:01 ./Replication package/Simulations/process_mc_hist.py
+-rw-rw-r-- 1 replab replab    29742 Dec  4 21:01 ./Replication package/verify_tables.py
+# ----
+# code de sortie : 0
+# durée (s)      : 9

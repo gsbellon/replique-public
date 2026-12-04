@@ -1,0 +1,1159 @@
+# commande : ssh sd-92569 cat "work/z24021488/pkg/Replication package/README.txt"
+# début    : 2026-12-04T20:01:18Z
+# ----
+Replication package for
+"Nonparametric identification, estimation, and inference with discrete instruments"
+
+This package contains the data and code needed to reproduce the empirical
+application and the Monte Carlo simulations of the paper. It is organized into
+two self-contained folders, Application/ and Simulations/. All code is in
+Python (tested with 3.10.18). A companion file, pseudocode.pdf, states the
+estimation and inference algorithms in pseudocode.
+
+
+## License
+
+The author's code in this package is released under the MIT license; see the
+LICENSE file in the package root for the full text. The MIT license covers the
+code only. The redistributed raw data file Application/GE_HHLevel_ECMA.dta is
+governed separately by the terms of its original source (see "Data
+availability and provenance" below), not by the MIT license.
+
+
+## Data availability and provenance
+
+Statement about rights: the author has legitimate access to and permission to
+use the data used in this manuscript. The raw data are supplemental material to
+an article in Econometrica, and the Econometric Society grants readers using
+data in an author's replication package permission to save and share that data
+as part of their own replication package, subject to attribution
+(https://www.econometricsociety.org/publications/econometrica/permissions).
+The attribution conditions are met here: the source article and its replication
+package are both cited in the manuscript and in the References section below,
+this statement explains how the data were obtained, and the data files
+themselves are included.
+
+Summary of availability: all data are publicly available at no cost. No
+registration, application, or agreement is required, and the file downloads
+immediately over the public web.
+
+Details on the data source: the raw file Application/GE_HHLevel_ECMA.dta, on
+Kenyan household consumption, is part of the replication package for Egger,
+Haushofer, Miguel, Niehaus, and Walker (2022), "General Equilibrium Effects of
+Cash Transfers: Experimental Evidence from Kenya," Econometrica 90(6). It was
+downloaded on 15 February 2025 from the Econometrica supplemental material at
+https://www.econometricsociety.org/publications/econometrica/2022/11/01/General-Equilibrium-Effects-of-Cash-Transfers-Experimental-Evidence-From-Kenya
+where it is distributed inside 17945_Data_and_Programs.zip (about 186 MB) at
+https://www.econometricsociety.org/publications/econometrica/2022/11/01/General-Equilibrium-Effects-of-Cash-Transfers-Experimental-Evidence-From-Kenya/supp/17945_Data_and_Programs.zip
+That archive carries no version number; the copy used here is the one posted at
+the article's publication and current as of the access date above.
+
+Included in this package: GE_HHLevel_ECMA.dta, redistributed unmodified, and
+kenya.csv, the six-column extract produced from it by read_ken.py. Excluded:
+nothing that the analysis uses. The upstream archive also contains the source
+authors' own code and their other datasets, none of which this paper uses. It
+does not contain the GPS coordinate files, which those authors withheld to
+protect respondent privacy and which are not needed here.
+
+Format note. The raw file is redistributed in its original Stata format, as
+published by Econometrica. It is readable without Stata -- pandas.read_stata in
+Python, haven::read_dta in R -- and carries the source authors' variable and
+value labels, which a plain-text conversion would discard. The six variables the
+analysis uses are also supplied as kenya.csv, in plain text, together with the
+script that extracts them. A full conversion of all 1,828 variables would run to
+roughly 300 MB uncompressed, which would dominate the submission for variables no
+part of this paper touches.
+
+
+## Data description (codebook)
+
+kenya.csv is the analysis extract, produced from the raw Stata file
+GE_HHLevel_ECMA.dta by read_ken.py, which selects six variables and renames
+them. It has 8,239 rows, one per household, and a header row. All monetary
+amounts are annual expenditures in PPP-adjusted US dollars, converted from
+Kenyan shillings at 46.49 KES per PPP dollar (the World Bank PPP conversion
+factor for private consumption, accessed 28 September 2018, as recorded in
+Egger et al.'s GE_global_setup.do).
+
+  column      source variable in .dta     allowed values      missing
+  ----------------------------------------------------------------------
+  treat       treat                       0 or 1                    0
+  hi_sat      hi_sat                      0 or 1                    0
+  dur_cons    durables_exp_PPP            >= 0, max 86,040         14
+  ndur_cons   nondurables_exp_PPP         >= 0, max 70,715         13
+  total_cons  p2_consumption_trim_PPP     >= 0, max 11,917         95
+  food_cons   h2_1_foodcons_12mth_PPP     >= 0, max 44,215         14
+
+Definitions, as constructed by Egger et al.:
+
+  treat       Household resides in a treatment village.
+  hi_sat      Household resides in a high-saturation sublocation, in which
+              two-thirds of villages were assigned to treatment.
+  dur_cons    Durables expenditure: house maintenance, house improvement, and
+              household durables.
+  ndur_cons   Non-durables expenditure: food, airtime, internet, travel,
+              gambling, personal items, clothing, household items, firewood,
+              electricity, water, education, rent, medical, social, other
+              expenses, and temptation goods.
+  total_cons  Total consumption expenditure over the last 12 months, top-1%
+              trimmed: food, frequent non-food purchases, infrequent
+              purchases, and temptation goods. Label: "P2: Total consumption
+              expenditure in last 12 months (trim) (PPP)".
+  food_cons   Food consumption expenditure, annualized from a seven-day
+              recall. Label: "P2.1: Food consumption expenditure (annualized
+              from last 7 days) (PPP)".
+
+All six columns are used. hi_sat selects the estimation sample, treat is the
+binary instrument W, total_cons supplies the regressor X = log(total_cons)
+and the denominator of the outcome, and one of dur_cons, ndur_cons, or
+food_cons supplies the numerator, one per consumption category.
+
+Notes.
+
+1. Trimming. total_cons is the top-1%-trimmed variant of the P2 aggregate.
+   Trimming sets the top 1% of observations within each of Egger et al.'s two
+   eligibility groups to missing, 82 in all (1.00% of non-missing values),
+   rather than capping them; retained values are identical to the untrimmed
+   variable. In the estimation sample this
+   removes 21 households (3,810 to 3,789), all with log consumption between
+   9.21 and 9.5; the other trimmed households fall outside the estimation
+   sample anyway.
+
+2. The total and the components are separately constructed. total_cons
+   aggregates food, a frequent-purchase block, an infrequent-purchase block,
+   and temptation goods, whereas ndur_cons itemizes a longer list including
+   education, rent, medical, and social expenditure; dur_cons does not enter
+   total_cons at all, durables being a stock purchase rather than a
+   consumption flow. The components are therefore not a decomposition of the
+   total. Consequently ndur_cons / total_cons exceeds 1 for 68 of the 3,789
+   households in the estimation sample (maximum 1.345), while
+   food_cons / total_cons never does, food being a genuine component of the
+   total.
+
+3. Zeros are real. A zero expenditure means the household reported none in
+   that category; it is distinct from a missing value.
+
+4. Estimation sample. estimation_ken.py drops rows with any missing value,
+   selects hi_sat == 1 and total_cons > 0, and restricts log(total_cons) to
+   [6.5, 9.5]. The result is 3,789 households, as reported in Section 3.5 of
+   the paper, and is the same sample for all three consumption categories.
+
+5. Provenance of these definitions. They follow Egger et al.'s construction
+   code, code/do/construct/hh-survey-EL/106_ge_consexp_EL.do, in their
+   replication package (17945_Data_and_Programs.zip, available from
+   Econometrica at the URL given above). Of the six variables, only total_cons
+   and food_cons carry a descriptive label in GE_HHLevel_ECMA.dta; those labels
+   are quoted above.
+
+6. The raw file. GE_HHLevel_ECMA.dta is redistributed unmodified and holds
+   1,828 variables, of which read_ken.py uses the six listed above. It is
+   documented by the variable and value labels it carries internally, which
+   are readable with Stata's describe and codebook commands or with
+   pandas.io.stata.StataReader; Egger et al.'s replication package does not
+   include a separate codebook.
+
+
+## Software requirements
+
+Verified configuration: Python 3.10.18 on CPU (Windows and Linux). The
+published results were produced on CPU; no GPU is required. A pinned
+environment is supplied in two forms:
+
+  - requirements.txt   (pip)
+  - environment.yml    (conda)
+
+The fastest way to reproduce the environment:
+
+  conda env create -f environment.yml
+  conda activate npiv-repl
+
+or, into any Python 3.10 environment:
+
+  pip install -r requirements.txt
+
+The pinned package versions are:
+  - numpy        2.0.1   (numerical computation)
+  - pandas       2.3.3   (data manipulation)
+  - torch        2.5.1   (neural-network training; PyTorch)
+  - scipy        1.15.3  (statistical functions)
+  - matplotlib   3.10.6  (figures)
+  - statsmodels  0.14.5  (kernel regression in graph_ken.py)
+The standard-library modules csv, os, time, pathlib, and multiprocessing are
+also used. The cluster runs behind the paper used a Python 3.12 environment
+(numpy 2.1.1, torch 2.4.0, scipy 1.14.1, pandas 2.2.3); see "Reproducibility
+across computing environments" below.
+
+The supplied environments install CPU-only PyTorch, and the published results
+were produced on CPU. GPU execution requires replacing the pinned PyTorch
+installation with a CUDA-enabled build compatible with the machine. Only after
+making that substitution, set MC_DEVICE=cuda (simulations) or APP_DEVICE=cuda
+(application) to force GPU execution. Worker-process counts default to
+min(cores, 32) and can be set with MC_WORKERS / APP_WORKERS (see "How the
+scripts are configured").
+
+LaTeX note: graph_ken.py renders figure text with matplotlib's usetex option,
+which requires a working LaTeX installation (e.g. TeX Live or MiKTeX), with
+latex and dvipng on the system PATH. If either is missing, graph_ken.py falls
+back to matplotlib's built-in text renderer automatically; setting
+APP_USETEX=0 does the same.
+
+Reproducibility across computing environments: in our checks, the
+application's test decisions did not depend on the computing environment.
+Rerun on the cluster that produced the paper, the application scripts
+regenerated the shipped networks and Table 4 exactly, and on a laptop all
+twelve tests of Table 4 reached the paper's decisions (see Route 2b, item 8).
+Exact agreement, as opposed to agreement of the decisions, needs the original
+environment. This is usual for PyTorch, whose documentation notes that
+"completely reproducible results are not guaranteed across PyTorch releases,
+individual commits, or different platforms," even with a fixed seed
+(https://docs.pytorch.org/docs/stable/notes/randomness.html). The Monte Carlo
+tables average over hundreds of simulations, so such differences fall within
+simulation error, which is what Route 2b checks.
+
+
+## Computational requirements
+
+READ THIS FIRST. Reproducing every exhibit from scratch is a large computation,
+but verifying the package is not. There are three routes, in increasing cost,
+plus an optional check (2b) between the second and third:
+
+  1. Rebuild the tables and figures from the shipped intermediates.
+     Minutes, no training. This is the recommended verification route; see
+     "Provenance" under "Master driver and design manifest" for what is
+     shipped. The step-by-step commands, including `python intext_numbers.py`,
+     which recomputes every in-text number of Sections 3.4-3.5 and checks it
+     against the paper, are under "Instructions to replicators" below.
+
+  2. End-to-end smoke test: SMOKE=1 bash run_all.sh
+     About 12 minutes on a 32-core node. Exercises every stage of the
+     pipeline -- Monte Carlo, all four tables, estimation, inference and the
+     figures -- on one design cell with fewer replications and bootstrap
+     draws, and 200 training epochs instead of 10,000 for the adversarial
+     estimator.
+     It does not reproduce publication-grade numbers, and is not meant to.
+     Measured with APP_USETEX=0; the default LaTeX renderer adds to the
+     figure stage.
+
+  2b. Numbers in Tables 1-4 from scratch: python verify_tables.py
+     1-4 hours on a 14-core laptop. Retrains the estimators at the paper's
+     settings on 12 simulated samples for chosen entries of Tables 1-3 and
+     checks each result against the published number, printing the range
+     it should fall in. Any entry can be chosen; see Route 2b below. With
+     --table 4 it reruns tests of the application and checks their decisions.
+
+  3. Full reproduction: bash run_all.sh
+     The design in simulation_design.csv is 272 rows totalling 136,000
+     simulations. At the throughput below that is roughly 1,400 32-core-hours
+     for the Monte Carlo, plus about 13 hours for the application on the
+     default path, or about 24 hours including the optional directional
+     curves. The application times are those recorded in the shipped
+     intermediates on the 32-core configuration above; the same runs took
+     about 1.6 times longer when restricted to a single thread, so treat them
+     as indicative rather than a guarantee. Running the whole design serially
+     on one machine would take approximately two months, so it is meant to be
+     distributed (see below).
+
+  - Throughput: roughly 100 simulations per hour on a 32-core machine.
+  - Memory: 8 GB+ RAM recommended.
+  - Storage: several GB for intermediate model files (.pth) and result CSVs.
+  - Hardware used: the published results were produced on the NC State Hazel
+    cluster under IBM Spectrum LSF, with jobs requesting 32 cores on a single
+    host and 64 GB of memory. Node hardware is allocated by the scheduler and
+    varies between runs, so the timings quoted above reflect a mix of machines
+    rather than one fixed configuration. Execution is CPU-only; no GPU was
+    used.
+The Monte Carlo grid is embarrassingly parallel: each cell of the design is an
+independent invocation of a script (see "Reproducing each exhibit"), so the
+sweep can be distributed across cores or nodes in whatever way is convenient.
+
+## Instructions to replicators
+
+Step-by-step commands for the routes above. Every command is run from the
+directory named in its step, starting from the package root (the folder that
+contains this README). Lines ending in a backslash continue on the next line.
+
+Setup (all routes)
+
+  1. Unzip the package to a short path (for example C:\rep on Windows, where
+     paths are limited to 260 characters by default).
+  2. Create and activate the pinned environment (or use pip; see "Software
+     requirements"):
+
+       conda env create -f environment.yml
+       conda activate npiv-repl
+
+     In Git Bash, conda may first need `conda init bash` and a new shell.
+  3. On Windows, run the shell commands below in Git Bash or WSL. Route 2b
+     also runs in the Anaconda Prompt.
+  4. When running scripts by hand rather than through run_all.sh (which sets
+     it), first run `export MPLBACKEND=Agg`, so that no plot windows open and
+     wait to be closed.
+  5. Figure 1 is drawn with LaTeX text, which needs `latex` and `dvipng` on
+     the PATH (TeX Live and MiKTeX include both). If either is missing,
+     graph_ken.py says so and falls back to matplotlib's own fonts, as it does
+     when APP_USETEX=0 is set. Its PNGs are then not byte-identical to the
+     shipped ones; compare them visually instead.
+
+Route 1 -- rebuild every exhibit from the shipped intermediates (minutes)
+
+  On Windows, run Route 1 in Git Bash (setup step 3). Nothing is trained.
+  Steps 1-4 print "OK" when their output matches the copy shipped in
+  expected_output/. Steps 5 and 6 end with the lines noted beside their
+  commands. The tables are compared with `diff --strip-trailing-cr`, so that
+  Windows and Unix line endings compare equal. The Figure 1 PNGs are compared
+  byte for byte, which holds when they are drawn with the same LaTeX and font
+  setup as the shipped ones (Windows, MiKTeX). On other systems small
+  rendering differences are expected, so compare those images visually.
+
+  1. Table 1:
+       cd Simulations
+       python build_rmse_table.py \
+         ../expected_output/Simulations/combined_grid_adversarial.csv \
+         ../expected_output/Simulations/combined_grid_iterative.csv rmse_table.tex
+       diff -q --strip-trailing-cr rmse_table.tex \
+         ../expected_output/Simulations/rmse_table.tex && echo "Table 1 OK"
+
+  2. Tables 2 and 3 (still in Simulations/):
+       cp ../expected_output/Simulations/combined_hyp_summary.csv mc_results.csv
+       python process_mc_hist.py
+       diff -q --strip-trailing-cr rej_prob_table.tex \
+         ../expected_output/Simulations/rej_prob_table.tex && echo "Table 2 OK"
+       diff -q --strip-trailing-cr acceptance_prob_table.tex \
+         ../expected_output/Simulations/acceptance_prob_table.tex && echo "Table 3 OK"
+
+  3. Table 4:
+       cd ../Application
+       python build_application_table.py \
+         ../expected_output/Application/inf_results.csv application_table.csv
+       diff -q --strip-trailing-cr application_table.csv \
+         ../expected_output/Application/application_table.csv && echo "Table 4 OK"
+
+  4. Figure 1 (still in Application/; a minute or two):
+       python graph_ken.py
+       for f in durables nondurables food engel_hist; do
+         cmp $f.png ../expected_output/Application/$f.png && echo "$f.png OK"
+       done
+
+  5. The two Section 3.5 checks (still in Application/):
+       python iv_ols_slopes.py        # IV and OLS slopes, e.g. durables 0.42 vs 0.02
+       python check_sieve_bounds.py   # ends "All fitted generators lie inside the sieve."
+
+  6. Every other in-text number of Sections 3.4 and 3.5:
+       cd ..
+       python intext_numbers.py       # ends "27 of 27 in-text numbers reproduce the paper."
+
+  Steps 1-4 leave the regenerated files and a few byproducts (mc_results.csv,
+  mc_results_processed.csv, final_rmse_table.tex) in Simulations/ and
+  Application/, and step 6 leaves Application/__pycache__/. All can be
+  deleted. No step writes to expected_output/ or to the shipped
+  Application/PTH_files/ and Application/CI_files/.
+
+Route 2 -- end-to-end smoke test (about 12 minutes on a 32-core node)
+
+  1. On a machine new to the package, first check that PyTorch runs there
+     (it prints a 2 x 2 tensor of 2s):
+       python -c "import torch; print(torch.ones(2, 2) @ torch.ones(2, 2))"
+     If it fails with "Illegal instruction", this PyTorch build needs a
+     processor with AVX instructions, so run Route 2 on a newer machine
+     instead. Any computer that has completed Route 1 will do, since Figure 1
+     loads the networks with PyTorch. On a Windows laptop, run Route 2 in Git
+     Bash. Route 2b below needs no Bash at all.
+  2. From the package root, in Bash (on Windows, Git Bash):
+       SMOKE=1 bash run_all.sh
+     Within seconds it prints a line for the first Monte Carlo job,
+       [table1/adversarial] N=500 r=-1.0 sigma=1.0 rep=1 seed=20264102
+     followed over the run by 14 more, one per job.
+  3. It prints "run_all.sh: done." and writes everything under run_smoke/:
+     Tables 1-3 as .tex files in run_smoke/, and Table 4 and the Figure 1
+     panels under run_smoke/app/; the Section 3.5 checks print to the screen.
+     The numbers are NOT meant to match the paper: the smoke test runs each
+     exhibit at a single (N, r, sigma) with reduced replications and bootstrap
+     draws, and 200 training epochs instead of 10,000 for the adversarial
+     estimator. (The same setting gives the iterative estimator 200 inner
+     iterations, above its default of 100.) It also leaves empty PTH_files/
+     and plots/ folders in Simulations/. On fewer cores it takes longer (well
+     over an hour on a 14-core laptop).
+  4. To run it again, delete run_smoke/ first; run_all.sh refuses to append to
+     an existing sweep.
+
+Route 2b -- check numbers in Tables 1-4 from scratch (1-4 hours on a laptop)
+
+  The smoke test checks that every stage runs, but its reduced training
+  cannot check any number in the paper. verify_tables.py does. For an entry
+  of Tables 1-3, it retrains the estimator afresh with the paper's settings,
+  on 12 simulated samples instead of 500, and checks the result against the
+  published number. Before training, it prints the range the fresh result
+  should fall in, allowing both for the small number of fresh simulations and
+  for the simulation error in the published number. For Table 4 (item 8), it
+  reruns the application's tests and checks their decisions. It does not need
+  Bash, and runs the same way on Windows, Linux and Apple-silicon Macs
+  (PyTorch 2.5.1 has no build for Intel Macs). A computer that successfully
+  completed Route 1, including Figure 1, has already shown that the supplied
+  PyTorch build runs there and can be used for Route 2b. No server is
+  required. Run it from the package root in any terminal (on Windows, the
+  Anaconda Prompt) with the npiv-repl environment active.
+
+  1. Run one or more of the default checks:
+
+       python verify_tables.py
+       python verify_tables.py --table 2
+       python verify_tables.py --table 3
+       python verify_tables.py --table 4
+       python verify_tables.py --all
+
+     The first four check Tables 1, 2, 3 and 4 and take about one, one and a
+     half, one and a half, and one hour on a 14-core laptop. The last runs
+     the checks of Tables 1-3 together, in about four hours.
+
+     The defaults are:
+       Table 1  N = 500, r = -0.1, sigma = 2.0, both estimators. The
+                adversarial RMSE is far below the iterative one there, so
+                the check also confirms which estimator has the lower RMSE.
+       Table 2  N = 500, r = -1.0, sigma = 1.0: the false hypothesis
+                "increasing", which the test rejects 88% of the time (power),
+                and the nonemptiness test "none", whose null is true and
+                which it rejects 0.2% of the time (size). As in the paper,
+                "increasing", "decreasing" and "linear" are all false, so
+                their rows report power.
+       Table 3  the same cell at b = 0.5: c = 0, a true restriction accepted
+                99.8% of the time, and c = 0.5, a false one accepted 0.4%.
+       Table 4  durables: "g decreasing", which the paper rejects
+                (p = 0.000), and nonemptiness, which it does not reject
+                (p = 0.812). See item 8.
+
+  2. For each entry it prints the published value and the expected range,
+     trains, and prints the fresh result and PASS or OUTSIDE. For example:
+
+       [Table 2, increasing, N=500, r=-1.0, sigma=1.0]
+         published rejection frequency 0.884 (442 of 500 simulations)
+         expected 99.9% range for 12 fresh simulations: 6 to 12 rejections
+         (0.50 to 1.00)
+       ...
+       [Table 2, increasing, N=500, r=-1.0, sigma=1.0]
+         training 12 simulations: inf_mc.py, design row 74, seed 20328102,
+         12 workers
+         log: verify_tables_run\20261017-091500\entry1_table2_adversarial.log
+         done in 52 minutes
+         fresh: 11 of 12 rejected (0.92)
+         PASS
+
+     (Long lines are wrapped here.) With --all, entries of Table 1 are
+     followed by a comparison of the two estimators.
+
+     The run ends with a summary of every entry and a final line beginning
+       verify_tables.py: PASS
+     when every fresh result lies inside its expected range.
+
+  3. Any other entry of Tables 1-3 can be checked by choosing it with
+     options (for Table 4, see item 8):
+       --table 1|2|3     --N 500|1000|2000|5000     --sigma 1.0|2.0
+       --r -1.0|-0.4 (Tables 2-3), or -1.0|-0.7|-0.4|-0.1 (Table 1)
+       --estimator both|adversarial|iterative            (Table 1)
+       --hypothesis increasing|decreasing|linear|none    (Table 2)
+       --c -0.5|0.0|0.5   --b 0.25|0.5|0.75              (Table 3)
+     Options left out take the defaults above. For example:
+       python verify_tables.py --table 1 --N 1000 --r -0.4 --sigma 1.0
+       python verify_tables.py --table 1 --estimator iterative
+       python verify_tables.py --table 2 --hypothesis linear --r -0.4
+       python verify_tables.py --table 3 --c -0.5 --b 0.25
+     Add --expect to any command to print the published value and expected
+     range without training. --list shows every entry of a table with its
+     range, optionally narrowed by --N, --r or --sigma:
+       python verify_tables.py --list --table 3 --N 500
+     --sims sets the number of fresh simulations per entry (default 12; more
+     narrows the ranges and takes proportionately longer), and --workers the
+     number of parallel processes (default min(cores, sims)). --all always
+     runs the three default checks and ignores the other entry options, and
+     options that do not apply to the chosen table (for example --hypothesis
+     with --table 1) are ignored as well.
+
+  4. Choosing entries. In Tables 2-3, entries near 0 or 1 make sharp
+     checks. A middling entry such as 0.432 allows anything from 0 to 11
+     rejections out of 12 and so checks little; --list shows each range
+     before you choose. In Table 1, any entry makes a check of its own
+     value. When both estimators run, the script also reports the
+     probability that, if the code reproduces the paper, their fresh RMSEs
+     come out in the published order, and it treats the ordering as a check
+     when that probability exceeds 99.9%. It does for the default cell
+     (more than 99.9%), but not, for example, at r = -1.0, sigma = 1.0, where
+     the two estimators are nearly tied (54%).
+
+  5. How the ranges are computed. Both kinds of range reflect the coarseness
+     of the fresh run and the simulation error in the published number.
+     Table 1: the 500 per-simulation estimates behind each published entry
+     are shipped in expected_output/Simulations/. The range is the central
+     99.9% of the RMSEs of 50,000 resampled sets of 12 estimates, each drawn
+     with replacement from a bootstrap copy of the 500, and computed exactly
+     as build_rmse_table.py computes Table 1. Because the range is built from
+     the same 12-simulation statistic, it also allows for the slight
+     downward bias of an RMSE from few simulations (about 1-2% at 12).
+     Tables 2-3: the published count k out of 500 gives a Beta(k + 1/2, 500 -
+     k + 1/2) distribution for the true frequency, and the fresh count out of
+     12 is binomial given that frequency. The range is the central 99.9% of
+     the resulting beta-binomial distribution. Each range is set at 99.9%, so
+     that a run of up to ten entries passes with probability at least 99%
+     when the code reproduces the paper.
+
+  6. What is reduced. Every setting is read from the entry's row of
+     simulation_design.csv, and only the number of simulations is cut (12
+     instead of 500). For Table 1 the bootstrap draws are cut too. inf_mc.py
+     uses them only for the test's critical value, after training, so they
+     cannot affect an RMSE. Tables 2-3 use the full 500 draws. The seed is
+     the one run_all.sh gives the entry's first chunk, so the 12 fresh
+     simulations are the first 12 of that chunk, and a repeat on the same
+     machine gives the same numbers.
+
+  7. Cost. Each worker trains one simulation at a time, so with 12 workers an
+     entry of 12 simulations takes about as long as one simulation. On a
+     14-core laptop at N = 500, that was up to an hour for the adversarial
+     estimator (inf_mc.py) and about 10 minutes for the iterative one
+     (grad_mc.py). Slow efficiency cores and larger N add to this.
+     Memory use is about 3 GB. Each run writes to a new, time-stamped folder
+     under verify_tables_run/ (or to the folder named by --out), so the
+     commands above can be run one after another.
+
+  8. Table 4. With --table 4 the script reruns tests of the application
+     instead. For each chosen category and hypothesis it runs
+     Application/estimation_ken.py at the paper's settings, as Route 3
+     does, and checks that the test reaches the paper's decision at the 5%
+     level:
+
+       python verify_tables.py --table 4
+       python verify_tables.py --table 4 --pref food --hypothesis increasing
+
+     The first runs the two defaults for durables, "g decreasing"
+     (rejected, p = 0.000) and nonemptiness (not rejected, p = 0.812), in
+     about an hour on a 14-core laptop, half an hour per test. --pref is
+     dur, ndur or food, and --hypothesis is none (the nonemptiness test),
+     increasing, decreasing or linear. --list --table 4 shows all twelve
+     tests. Because each test is a single seeded estimation rather than an
+     average over simulations, the check compares decisions, not p-values.
+     The p-value can differ somewhat from the published one outside the
+     original computing environment (see "Reproducibility across computing
+     environments"). On our 14-core laptop (one thread per test) all twelve
+     tests reached the paper's decisions:
+
+       test                          published p   laptop p   decision
+       Durables, nonemptiness        0.812         0.852      not rejected
+       Durables, g increasing        0.812         0.784      not rejected
+       Durables, g decreasing        0.000         0.000      rejected
+       Durables, g linear            0.652         0.650      not rejected
+       Nondurables, nonemptiness     0.922         0.922      not rejected
+       Nondurables, g increasing     0.000         0.000      rejected
+       Nondurables, g decreasing     0.910         0.822      not rejected
+       Nondurables, g linear         0.652         0.662      not rejected
+       Food, nonemptiness            0.904         0.808      not rejected
+       Food, g increasing            0.014         0.014      rejected
+       Food, g decreasing            0.854         0.774      not rejected
+       Food, g linear                0.764         0.764      not rejected
+
+  On our 14-core Windows laptop, the six default entries of Tables 1-3 took
+  3 hours 48 minutes in all, and every entry passed:
+
+       entry                               published   fresh, of 12    time
+       Table 1, adversarial                0.362       0.363           41 min
+       Table 1, iterative                  0.778       0.599           10 min
+       Table 2, increasing (rejection)     0.884       11 (0.92)       52 min
+       Table 2, none (rejection)           0.002        0 (0.00)       42 min
+       Table 3, c = 0 (acceptance)         0.998       12 (1.00)       41 min
+       Table 3, c = 0.5 (acceptance)       0.004        0 (0.00)       42 min
+       Table 1 ordering                    adversarial lower in both
+
+  The iterative RMSE looks low at 12 simulations. With --sims 48, which
+  include the same 12, it is 0.723, closer to the published number, within a
+  range of [0.628, 0.945]. Another machine may give slightly different fresh
+  values, since training is not bit-for-bit reproducible across hardware, but
+  the expected ranges depend only on the shipped files.
+
+Route 3 -- full reproduction
+
+  1. From the package root, in Bash (on Windows, Git Bash):
+       bash run_all.sh
+  2. Outputs go to run/ (Tables 1-3) and run/app/ (Table 4, Figure 1). The
+     application part fixes its seed. Rerun on the cluster that produced the
+     paper, it regenerated the shipped networks and Table 4 exactly. On other
+     machines the test decisions should be the same (they were on our
+     laptop), though the p-values and confidence sets can differ somewhat
+     (see "Reproducibility across computing environments" under "Software
+     requirements"). The Monte Carlo part (Tables 1-3) uses seeds that
+     run_all.sh fixes per cell, and its results match the published tables up
+     to simulation error (see "Provenance" under "Master driver and design
+     manifest").
+  3. As written, run_all.sh runs the 272 design rows one after another, which
+     takes about two months on one machine. To distribute the work instead:
+       a. For each row of simulation_design.csv, and for each rep = 1, ...,
+          reps (the row's reps column), run one job from Simulations/:
+
+            MC_DEVICE=cpu MC_N=<N> MC_R=<r> MC_SIGMA=<sigma> \
+            MC_REPS=<mc_reps> MC_B_BOUND=<B> MC_BGRAD=<B_grad> \
+            MC_MONOTONIC=<monotonic> MC_SIGN=<sign> MC_LINEAR=<linear> \
+            MC_RESTRICT=<restrict> MC_B_POINT=<b_point> MC_C=<c> \
+            MC_SEED=<seed_base + rep> \
+            MC_PREFIX=<run dir>/sweep/<prefix>_row<row number>_rep<rep> \
+            python <script>
+
+          with each <...> taken from that row; leave out MC_B_POINT and MC_C
+          when those fields are empty. This is what section 1 of run_all.sh
+          does, except for the _row<row number> tag: several rows share a
+          prefix, and the tag gives each job its own output file.
+       b. When every job has finished, build Tables 1-3 from the combined
+          output with the commands in section 2 of run_all.sh, with $OUT set
+          to your run directory.
+       c. Run the application as well (about 13 hours): section 3 of
+          run_all.sh, or Application steps 1 and 2 under "Reproducing each
+          exhibit".
+
+Robustness checks
+
+  The paper reports three robustness checks. Each reruns part of the analysis
+  with LOOSER SIEVE BOUNDS (B, B_grad): the bound on the magnitude of the
+  estimated function and the bound on its derivative. Run each one on its own,
+  in its own output directory, and never inside the shipped Application/
+  folder, because the estimation scripts name their saved networks without
+  recording the bounds and a later run would overwrite an earlier one.
+
+  a. Monte Carlo at (B, B_grad) = (4, 8) and (10, 20)  [Section 3.4]
+     Supports: the RMSE changes, the rejection-frequency shifts, the size of
+     the nonemptiness test, and the coverage statements at looser bounds.
+     Command, from the package root (one per setting):
+       MC_B_BOUND=4  MC_BGRAD=8  RUN_DIR=run_B4_Bg8   bash run_all.sh
+       MC_B_BOUND=10 MC_BGRAD=20 RUN_DIR=run_B10_Bg20 bash run_all.sh
+     MC_B_BOUND and MC_BGRAD override the bounds for every Monte Carlo cell.
+     Each command is a full Route 3 run (the whole design, plus the default
+     application), so each costs as much as Route 3. Its per-cell summaries,
+     in run_B4_Bg8/sweep/ (or run_B10_Bg20/sweep/), have the same format as
+     the shipped summaries of the published runs in
+     expected_output/Simulations/robustness/ and agree with them up to
+     simulation error; the published (4, 8) and (10, 20) runs use at least 250
+     draws per cell. `python intext_numbers.py` recomputes the Section 3.4
+     statements from the shipped summaries; its header states the
+     conventions behind them.
+
+  b. Application decisions at (B, B_grad) = (5, 10)  [Section 3.5]
+     The code's bounds are on the [0,1] rescaled regressor; (5, 10) there is
+     (5, 10/3) in log-consumption units, the numbers the paper reports.
+     Supports: "the rejection decisions in Table 4 are unchanged."
+     Do NOT use `APP_ROBUSTNESS=1 bash run_all.sh` for this: it also reruns the
+     whole Monte Carlo design. Run the twelve estimations directly instead
+     (about 10 minutes each). The script appends to its results files, so
+     start from an empty working directory each time. From the package root:
+       mkdir rob_app && cd rob_app && cp ../Application/kenya.csv .
+       for P in dur ndur food; do
+         APP_PREF=$P APP_B_BOUND=5 APP_BGRAD=10 APP_MONOTONIC=False APP_LINEAR=False \
+           APP_SIGN=1 APP_TAG=${P}_base python ../Application/estimation_ken.py
+         APP_PREF=$P APP_B_BOUND=5 APP_BGRAD=10 APP_MONOTONIC=True APP_SIGN=1 \
+           APP_TAG=${P}_inc python ../Application/estimation_ken.py
+         APP_PREF=$P APP_B_BOUND=5 APP_BGRAD=10 APP_MONOTONIC=True APP_SIGN=-1 \
+           APP_TAG=${P}_dec python ../Application/estimation_ken.py
+         APP_PREF=$P APP_B_BOUND=5 APP_BGRAD=10 APP_LINEAR=True APP_SIGN=1 \
+           APP_TAG=${P}_lin python ../Application/estimation_ken.py
+       done
+       awk 'FNR==1 && NR!=1 {next} 1' inf_results_*.csv > decisions_5_10.csv
+     Compare the Reject? column of decisions_5_10.csv with
+     ../expected_output/Application/robustness/inf_results_5_10.csv, matching
+     rows on pref, Restriction? and Sign (the shipped file lists three
+     monotone rows twice, identically), and with the baseline decisions in
+     ../expected_output/Application/application_table.csv. Every decision
+     should agree.
+
+  c. Application confidence sets at (B, B_grad) = (5, 10)  [Section 3.5]
+     Supports: "average pointwise CI widths increase by 73% on our inversion
+     grid." This needs the 33 confidence sets at the loosened bounds: the
+     two-stage recipe under "Sieve-bound robustness and directional curves"
+     below (step 3 of the Application section), about 11 hours of compute.
+     Run its stage 2 in the rob_app/ directory from check (b), after (b) has
+     finished, with ../Application/inf_ken.py in place of
+     /path/to/Application/inf_ken.py, and skip its stage 1: the baseline runs
+     of (b) have already saved the networks stage 2 starts from. To recompute
+     the widening from your sets, copy the package to a scratch location,
+     replace its expected_output/Application/robustness/CI_files/ with your
+     rob_app/CI_files/, and run `python intext_numbers.py` in the copy. Its
+     "average CI width increase" line then reports your value, and is marked
+     BAD only if that value does not round to the paper's 73%.
+
+  The directional Engel curves (APP_DIRECTIONAL=1) are not a robustness check;
+  they are covered under step 3 of the Application section. Like
+  APP_ROBUSTNESS=1, that flag makes run_all.sh rerun the whole Monte Carlo
+  design, so give it its own RUN_DIR if you use it.
+
+
+## Directory structure
+
+  Replication package/
+  |-- README.pdf                 this file, typeset
+  |-- README.txt                 this file
+  |-- LICENSE                    MIT license (code only)
+  |-- requirements.txt           pinned pip environment
+  |-- environment.yml            pinned conda environment
+  |-- pseudocode.pdf             algorithms in pseudocode
+  |-- Application/
+  |   |-- GE_HHLevel_ECMA.dta    raw Egger et al. (2022) data
+  |   |-- kenya.csv             processed extract (output of read_ken.py)
+  |   |-- read_ken.py           GE_HHLevel_ECMA.dta -> kenya.csv
+  |   |-- estimation_ken.py     estimation + hypothesis tests (Table 4)
+  |   |-- inf_ken.py            pointwise confidence intervals (Figure 1)
+  |   |-- graph_ken.py          Engel-curve figures (Figure 1)
+  |   |-- check_sieve_bounds.py fitted generators vs the sieve bounds
+  |   |-- iv_ols_slopes.py      linear IV/OLS slopes quoted in Section 3.5
+  |   |-- build_application_table.py   inf_results.csv -> Table 4
+  |   |-- PTH_files/            trained networks, baseline and directional
+  |   |                         (shipped; input to Figure 1)
+  |   |-- CI_files/             pointwise confidence intervals, baseline and
+  |   |                         directional (shipped; input to Figure 1)
+  |-- Simulations/
+  |   |-- inf_mc.py             main Monte Carlo driver (RMSE + hypothesis tests)
+  |   |-- inf_mc_init.py        optional pre-computation of starting values
+  |   |-- grad_mc.py            iterative comparator of Dunker (2021)
+  |   |-- pool_grid.py          pools bias/variance across cells (post-processor)
+  |   |-- build_rmse_table.py   builds the two-panel Table 1 from the grid CSVs
+  |   |-- process_mc_hist.py    builds the Table 2 and 3 LaTeX tables
+  |-- run_all.sh                 driver: full sweep + all exhibits (see below)
+  |-- intext_numbers.py          recomputes the in-text numbers of Sections 3.4-3.5
+  |-- verify_tables.py           laptop checks of entries of Tables 1-4 (Route 2b)
+  |-- simulation_design.csv      machine-readable master design grid
+  |-- expected_output/           shipped reproducibility artifacts (see its README)
+      |-- Simulations/           combined result CSVs + generated Tables 1-3 (.tex)
+      |   |-- robustness/        summary CSVs at (B, B_grad) = (4, 8) and (10, 20)
+      |-- Application/           inf_results.csv + Figure 1 panels (.png)
+          |-- robustness/        results at (B, B_grad) = (5, 10)
+
+The shipped expected_output/ folder lets the Data Editor regenerate every table
+and figure from combined intermediate results in minutes, without rerunning the
+multi-hour sweep (see expected_output/README.txt). The fitted networks and
+confidence sets are shipped too, both the baseline and the direction-constrained
+fits, so Figure 1 can be redrawn directly with graph_ken.py and the
+monotonicity-tightening figures in Section 3.5 can be checked without rerunning
+the inference. Those sit in Application/PTH_files/ and Application/CI_files/,
+beside the code that reads them, rather than under expected_output/; the
+loosened-bound copies are in expected_output/Application/robustness/. Other
+runtime artifacts (plots/, per-job result CSVs) are regenerated when the code is
+run. Always run a script from its own folder so relative paths resolve.
+
+
+## How the scripts are configured
+
+Most scripts read their parameters from environment variables and fall back to
+in-file defaults if they are unset. Simulation variables are prefixed MC_;
+application variables are prefixed APP_. A single invocation runs one
+configuration, so a table is reproduced by looping the relevant script over the
+design grid. On one machine this is a shell loop (examples below); on a cluster
+it is the same commands submitted as independent jobs.
+
+Simulation variables. Both scripts (inf_mc.py, grad_mc.py) read:
+  MC_R, MC_SIGMA, MC_N   DGP: endogeneity r, error scale sigma, sample size N
+  MC_REPS                replications per invocation (default 100 for inf_mc.py,
+                         500 for grad_mc.py)
+  MC_PREFIX              output stem; writes <prefix>.csv (one summary row) and
+                         <prefix>_grid.csv (one row per simulation, the centered
+                         estimate on x = 0.00, 0.01, ..., 0.99)
+  MC_SEED                integer master seed for the run. If unset, a time-based
+                         seed is used (not reproducible). run_all.sh sets it
+                         deterministically per cell from simulation_design.csv.
+  MC_DEVICE              "cpu" or "cuda". The supplied CPU-only PyTorch makes the
+                         default CPU; CUDA requires replacing the pinned PyTorch
+                         installation with a compatible CUDA-enabled build.
+  MC_WORKERS             number of parallel worker processes (default min(cores, 32))
+  MC_EPOCHS              inf_mc.py: max training epochs per simulation (default
+                         10000). grad_mc.py: inner iterations per step (default 100).
+  Only inf_mc.py reads:
+  MC_B_BOUND, MC_BGRAD   sieve bounds B and B_grad (default 2 and 4)
+  MC_MONOTONIC, MC_SIGN  monotonicity test; SIGN = 1 (increasing) or -1 (decreasing)
+  MC_LINEAR              linearity test
+  MC_RESTRICT, MC_B_POINT, MC_C   point restriction g(x0) = a at x0 = MC_B_POINT,
+                         a = true value + MC_C. MC_RESTRICT defaults to True in
+                         inf_mc.py, so set MC_RESTRICT=False for the other tests
+  (all test flags False -> nonemptiness / misspecification test)
+  MC_BOOTSTRAPS          bootstrap draws for critical values (default 500)
+  Only grad_mc.py reads:
+  MC_ALPHA0              initial regularization alpha_0 (default 20, as in the
+                         paper). Section 3.4 notes that the iterative results are
+                         robust to smaller values, including alpha_0 = 1, which
+                         MC_ALPHA0=1 reproduces.
+
+Application variables:
+  estimation_ken.py: APP_PREF (dur | ndur | food), APP_MONOTONIC + APP_SIGN,
+                     APP_LINEAR (shape hypothesis), APP_RESTRICT + APP_A_H,
+                     APP_B_H (inequality restriction g(a_h) >= g(b_h), default
+                     a_h = 0.75, b_h = 0.25), APP_B_BOUND, APP_BGRAD, APP_TAG
+  inf_ken.py:        APP_PREF, APP_RESTRICT, APP_MONOTONIC, APP_B_BOUND,
+                     APP_BGRAD, APP_SIGN, APP_B_H, APP_SEED
+  graph_ken.py:      PLOT_MODE (baseline | directional | overlay), APP_USETEX (0 to
+                     disable LaTeX text rendering)
+  check_sieve_bounds.py: APP_B_BOUND, APP_BGRAD
+  read_ken.py:       none (standalone)
+  iv_ols_slopes.py:  none (standalone; reads kenya.csv only)
+  intext_numbers.py: none (package root; reads expected_output/ and Application/)
+  APP_DEVICE, APP_WORKERS   as MC_DEVICE / MC_WORKERS; APP_WORKERS is read by
+                            inf_ken.py only
+  APP_EPOCHS, APP_BOOTSTRAPS   as MC_EPOCHS / MC_BOOTSTRAPS, for the application
+  APP_MESH               confidence-set grid mesh for inf_ken.py (default 0.05)
+
+
+## Master driver and design manifest
+
+Two files automate the whole pipeline:
+
+  simulation_design.csv   One row per Monte Carlo cell (272 cells), listing the
+                          target exhibit, estimator, (N, r, sigma), replication
+                          count, B and B_grad, hypothesis mode/sign, evaluation
+                          point and offset, a deterministic seed base, and the
+                          output prefix. It is the machine-readable master grid.
+                          Table 1 spans r in {-0.1, -0.4, -0.7, -1.0}; Tables 2-3
+                          use r in {-0.4, -1.0}, matching the paper.
+
+  run_all.sh              Reads simulation_design.csv, runs every cell with a
+                          deterministic MC_SEED = seed_base + rep, concatenates
+                          and builds Tables 1-3, then runs the application and
+                          builds Table 4 and Figure 1. Each run writes into its
+                          own output tree (./run/, ./run_smoke/ under SMOKE=1, or
+                          $RUN_DIR), so it never touches the shipped PTH_files/,
+                          CI_files/, or expected_output/. `SMOKE=1 bash run_all.sh`
+                          runs a tiny end-to-end check. On Windows, run under WSL
+                          or Git Bash. Sieve bounds come from the design row
+                          (B = 2, B_grad = 4) unless MC_B_BOUND / MC_BGRAD are
+                          exported (see "Sieve-bound robustness" below).
+
+Provenance. The files in expected_output/ are the exact intermediate results
+behind the paper, and expected_output/README.txt gives the minutes-long path
+that rebuilds every exhibit from them byte for byte. `bash run_all.sh` instead
+performs a seeded, independent replication: 500 fresh draws per cell, whose
+estimates agree with the published numbers up to simulation error rather than
+byte for byte. The published draws came from cluster runs with different seeds
+and chunk sizes, so run_all.sh does not regenerate them draw for draw.
+expected_output/README.txt lists the cluster job behind each shipped file.
+
+The per-exhibit commands below document the same steps explicitly. They are
+schematic in one respect: they omit MC_SEED, which run_all.sh assigns per cell
+from simulation_design.csv. Set MC_SEED yourself for a reproducible manual run.
+
+
+## Reproducing each exhibit
+
+Exhibit map. Every exhibit in the paper, the script that builds it, and the file
+it writes. Paths are relative to the run directory ($OUT, default ./run/); the
+shipped copies of the same files are under expected_output/.
+
+  exhibit    what it reports              built by                     output file
+  ---------------------------------------------------------------------------------------
+  Table 1    RMSE by (r, sigma, n),       build_rmse_table.py          rmse_table.tex
+             adversarial vs iterative     (Simulations/)
+  Table 2    rejection probabilities,     process_mc_hist.py           rej_prob_table.tex
+             shape hypotheses             (Simulations/)
+  Table 3    acceptance probabilities,    process_mc_hist.py           acceptance_prob_table.tex
+             confidence sets for g(x0)    (Simulations/)
+  Table 4    p-values and decisions,      build_application_table.py   application_table.csv
+             Kenyan cash-transfer data    (Application/)
+  Figure 1   Engel curves with            graph_ken.py                 durables.png
+             pointwise confidence sets    (Application/)               nondurables.png
+             and the log-consumption                                   food.png
+             histogram in panel (d)                                    engel_hist.png
+  Sec. 3.5   fitted range and derivative  check_sieve_bounds.py        (stdout)
+             sup-norm against the sieve   (Application/)
+  Sec. 3.5   linear IV and OLS slopes,    iv_ols_slopes.py             (stdout)
+             in log-expenditure units     (Application/)
+  Sec. 3.4,  every other in-text number   intext_numbers.py            (stdout)
+  3.5        (see the script's header)    (package root)
+
+  Tables 1-3 consume the per-cell Monte Carlo output in $OUT/sweep/; Table 4 and
+  Figure 1 consume the application output in $OUT/app/. run_all.sh runs all of
+  them in order.
+
+
+### Simulations (run from Simulations/)
+
+Table 1 (root integrated MSE; adversarial vs. iterative).
+
+  1. Adversarial column: sweep inf_mc.py, unconstrained, over the design grid
+     r in {-0.1, -0.4, -0.7, -1.0}, sigma in {1.0, 2.0}, N in {500, 1000, 2000,
+     5000}, with 5 repetitions of MC_REPS=100 each (500 simulations per cell),
+     at B = 2, B_grad = 4:
+
+       mkdir -p results_B2_Bg4
+       export MC_REPS=100 MC_B_BOUND=2 MC_BGRAD=4 \
+              MC_RESTRICT=False MC_MONOTONIC=False MC_LINEAR=False
+       for R in -0.1 -0.4 -0.7 -1.0; do
+        for S in 1.0 2.0; do
+         for N in 500 1000 2000 5000; do
+          for rep in 1 2 3 4 5; do
+           MC_R=$R MC_SIGMA=$S MC_N=$N \
+             MC_PREFIX="results_B2_Bg4/mc_r${R}_s${S}_n${N}_rep${rep}" \
+             python inf_mc.py
+          done; done; done; done
+
+  2. Iterative column: sweep grad_mc.py over the same grid (same MC_ variables),
+     writing to a separate directory, e.g. MC_PREFIX="grad_results/grad_...".
+
+  3. Concatenate the per-simulation grid CSVs (keeping a single header row) for
+     each estimator, then build the two-panel table:
+
+       # adversarial per-simulation grid rows:
+       awk 'FNR==1 && NR!=1 {next} 1' results_B2_Bg4/mc_*_grid.csv > combined_grid.csv
+       # iterative per-simulation grid rows:
+       awk 'FNR==1 && NR!=1 {next} 1' grad_results/grad_*_grid.csv > combined_grad_grid.csv
+       # build Table 1 (writes rmse_table.tex):
+       python build_rmse_table.py combined_grid.csv combined_grad_grid.csv rmse_table.tex
+
+     build_rmse_table.py pools the per-cell bias/variance decomposition
+     internally (the same computation as pool_grid.py) and writes the two-panel
+     adversarial-vs-iterative table with per-cell bias-share subscripts, matching
+     Table 1 exactly. The B and B_grad values shown in the caption can be
+     set with --b and --bgrad (defaults 2 and 4).
+
+     (pool_grid.py remains available to overwrite the RMSE/bias/variance columns
+     of a combined *summary* CSV in place, e.g. for inspecting per-cell numbers.)
+
+Tables 2 and 3 (rejection frequencies; pointwise coverage).
+
+  Sweep inf_mc.py over the hypothesis modes -- monotonicity (MC_MONOTONIC=True
+  with MC_SIGN = 1 and -1), linearity (MC_LINEAR=True), nonemptiness (all test
+  flags False), and the pointwise restrictions (MC_RESTRICT=True over a grid of
+  evaluation points MC_B_POINT and offsets MC_C) -- each crossed with the
+  (r, sigma, N) grid above. Concatenate the summary CSVs as in step 3, copy to
+  mc_results.csv, and run process_mc_hist.py, which writes rej_prob_table.tex
+  (Table 2) and acceptance_prob_table.tex (Table 3).
+
+Sieve-bound robustness. The Monte Carlo sieve bounds are carried per cell in
+  simulation_design.csv (uniformly B = 2, B_grad = 4). MC_B_BOUND and MC_BGRAD
+  override them, both for the manual sweeps above and for run_all.sh. Keep each
+  (B, B_grad) setting in its own output tree and process it separately, since
+  process_mc_hist.py averages over any settings pooled into one input:
+
+    MC_B_BOUND=4  MC_BGRAD=8  RUN_DIR=run_B4_Bg8   bash run_all.sh
+    MC_B_BOUND=10 MC_BGRAD=20 RUN_DIR=run_B10_Bg20 bash run_all.sh
+
+  These are the (4, 8) and (10, 20) settings discussed in Section 3.4. For the
+  application, APP_ROBUSTNESS=1 bash run_all.sh adds the B = 5, B_grad = 10 rows,
+  which are (5, 10/3) in log-consumption units after dividing by the domain
+  width. APP_B_BOUND and APP_BGRAD set them directly when estimation_ken.py and
+  inf_ken.py are run on their own.
+
+  The summary CSVs behind those two settings are shipped in
+  expected_output/Simulations/robustness/, so the Section 3.4 robustness
+  statements can be checked without rerunning anything:
+
+    hyp_summary_B4_Bg8.csv     (4, 8)    testing and confidence-set cells
+    hyp_summary_B10_Bg20.csv   (10, 20)  testing and confidence-set cells
+    mc_summary_B10_Bg20.csv    (10, 20)  estimation cells
+    mc_summary_B2_Bg4.csv      (2, 4)    estimation cells, the baseline the
+                                         two loosened settings are compared to
+
+  These carry the same 26-column schema as combined_hyp_summary.csv, which is
+  the (2, 4) baseline for the testing and confidence-set cells. Each row is a
+  chunk of Num_sims draws, so a table cell is the Num_sims-weighted mean over
+  its chunks; process_mc_hist.py does this with an unweighted pivot because the
+  chunks are equal-sized. RMSE is the exception: a cell's RMSE is taken over
+  all its simulations, as in Table 1, i.e. the root of the weighted mean of the
+  squared chunk RMSEs (intext_numbers.py does this). Restriction? is blank for
+  the unrestricted estimation cells, Monotonic (with Sign) or Linear for the
+  shape tests, and Restrict for the confidence-set inversion, where b is the
+  evaluation point x_0 and c the offset of the tested value from g(x_0). The
+  (4, 8) and (10, 20) runs use at least 250 draws per cell.
+
+In-text IV and OLS slopes. The six slopes quoted in the text of Section 3.5 are
+  produced by Application/iv_ols_slopes.py. They are reported in log-expenditure
+  units, matching the axis of Figure 1 and the scale on which B_grad = 1. Note
+  that estimation_ken.py and graph_ken.py rescale the regressor to [0,1], so a
+  slope computed on their X is three times the slope per log point; that script
+  regresses on log(total_cons) directly for this reason.
+
+Network-width robustness. The hidden dimension is not read from the
+  environment. It is the variable hidden_d near the top of inf_mc.py (default
+  10), with the same constant in grad_mc.py and inf_mc_init.py. The paper fixes
+  two hidden layers of 10 nodes and reports no width robustness. To reproduce
+  the 20-node check reported in the response to Referee 4, set hidden_d = 20 in
+  inf_mc.py and repeat the Table 1 adversarial sweep. The iterative benchmark
+  need not be rerun.
+
+inf_mc_init.py is optional: it pre-computes unconstrained starting estimates as
+  .pth files to speed convergence. The paper does not rely on it.
+
+### Application (run from Application/)
+
+  These steps write PTH_files/ and CI_files/ into the working directory, so
+  running them inside the shipped Application/ folder overwrites the shipped
+  fits and confidence sets. Run them in a copy of Application/, or use
+  run_all.sh, which writes to its own output tree.
+
+  0. python read_ken.py
+       Extracts the analysis variables from GE_HHLevel_ECMA.dta and writes
+       kenya.csv. kenya.csv is shipped, so this step is optional.
+
+  1. Table 4 (application hypothesis tests). Run estimation_ken.py for each
+     consumption category and shape hypothesis, e.g. the baseline (unconstrained)
+     fit for durables:
+
+       APP_PREF=dur APP_MONOTONIC=False APP_LINEAR=False APP_TAG=dur_baseline \
+         python estimation_ken.py
+
+     Repeat with APP_PREF in {dur, ndur, food} and the shape modes baseline,
+     monotone-increasing (APP_MONOTONIC=True APP_SIGN=1), monotone-decreasing
+     (APP_MONOTONIC=True APP_SIGN=-1), and linear (APP_LINEAR=True). p-values are
+     written to inf_results_<APP_TAG>.csv; the baseline runs also save the
+     networks to PTH_files/ that inf_ken.py needs.
+
+     Then combine the tagged p-value files and build the twelve-row Table 4:
+
+       awk 'FNR==1 && NR!=1 {next} 1' inf_results_*.csv > inf_results.csv
+       python build_application_table.py inf_results.csv application_table.csv
+
+     application_table.csv holds the twelve baseline p-values and reject
+     decisions of Table 4, one row per category x hypothesis. The
+     shipped copy is expected_output/Application/application_table.csv.
+
+     Note (penalty sample count). Every penalty in every script evaluates on
+     M = 20 points, the value Section A.1 reports. check_sieve_bounds.py
+     confirms the fitted generators lie inside the sieve: the three curves of
+     Figure 1 reach a derivative sup-norm under 66% of B_grad and a range under 30%
+     of 2B, the values Section 3.5 reports.
+
+  2. Figure 1 (Engel curves with pointwise confidence intervals).
+
+     The pointwise band is built by inverting the test at each grid point x.
+     inf_ken.py imposes the restriction at one point per invocation (APP_B_H),
+     so loop it over the eleven grid points for each category:
+
+       for P in dur ndur food; do
+        for BH in 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0; do
+          APP_PREF=$P APP_B_H=$BH python inf_ken.py
+        done
+       done
+       python graph_ken.py                 # PLOT_MODE=baseline is the default
+
+     inf_ken.py inverts the test over a grid of hypothesized values of g(x),
+     using the baseline .pth files, and writes one interval file per point to
+     CI_files/ (ken_{pref}_{bh}.csv). graph_ken.py reads kenya.csv, the .pth
+     files, and CI_files/ and writes the four panels of Figure 1: durables.png,
+     nondurables.png, food.png, and engel_hist.png (panel (d), the
+     log-consumption histogram). It renders text with LaTeX by default and
+     falls back to matplotlib's own fonts when latex or dvipng is missing, or
+     when APP_USETEX=0 is set. The shape-restricted variant is produced by
+     running estimation_ken.py / inf_ken.py with a monotonicity flag and then
+     graph_ken.py with PLOT_MODE=directional.
+
+  3. Sieve-bound robustness and directional curves. Table 4 and the baseline
+     Figure 1 use the default bounds B=2, B_grad=3 (B_grad/3 = 1 on the
+     log-consumption scale). The paper's B=5, B_grad=10 robustness rows (reported
+     as (5, 10/3)) and the directional Engel curves (a-priori signs: durables
+     increasing, nondurables/food decreasing, at the default bounds) are
+     reproduced by run_all.sh with APP_ROBUSTNESS=1 and APP_DIRECTIONAL=1
+     respectively. The directional figures are written as {stem}_directional.png.
+
+     RUN EACH FLAG IN ITS OWN RUN_DIR. estimation_ken.py names its checkpoints
+     PTH_files/{pref}_gen.pth and PTH_files/{pref}_directional_gen.pth without
+     encoding the bounds or the monotonicity sign, so a later run in the same
+     tree overwrites an earlier one. In particular APP_ROBUSTNESS=1 replaces the
+     B=2/B_grad=3 checkpoints with the loosened ones before Figure 1 is drawn, so
+     that run's figures and its check_sieve_bounds.py output describe the
+     loosened bounds, not the headline ones. Use, for example:
+
+         bash run_all.sh                                   # Table 4, Figure 1
+         RUN_DIR=run_rob APP_ROBUSTNESS=1 bash run_all.sh  # robustness rows
+         RUN_DIR=run_dir APP_DIRECTIONAL=1 bash run_all.sh # directional curves
+
+     and take each exhibit from the run that targets it.
+
+     Shipped results at the loosened bounds are in
+     expected_output/Application/robustness/: inf_results_5_10.csv (the B=5
+     rows behind the "decisions are unchanged" claim; fifteen rows, of which
+     build_application_table.py drops three duplicate monotone runs),
+     CI_files/ (the 33 confidence sets behind the 73% CI widening), and
+     PTH_files/ (the six fitted networks). These let the Section 3.5
+     robustness statements be checked without re-running the estimation.
+
+     One gap: run_all.sh estimates at the loosened bounds but does not invert
+     the test at them, so it does not regenerate the confidence sets behind the
+     CI widening. To reproduce those from scratch, run the two stages by
+     hand from an empty working directory holding a copy of kenya.csv:
+
+         # 1. estimate at the loosened bounds (writes PTH_files/{pref}_gen.pth)
+         for P in dur ndur food; do
+           APP_PREF=$P APP_B_BOUND=5 APP_BGRAD=10 \
+             APP_MONOTONIC=False APP_LINEAR=False APP_RESTRICT=False APP_SIGN=1 \
+             python /path/to/Application/estimation_ken.py
+         done
+
+         # 2. invert the test at the same bounds, 11 points per category
+         for P in dur ndur food; do
+           for BH in 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0; do
+             APP_PREF=$P APP_B_H=$BH APP_B_BOUND=5 APP_BGRAD=10 \
+               APP_RESTRICT=True APP_MONOTONIC=False APP_SIGN=-1 \
+               python /path/to/Application/inf_ken.py
+           done
+         done
+
+     Stage 1 is ~10 minutes per category and stage 2 ~20 minutes per grid point,
+     so the 33 points are the binding cost; they are independent and are best
+     run as a job array. Stage 2 warm-starts from the checkpoints stage 1 writes,
+     so the two must run in that order and in the same directory.
+
+     Note that the confidence-set CSVs record only N and the elapsed time, not
+     the bounds they were produced under, so a file at the loosened bounds is
+     indistinguishable by content from its baseline counterpart. The directory a
+     file sits in is what identifies it: Application/CI_files/ is B=2, B_grad=3,
+     and expected_output/Application/robustness/CI_files/ is B=5, B_grad=10. The
+     hypothesis-test rows do carry B and B_grad columns, and every row of
+     robustness/inf_results_5_10.csv is at the loosened bounds.
+
+
+## Pseudocode
+
+pseudocode.pdf states Algorithm 1 (adversarial estimation of g) in pseudocode,
+matching the notation of the paper.
+
+
+## Approximate runtimes (32-core machine)
+
+  estimation_ken.py (one category/mode)  ~8 minutes
+  inf_ken.py (one APP_B_H grid point)    ~20 minutes (a full category is 11 points)
+  inf_mc.py (100 replications)           ~1 hour
+  grad_mc.py (500 replications)          ~1 hour
+  pool_grid.py / process_mc_hist.py      < 1 minute
+
+
+## Troubleshooting
+
+  - FileNotFoundError: run each script from its own folder (Application/ or
+    Simulations/) so relative paths resolve.
+  - CUDA out of memory (only after replacing the pinned CPU-only PyTorch with a
+    CUDA-enabled build): force CPU with MC_DEVICE=cpu (simulations) or
+    APP_DEVICE=cpu (application), or reduce the worker count (MC_WORKERS /
+    APP_WORKERS) or batch size.
+  - No module named 'torch': activate the npiv-repl environment, or install
+    requirements.txt (see "Software requirements").
+  - Plot windows open and the run pauses until they are closed: set
+    MPLBACKEND=Agg (run_all.sh already does).
+  - FileNotFoundError on Windows for a file that exists: the full path is
+    probably over 260 characters; unzip the package to a shorter path.
+  - After interrupting run_all.sh on Windows, python worker processes may keep
+    running; end them in Task Manager.
+  - UnicodeEncodeError on Windows when output is redirected to a file: set
+    PYTHONUTF8=1 (run_all.sh already does).
+  - run_all.sh stops with "no Monte Carlo output": if no line starting
+    [table1/adversarial] appeared above it, no design row was selected, so
+    check that simulation_design.csv is unmodified. (The row selection is
+    independent of the locale: an earlier version of run_all.sh selected no
+    rows under a decimal-comma locale with mawk, Ubuntu's default awk.)
+  - "Illegal instruction" when a script starts: the installed PyTorch build
+    uses CPU instructions (AVX) this processor lacks. Check with the one-line
+    test under Route 2, and use a newer machine, such as a Windows laptop with
+    Git Bash, if it fails.
+  - Empty PTH_files/: run estimation_ken.py (application) before inf_ken.py.
+  - For a quick end-to-end check, use the smoke test (Route 2) or Route 2b.
+
+
+## References
+
+Egger, D., Haushofer, J., Miguel, E., Niehaus, P., and Walker, M. (2022).
+General equilibrium effects of cash transfers: Experimental evidence from
+Kenya. Econometrica, 90(6), 2603-2643. https://doi.org/10.3982/ECTA17945
+
+[dataset] Egger, D., Haushofer, J., Miguel, E., Niehaus, P., and Walker, M.
+(2022). Replication files for: General equilibrium effects of cash transfers:
+Experimental evidence from Kenya. Econometrica, 90(6). Supplemental material,
+17945_Data_and_Programs.zip. https://doi.org/10.3982/ECTA17945
+(The supplement carries no DOI of its own; the article DOI resolves to the page
+from which it is distributed. The direct file URL is given in the Data
+availability section above.)
+# ----
+# code de sortie : 0
+# durée (s)      : 0

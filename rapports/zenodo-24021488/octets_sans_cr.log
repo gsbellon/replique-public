@@ -1,0 +1,22 @@
+# commande : ssh sd-92569 cd ~/work/z24021488 && sh octets_sans_cr.sh
+# début    : 2026-12-04T20:04:03Z
+# ----
+=== Application/application_table.csv
+CR livré : 13 ; CR régénéré : 0
+octets livré : 464 ; octets régénéré : 451
+cmp après suppression des CR : identique
+=== Simulations/rmse_table.tex
+CR livré : 21 ; CR régénéré : 0
+octets livré : 1851 ; octets régénéré : 1830
+cmp après suppression des CR : identique
+=== Simulations/rej_prob_table.tex
+CR livré : 22 ; CR régénéré : 0
+octets livré : 1105 ; octets régénéré : 1083
+cmp après suppression des CR : identique
+=== Simulations/acceptance_prob_table.tex
+CR livré : 46 ; CR régénéré : 0
+octets livré : 2161 ; octets régénéré : 2115
+cmp après suppression des CR : identique
+# ----
+# code de sortie : 0
+# durée (s)      : 0

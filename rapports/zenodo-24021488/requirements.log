@@ -1,0 +1,53 @@
+# commande : ssh sd-92569 cat "work/z24021488/pkg/Replication package/requirements.txt" "work/z24021488/pkg/Replication package/environment.yml"
+# début    : 2026-12-04T20:01:23Z
+# ----
+# Python package requirements for the replication package.
+#
+# Verified configuration (CPU): Python 3.10.18, on Windows and Linux.
+# The published results were produced on CPU (no GPU required).
+#
+# Install into a fresh environment, e.g.:
+#   conda create -n npiv-repl python=3.10 -y
+#   conda activate npiv-repl
+#   pip install -r requirements.txt
+#
+# PyTorch note: the lines below install the CPU build of PyTorch, from
+# PyTorch's CPU index on Linux and Windows (the plain PyPI wheel on Linux is the
+# multi-GB CUDA build) and the standard, CPU-only wheel on macOS. CPU execution
+# can also be forced at run time with MC_DEVICE=cpu / APP_DEVICE=cpu
+# (run_all.sh sets these by default).
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+numpy==2.0.1
+pandas==2.3.3
+scipy==1.15.3
+matplotlib==3.10.6
+statsmodels==0.14.5
+torch==2.5.1+cpu; sys_platform != "darwin"
+torch==2.5.1; sys_platform == "darwin"
+# Conda environment for the replication package (CPU build).
+# Create with:  conda env create -f environment.yml
+# Activate with: conda activate npiv-repl
+#
+# Verified configuration: Python 3.10.18, CPU (no GPU required).
+name: npiv-repl
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - numpy==2.0.1
+      - pandas==2.3.3
+      - scipy==1.15.3
+      - matplotlib==3.10.6
+      - statsmodels==0.14.5
+      # CPU build of PyTorch: on Linux and Windows from PyTorch's CPU index
+      # (the plain PyPI wheel on Linux is the multi-GB CUDA build), and on
+      # macOS the standard wheel, which is CPU-only.
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.5.1+cpu; sys_platform != "darwin"
+      - torch==2.5.1; sys_platform == "darwin"
+# ----
+# code de sortie : 0
+# durée (s)      : 1

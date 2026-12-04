@@ -1,0 +1,133 @@
+# commande : ssh sd-92569 cat "work/z24021488/pkg/Replication package/expected_output/README.txt"
+# début    : 2026-12-04T20:01:25Z
+# ----
+Expected output / shipped reproducibility artifacts
+===================================================
+
+This folder holds the combined intermediate results of the full Monte Carlo
+sweep and the application, together with the tables and figures the paper
+reports. They are provided so the results can be checked in minutes without
+rerunning the multi-hour sweep. They are OUTPUTS of the code in ../Simulations
+and ../Application, not source inputs; the only primary input is the raw data
+file ../Application/GE_HHLevel_ECMA.dta.
+
+Contents
+--------
+
+Simulations/
+  combined_grid_adversarial.csv   Per-simulation grid for the adversarial
+                                  estimator (inf_mc.py), pooled over the full
+                                  design at B=2, B_grad=4. One row per
+                                  simulation; columns 0.00..0.99 are the
+                                  centered estimate on the x-grid. Input to
+                                  Table 1.
+  combined_grid_iterative.csv     Same, for the iterative comparator
+                                  (grad_mc.py). Input to Table 1.
+  combined_hyp_summary.csv        Combined hypothesis-test / point-restriction
+                                  summary (one row per cell) at B=2, B_grad=4.
+                                  Input to Tables 2 and 3.
+  rmse_table.tex                  Table 1 (T:mc1), generated.
+  rej_prob_table.tex              Table 2 (tab:rej_prob), generated.
+  acceptance_prob_table.tex       Table 3 (tab:accept_prob), generated.
+
+  Simulations/robustness/         Summary CSVs at the loosened Monte Carlo sieve
+                                  bounds. Supports the three Section 3.4
+                                  robustness statements. Same 26-column schema
+                                  as combined_hyp_summary.csv; see the
+                                  "Sieve-bound robustness" note in ../README.txt
+                                  for the column conventions.
+    hyp_summary_B4_Bg8.csv        (4, 8) testing and confidence-set cells.
+    hyp_summary_B10_Bg20.csv      (10, 20) testing and confidence-set cells.
+    mc_summary_B10_Bg20.csv       (10, 20) estimation cells.
+    mc_summary_B2_Bg4.csv         (2, 4) estimation cells, the baseline the two
+                                  loosened settings are compared to. (The
+                                  testing baseline is combined_hyp_summary.csv
+                                  above.)
+
+Application/
+  inf_results.csv                 Combined application hypothesis-test p-values
+                                  (baseline bounds; the robustness rows are in Application/robustness/).
+  application_table.csv           Clean twelve-row Table 4 (Tab:cash): baseline
+                                  p-values and reject decisions, generated.
+
+  Application/robustness/         Results at the loosened sieve bounds
+                                  (B, B_grad) = (5, 10), i.e. (5, 10/3) in
+                                  log-consumption units. Supports the two
+                                  Section 3.5 robustness statements.
+    inf_results_5_10.csv          The B=5 hypothesis-test rows (fifteen; the
+                                  table builder drops three duplicates).
+    CI_files/                     33 confidence sets at the loosened bounds.
+    PTH_files/                    The six fitted networks.
+  durables.png, nondurables.png,  The four panels of Figure 1 (F:e_food),
+  food.png, engel_hist.png        baseline / unrestricted, generated. Panel (d)
+                                  (engel_hist.png) is the log-expenditure density.
+
+Regenerating the exhibits from these artifacts
+----------------------------------------------
+
+Tables 1-3 (run from ../Simulations):
+
+  python build_rmse_table.py \
+    ../expected_output/Simulations/combined_grid_adversarial.csv \
+    ../expected_output/Simulations/combined_grid_iterative.csv \
+    rmse_table.tex                                  # Table 1
+
+  cp ../expected_output/Simulations/combined_hyp_summary.csv mc_results.csv
+  python process_mc_hist.py                         # Tables 2 and 3
+
+  (process_mc_hist.py reads/writes in its own directory, so this leaves
+  mc_results.csv, mc_results_processed.csv, and final_rmse_table.tex behind in
+  Simulations/. These are byproducts and can be deleted.)
+
+Figure 1 (run from ../Application, uses the shipped PTH_files/ and CI_files/):
+
+  python graph_ken.py                               # PLOT_MODE=baseline default
+
+Table 4 (run from ../Application):
+
+  python build_application_table.py \
+    ../expected_output/Application/inf_results.csv \
+    application_table.csv
+
+  This selects the baseline bounds, deduplicates, and writes the twelve-row
+  table of p-values and reject decisions (compared to the 0.05 nominal level),
+  reproducing the shipped application_table.csv.
+
+Notes
+-----
+
+- These shipped intermediates are the actual outputs underlying the paper and
+  regenerate the exhibits exactly (byte-for-byte via the commands above). A
+  fresh run of run_all.sh is instead a deterministic INDEPENDENT replication: it
+  draws 500 new, deterministically seeded simulations per cell, so its Monte
+  Carlo estimates agree with these files up to simulation error, not exactly
+  (the published runs used different seeds and chunk sizes). Results were
+  produced on CPU.
+- combined_hyp_summary.csv is the per-cell summary; the corresponding
+  per-simulation grid (~120 MB) is not shipped because Tables 2 and 3 are built
+  from the summary alone.
+
+Provenance of the published simulations
+---------------------------------------
+
+The Monte Carlo results were produced on a computing cluster as job arrays. The
+table below lists the job behind each shipped file. For the iterative estimator
+and for Tables 2 and 3, each array element took its seed from the job number and
+its position in the array, and I have confirmed that these seeds regenerate the
+simulated data behind each file. The adversarial runs behind Table 1 took their
+seeds from the clock, so their agreement with the paper is checked by fresh runs
+instead (Route 2b in the main README).
+
+  file (in Simulations/)              job      seed of array element i
+  ---------------------------------------------------------------------------
+  combined_grid_iterative.csv         705341   705341 then i, e.g. 70534119
+  combined_hyp_summary.csv            719067   719067 x 1000 + i
+    (ten chunks rerun after failures) 842537   842537 x 1000 + i + 500000
+  robustness/hyp_summary_B4_Bg8.csv   737433   737433 x 1000 + i
+  robustness/hyp_summary_B10_Bg20.csv 697587   697587 x 1000 + i
+  combined_grid_adversarial.csv and
+  robustness/mc_summary_B2_Bg4.csv    715088   from the clock
+  robustness/mc_summary_B10_Bg20.csv  697589   from the clock
+# ----
+# code de sortie : 0
+# durée (s)      : 0

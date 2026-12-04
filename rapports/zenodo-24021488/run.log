@@ -1,0 +1,270 @@
+# commande : ssh sd-92569 cd ~/work/z24021488 && sh lance_run.sh
+# début    : 2026-12-04T20:03:29Z
+# ----
+DEBUT 2026-12-04T20:03:29Z
+=== étape 1 (Tableau 1) 20:03:29
+build_rmse_table.py: wrote rmse_table.tex (8 rows, 500 sims/cell).
+code étape 1 : 0
+=== étape 2 (Tableaux 2 et 3) 20:03:30
+Monte Carlo Results Processor Initialized
+Script directory: /work/Simulations
+
+======================================================================
+Monte Carlo Results Processing and LaTeX Table Generation
+======================================================================
+
+Step 1: Checking for input file: /work/Simulations/mc_results.csv
+Found input file: /work/Simulations/mc_results.csv
+
+Step 2: Setting up output directory...
+Using output directory: /work/Simulations
+
+Step 3: Processing Monte Carlo results...
+
+Reading CSV file: /work/Simulations/mc_results.csv
+Original data shape: (832, 26)
+Columns: ['N', 'c', 'b', 'r', 'sigma', 'Restriction?', 'Sign', 'batch_pct', 'q', 'Rej prob', 'RMSE', 'CDF L2', 'Ideal CDF L2', 'test_stat', 'Crit val', 'sq_bias_int', 'var_int', 'Bias_pct', 'div_rate', 'n_valid', 'g_range_mean', 'g_range_p95', 'max_abs_grad_mean', 'max_abs_grad_p95', 'Num_sims', 'Time (s)']
+Replaced 64 empty 'Restriction?' values with 'None'
+Changed 64 'Monotonic' (Sign=1) to 'Increasing'
+Changed 64 'Monotonic' (Sign=-1) to 'Decreasing'
+
+Aggregating performance metrics: ['Rej prob', 'RMSE', 'CDF L2', 'Ideal CDF L2', 'test_stat', 'Crit val', 'sq_bias_int', 'var_int', 'Bias_pct', 'div_rate', 'n_valid', 'g_range_mean', 'g_range_p95', 'max_abs_grad_mean', 'max_abs_grad_p95', 'Num_sims', 'Time (s)']
+Sum column (Num_sims): Num_sims
+Aggregation strategy: {'Rej prob': 'mean', 'RMSE': 'mean', 'CDF L2': 'mean', 'Ideal CDF L2': 'mean', 'test_stat': 'mean', 'Crit val': 'mean', 'sq_bias_int': 'mean', 'var_int': 'mean', 'Bias_pct': 'mean', 'div_rate': 'mean', 'n_valid': 'mean', 'g_range_mean': 'mean', 'g_range_p95': 'mean', 'max_abs_grad_mean': 'mean', 'max_abs_grad_p95': 'mean', 'Num_sims': 'sum', 'Time (s)': 'mean'}
+
+Grouping 'Restrict' data by all parameters: ['N', 'c', 'b', 'r', 'sigma', 'Restriction?', 'Sign', 'batch_pct', 'q']
+Restrict data: 576 rows -> 144 groups
+
+Grouping non-'Restrict' data by subset: ['N', 'r', 'sigma', 'Restriction?', 'Sign', 'batch_pct', 'q']
+Non-restrict data: 256 rows -> 64 groups
+
+Combined restrict and non-restrict processed data
+
+Processed data shape: (208, 26)
+Reduced from 832 to 208 rows
+
+Processed data saved to: /work/Simulations/mc_results_processed.csv
+
+First 5 rows of processed data:
+     N    c     b  ...  max_abs_grad_p95  Num_sims     Time (s)
+0  500 -0.5  0.25  ...          4.000939     500.0  1941.491715
+1  500 -0.5  0.25  ...          4.002079     500.0  2453.816682
+2  500 -0.5  0.25  ...          4.005098     500.0  1595.261742
+3  500 -0.5  0.25  ...          4.005845     500.0  1827.936000
+4  500 -0.5  0.50  ...          4.000939     500.0  1591.664273
+
+[5 rows x 26 columns]
+
+Processing Summary:
+- Original rows: 832
+- Processed rows: 208
+- Unique parameter combinations: 208
+- Average replications per combination: 4.00
+
+Generating LaTeX tables...
+
+Filtered data for LaTeX table: 64 rows (Restriction? != 'Restrict' and r in [-0.4, -1.0])
+
+Pivot table shape: (8, 8)
+Creating LaTeX table...
+LaTeX table saved to: /work/Simulations/rej_prob_table.tex
+
+LaTeX table preview:
+\begin{table}[htbp]
+\centering
+\caption{Rejection Probabilities}
+\label{tab:rej_prob}
+\begin{tabular}{l|l|cccccccc}
+\hline
+\multirow{2}{*}{Restriction?} & \multirow{2}{*}{$\sigma$} & \multicolumn{4}{c|}{$r = -1.0$} & \multicolumn{4}{c|}{$r = -0.4$} \\
+ &  & $n = 500$ & $1000$ & $2000$ & $5000$ & $500$ & $1000$ & $2000$ & $5000$ \\
+\hline
+\multirow{2}{*}{Decreasing} & 1.0 & 0.002 & 0.010 & 0.030 & 0.180 & 0.000 & 0.000 & 0.002 & 0.010 \\
+ & 2.0 & 0.002 & 0.004 & 0.010 & 0.010 & 0.002 & 0.000 & 0.000 & 0.000 \\
+\hline
+\multirow{2}{*}{Increasing} & 1.0 & 0.884 & 0.998 & 1.000 & 1.000 & 0.834 & 0.970 & 1.000 & 1.000 \\
+ & 2.0 & 0.432 & 0.766 & 0.968 & 1.000 & 0.312 & 0.538 & 0.840 & 0.998 \\
+\hline
+\multirow{2}{*}{Linear} & 1.0 & 0.810 & 0.990 & 1.000 & 1.000 & 0.004 & 0.012 & 0.088 & 0.450 \\
+ & 2.0 & 0.158 & 0.420 & 0.874 & 1.000 & 0.004 & 0.006 & 0.010 & 0.034 \\
+\hline
+\multirow{2}{*}{None} & 1.0 & 0.002 & 0.002 & 0.002 & 0.006 & 0.002 & 0.000 & 0.000 & 0.002 \\
+ & 2.0 & 0.002 & 0.000 ...
+
+Filtered data for acceptance table: 144 rows (Restriction? == 'Restrict')
+Acceptance probability table saved to: /work/Simulations/acceptance_prob_table.tex
+
+Acceptance table preview:
+\begin{table}[htbp]
+\centering
+\caption{Acceptance Probabilities (Restrict Cases)}
+\label{tab:accept_prob}
+\footnotesize
+\begin{subtable}{\textwidth}
+\centering
+\caption{$\sigma = 1.0$}
+\begin{tabular}{ll|cccccccc}
+\hline
+c & b & \multicolumn{4}{c|}{$r = -1.0$} & \multicolumn{4}{c|}{$r = -0.4$} \\
+ &  & 500 & 1000 & 2000 & 5000 & 500 & 1000 & 2000 & 5000 \\
+\hline
+-0.5 & 0.25 & 0.058 & 0.000 & 0.000 & 0.000 & 0.542 & 0.464 & 0.492 & 0.462 \\
+-0.5 & 0.5 & 0.010 & 0.000 & 0.000 & 0.000 & 0.978 & 0.914 & 0.704 & 0.170 \\
+-0.5 & 0.75 & 0.000 & 0.000 & 0.000 & 0.000 & 0.674 & 0.604 & 0.448 & 0.318 \\
+0.0 & 0.25 & 0.988 & 0.994 & 0.998 & 0.970 & 0.990 & 1.000 & 0.988 & 0.990 \\
+0.0 & 0.5 & 0.998 & 1.000 & 0.996 & 0.988 & 0.998 & 1.000 & 1.000 & 1.000 \\
+0.0 & 0.75 & 0.988 & 0.994 & 0.980 & 0.976...
+
+Filtered data for final RMSE table: 16 rows (Restriction? == 'None')
+
+Final RMSE pivot table shape: (4, 4)
+Creating final RMSE LaTeX table...
+Final RMSE table saved to: /work/Simulations/final_rmse_table.tex
+
+Final RMSE LaTeX table preview:
+\begin{table}[htbp]
+\centering
+\caption{Final RMSE Values (Restriction? == None)}
+\label{tab:final_rmse}
+\begin{tabular}{l|l|cccc}
+\hline
+\multirow{2}{*}{$r$} & \multirow{2}{*}{$\sigma$} & \multicolumn{4}{c|}{$q = 2$} \\
+ &  & $N = 500$ & $N = 1000$ & $N = 2000$ & $N = 5000$ \\
+\hline
+\multirow{2}{*}{$-1.0$} & $1.0$ & 0.114 & 0.082 & 0.058 & 0.040 \\
+ & $2.0$ & 0.214 & 0.152 & 0.110 & 0.072 \\
+\hline
+\multirow{2}{*}{$-0.4$} & $1.0$ & 0.194 & 0.160 & 0.122 & 0.094 \\
+ & $2.0$ & 0.344 & 0.256 & 0.212 & 0.156 \\
+\hline
+\end{tabular}
+\end{table}
+
+======================================================================
+PROCESSING COMPLETED SUCCESSFULLY!
+======================================================================
+
+Output Files Generated:
+  Processed data: /work/Simulations/mc_results_processed.csv
+  Rejection probabilities: /work/Simulations/rej_prob_table.tex
+  Acceptance probabilities: /work/Simulations/acceptance_prob_table.tex
+  RMSE comparison: /work/Simulations/final_rmse_table.tex
+
+LaTeX tables are ready for inclusion in your manuscript!
+
+Next steps:
+1. Review the processed CSV file for data validation
+2. Include the .tex files in your LaTeX document
+3. Adjust table formatting if needed for your journal's style
+code étape 2 : 0
+=== étape 3 (Tableau 4) 20:03:31
+build_application_table.py: wrote application_table.csv (12 rows)
+   category                     hypothesis  p_value reject_at_5pct
+   Durables Nonemptiness of identified set    0.812             No
+   Durables                   g increasing    0.812             No
+   Durables                   g decreasing    0.000            Yes
+   Durables                       g linear    0.652             No
+Nondurables Nonemptiness of identified set    0.922             No
+Nondurables                   g increasing    0.000            Yes
+Nondurables                   g decreasing    0.910             No
+Nondurables                       g linear    0.652             No
+       Food Nonemptiness of identified set    0.904             No
+       Food                   g increasing    0.014            Yes
+       Food                   g decreasing    0.854             No
+       Food                       g linear    0.764             No
+code étape 3 : 0
+=== étape 4 (Figure 1) 20:03:31
+Current working directory: /work/Application
+Note: This script expects 'kenya.csv', 'PTH_files/', and 'CI_files/' directories
+PLOT_MODE=baseline (tag='')
+
+[dur] preparing plot -> durables.png
+[dur] N=3789 observations
+[dur] 170 accepted / 490 rejected CI points
+[dur] wrote durables.png
+
+[ndur] preparing plot -> nondurables.png
+[ndur] N=3789 observations
+[ndur] 236 accepted / 424 rejected CI points
+[ndur] wrote nondurables.png
+
+[food] preparing plot -> food.png
+[food] N=3789 observations
+[food] 237 accepted / 423 rejected CI points
+[food] wrote food.png
+wrote engel_hist.png (N=3789)
+
+All plots complete.
+code étape 4 : 0
+=== étape 5a (iv_ols_slopes) 20:03:35
+Linear IV and OLS slopes, Section 3.5 (log-expenditure units)
+
+category            n        IV       OLS
+durables         3789     0.424     0.024
+food             3789    -0.362    -0.092
+nondurables      3789    -0.432    -0.023
+
+As reported in the text, to two decimals:
+  durables 0.42 vs 0.02, food -0.36 vs -0.09, nondurables -0.43 vs -0.02
+
+(Multiply by 3 for the unit-interval domain the estimator trains on.)
+code étape 5a : 0
+=== étape 5b (check_sieve_bounds) 20:03:35
+Sieve bounds: B = 2, B_grad = 3 (normalised domain [0,1], 200001 grid points)
+
+generator                         range    % of 2B     sup |g'| % of B_grad
+dur_directional_gen.pth          1.1931      29.8%       1.7771      59.2%
+dur_gen.pth                      1.1931      29.8%       1.7771      59.2%
+food_directional_gen.pth         1.2621      31.6%       2.0130      67.1%
+food_gen.pth                     0.6813      17.0%       1.4072      46.9%
+ndur_directional_gen.pth         1.0820      27.0%       1.8377      61.3%
+ndur_gen.pth                     1.0405      26.0%       1.9501      65.0%
+
+The three curves of Figure 1: range at most 29.8% of 2B, derivative sup-norm
+at most 65.0% of B_grad, within the bounds Section 3.5 reports.
+Including the direction-constrained variants: 31.6% and 67.1%.
+All fitted generators lie inside the sieve.
+code étape 5b : 0
+=== étape 6 (intext_numbers) 20:03:37
+In-text numbers of Sections 3.4 and 3.5, recomputed from shipped intermediates
+
+Section 3.4 (Monte Carlo)
+  ok   3.4   adversarial has the lower RMSE, cells                      paper 29 of 32     computed 29 of 32
+  ok   3.4   RMSE reduction vs iterative, r = -0.1                      paper 41%          computed 41.4%
+  ok   3.4   RMSE reduction vs iterative, r = -0.4                      paper 39%          computed 38.7%
+  ok   3.4   RMSE reduction vs iterative, r = -0.7                      paper 18%          computed 18.3%
+  ok   3.4   RMSE reduction vs iterative, r = -1.0                      paper 2%           computed 1.9%
+  ok   3.4   gradient within 5% of B_grad = 4, all r                    paper 22%          computed 21.8%
+  ok   3.4   gradient within 5% of B_grad = 4, r = -1.0                 paper 14%          computed 14.0%
+  ok   3.4   gradient within 5% of B_grad = 4, r = -0.1                 paper 27%          computed 27.1%
+  ok   3.4   RMSE inflation at (4, 8), r = -0.4                         paper 14%          computed 14.49%
+  ok   3.4   RMSE inflation at (4, 8), r = -1.0                         paper 5%           computed 5.37%
+  ok   3.4   RMSE degradation at (10, 20), r = -0.1                     paper 46%          computed 46.37%
+  ok   3.4   RMSE degradation at (10, 20), r = -1.0                     paper 4%           computed 3.78%
+  ok   3.4   at (10, 20) still beats iterative, cells                   paper 26 of 32     computed 26 of 32
+  ok   3.4   mean |shift| in rejection frequency, (4, 8)                paper < 1 pp       computed 0.84 pp
+  ok   3.4   nonemptiness size, max over cells, (10, 20)                paper < 0.03       computed 0.028
+  ok   3.4   coverage shortfall below 95%, average, (10, 20)            paper about 2 pp   computed 1.8 pp
+  ok   3.4   coverage shortfall below 95%, worst cell, (10, 20)         paper 12 pp        computed 12.2 pp
+
+Section 3.5 (application)
+  ok   3.5   fitted range, max over the three curves, % of 2B           paper at most 30%  computed 29.7%
+  ok   3.5   derivative sup-norm, max over curves, % of B_grad          paper at most 66%  computed 65.0%
+  ok   3.5   CI tightening from imposing a direction, durables          paper about 10%    computed 10.3%
+  ok   3.5   CI tightening from imposing a direction, food              paper about 25%    computed 26.3%
+  ok   3.5   CI tightening from imposing a direction, nondurables       paper about 25%    computed 27.2%
+  ok   3.5   average CI width increase at (5, 10/3), on the grid        paper 73%          computed 73.4%
+         (at (5, 10/3), 32 of 66 interval endpoints sit on the grid edge, so the widening is a floor)
+  ok   3.5   every reject/accept decision unchanged at (5, 10/3)        paper unchanged    computed 12 of 12 equal
+  ok   3.5   linear IV vs OLS slope, durables (log units)               paper 0.42 vs 0.02 computed 0.424 vs 0.024
+  ok   3.5   linear IV vs OLS slope, food (log units)                   paper -0.36 vs -0.09 computed -0.362 vs -0.092
+  ok   3.5   linear IV vs OLS slope, nondurables (log units)            paper -0.43 vs -0.02 computed -0.432 vs -0.023
+
+27 of 27 in-text numbers reproduce the paper.
+code étape 6 : 0
+=== fin 20:03:38
+code conteneur : 0
+FIN 2026-12-04T20:03:38Z
+# ----
+# code de sortie : 0
+# durée (s)      : 9

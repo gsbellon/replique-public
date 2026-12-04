@@ -1,0 +1,62 @@
+# commande : ssh sd-92569 cd ~/work/z24021488 && sh compare.sh
+# début    : 2026-12-04T20:03:50Z
+# ----
+=== application_table.csv : comparateur commun, rtol 1e-6 atol 1e-9
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== application_table.csv : égalité exacte et octets
+RESULTAT: identique (atol=0.0, rtol=0.0)
+pkg/Replication package/expected_output/Application/application_table.csv runA/Application/application_table.csv differ: byte 43, line 1
+=== rmse_table.tex
+pkg/Replication package/expected_output/Simulations/rmse_table.tex runA/Simulations/rmse_table.tex differ: byte 20, line 1
+diff --strip-trailing-cr : identique
+7b41bef5aa08cd9cdd194a9cd51602a2e62f14671d4969db64f3d83feffaa365  pkg/Replication package/expected_output/Simulations/rmse_table.tex
+d8965424008675bd315be971daaa1b6025cfa6d485b818f1ae8c601f6dabeba9  runA/Simulations/rmse_table.tex
+=== rej_prob_table.tex
+pkg/Replication package/expected_output/Simulations/rej_prob_table.tex runA/Simulations/rej_prob_table.tex differ: byte 20, line 1
+diff --strip-trailing-cr : identique
+4ebea2a3ef609ac22d45b299c11139f71883133af870357238720b7216dd9b38  pkg/Replication package/expected_output/Simulations/rej_prob_table.tex
+1efc1cb5b97bebf9159fc591f451f66120ea7b037be168e64573b03ce2e8f934  runA/Simulations/rej_prob_table.tex
+=== acceptance_prob_table.tex
+pkg/Replication package/expected_output/Simulations/acceptance_prob_table.tex runA/Simulations/acceptance_prob_table.tex differ: byte 20, line 1
+diff --strip-trailing-cr : identique
+33f24833e4b6976bbd7f545c26ee0538a96336867d0b8e74d97c4521a3098786  pkg/Replication package/expected_output/Simulations/acceptance_prob_table.tex
+177148cea48ff9bf217c7c72dde3289f2f0f8eb41668ca33e4c78c2e2a1a17a8  runA/Simulations/acceptance_prob_table.tex
+=== durables.png (image, hors verdict, information)
+pkg/Replication package/expected_output/Application/durables.png runA/Application/durables.png differ: byte 20, line 3
+cmp : octets différents
+9c707cb6ddbc5d97f60e1257813f2e67beb859235eeee5f62f4589b565ee5764  pkg/Replication package/expected_output/Application/durables.png
+f06e91ba67faa983c2edaaf60dfe433ef39f977ef28f9be28f6f2512272dcf83  runA/Application/durables.png
+=== nondurables.png (image, hors verdict, information)
+pkg/Replication package/expected_output/Application/nondurables.png runA/Application/nondurables.png differ: byte 20, line 3
+cmp : octets différents
+b7c222b56eca30434ff28e1ad74f7fa3d5e2ca107470c3de28adc28be853c1b0  pkg/Replication package/expected_output/Application/nondurables.png
+196d2b4a3c6b50caab47852cc24dc7de17ad631baf64a4b70372b739dd4251f1  runA/Application/nondurables.png
+=== food.png (image, hors verdict, information)
+pkg/Replication package/expected_output/Application/food.png runA/Application/food.png differ: byte 20, line 3
+cmp : octets différents
+264ad1b0f46cc28356fe9ee8cc7c4bb091bdc24b1d4fbf26eab60a2e77767756  pkg/Replication package/expected_output/Application/food.png
+4bf0e12a3e7f2b0084c43de15e09a8ba59295b5850350f627065405b112f7b7f  runA/Application/food.png
+=== engel_hist.png (image, hors verdict, information)
+pkg/Replication package/expected_output/Application/engel_hist.png runA/Application/engel_hist.png differ: byte 20, line 3
+cmp : octets différents
+56eced5c129c1b239c10925a1d0331afe21d8d20f2102eb865bf78cdff4b6f8f  pkg/Replication package/expected_output/Application/engel_hist.png
+d93a73f6fd9fbe03b9dedd7b25f469624b700b66369472dfaf5f65db4f8cc523  runA/Application/engel_hist.png
+=== expected_output intact dans runA (cmp récursif contre le livré)
+expected_output : identique au livré
+=== fichiers nouveaux ou modifiés dans runA par rapport au livré
+Only in runA/Application: application_table.csv
+Only in runA/Application: durables.png
+Only in runA/Application: engel_hist.png
+Only in runA/Application: food.png
+Only in runA/Application: nondurables.png
+Only in runA/Application: __pycache__
+Only in runA: etapes.sh
+Only in runA/Simulations: acceptance_prob_table.tex
+Only in runA/Simulations: final_rmse_table.tex
+Only in runA/Simulations: mc_results.csv
+Only in runA/Simulations: mc_results_processed.csv
+Only in runA/Simulations: rej_prob_table.tex
+Only in runA/Simulations: rmse_table.tex
+# ----
+# code de sortie : 1
+# durée (s)      : 0

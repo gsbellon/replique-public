@@ -1,0 +1,6 @@
+FROM docker.io/library/python@sha256:594ef156eb80e7992517eadae6c4561f4618b9c325212de8340092c240561c99
+# Image de base : python:3.10.18-slim (image_base.log : empreinte du manifeste ; Python 3.10.18 comme le README du paquet).
+# Dépendances : versions exactes de requirements.txt du paquet (numpy 2.0.1, pandas 2.3.3, scipy 1.15.3, matplotlib 3.10.6,
+# statsmodels 0.14.5, torch 2.5.1+cpu depuis l'index CPU de PyTorch). Réseau nécessaire à la construction seulement ;
+# les exécutions restent --network none. Pas de LaTeX dans l'image : graph_ken.py bascule seul sur le rendu interne de matplotlib.
+RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu numpy==2.0.1 pandas==2.3.3 scipy==1.15.3 matplotlib==3.10.6 statsmodels==0.14.5 torch==2.5.1+cpu

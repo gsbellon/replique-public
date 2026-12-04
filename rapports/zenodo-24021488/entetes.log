@@ -1,0 +1,91 @@
+# commande : ssh sd-92569 cd "work/z24021488/pkg/Replication package" && head -30 Simulations/build_rmse_table.py && head -25 Simulations/process_mc_hist.py && head -30 Application/build_application_table.py
+# début    : 2026-12-04T20:03:02Z
+# ----
+#!/usr/bin/env python3
+"""
+build_rmse_table.py
+
+Builds the two-panel root-integrated-MSE table (Table 1 of the paper, label
+T:mc1) directly from the per-simulation grid CSVs produced by the Monte Carlo
+sweep: one grid CSV for the adversarial estimator (inf_mc.py) and one for the
+iterative comparator (grad_mc.py). It writes a self-contained LaTeX table
+(rmse_table.tex) with adversarial and iterative panels side by side and the
+per-cell bias share as a subscript.
+
+This is the dedicated builder for the two-panel table. The RMSE-panel routine
+in process_mc_hist.py compares critic penalty norms (q) in a single panel and
+does not emit the adversarial-vs-iterative layout used in the manuscript.
+
+The bias/variance decomposition is identical to pool_grid.py (the canonical
+post-processor):
+
+    E[||G - g||^2] = || E[G] - g ||^2 + int Var(G(x)) dx
+
+both integrals being Riemann sums at the grid step. Divergent adversarial sims
+(gate_fired == 0) are excluded exactly as pool_grid.py does; the iterative grid
+carries no such column and all of its sims are used.
+
+Usage:
+    python build_rmse_table.py <adversarial_grid.csv> <iterative_grid.csv> \
+        [output.tex] [--b B] [--bgrad B_grad]
+
+Defaults: output.tex = rmse_table.tex, B = 2, B_grad = 4 (the paper case).
+"""
+#!/usr/bin/env python3
+"""
+Monte Carlo Results Processing and LaTeX Table Generation
+
+This script processes the CSV output from inf_mc.py Monte Carlo simulations
+and generates LaTeX tables for the paper.
+
+Key Functions:
+1. Processes and aggregates Monte Carlo simulation results
+2. Handles different grouping strategies for restricted vs unrestricted models
+3. Generates three types of LaTeX tables:
+   - Rejection probability tables for hypothesis tests
+   - Acceptance probability tables for constraint tests
+   - RMSE comparison tables across different specifications
+
+Input: mc_results.csv in the same directory as this script
+Output: 
+ - Processed CSV file with aggregated results
+ - LaTeX .tex files for manuscript inclusion
+
+Usage:
+    python process_mc_hist.py
+    
+Note: The script expects mc_results.csv to be in the same
+      directory as the script. Run inf_mc.py first to generate the results.
+#!/usr/bin/env python3
+"""
+build_application_table.py
+
+Assembles Table 4 of the paper (label Tab:cash) from the tagged output of
+estimation_ken.py. estimation_ken.py appends one row per (category, hypothesis,
+bound) job to inf_results.csv (or inf_results_<TAG>.csv); this script selects
+the baseline-bound rows (B=2, B_grad=3), deduplicates, maps each
+(Restriction?, Sign) to its hypothesis label, and writes a clean twelve-row
+table (three categories x four hypotheses) with p-values and reject decisions.
+
+Robustness-bound rows (e.g. B=5, B_grad=10) are left in the source file; they
+are not part of Table 4.
+
+Usage:
+    python build_application_table.py [inf_results.csv] [application_table.csv]
+
+Defaults: input inf_results.csv, output application_table.csv, alpha 0.05.
+"""
+
+import sys
+import pandas as pd
+
+ALPHA = 0.05
+B_BASE, BGRAD_BASE = 2.0, 3.0
+
+# (Restriction?, Sign) -> (hypothesis label, order key). Sign is ignored where
+# it does not distinguish the hypothesis.
+HYP = {
+    ("None", None): ("Nonemptiness of identified set", 0),
+# ----
+# code de sortie : 0
+# durée (s)      : 0
