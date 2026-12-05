@@ -88,6 +88,22 @@ ecrit entete 'a,b,c\n'
 cas "entêtes seuls identiques" 0 entete entete
 cas "entêtes seuls contre données" 1 entete ref
 
+# fichiers sans en-tête (--sans-entete) : la première ligne est une donnée
+ecrit se_ref '1.0,2.0,3\n4.0,5.0,6\n'
+ecrit se_meme '1.0,2.0,3\n4.0,5.0,6\n'
+ecrit se_prem '1.0000000001,2.0,3\n4.0,5.0,6\n'
+ecrit se_der '1.0,2.0,3\n4.0,5.0,6.1\n'
+ecrit se_court '1.0,2.0\n4.0,5.0,6\n'
+ecrit se_moins '1.0,2.0,3\n'
+cas "sans en-tête, identiques" 0 se_ref se_meme --sans-entete
+cas "sans en-tête, 1re ligne comparée comme les autres, écart hors tolérance" 1 se_ref se_prem --sans-entete --rtol 1e-12
+cas "sans en-tête, 1re ligne, écart dans rtol" 0 se_ref se_prem --sans-entete --rtol 1e-6
+cas "sans en-tête, dernière ligne différente" 1 se_ref se_der --sans-entete --rtol 1e-6
+cas "sans en-tête, ligne plus courte" 1 se_ref se_court --sans-entete
+cas "sans en-tête, moins de lignes" 1 se_ref se_moins --sans-entete
+cas "sans en-tête, nouveau vide" 1 se_ref vide --sans-entete
+cas "sans l'option, la 1re ligne est un en-tête : texte différent" 1 se_ref se_prem --rtol 1e-6
+
 # tolérance invalide : erreur d'usage (code 2)
 cas "tolérance négative" 2 ref meme --atol -1
 

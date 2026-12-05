@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Comparateur commun de fichiers CSV (CLAUDE.md art. 5 bis).
 
-    python3 -I bin/compare_csv.py [--atol A] [--rtol R] [--delim D] REFERENCE NOUVEAU
+    python3 -I bin/compare_csv.py [--atol A] [--rtol R] [--delim D] [--sans-entete] REFERENCE NOUVEAU
 
 Compare NOUVEAU (réexécution) à REFERENCE (sortie livrée par le paquet).
 Deux cellules numériques sont égales si |a-b| <= atol + rtol*|ref| (défaut : 0 et 0,
@@ -53,7 +53,8 @@ def egales(r, n, atol, rtol):
     return abs(fr - fn) <= atol + rtol * abs(fr)
 
 
-def compare(ref, new, atol, rtol):
+def compare(ref, new, atol, rtol, decal=0):
+    # decal = 1 quand un en-tête synthétique (--sans-entete) a été ajouté : les numéros de ligne l'ignorent.
     diffs = []
     if not ref or not new:
         if bool(ref) != bool(new):
@@ -78,15 +79,15 @@ def compare(ref, new, atol, rtol):
     for i in range(min(len(ref), len(new))):
         lr, ln = ref[i], new[i]
         if len(lr) != len(ln):
-            diffs.append(f"ligne {i + 1}: {len(lr)} cellules -> {len(ln)}")
+            diffs.append(f"ligne {i + 1 - decal}: {len(lr)} cellules -> {len(ln)}")
         for j in range(max(len(lr), len(ln))):
             r = lr[j] if j < len(lr) else None
             n = ln[j] if j < len(ln) else None
             if r is None or n is None:
-                diffs.append(f"ligne {i + 1}, colonne {hr[j] if j < len(hr) else j}: cellule absente "
+                diffs.append(f"ligne {i + 1 - decal}, colonne {hr[j] if j < len(hr) else j}: cellule absente "
                              f"({r!r} -> {n!r})")
             elif not egales(r, n, atol, rtol):
-                diffs.append(f"ligne {i + 1}, colonne {hr[j] if j < len(hr) else j}: {r!r} -> {n!r}")
+                diffs.append(f"ligne {i + 1 - decal}, colonne {hr[j] if j < len(hr) else j}: {r!r} -> {n!r}")
     return diffs
 
 
@@ -95,6 +96,8 @@ def main():
     p.add_argument("--atol", type=float, default=0.0)
     p.add_argument("--rtol", type=float, default=0.0)
     p.add_argument("--delim", default=",")
+    p.add_argument("--sans-entete", action="store_true",
+                   help="fichiers sans ligne d'en-tête : toutes les lignes sont des données, colonnes numérotées de 0")
     p.add_argument("reference")
     p.add_argument("nouveau")
     a = p.parse_args()
@@ -104,8 +107,13 @@ def main():
     ref, e1 = lire(a.reference, a.delim)
     new, e2 = lire(a.nouveau, a.delim)
     diffs = [e for e in (e1, e2) if e]
+    decal = 0
+    if not diffs and a.sans_entete and ref and new:
+        largeur = max(len(l) for l in ref + new)
+        entete = [str(j) for j in range(largeur)]
+        ref, new, decal = [entete] + ref, [entete] + new, 1
     if not diffs:
-        diffs = compare(ref, new, a.atol, a.rtol)
+        diffs = compare(ref, new, a.atol, a.rtol, decal)
     for d in diffs[:MAX_DETAIL]:
         print(d)
     if len(diffs) > MAX_DETAIL:
