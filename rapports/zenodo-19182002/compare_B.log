@@ -1,0 +1,329 @@
+# commande : ssh sd-92569 cd ~/work/z19182002 && sh compare.sh B
+# début    : 2026-12-05T20:14:13Z
+# ----
+=== 1. Exécution A contre livré (Output/)
+(omis : argument B)
+=== 2. Exécution B (CSV livrés en entrée) : Table1.csv
+--- compare_csv  : runB/replication_package_main_paper/Output/Table1.csv contre pkg/replication_package_main_paper/Output/Table1.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== 3. Information : Output-Win livré contre Output livré (deux plates-formes du livré lui-même)
+--- compare_csv --sans-entete : pkg/replication_package_main_paper/Output-Win/Total-w_df1=11_df2=10_tol1.0e-6.csv contre pkg/replication_package_main_paper/Output/Total-w_df1=11_df2=10_tol1.0e-6.csv
+ligne 51, colonne 4: '4.849908638000486' -> '4.849902343749999'
+ligne 58, colonne 4: '4.774670410156248' -> '4.774664306640623'
+RESULTAT: differe (2)
+--- compare_csv --sans-entete : pkg/replication_package_main_paper/Output-Win/Total-w_df1=26_df2=25_tol1.0e-6.csv contre pkg/replication_package_main_paper/Output/Total-w_df1=26_df2=25_tol1.0e-6.csv
+ligne 62, colonne 4: '4.687533569335937' -> '4.687542724610101'
+ligne 79, colonne 4: '4.542938232421873' -> '4.542944335937499'
+ligne 81, colonne 4: '4.524712660163638' -> '4.524707031249998'
+ligne 82, colonne 4: '4.515370941162106' -> '4.515380859374998'
+ligne 91, colonne 4: '4.420301055908201' -> '4.420307922363279'
+ligne 92, colonne 4: '4.407836914062499' -> '4.407849121093749'
+ligne 94, colonne 4: '4.381092071533201' -> '4.381085205078123'
+ligne 99, colonne 4: '4.298107910156248' -> '4.298096847534177'
+ligne 104, colonne 4: '4.165338134765623' -> '4.165332269680218'
+ligne 117, colonne 4: '3.3521459031821084' -> '3.352139282203278'
+ligne 118, colonne 4: '3.1674713611602767' -> '3.16743125766499'
+RESULTAT: differe (11)
+--- compare_csv --sans-entete : pkg/replication_package_main_paper/Output-Win/Total-w_df1=51_df2=50_tol1.0e-6.csv contre pkg/replication_package_main_paper/Output/Total-w_df1=51_df2=50_tol1.0e-6.csv
+ligne 43, colonne 4: '4.8262817382812475' -> '4.826286888122555'
+ligne 66, colonne 4: '4.639459609985349' -> '4.639453124999998'
+ligne 67, colonne 4: '4.631532285171665' -> '4.631542968749998'
+ligne 71, colonne 4: '4.599627697467802' -> '4.599621582031249'
+ligne 77, colonne 4: '4.550219726562499' -> '4.550226214528082'
+ligne 94, colonne 4: '4.3740615844726545' -> '4.374066162109374'
+RESULTAT: differe (6)
+--- compare_csv --sans-entete : pkg/replication_package_main_paper/Output-Win/Total-w_df1=101_df2=100_tol1.0e-6.csv contre pkg/replication_package_main_paper/Output/Total-w_df1=101_df2=100_tol1.0e-6.csv
+ligne 45, colonne 4: '4.794930946826931' -> '4.794938278198239'
+ligne 47, colonne 4: '4.7789489746093725' -> '4.778958182409402'
+ligne 53, colonne 4: '4.7318206846713995' -> '4.731808376312253'
+ligne 56, colonne 4: '4.708613653481731' -> '4.70860661207116'
+ligne 62, colonne 4: '4.662622070312499' -> '4.6626358032226545'
+ligne 65, colonne 4: '4.639660644531248' -> '4.6396667480468725'
+ligne 68, colonne 4: '4.61657714848479' -> '4.6165649414062475'
+ligne 72, colonne 4: '4.58531017322093' -> '4.585302734374999'
+ligne 73, colonne 4: '4.577368164062499' -> '4.577356696128843'
+ligne 77, colonne 4: '4.544805717468258' -> '4.544799804687497'
+ligne 81, colonne 4: '4.5104858398437475' -> '4.510479736328122'
+ligne 87, colonne 4: '4.453347778320311' -> '4.453356933593749'
+ligne 101, colonne 4: '4.244299987059759' -> '4.244294643404957'
+RESULTAT: differe (13)
+--- compare_csv --sans-entete : pkg/replication_package_main_paper/Output-Win/Total-w_df1=251_df2=250_tol1.0e-6.csv contre pkg/replication_package_main_paper/Output/Total-w_df1=251_df2=250_tol1.0e-6.csv
+ligne 22, colonne 4: '4.950690895751173' -> '4.950683593744541'
+ligne 26, colonne 4: '4.9311767589311755' -> '4.931164534100385'
+ligne 27, colonne 4: '4.924646806716917' -> '4.924635314941405'
+ligne 29, colonne 4: '4.910589210316535' -> '4.910601902399499'
+ligne 32, colonne 4: '4.888061523437499' -> '4.8880684137353425'
+ligne 33, colonne 4: '4.880324935857377' -> '4.88033333206976'
+ligne 39, colonne 4: '4.833206078315112' -> '4.833215332031248'
+ligne 40, colonne 4: '4.825354003906249' -> '4.825343956425782'
+ligne 41, colonne 4: '4.817517090125902' -> '4.8174946535815195'
+ligne 43, colonne 4: '4.801844345930765' -> '4.801857210328925'
+ligne 53, colonne 4: '4.725084018745336' -> '4.725074390043892'
+ligne 54, colonne 4: '4.717515611648556' -> '4.717509078913915'
+ligne 55, colonne 4: '4.709988796710965' -> '4.709970805028763'
+ligne 56, colonne 4: '4.702471923828123' -> '4.7024609992544715'
+ligne 57, colonne 4: '4.694948760466645' -> '4.694933271405155'
+ligne 62, colonne 4: '4.657495117187497' -> '4.657507425880096'
+ligne 65, colonne 4: '4.634951400570568' -> '4.634960937499998'
+ligne 66, colonne 4: '4.627422714233395' -> '4.627439150615489'
+ligne 73, colonne 4: '4.57365913391113' -> '4.573663950157057'
+ligne 78, colonne 4: '4.533209076523778' -> '4.533193949051198'
+ligne 93, colonne 4: '4.381619882583616' -> '4.3816358089447'
+RESULTAT: differe (21)
+--- compare_csv --sans-entete : pkg/replication_package_main_paper/Output-Win/Total-w_df1=501_df2=500_tol1.0e-6.csv contre pkg/replication_package_main_paper/Output/Total-w_df1=501_df2=500_tol1.0e-6.csv
+ligne 15, colonne 4: '4.846057081222532' -> '4.846066132551136'
+ligne 17, colonne 4: '4.919956994056698' -> '4.919951820373532'
+ligne 18, colonne 4: '4.934931798299402' -> '4.934924316033719'
+ligne 19, colonne 4: '4.9428636550903295' -> '4.942871293425558'
+ligne 21, colonne 4: '4.946622085571287' -> '4.946600340304015'
+ligne 22, colonne 4: '4.944816586259906' -> '4.944826495647428'
+ligne 23, colonne 4: '4.941491699217473' -> '4.941516494750974'
+ligne 24, colonne 4: '4.937073801457879' -> '4.937085002729505'
+ligne 25, colonne 4: '4.931811534261938' -> '4.931826782226561'
+ligne 26, colonne 4: '4.925908660888669' -> '4.925916660367821'
+ligne 28, colonne 4: '4.912811142101415' -> '4.912820186722674'
+ligne 30, colonne 4: '4.898597717285155' -> '4.898586080501261'
+ligne 31, colonne 4: '4.891229859180746' -> '4.891204355610532'
+ligne 32, colonne 4: '4.883712339249901' -> '4.883691406246864'
+ligne 33, colonne 4: '4.876134593784806' -> '4.876147562266739'
+ligne 34, colonne 4: '4.8684566208568345' -> '4.868444631944215'
+ligne 36, colonne 4: '4.85302811861038' -> '4.853015136718748'
+ligne 43, colonne 4: '4.798760936385335' -> '4.798766599839392'
+ligne 45, colonne 4: '4.783382987780346' -> '4.783406278491015'
+ligne 48, colonne 4: '4.760498046781866' -> '4.760507118515666'
+ligne 52, colonne 4: '4.730308466661804' -> '4.7303178867805356'
+ligne 53, colonne 4: '4.722795087866624' -> '4.722827267646787'
+ligne 57, colonne 4: '4.692946034367919' -> '4.692952262330795'
+ligne 58, colonne 4: '4.685523350537547' -> '4.685498046874999'
+ligne 61, colonne 4: '4.663194274902342' -> '4.663199895596282'
+ligne 62, colonne 4: '4.655810570903661' -> '4.655767673202571'
+ligne 66, colonne 4: '4.625889587402341' -> '4.6259108711034'
+ligne 67, colonne 4: '4.618399047851559' -> '4.618383789062498'
+ligne 74, colonne 4: '4.564534456255061' -> '4.564550781249998'
+ligne 82, colonne 4: '4.497612745605436' -> '4.497558593749999'
+RESULTAT: differe (30)
+--- compare_csv --sans-entete : pkg/replication_package_main_paper/Output-Win/Total-w_df1=1001_df2=1000_tol1.0e-6.csv contre pkg/replication_package_main_paper/Output/Total-w_df1=1001_df2=1000_tol1.0e-6.csv
+ligne 14, colonne 4: '4.757906386256215' -> '4.757916323980313'
+ligne 15, colonne 4: '4.844417782864226' -> '4.844433975223021'
+ligne 16, colonne 4: '4.890909497997627' -> '4.89091440807182'
+ligne 20, colonne 4: '4.9432497054425495' -> '4.943237541234789'
+ligne 21, colonne 4: '4.943652379512786' -> '4.943644070683266'
+ligne 23, colonne 4: '4.93865904400954' -> '4.93866637954809'
+ligne 24, colonne 4: '4.934293985366819' -> '4.934300214818805'
+ligne 27, colonne 4: '4.917008512602142' -> '4.917041015624998'
+ligne 28, colonne 4: '4.910364251285289' -> '4.910401916792021'
+ligne 29, colonne 4: '4.903435201942917' -> '4.903442407912072'
+ligne 32, colonne 4: '4.88154821344362' -> '4.881522694181049'
+ligne 33, colonne 4: '4.874047947028406' -> '4.874036431313318'
+ligne 34, colonne 4: '4.866381835935274' -> '4.866443791846537'
+ligne 36, colonne 4: '4.851112690793012' -> '4.85110752973976'
+ligne 38, colonne 4: '4.835712109426519' -> '4.835717773437498'
+ligne 39, colonne 4: '4.8279959701793755' -> '4.827972398695417'
+ligne 40, colonne 4: '4.8202451825136485' -> '4.8202878999662016'
+ligne 43, colonne 4: '4.7972658395797865' -> '4.797286987305476'
+ligne 44, colonne 4: '4.789565971458528' -> '4.7896146774291966'
+ligne 45, colonne 4: '4.7819531941910265' -> '4.781934925140825'
+ligne 46, colonne 4: '4.7743591319951815' -> '4.774389663665196'
+ligne 47, colonne 4: '4.766757850279095' -> '4.766746139526364'
+ligne 48, colonne 4: '4.759178912492291' -> '4.7592184612668955'
+ligne 49, colonne 4: '4.751611214011235' -> '4.751622675240283'
+ligne 53, colonne 4: '4.721582007407731' -> '4.721630000298338'
+ligne 55, colonne 4: '4.706884765626545' -> '4.706758105006672'
+ligne 62, colonne 4: '4.65491837393492' -> '4.654870605468202'
+ligne 64, colonne 4: '4.640109831147741' -> '4.639990224967911'
+ligne 65, colonne 4: '4.632626921687637' -> '4.6327163697220355'
+ligne 66, colonne 4: '4.62512321141266' -> '4.625048828123562'
+ligne 67, colonne 4: '4.617663516290481' -> '4.617626953124997'
+ligne 69, colonne 4: '4.602573504312204' -> '4.602615423500902'
+ligne 70, colonne 4: '4.594945063616609' -> '4.594952201681367'
+ligne 71, colonne 4: '4.587293574432153' -> '4.587310616801604'
+ligne 73, colonne 4: '4.571778392791745' -> '4.571749608218665'
+ligne 93, colonne 4: '4.380478303951143' -> '4.380591690547586'
+ligne 94, colonne 4: '4.36697402226125' -> '4.366967773437498'
+RESULTAT: differe (37)
+--- compare_csv  : pkg/replication_package_main_paper/Output-Win/Normal(0,1)-REP=1000000.csv contre pkg/replication_package_main_paper/Output/Normal(0,1)-REP=1000000.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- compare_csv  : pkg/replication_package_main_paper/Output-Win/TDist(5)-REP=1000000.csv contre pkg/replication_package_main_paper/Output/TDist(5)-REP=1000000.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- compare_csv  : pkg/replication_package_main_paper/Output-Win/Chisq(3)-REP=1000000.csv contre pkg/replication_package_main_paper/Output/Chisq(3)-REP=1000000.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- compare_csv  : pkg/replication_package_main_paper/Output-Win/LogNormal(0,1)-REP=1000000.csv contre pkg/replication_package_main_paper/Output/LogNormal(0,1)-REP=1000000.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- compare_csv  : pkg/replication_package_main_paper/Output-Win/Normal(0,1)-REP=1000000-Power.csv contre pkg/replication_package_main_paper/Output/Normal(0,1)-REP=1000000-Power.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- compare_csv  : pkg/replication_package_main_paper/Output-Win/TDist(5)-REP=1000000-Power.csv contre pkg/replication_package_main_paper/Output/TDist(5)-REP=1000000-Power.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- compare_csv  : pkg/replication_package_main_paper/Output-Win/Chisq(3)-REP=1000000-Power.csv contre pkg/replication_package_main_paper/Output/Chisq(3)-REP=1000000-Power.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- compare_csv  : pkg/replication_package_main_paper/Output-Win/LogNormal(0,1)-REP=1000000-Power.csv contre pkg/replication_package_main_paper/Output/LogNormal(0,1)-REP=1000000-Power.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== 4. NumIllustration.log (livré contre régénéré)
+--- cmp livré contre runB
+pkg/replication_package_main_paper/Output/NumIllustration.log runB/replication_package_main_paper/Output/NumIllustration.log differ: byte 44, line 1
+code cmp : 1
+--- diff livré contre runB
+1,73c1,72
+<                _                                
+< platform       x86_64-w64-mingw32               
+< arch           x86_64                           
+< os             mingw32                          
+< crt            ucrt                             
+< system         x86_64, mingw32                  
+< status                                          
+< major          4                                
+< minor          5.2                              
+< year           2025                             
+< month          10                               
+< day            31                               
+< svn rev        88974                            
+< language       R                                
+< version.string R version 4.5.2 (2025-10-31 ucrt)
+< nickname       [Not] Part in a Rumble           
+< T1obs=1.81400
+< 
+< Call:
+< lm(formula = M ~ X + C1 + C2 + C3, data = df)
+< 
+< Residuals:
+<     Min      1Q  Median      3Q     Max 
+< -0.7116 -0.3938 -0.1493  0.0801  2.0760 
+< 
+< Coefficients:
+<             Estimate Std. Error t value Pr(>|t|)   
+< (Intercept)  3.23808    0.94120   3.440  0.00197 **
+< X            0.13472    0.07427   1.814  0.08125 . 
+< C1          -0.35329    0.14553  -2.428  0.02243 * 
+< C2          -0.02657    0.02323  -1.143  0.26325   
+< C3           0.03430    0.25850   0.133  0.89545   
+< ---
+< Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+< 
+< Residual standard error: 0.6751 on 26 degrees of freedom
+< Multiple R-squared:  0.322,	Adjusted R-squared:  0.2177 
+< F-statistic: 3.087 on 4 and 26 DF,  p-value: 0.03318
+< 
+< 
+< Call:
+< lm(formula = Y ~ M + X + C1 + C2 + C3, data = df)
+< 
+< Residuals:
+<     Min      1Q  Median      3Q     Max 
+< -1.3708 -0.7390 -0.2985  0.4828  2.9413 
+< 
+< Coefficients:
+<              Estimate Std. Error t value Pr(>|t|)
+< (Intercept)  2.857686   2.020324   1.414    0.170
+< M            0.595600   0.348968   1.707    0.100
+< X           -0.004722   0.140266  -0.034    0.973
+< C1          -0.285885   0.286809  -0.997    0.328
+< C2          -0.034629   0.042369  -0.817    0.421
+< C3           0.294099   0.460131   0.639    0.529
+< 
+< Residual standard error: 1.201 on 25 degrees of freedom
+< Multiple R-squared:  0.2541,	Adjusted R-squared:  0.1049 
+< F-statistic: 1.703 on 5 and 25 DF,  p-value: 0.1706
+< 
+< T2obs=1.70700
+< T1=min(abs(T1obs),abs(T2obs))=1.70700
+< T2=max(abs(T1obs),abs(T2obs))=1.81400
+< DeltaT=0.10700
+< # Step 1
+< α1=0.10021
+< w(α1)=0.17972
+<      ≈w(0.10)=0.17961
+< # Step 2
+< w(α3)=0.08888
+<      ≈w(0.01)=0.08877
+< # Step 3
+< w_inv(DeltaT)=0.01741
+---
+>                _                           
+> platform       x86_64-pc-linux-gnu         
+> arch           x86_64                      
+> os             linux-gnu                   
+> system         x86_64, linux-gnu           
+> status                                     
+> major          4                           
+> minor          5.2                         
+> year           2025                        
+> month          10                          
+> day            31                          
+> svn rev        88974                       
+> language       R                           
+> version.string R version 4.5.2 (2025-10-31)
+> nickname       [Not] Part in a Rumble      
+> T1obs=1.81400
+> 
+> Call:
+> lm(formula = M ~ X + C1 + C2 + C3, data = df)
+> 
+> Residuals:
+>     Min      1Q  Median      3Q     Max 
+> -0.7116 -0.3938 -0.1493  0.0801  2.0760 
+> 
+> Coefficients:
+>             Estimate Std. Error t value Pr(>|t|)   
+> (Intercept)  3.23808    0.94120   3.440  0.00197 **
+> X            0.13472    0.07427   1.814  0.08125 . 
+> C1          -0.35329    0.14553  -2.428  0.02243 * 
+> C2          -0.02657    0.02323  -1.143  0.26325   
+> C3           0.03430    0.25850   0.133  0.89545   
+> ---
+> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> 
+> Residual standard error: 0.6751 on 26 degrees of freedom
+> Multiple R-squared:  0.322,	Adjusted R-squared:  0.2177 
+> F-statistic: 3.087 on 4 and 26 DF,  p-value: 0.03318
+> 
+> 
+> Call:
+> lm(formula = Y ~ M + X + C1 + C2 + C3, data = df)
+> 
+> Residuals:
+>     Min      1Q  Median      3Q     Max 
+> -1.3708 -0.7390 -0.2985  0.4828  2.9413 
+> 
+> Coefficients:
+>              Estimate Std. Error t value Pr(>|t|)
+> (Intercept)  2.857686   2.020324   1.414    0.170
+> M            0.595600   0.348968   1.707    0.100
+> X           -0.004722   0.140266  -0.034    0.973
+> C1          -0.285885   0.286809  -0.997    0.328
+> C2          -0.034629   0.042369  -0.817    0.421
+> C3           0.294099   0.460131   0.639    0.529
+> 
+> Residual standard error: 1.201 on 25 degrees of freedom
+> Multiple R-squared:  0.2541,	Adjusted R-squared:  0.1049 
+> F-statistic: 1.703 on 5 and 25 DF,  p-value: 0.1706
+> 
+> T2obs=1.70700
+> T1=min(abs(T1obs),abs(T2obs))=1.70700
+> T2=max(abs(T1obs),abs(T2obs))=1.81400
+> DeltaT=0.10700
+> # Step 1
+> α1=0.10021
+> w(α1)=0.17972
+>      ≈w(0.10)=0.17961
+> # Step 2
+> w(α3)=0.08888
+>      ≈w(0.01)=0.08877
+> # Step 3
+> w_inv(DeltaT)=0.01741
+code diff : 1
+=== 5. Sans référence livrée, et PDF (sha256sum, information)
+25d6eee4f8d22f2dfe71f41622837cd3b88ebb7c6aeaf7be5d4cb4e94f58f0c8  runB/replication_package_supplement/Output/TableS1.csv
+c0955826fd1428b93fcd08d0c62ee15d09e355ff86558c5ddcbcaff50ede6db4  runB/replication_package_supplement/Output/TableS2.csv
+946f142486eec020c1cfa2bf11affa3580d057504de84c73890bd0f5d2af871a  pkg/replication_package_main_paper/Output-Fig/Figure3.pdf
+da833856c6a6886fec9dca9bc3eb00cb3d81e9e7f89cc9273e1a2d986b87d4ed  runB/replication_package_main_paper/Output-Fig/Figure3.pdf
+38b48853b03c97b1441f760033848416ce3a22157de126bc1f91fa5b1742be0b  pkg/replication_package_main_paper/Output-Fig/Figure4.pdf
+914a2225e990d4740c5851ca2f1da78a5e359a1e179a4ce6a360e7fbfac6c770  runB/replication_package_main_paper/Output-Fig/Figure4.pdf
+c9ab8f6bde9741b94c14cab75ff9d132694c651f6f55495543cffe2bccf29e2b  pkg/replication_package_main_paper/Output-Fig/Figure5.pdf
+9baab9f1e354b58117cc68dc6b6ccebc3fca7247031e1043c7c37577d2d58a99  runB/replication_package_main_paper/Output-Fig/Figure5.pdf
+0ffaa5194b546cc84f3c7d6b284502476de0aa7075db4d7f59f7d3db09b17e24  pkg/replication_package_main_paper/Output-Fig/Figure6.pdf
+cb8014d2807a58ce96a9dbc837f324860504a5b60f8d2835fd31929beccaeec9  runB/replication_package_main_paper/Output-Fig/Figure6.pdf
+67236e78d12b7d40066b45808f43c9d37e8373629d3ab41ef1a3a88b5b0a8180  pkg/replication_package_main_paper/Output-Fig/Figure7.pdf
+3af8f3ec0f92af94bcebcfa6d1d98de832c75b7289648157f52ea607bbe52f23  runB/replication_package_main_paper/Output-Fig/Figure7.pdf
+a1814d255be5455d8f11a1731f53a226f7ba9f99fd55ca57113eae5da013bec2  runB/replication_package_supplement/Output-Fig/Figure1S.pdf
+# ----
+# code de sortie : 0
+# durée (s)      : 1

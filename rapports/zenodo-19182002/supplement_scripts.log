@@ -1,0 +1,83 @@
+# commande : ssh sd-92569 cd work/z19182002/pkg && cat replication_package_supplement/Supplement_figs_tables.sh replication_package_supplement/TableS1andS2.jl && head -c 400 replication_package_main_paper/Output/Table1.csv && head -3 "replication_package_main_paper/Output/Normal(0,1)-REP=1000000.csv" && head -3 "replication_package_main_paper/Output/Total-w_df1=26_df2=25_tol1.0e-6.csv"
+# début    : 2026-12-05T20:07:44Z
+# ----
+julia Figure1S.jl
+julia TableS1andS2.jl
+##########################################################
+# Replication File: TableS1andS2.jl
+# Purpose: Replicates Tables S1 and S2
+# Paper: "A Finite Sample Augmented LR Test for Mediation"
+# Author: Kees Jan van Garderen and Noud van Giersbergen
+# Date: 9.03.2026
+##########################################################
+import Pkg
+Pkg.activate(@__DIR__)
+Pkg.instantiate()
+
+using CSV, DataFrames, LaTeXStrings, Measures, Plots, PrettyTables
+
+function build_table(dfs::Vector{Int} = [25, 50, 100, 250, 500, 1000])
+    col_names = ["alpha", "t00", "wOpt", "ID mu", "Max mu", "maxNRP"]
+    # Read baseline df2=10 to determine table length
+    df_base = CSV.read("../replication_package_main_paper/Output/Total-w_df1=11_df2=10_tol1.0e-6.csv", DataFrame; header=col_names)
+    l_table = size(df_base, 1)
+    nr_df = length(dfs)
+    table = zeros(l_table, 1 + 2 * (nr_df + 2))
+    table[:, 1]   = df_base[:, :alpha]
+    table[:, 2:3] = round.(Matrix(df_base[:, [:t00, :wOpt]]), digits=5)
+    # Fill columns for each degree of freedom
+    for (i, df_val) in enumerate(dfs)
+        filename = "../replication_package_main_paper/Output/Total-w_df1=$(df_val + 1)_df2=$(df_val)_tol1.0e-6.csv"
+        df_i = CSV.read(filename, DataFrame; header=col_names)
+        col = (i + 1) * 2
+        table[:, col:col+1] = round.(Matrix(df_i[:, [:t00, :wOpt]]), digits=5)
+    end
+    # Fill final columns for df=Inf
+    df_inf = CSV.read("../replication_package_main_paper/Output/Total-w_nInf_tol1.0e-6.csv", DataFrame; header=col_names)
+    table[:, end-1:end] = round.(Matrix(df_inf[:, [:t00, :wOpt]]), digits=5)
+    # Return table alongside the full df sequence for reference
+    dfs_full = vcat([10], dfs, [9999999999999])
+    return table, dfs_full
+end
+
+table,dfs=build_table()
+
+# Tables S.1 and S.2
+αSupp = vcat([0.0001, 0.001, 0.002, 0.003, 0.004, 0.005, 0.006, 0.007, 0.008, 0.009],
+    collect(0.01:0.01:0.99), 0.999)
+mask1 = [α in αSupp for α in table[:, 1]]
+dfS1 = [10, 25, 50, 100]
+mask2_dfs = [df in dfS1 for df in dfs]
+mask2_dfs_ext = repeat(mask2_dfs, inner=2)
+mask2 = vcat(true, mask2_dfs_ext) # 'true' forces it to keep the first column
+TableS1 = table[mask1, mask2]
+println("Table S.1-Supplement")
+pretty_table(stdout, TableS1, display_size=(1000, 1000))
+colnames = [:alpha, :t00_10, :w_10, :t00_25, :w_25, :t00_50, :w_50, :t00_100, :w_100]
+CSV.write("Output/TableS1.csv", DataFrame(TableS1, colnames))
+# println("LaTeX"); pretty_table(TableS1; backend = :latex)
+
+dfS1 = [250, 500, 1000, 9999999999999]
+mask2_dfs = [df in dfS1 for df in dfs]
+mask2_dfs_ext = repeat(mask2_dfs, inner=2)
+mask2 = vcat(true, mask2_dfs_ext) # 'true' forces it to keep the first column
+TableS2 = table[mask1, mask2]
+println("Table S.2-Supplement")
+pretty_table(stdout, TableS2, display_size=(1000, 1000))
+colnames = [:alpha, :t00_250, :w_250, :t00_500, :w_500, :t00_1000, :w_1000, :t00_Inf, :w_Inf]
+CSV.write("Output/TableS2.csv", DataFrame(TableS2, colnames))
+#println("LaTeX"); pretty_table(TableS2; backend = :latex)
+alpha,t00_25,w_25,t00_50,w_50,t00_100,w_100,t00_Inf,w_Inf
+0.0001,2.79281,0.01289,2.67901,0.01161,2.62618,0.01103,2.57583,0.01049
+0.001,2.27985,0.03519,2.21192,0.0322,2.17992,0.03081,2.14915,0.02948
+0.01,1.70956,0.08877,1.67624,0.08276,1.66032,0.07992,1.64485,0.07716
+0.02,1.51958,0.11336,1.4944,0.10643,1.4823,0.10314,1.47052,0.09996
+0.03,1.40285,0.12903,1.38191,0.12176,1.37182,0.11834,1.36198,0.115dist,N,theta1,theta2,mu1Est,mu2Est,rejN_LR,rejT_LR,rej_g12,rej_ALR
+1.0,13.0,0.0,0.0,0.0,0.0,0.6245999999999999,0.25,1.7987,1.3783999999999998
+1.0,13.0,0.05547001962252292,0.0,0.19665362041481554,0.0,0.6642,0.2691,1.8911,1.4534
+0.0001,2.7928146395583475,0.012893000000000005,1.0,3.532862724969172,0.00010099956722488219
+0.001,2.279853865316466,0.03518999999999994,1.0,3.369535809754596,0.0010009989271392956
+0.002,2.1159022231917164,0.047074699999999955,1.0,3.373302805796263,0.0020009984677393467
+# ----
+# code de sortie : 0
+# durée (s)      : 0

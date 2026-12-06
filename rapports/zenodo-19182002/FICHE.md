@@ -1,0 +1,5 @@
+Titre : Replication Package for: "A Finite Sample Augmented LR Test for Mediation" (Zenodo 19182002, `fiche_zenodo.json`)
+Créateurs : Van Garderen, Kees Jan — Universiteit van Amsterdam, ORCID 0000-0002-9710-7677 ; Van Giersbergen, Noud — Universiteit van Amsterdam, ORCID 0000-0002-1790-3105 (`fiche_zenodo.json`)
+Article lié : aucun lien dans la fiche (la description cite *The Econometrics Journal*, sans DOI)
+Sujet : Le paquet contient du code Julia (calcul de valeurs critiques par intégration numérique, simulations Monte Carlo de taille et de puissance) et un script R pour une illustration numérique. La question de recherche, d'après le titre et le README : un test du rapport de vraisemblance augmenté, valable en échantillon fini, pour la médiation.
+Résultat : reproduit, portée paquet, couverture régénération : sous le critère du 6 ter (rtol 1e-6, atol 1e-9), les seize CSV de `Main.sh` et `Table1.csv` régénérés par une exécution complète de 4 h 40 sont identiques aux CSV livrés ; le corps de `NumIllustration.log` l'est aussi aux fins de ligne CRLF près, et les PDF sont hors verdict (`RAPPORT.md`, `compare.log`, `numillu.log`).

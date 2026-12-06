@@ -1,0 +1,31 @@
+# commande : ssh sd-92569 cd ~/work/z19182002 && sh numillu.sh
+# début    : 2026-12-06T20:01:00Z
+# ----
+16:nickname       [Not] Part in a Rumble           
+octets CR dans le corps livré :
+57
+15:nickname       [Not] Part in a Rumble      
+octets CR dans le corps régénéré runA :
+0
+--- cmp corps livré contre runA (brut)
+/tmp/livre_corps.txt /tmp/regen_corps.txt differ: byte 14, line 1
+code cmp : 1
+--- cmp corps livré sans CR contre runA
+code cmp : 0
+  57 /tmp/livre_sans_cr.txt
+  57 /tmp/regen_corps.txt
+ 114 total
+15:nickname       [Not] Part in a Rumble      
+octets CR dans le corps régénéré runB :
+0
+--- cmp corps livré contre runB (brut)
+/tmp/livre_corps.txt /tmp/regen_corps.txt differ: byte 14, line 1
+code cmp : 1
+--- cmp corps livré sans CR contre runB
+code cmp : 0
+  57 /tmp/livre_sans_cr.txt
+  57 /tmp/regen_corps.txt
+ 114 total
+# ----
+# code de sortie : 0
+# durée (s)      : 0

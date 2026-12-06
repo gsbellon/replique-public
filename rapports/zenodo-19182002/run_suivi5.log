@@ -1,0 +1,25 @@
+# commande : ssh sd-92569 cat work/z19182002/run_A_total.log; ls work/z19182002/logs/runA | head -50; tail -n 2 work/z19182002/logs/runA/opt11.out; uptime
+# début    : 2026-12-05T20:14:14Z
+# ----
+DEBUT A 2026-12-05T20:08:35Z
+16 jobs_A.txt
+opt101.err
+opt101.out
+opt11.err
+opt11.out
+opt26.err
+opt26.out
+opt51.err
+opt51.out
+sim2.err
+sim2.out
+sim3.err
+sim3.out
+sim4.err
+sim4.out
+0.04644449999999995: OVR=1.0015487573878778e-6  μ=3.4268179535865766
+0.04644439999999995: OVR=9.999695547607042e-7  μ=3.4268197528050197
+ 21:14:14 up 50 days,  9:29,  2 users,  load average: 7.15, 5.89, 3.31
+# ----
+# code de sortie : 0
+# durée (s)      : 0

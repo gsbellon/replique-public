@@ -1,0 +1,7 @@
+FROM docker.io/library/julia@sha256:8877544d9f298e969cf9938ecadba3f1f7486c426d24a45efa2c8ddc7b93809d
+# Image de base : julia:1.12.5 (image_base.log : empreinte du manifeste ; Julia 1.12.5 comme le README du paquet).
+# Dépendances : Project.toml et Manifest.toml du paquet (versions exactes du Manifest), installées et précompilées
+# dans /opt/depot. Réseau nécessaire à la construction seulement ; les exécutions restent --network none.
+ENV JULIA_DEPOT_PATH=/opt/depot
+COPY Project.toml Manifest.toml /opt/proj/
+RUN julia --project=/opt/proj -e 'import Pkg; Pkg.instantiate(); Pkg.precompile()' && chmod -R a+rwX /opt/depot

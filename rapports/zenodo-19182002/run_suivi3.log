@@ -1,0 +1,20 @@
+# commande : ssh sd-92569 cat work/z19182002/run_B_total.log work/z19182002/run_A_total.log; tail -n 3 work/z19182002/logs/runB/*.err; tail -n 3 work/z19182002/logs/runA/opt11.out; uptime
+# début    : 2026-12-05T20:08:56Z
+# ----
+DEBUT B 2026-12-05T20:08:26Z
+runB Figure3 code 0 durée 12 s
+DEBUT A 2026-12-05T20:08:35Z
+16 jobs_A.txt
+==> work/z19182002/logs/runB/Figure3.err <==
+  Activating project at `/work/replication_package_main_paper`
+GKS: cannot open display - headless operation mode active
+
+==> work/z19182002/logs/runB/Figure4.err <==
+  Activating project at `/work/replication_package_main_paper`
+0.018188000000000003: OVR=1.0000892614087678e-6  μ=3.79682059853566
+0.018187000000000002: OVR=9.95148542501541e-7  μ=3.7968365997632914
+0.018187900000000003: OVR=9.995951892412036e-7  μ=3.7968222013671924
+ 21:08:56 up 50 days,  9:24,  3 users,  load average: 3.26, 2.95, 1.56
+# ----
+# code de sortie : 0
+# durée (s)      : 0

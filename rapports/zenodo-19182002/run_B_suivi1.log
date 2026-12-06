@@ -1,0 +1,8 @@
+# commande : ssh sd-92569 cat work/z19182002/run_B_total.log; tail -n 5 work/z19182002/logs/runB/*.err
+# début    : 2026-12-05T20:08:30Z
+# ----
+DEBUT B 2026-12-05T20:08:26Z
+  Activating project at `/work/replication_package_main_paper`
+# ----
+# code de sortie : 0
+# durée (s)      : 1

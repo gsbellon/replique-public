@@ -1,0 +1,79 @@
+# commande : ssh sd-92569 cat work/z19182002/pkg/replication_package_main_paper/Output/NumIllustration.log
+# début    : 2026-12-05T20:01:22Z
+# ----
+               _                                
+platform       x86_64-w64-mingw32               
+arch           x86_64                           
+os             mingw32                          
+crt            ucrt                             
+system         x86_64, mingw32                  
+status                                          
+major          4                                
+minor          5.2                              
+year           2025                             
+month          10                               
+day            31                               
+svn rev        88974                            
+language       R                                
+version.string R version 4.5.2 (2025-10-31 ucrt)
+nickname       [Not] Part in a Rumble           
+T1obs=1.81400
+
+Call:
+lm(formula = M ~ X + C1 + C2 + C3, data = df)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-0.7116 -0.3938 -0.1493  0.0801  2.0760 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)   
+(Intercept)  3.23808    0.94120   3.440  0.00197 **
+X            0.13472    0.07427   1.814  0.08125 . 
+C1          -0.35329    0.14553  -2.428  0.02243 * 
+C2          -0.02657    0.02323  -1.143  0.26325   
+C3           0.03430    0.25850   0.133  0.89545   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.6751 on 26 degrees of freedom
+Multiple R-squared:  0.322,	Adjusted R-squared:  0.2177 
+F-statistic: 3.087 on 4 and 26 DF,  p-value: 0.03318
+
+
+Call:
+lm(formula = Y ~ M + X + C1 + C2 + C3, data = df)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-1.3708 -0.7390 -0.2985  0.4828  2.9413 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)
+(Intercept)  2.857686   2.020324   1.414    0.170
+M            0.595600   0.348968   1.707    0.100
+X           -0.004722   0.140266  -0.034    0.973
+C1          -0.285885   0.286809  -0.997    0.328
+C2          -0.034629   0.042369  -0.817    0.421
+C3           0.294099   0.460131   0.639    0.529
+
+Residual standard error: 1.201 on 25 degrees of freedom
+Multiple R-squared:  0.2541,	Adjusted R-squared:  0.1049 
+F-statistic: 1.703 on 5 and 25 DF,  p-value: 0.1706
+
+T2obs=1.70700
+T1=min(abs(T1obs),abs(T2obs))=1.70700
+T2=max(abs(T1obs),abs(T2obs))=1.81400
+DeltaT=0.10700
+# Step 1
+α1=0.10021
+w(α1)=0.17972
+     ≈w(0.10)=0.17961
+# Step 2
+w(α3)=0.08888
+     ≈w(0.01)=0.08877
+# Step 3
+w_inv(DeltaT)=0.01741
+# ----
+# code de sortie : 0
+# durée (s)      : 0

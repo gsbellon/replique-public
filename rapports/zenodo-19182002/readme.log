@@ -1,0 +1,203 @@
+# commande : ssh sd-92569 pdftotext -layout work/z19182002/pkg/README.pdf -
+# début    : 2026-12-05T20:01:26Z
+# ----
+                           Replication Package for:
+
+A Finite Sample Augmented LR Test for Mediation
+
+                    K.J. van Garderen and N.P.A. van Giersbergen
+
+                                       9 March 2026
+
+
+
+This replication package accompanies the article: Kees Jan van Garderen and Noud van
+Giersbergen, A Finite Sample Augmented LR Test for Mediation. The Econometrics
+Journal.
+
+
+Data availability and provenance statements
+Statement about rights
+The author(s) of the manuscript have legitimate access to and permission to use the data
+used in this manuscript.
+
+Summary of availability
+  • All data are publicly available.
+
+Details on each data source
+The data used in Section 5.2 (Numerical Illustration) are from Hayes (2017, Section
+4.2) and are publicly available at https://afhayes.com/public/hayes2022data.zip. The
+selection used is generated in R (version 4.5.2) by
+estress<-read.table("estress.csv", sep=",",header=TRUE)
+df=estress[sample(nrow(estress), 31, replace = FALSE), ]
+and saved as estress_sel.csv after renaming the columns to the notation used
+in the paper. The file estress_sel.csv can be found in the Data folder, and the
+output of the R script Numerical-illustration.R is saved in the Output folder as
+NumIllustration.log.
+
+
+Dataset list
+ Data file                Source                Notes               Provided
+ estress_sel.csv          Hayes (2017)          Sample of 31        Yes
+                                                observations from
+                                                estress_sel.csv
+
+
+
+
+                                            1
+Computational requirements
+Software requirements
+  • Julia (version 1.12.5)
+      – The files Project.toml and Manifest.toml install all dependencies locally
+         when one of the Julia files is executed.
+  • R (version 4.5.2)
+      – The file Numerical-illustration.R does not require any additional depen-
+         dencies.
+A script for Linux (Main.sh) and Windows (Main.bat) can be found in the main folder
+of replication_package_main_paper. One of these scripts has to be executed before
+running the other second script Main_figs_tables.sh (Main_figs_tables.bat).
+
+Memory and runtime requirements
+Computations were carried out on both Linux and Windows.
+  • Linux: Ubuntu 24.04.4 LTS, 128 GB RAM
+      – OS: Linux (x86_64-linux-gnu)
+           ∗ CPU: 72 × Intel(R) Xeon(R) CPU E5-2696 v3 @ 2.30GHz
+           ∗ LLVM: libLLVM-18.1.7 (ORCJIT, haswell)
+           ∗ Threads: 1 default, 1 interactive, 1 GC (on 72 virtual cores)
+  • Windows 11 Pro: Version 25H2 (OS Build 26200.7840), 64 GB RAM
+      – OS: Windows (x86_64-w64-mingw32)
+           ∗ CPU: 20 × Intel(R) Core(TM) Ultra 7 265K
+           ∗ LLVM: libLLVM-18.1.7 (ORCJIT, arrowlake-s)
+           ∗ Threads: 1 default, 1 interactive, 1 GC (on 20 virtual cores)
+
+Runtime requirements (based on a Windows PC with an Intel Ultra 7 CPU)
+  • The program used to compute the optimal w values requires less than 1.5 hours for
+    particular degrees of freedom (df ). The higher the df, the faster the execution. For
+    instance, for df = 1000 it takes less than 15 minutes.
+  • The program for simulating NRPs takes at most 45 minutes, depending on the
+    distribution. The t-distribution takes the longest, while the normal distribution
+    requires only about 25 minutes.
+  • The program used to compute the power gain takes at most 15 minutes, depend-
+    ing on the distribution. The t-distribution takes the longest, while the normal
+    distribution requires only about 9 minutes.
+  • All figures require less than 1 minute to generate.
+  • All tables require less than 1 minute to generate once the optimal w values have
+    been determined.
+  • The R script for the numerical illustration takes only a few seconds.
+
+
+Description of programs/code
+  • First, execute the main script, either bash ./Main.sh under Linux or Main.bat
+    under Windows, to generate all critical values and optimal width parameters. The
+
+                                           2
+    script will save all results to the Output folder, overwriting any existing files. Note:
+    You can find pre-generated Windows results in the separate Output-Win folder.
+  • Next, execute the script to recreate the figures and tables from the paper, either
+    Main_figs_tables.sh under Linux or Main_figs_tables.bat under Windows.
+    The scripts Supplement_figs_tables.sh and Supplement_figs_tables.bat do
+    the same for the online supplement.
+  • The programs Figure#.jl recreate Figures 3–7 using the output files in Output.
+    The resulting PDF files are saved in Output-Fig.
+  • The program Table1.jl generates Table 1.
+  • The programs Figure1S.jl and TableS1andS2.jl generate Figure S1 and Tables
+    S1 and S2 of the supplement.
+
+License for Code
+The code is distributed under the Creative Commons Attribution-NoDerivatives 4.0 In-
+ternational (CC BY-ND 4.0) license (https://creativecommons.org/licenses/by-nd/4.0/),
+which permits the free redistribution of the original work with appropriate attribution,
+but prohibits the distribution of derivative works
+
+
+Instructions for Replicators
+  1. Install Julia (version 1.12.5).
+  2. Execute the main script (either bash ./Main.sh under Linux or Main.bat under
+     Windows) to generate the necessary CSV files in the Output folder. Because the con-
+     stituent programs within these scripts operate independently, overall computational
+     time may be substantially reduced by employing subscripts (e.g., see main-a.bat
+     through main-f.bat).
+  3. Execute the script for figures and tables (either bash ./Main_figs_tables.sh
+     under Linux or Main_figs_tables.bat under Windows). It calls the programs
+     Figure#.jl to generate the PDF files (Figure#.pdf) in the Output-Fig folder. In
+     addition, it calls the program Table1.jl to generate the file Table1.csv in the
+     Output folder.
+  4. Execute the script for the online supplement figures and tables (either bash
+     ./Supplement_figs_tables.sh under Linux or Supplement_figs_tables.bat
+     under Windows).        It calls the program Figure1S.jl to generate the file
+     Figure1S.pdf in the Output-Fig folder and the program TableS1andS2.jl to
+     generate the files TableS1.csv and TableS2.csv in the Output folder.
+  5. Install R.
+  6. Execute the program Numerical-illustration.R, which generates the file
+     NumIllustration.log in the Output folder.
+
+Details
+  • NoncentralT-opt.jl: determines the critical values t_00 and the optimal width
+    w for df1 and df2 degrees of freedom.
+          – Use the arguments --df1 and --df2 to specify the degrees of freedom.
+          – The values are provided by the scripts.
+
+
+                                            3
+  • NoncentralT-opt-Normal.jl: the analogue of NoncentralT-opt.jl when the de-
+    grees of freedom are infinite.
+  • Simulation-NonNormal.jl: carries out simulations to estimate the NRP for vari-
+    ous distributions.
+        – Use the argument --d to specify the distribution: 1 = N(0,1), 2 = t(5), 3 =
+          chi²(3), 4 = log-normal.
+        – The values are provided by the scripts.
+  • Simulation-NonNormal-Power.jl: carries out simulations to determine the power
+    gain for various distributions.
+        – Use the argument --d to specify the distribution: 1 = N(0,1), 2 = t(5), 3 =
+          chi²(3), 4 = log-normal.
+        – The values are provided by the scripts.
+  • Table1.jl: generates Table 1 of the paper using the output of NoncentralT-opt.jl
+    and NoncentralT-opt-Normal.jl.
+  • Figure3.jl: matches the noncentral t-distribution with the mixed t-distribution
+    for different values of the noncentrality parameter and two degrees of freedom.
+  • Figure4.jl: shows the optimal w values for the various degrees of freedom using
+    the output of NoncentralT-opt.jl and NoncentralT-opt-Normal.jl.
+  • Figure5.jl: shows the NRP of four tests based on numerical integration.
+  • Figure6.jl: shows the power gain based on numerical integration.
+  • Figure7.jl: shows the estimated NRP for various distributions using the output
+    of Simulation-NonNormal.jl for --d 1, …, --d 4.
+  • Figure1S.jl: shows the power gain using the output of Simulation-NonNormal-Power.jl
+    for --d 2, --d 3, and --d 4.
+  • TableS1andS2.jl: generates Tables S1 and S2 of the supplement using the output
+    of NoncentralT-opt.jl and NoncentralT-opt-Normal.jl.
+
+
+List of tables and figures
+This follows the chronological order of the paper and supplement.
+
+             Figure/Table #   Program            Output file
+             Table 1          Table1.jl          Output/Table1.csv
+             Figure 1         n.a. (no data)
+             Figure 2         n.a. (no data)
+             Figure 3         Figure3.jl         Output-Fig/Figure3.pdf
+             Figure 4         Figure4.jl         Output-Fig/Figure4.pdf
+             Figure 5         Figure5.jl         Output-Fig/Figure5.pdf
+             Figure 6         Figure6.jl         Output-Fig/Figure6.pdf
+             Figure 7         Figure7.jl         Output-Fig/Figure7.pdf
+             Figure S1        Figure1S.jl        Output-Fig/Figure1S.pdf
+
+
+                                           4
+          Figure/Table #    Program          Output file
+          Table S1          TableS1andS2.jl Output/TableS1.csv
+          Table S2          TableS1andS2.jl Output/TableS2.csv
+
+
+
+References
+ • Hayes, A. F. (2017). Introduction to mediation, moderation, and conditional pro-
+   cess analysis: A regression-based approach. Guilford publications.
+
+
+
+
+                                       5
+# ----
+# code de sortie : 0
+# durée (s)      : 0

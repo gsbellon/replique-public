@@ -1,0 +1,13 @@
+# commande : ssh sd-92569 cd work/z19182002 && find runB -name "Figure1S*" -o -name "TableS*" && cat logs/runB/Figure1S.err
+# début    : 2026-12-05T20:14:07Z
+# ----
+runB/replication_package_supplement/TableS1andS2.jl
+runB/replication_package_supplement/Output-Fig/Figure1S.pdf
+runB/replication_package_supplement/Output/TableS2.csv
+runB/replication_package_supplement/Output/TableS1.csv
+runB/replication_package_supplement/Figure1S.jl
+  Activating project at `/work/replication_package_supplement`
+GKS: cannot open display - headless operation mode active
+# ----
+# code de sortie : 0
+# durée (s)      : 0

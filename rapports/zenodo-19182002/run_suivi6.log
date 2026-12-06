@@ -1,0 +1,9 @@
+# commande : ssh sd-92569 sleep 580; cat work/z19182002/run_A_total.log; uptime
+# début    : 2026-12-05T20:14:30Z
+# ----
+DEBUT A 2026-12-05T20:08:35Z
+16 jobs_A.txt
+ 21:24:10 up 50 days,  9:39,  2 users,  load average: 7.22, 7.05, 5.17
+# ----
+# code de sortie : 0
+# durée (s)      : 580

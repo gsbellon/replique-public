@@ -1,0 +1,19 @@
+# commande : ssh sd-92569 sleep 240; cat work/z19182002/run_B_total.log; tail -n 2 work/z19182002/logs/runB/Figure4.err
+# début    : 2026-12-05T20:09:01Z
+# ----
+DEBUT B 2026-12-05T20:08:26Z
+runB Figure3 code 0 durée 12 s
+runB Figure4 code 0 durée 21 s
+runB Figure5 code 0 durée 31 s
+runB Figure6 code 0 durée 21 s
+runB Figure7 code 0 durée 20 s
+runB Table1 code 0 durée 15 s
+runB Figure1S code 0 durée 22 s
+runB TableS1andS2 code 0 durée 17 s
+runB R code 0 durée 0 s
+FIN B 2026-12-05T20:11:05Z
+  Activating project at `/work/replication_package_main_paper`
+GKS: cannot open display - headless operation mode active
+# ----
+# code de sortie : 0
+# durée (s)      : 240

@@ -1,0 +1,28 @@
+# commande : ssh sd-92569 podman pull docker.io/library/julia:1.12.5 && podman pull docker.io/library/r-base:4.5.2 && podman image inspect --format "{{.Digest}} {{.Id}} {{index .RepoTags 0}}" docker.io/library/julia:1.12.5 docker.io/library/r-base:4.5.2
+# début    : 2026-12-05T20:01:42Z
+# ----
+Trying to pull docker.io/library/julia:1.12.5...
+Getting image source signatures
+Copying blob sha256:1a5601b82c88fa0d400e1487eb1e2f86ce8be24b8d46a4c0b8d3892626027574
+Copying blob sha256:5435b2dcdf5cb7faa0d5b1d4d54be2c72a776fab9a605336f5067d6e9ecb5976
+Copying blob sha256:10b0bc01db768269d1282f831f035a818c63f284e15d137a1dacd9ccd50d851e
+Copying blob sha256:37eaea49b72f684931f679a2ace26873eb1789d2dba3352e3cf0439d52678620
+Copying config sha256:ffe1a7aa2ed7d9228586fa4471ba6e45308a20c02498ab72718005b7b3859ad8
+Writing manifest to image destination
+ffe1a7aa2ed7d9228586fa4471ba6e45308a20c02498ab72718005b7b3859ad8
+Trying to pull docker.io/library/r-base:4.5.2...
+Getting image source signatures
+Copying blob sha256:1a61a7d01545dd0f7b1e3e042860c5be90d3bc4fe5fa52248d14d25a65be4457
+Copying blob sha256:0d8a3e4d41ac08127f084914f46ca7b89b6fdc3f4135c9a893c0b0804c9aa163
+Copying blob sha256:9b506feb40b987fc7a1ba5b8dedeb980bbf58e66baf23eb80f0846aae4167f3e
+Copying blob sha256:240aebf5aedd5592967725cf55d004773b1bf6cc7b7c6473161100f2d127e876
+Copying blob sha256:66b0817fbd3b27538f04f7ffc54b2a1350d508c9293e2279481d269d0da701aa
+Copying blob sha256:34be0fb38bdb10b6efea64895d8af767ee0135f3467c8cbf6b2a7ad809ff66f7
+Copying config sha256:e0cdab98616ac2ca81313d6adb8b38fc3ab89a44e6e3b425e9e6aed981069a4d
+Writing manifest to image destination
+e0cdab98616ac2ca81313d6adb8b38fc3ab89a44e6e3b425e9e6aed981069a4d
+sha256:8877544d9f298e969cf9938ecadba3f1f7486c426d24a45efa2c8ddc7b93809d ffe1a7aa2ed7d9228586fa4471ba6e45308a20c02498ab72718005b7b3859ad8 docker.io/library/julia:1.12.5
+sha256:fe0a52868f4f0eef7808fd8ea226368c556a6af1357867dec355682e279b716b e0cdab98616ac2ca81313d6adb8b38fc3ab89a44e6e3b425e9e6aed981069a4d docker.io/library/r-base:4.5.2
+# ----
+# code de sortie : 0
+# durée (s)      : 27

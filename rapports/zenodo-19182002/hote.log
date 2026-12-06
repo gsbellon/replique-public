@@ -1,0 +1,59 @@
+# commande : ssh sd-92569 nproc; free -m; df -h /home; podman images
+# début    : 2026-12-05T20:01:30Z
+# ----
+8
+               total        used        free      shared  buff/cache   available
+Mem:           64094        1648       11465           4       51697       62445
+Swap:          12578           0       12578
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md1        928G   47G  834G   6% /
+REPOSITORY                       TAG           IMAGE ID      CREATED        SIZE
+localhost/replab-npiv            latest        0f751d1ec30b  24 hours ago   1.32 GB
+localhost/replab-ekc             latest        1f32ad229598  3 days ago     1.76 GB
+localhost/replab-frl             latest        f60bd3939799  5 days ago     580 MB
+localhost/replab-mixcnc          latest        697933f0c77f  6 days ago     575 MB
+localhost/replab-ijpas           latest        7037f4ad725a  10 days ago    888 MB
+localhost/replab-blowcrawford    latest        84e4b553c8d3  11 days ago    835 MB
+<none>                           <none>        dcf7820a5d89  11 days ago    829 MB
+docker.io/library/python         3.13-slim     1027b00b5e34  11 days ago    122 MB
+docker.io/library/python         3.12-slim     d497f3e5689c  11 days ago    124 MB
+localhost/replab-wchn            latest        f083a767a343  12 days ago    450 MB
+localhost/replab-minply-s1.16.2  latest        35ba6323cbce  13 days ago    348 MB
+localhost/replab-minply-s1.15.2  latest        661f283cf72f  13 days ago    348 MB
+localhost/replab-minply-s1.12.0  latest        e175bb7df4d4  13 days ago    348 MB
+localhost/replab-minply          latest        ed283e164b89  2 weeks ago    447 MB
+localhost/replab-lyap            latest        34f265cd616b  2 weeks ago    356 MB
+localhost/replab-tsgdoe          latest        da04d0da6897  2 weeks ago    1.25 GB
+<none>                           <none>        a284b33252a1  2 weeks ago    1.2 GB
+<none>                           <none>        3b0e2b7814eb  2 weeks ago    1.2 GB
+localhost/replab-shadow          latest        135e1abffa11  2 weeks ago    1.58 GB
+localhost/replab-measles         latest        22a7fc047120  2 weeks ago    640 MB
+localhost/replab-polis           latest        35c0a2803ce1  3 weeks ago    509 MB
+localhost/replab-fiscal-corrige  latest        efc81ec0aefe  3 weeks ago    1.11 GB
+<none>                           <none>        8c5737c8ae68  3 weeks ago    1.11 GB
+localhost/replab-fiscal          latest        bb4e9157fc03  3 weeks ago    1.11 GB
+localhost/replab-quarantine-req  latest        18e77e9c5837  3 weeks ago    576 MB
+localhost/replab-quarantine      latest        60560e41e5fa  3 weeks ago    572 MB
+localhost/replab-eroi            latest        d366f8f56536  4 weeks ago    341 MB
+localhost/replab-evid            latest        8def55924bcc  4 weeks ago    625 MB
+localhost/replab-reach           latest        9e1d30aa4a4f  4 weeks ago    765 MB
+localhost/replab-bodmpi          latest        6b6231faa145  4 weeks ago    989 MB
+docker.io/library/python         3.11-slim     896edfbcbf0c  4 weeks ago    130 MB
+docker.io/library/python         3.14-slim     d8f0d5177291  4 weeks ago    124 MB
+localhost/replab-nowcast         latest        2256e3f2c61d  4 weeks ago    1.14 GB
+<none>                           <none>        fcf36e51849b  4 weeks ago    1.13 GB
+localhost/replab-granularity     latest        76f679efc227  4 weeks ago    439 MB
+localhost/replab-cournot         latest        6380db5196a7  4 weeks ago    535 MB
+localhost/replab-autoscaling     latest        c4ba91a476fe  5 weeks ago    520 MB
+localhost/replab-ai306           latest        9643b511edbd  5 weeks ago    515 MB
+localhost/replab-oilecu          latest        06bad8fb8d13  5 weeks ago    1.42 GB
+localhost/replab-deamph          latest        9b5c45084ba9  5 weeks ago    972 MB
+localhost/replab-dfar-numpy      latest        39357d37a54e  5 weeks ago    202 MB
+docker.io/library/r-base         latest        0811f9b7a3d8  6 weeks ago    935 MB
+docker.io/library/python         3.14.2-slim   7e37018284e8  10 months ago  123 MB
+docker.io/library/python         3.10.18-slim  9563b85a1cdb  16 months ago  127 MB
+docker.io/rocker/r-ver           4.3.2         f0b4e058dcfa  2 years ago    860 MB
+docker.io/library/r-base         4.3.1         e64c713b3583  3 years ago    825 MB
+# ----
+# code de sortie : 0
+# durée (s)      : 1

@@ -1,0 +1,42 @@
+# commande : ssh sd-92569 cat work/z19182002/run_B_total.log work/z19182002/run_A_total.log; ls -l work/z19182002/logs/runA work/z19182002/logs/runB; podman ps --format "{{.Names}} {{.RunningFor}}"; uptime
+# début    : 2026-12-05T20:08:38Z
+# ----
+DEBUT B 2026-12-05T20:08:26Z
+runB Figure3 code 0 durée 12 s
+DEBUT A 2026-12-05T20:08:35Z
+16 jobs_A.txt
+work/z19182002/logs/runA:
+total 28
+-rw-rw-r-- 1 replab replab 63 Dec  5 21:08 opt101.err
+-rw-rw-r-- 1 replab replab  0 Dec  5 21:08 opt101.out
+-rw-rw-r-- 1 replab replab 63 Dec  5 21:08 opt11.err
+-rw-rw-r-- 1 replab replab  0 Dec  5 21:08 opt11.out
+-rw-rw-r-- 1 replab replab 63 Dec  5 21:08 opt26.err
+-rw-rw-r-- 1 replab replab  0 Dec  5 21:08 opt26.out
+-rw-rw-r-- 1 replab replab 63 Dec  5 21:08 opt51.err
+-rw-rw-r-- 1 replab replab  0 Dec  5 21:08 opt51.out
+-rw-rw-r-- 1 replab replab 63 Dec  5 21:08 sim2.err
+-rw-rw-r-- 1 replab replab  0 Dec  5 21:08 sim2.out
+-rw-rw-r-- 1 replab replab 63 Dec  5 21:08 sim3.err
+-rw-rw-r-- 1 replab replab  0 Dec  5 21:08 sim3.out
+-rw-rw-r-- 1 replab replab 63 Dec  5 21:08 sim4.err
+-rw-rw-r-- 1 replab replab  0 Dec  5 21:08 sim4.out
+
+work/z19182002/logs/runB:
+total 392
+-rw-rw-r-- 1 replab replab    121 Dec  5 21:08 Figure3.err
+-rw-rw-r-- 1 replab replab 395826 Dec  5 21:08 Figure3.out
+-rw-rw-r-- 1 replab replab      0 Dec  5 21:08 Figure4.err
+-rw-rw-r-- 1 replab replab      0 Dec  5 21:08 Figure4.out
+objective_mccarthy 4 seconds ago
+angry_wilbur 4 seconds ago
+practical_hypatia 4 seconds ago
+cool_lichterman 4 seconds ago
+quizzical_bell 4 seconds ago
+awesome_beaver 4 seconds ago
+compassionate_moore 4 seconds ago
+great_ramanujan Less than a second ago
+ 21:08:39 up 50 days,  9:23,  3 users,  load average: 1.91, 2.69, 1.46
+# ----
+# code de sortie : 0
+# durée (s)      : 1

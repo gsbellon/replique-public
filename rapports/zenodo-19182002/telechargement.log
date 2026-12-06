@@ -1,0 +1,41 @@
+# commande : ssh sd-92569 sh work/telechargement.sh
+# début    : 2026-12-05T20:01:21Z
+# ----
+0ab1723aa9a940e2c4b327efcfc4b89a  pkg.zip
+pkg.zip: OK
+code extraction : 0
+73
+-rw-rw-r-- 1 replab replab 44081 Dec  5 21:01 ./README.pdf
+-rw-rw-r-- 1 replab replab   838 Dec  5 21:01 ./replication_package_main_paper/Data/estress_sel.csv
+-rw-rw-r-- 1 replab replab  3216 Dec  5 21:01 ./replication_package_main_paper/Figure3.jl
+-rw-rw-r-- 1 replab replab  3736 Dec  5 21:01 ./replication_package_main_paper/Figure4.jl
+-rw-rw-r-- 1 replab replab  8735 Dec  5 21:01 ./replication_package_main_paper/Figure5.jl
+-rw-rw-r-- 1 replab replab  4117 Dec  5 21:01 ./replication_package_main_paper/Figure6.jl
+-rw-rw-r-- 1 replab replab  3967 Dec  5 21:01 ./replication_package_main_paper/Figure7.jl
+-rw-rw-r-- 1 replab replab    90 Dec  5 21:01 ./replication_package_main_paper/Main-a.bat
+-rw-rw-r-- 1 replab replab   668 Dec  5 21:01 ./replication_package_main_paper/Main.bat
+-rw-rw-r-- 1 replab replab    91 Dec  5 21:01 ./replication_package_main_paper/Main-b.bat
+-rw-rw-r-- 1 replab replab    92 Dec  5 21:01 ./replication_package_main_paper/Main-c.bat
+-rw-rw-r-- 1 replab replab    79 Dec  5 21:01 ./replication_package_main_paper/Main-d.bat
+-rw-rw-r-- 1 replab replab   148 Dec  5 21:01 ./replication_package_main_paper/Main-e.bat
+-rw-rw-r-- 1 replab replab   168 Dec  5 21:01 ./replication_package_main_paper/Main-f.bat
+-rw-rw-r-- 1 replab replab   101 Dec  5 21:01 ./replication_package_main_paper/Main_figs_tables.bat
+-rw-rw-r-- 1 replab replab   101 Dec  5 21:01 ./replication_package_main_paper/Main_figs_tables.sh
+-rw-rw-r-- 1 replab replab   668 Dec  5 21:01 ./replication_package_main_paper/Main.sh
+-rw-rw-r-- 1 replab replab 51768 Dec  5 21:01 ./replication_package_main_paper/Manifest.toml
+-rw-rw-r-- 1 replab replab  8952 Dec  5 21:01 ./replication_package_main_paper/NoncentralT-opt.jl
+-rw-rw-r-- 1 replab replab  5144 Dec  5 21:01 ./replication_package_main_paper/NoncentralT-opt-Normal.jl
+-rw-rw-r-- 1 replab replab  1839 Dec  5 21:01 ./replication_package_main_paper/Numerical-illustration.R
+-rw-rw-r-- 1 replab replab   933 Dec  5 21:01 ./replication_package_main_paper/Project.toml
+-rw-rw-r-- 1 replab replab  8389 Dec  5 21:01 ./replication_package_main_paper/Simulation-NonNormal.jl
+-rw-rw-r-- 1 replab replab  8019 Dec  5 21:01 ./replication_package_main_paper/Simulation-NonNormal-Power.jl
+-rw-rw-r-- 1 replab replab  2355 Dec  5 21:01 ./replication_package_main_paper/Table1.jl
+-rw-rw-r-- 1 replab replab  1958 Dec  5 21:01 ./replication_package_supplement/Figure1S.jl
+-rw-rw-r-- 1 replab replab 51768 Dec  5 21:01 ./replication_package_supplement/Manifest.toml
+-rw-rw-r-- 1 replab replab   933 Dec  5 21:01 ./replication_package_supplement/Project.toml
+-rw-rw-r-- 1 replab replab    40 Dec  5 21:01 ./replication_package_supplement/Supplement_figs_tables.bat
+-rw-rw-r-- 1 replab replab    40 Dec  5 21:01 ./replication_package_supplement/Supplement_figs_tables.sh
+-rw-rw-r-- 1 replab replab  3067 Dec  5 21:01 ./replication_package_supplement/TableS1andS2.jl
+# ----
+# code de sortie : 0
+# durée (s)      : 1
