@@ -1,0 +1,6 @@
+FROM docker.io/library/python@sha256:05a994d2344eb364cc186910f4fc8786a38215f39f00d0acc25bff33a08f4177
+# Variante de l'image : mêmes base et Python, versions numpy/scipy données en arguments de construction.
+# Sert à tester si les écarts du premier passage (p de Wilcoxon, p=nan/1) tiennent à la version de scipy.
+ARG NUMPY
+ARG SCIPY
+RUN pip install --no-cache-dir numpy==${NUMPY} scipy==${SCIPY}

@@ -1,0 +1,134 @@
+# commande : ssh sd-92569 cat ~/work/z24337499/run.log
+# début    : 2026-11-21T21:04:56Z
+# ----
+2026-11-21T20:11:59Z
+=================== (cd solids) python3 cf_analysis.py  20:11:59Z
+code : 0
+HF4 ranking by median M4 (descriptive)
+  S4 L1: GACO 12.465 > GGA 12.418 > P1GA 12.184 > P1ACO 11.977
+  S4 L2: GACO 10.829 > GGA 10.827 > P1GA 10.651 > P1ACO 10.355
+  S8 L1: GACO 12.897 > GGA 12.638 > P1GA 12.538 > P1ACO 11.087
+  S8 L2: GACO 11.168 > GGA 10.958 > P1GA 10.669 > P1ACO 7.903
+=================== (cd solids) python3 b_analysis.py  20:14:52Z
+code : 0
+      best 5.1013 (GA-G, seed 17) vs delivered 4.9 at N=48; median of the best arm 5.069
+  S8 c2_side: PSO-G 4.476 > ACO-G 4.471 > GA-G 4.367 > DGA-D 4.286 > DGA-F 4.232 > PSO-U 3.685 > ACO-U 3.510 > GA-U 3.470
+      best 4.4837 (PSO-G, seed 18) vs delivered 4.21 at N=50; median of the best arm 4.476
+  S8 c3_combo: PSO-G 4.570 > ACO-G 4.565 > GA-G 4.456 > DGA-F 4.336 > DGA-D 4.300 > PSO-U 3.617 > GA-U 3.407 > ACO-U 3.167
+      best 4.5789 (PSO-G, seed 1) vs delivered 4.38 at N=54; median of the best arm 4.570
+=================== (cd solids) python3 make_tab_hb4.py  20:24:39Z
+code : 0
+$\Sigfour$ & shear & $50$ & G-GA & $4.170$ & $638$ & $4.156$ & $639$ & $+0.3\%$ \\
+$\Sigfour$ & combined & $54$ & G-GA & $4.297$ & $689$ & $4.277$ & $687$ & $+0.5\%$ \\
+$\Sigeight$ & axial & $48$ & G-GA & $5.101$ & $630$ & $4.895$ & $617$ & $+4.2\%$ \\
+$\Sigeight$ & shear & $50$ & G-ACO & $4.480$ & $605$ & $4.215$ & $617$ & $+6.3\%$ \\
+$\Sigeight$ & combined & $54$ & G-PSO & $4.579$ & $653$ & $4.383$ & $671$ & $+4.5\%$ \\
+=================== (cd solids) python3 make_tab_lp.py  20:24:40Z
+code : 0
+$\Sigfour$ & combined & $54$ & $4.326$ & $4.299$ & $4.297$ & $99.9\%$ & excluded: BLF $\le3.870$ \\
+$\Sigeight$ & axial & $48$ & $5.733$ & $5.106$ & $5.101$ & $99.9\%$ & rounded $4.484$ (bound $4.490$), feasible \\
+$\Sigeight$ & shear & $50$ & $4.571$ & $4.510$ & $4.480$ & $99.3\%$ & excluded: BLF $\le3.994$ \\
+$\Sigeight$ & combined & $54$ & $4.655$ & $4.595$ & $4.579$ & $99.6\%$ & rounded $4.123$ (bound $4.129$), feasible \\
+canary: no bound below a found laminate (screened bests and all runs of B and C), no rounded laminate above its bound
+=================== (cd solids) python3 make_tab_thick.py  20:24:40Z
+code : 0
+\midrule
+$\Sigtwelve$ & $20$ & $6.2\times10^{10}$ & $4.1\times10^{8}$ & $244\,024$ & $0.4$~s \\
+ & $48$ & $7.9\times10^{25}$ & $2.7\times10^{20}$ & $2.2\times10^{15}$ & $7$~min \\
+ & $100$ & $9.1\times10^{53}$ & $2.4\times10^{42}$ & not built & --- \\
+ & $200$ & $8.3\times10^{107}$ & $3.7\times10^{84}$ & not built & --- \\
+=================== (cd solids) python3 make_tab_lp_sm.py  20:24:40Z
+code : 0
+CF continuous-angle bounds {'L1': 13.408821099119969, 'L2': 11.480708888540054}
+concavity: chords 24 min excess 0.27% violations 0
+=================== (cd solids) python3 make_tab_mesh.py  20:24:41Z
+code : 0
+axial     bound        n=2 drop -0.1 .. -0.0 %
+shear     screen/draw  n=4 drop -47.6 .. +0.7 %
+shear     bound        n=2 drop -43.9 .. -36.1 %
+combined  screen/draw  n=4 drop -26.3 .. -12.9 %
+combined  bound        n=4 drop -31.1 .. -24.2 %
+=================== (cd solids) python3 fe_analysis.py  20:24:41Z
+code : 0
+      best found 5.094 (GACO) at N=48 vs delivered 4.9 at N=48
+  S8 c2_side: GACO 3.983 > GGA 3.762 > P1GA 3.685 > P1ACO 3.226
+      best found 3.997 (GACO) at N=48 vs delivered 4.21 at N=50  [delivered design is THICKER: not a like-for-like comparison]
+  S8 c3_combo: GACO 3.266 > GGA 2.983 > P1GA 2.907 > P1ACO 2.536
+      best found 3.278 (GACO) at N=48 vs delivered 4.38 at N=54  [delivered design is THICKER: not a like-for-like comparison]
+=================== (cd solids) python3 c_analysis.py  20:29:04Z
+code : 0
+      LP-GA : median 4.1239 (99.9%)  max 4.1271 (99.9%)  reach BLF>=4 20/20, median evals to it 1, gen 0.26 ms
+
+HC4  LP-V (rounded relaxed optimum, one evaluation)
+  S8|c1_axial N=46: BLF 4.4839, f1 603.7 Hz, feasible True
+  S8|c3_combo N=52: BLF 4.1225, f1 637.4 Hz, feasible True
+=================== (cd solids) python3 revision_tables.py  20:31:58Z
+code : 0
+=================== (cd solids) python3 make_tab_delamination_mesh.py  20:40:27Z
+code : 0
+max Q over all 120 rows: 0.00301
+delivered, d0 = 2 mm, over the five meshes: 0.00074 .. 0.00301 (x4.09)
+per laminate, max/min over all meshes and bands: S4|c1_axial x15.5, S4|c2_side x8.7, S4|c3_combo x12.1, S8|c1_axial x13.3, S8|c2_side x10.4, S8|c3_combo x13.5, LP46|S8|c1_axial x8.0, LP52|S8|c3_combo x4.5
+=================== (cd solids) python3 make_tab_feasibility.py  20:40:27Z
+code : 0
+best fully feasible 590/960, at least one of ten 614/960; guided families 325/360, originals 41/360
+laminates screened 8189 ; scale-invariant failures 1
+=================== (cd solids) python3 make_fig_convergence.py  20:40:27Z
+code : 0
+  diff_b_a = subtract(b, a)
+/usr/local/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:4622: RuntimeWarning: invalid value encountered in add
+  lerp_interpolation = asanyarray(add(a, diff_b_a * t, out=out))
+
+canary: final medians = table medians for 48 curves; figure written
+=================== (cd solids) python3 fig_dfa.py  20:50:17Z
+code : 0
+stati            : 12  [(0, 1), (0, 2), (0, 3), (45, 1), (45, 2), (45, 3), (-45, 1), (-45, 2), (-45, 3), (90, 1), (90, 2), (90, 3)]
+archi trasversali: 8  [(0, 45), (0, -45), (45, 0), (45, 90), (90, 45), (90, -45), (-45, 0), (-45, 90)]
+archi di run     : 8
+scritto          : fig_dfa.tex, fig_dfa_standalone.tex
+=================== revision_analysis.py B
+code : 0
+   PSO-G 4.214 [4.056,4.296] {3.975,4.347} | 4.367 [4.316,4.446] {4.301,4.469} | 4.477 [4.453,4.521] {4.441,4.547} | 4.556 [4.541,4.569] {4.511,4.572} | 4.570 [4.553,4.576] {4.539,4.578}
+   DGA-F 4.129 [3.947,4.186] {3.866,4.241} | 4.207 [4.146,4.264] {4.059,4.288} | 4.244 [4.208,4.291] {4.160,4.343} | 4.300 [4.262,4.341] {4.250,4.357} | 4.336 [4.291,4.368] {4.265,4.390}
+   DGA-D 4.051 [3.979,4.145] {3.930,4.203} | 4.148 [4.116,4.247] {4.031,4.298} | 4.242 [4.210,4.296] {4.153,4.312} | 4.293 [4.258,4.336] {4.217,4.355} | 4.300 [4.276,4.357] {4.261,4.387}
+=================== revision_checks.py B
+code : 0
+B: 960/960 runs, duplicates 0; corrected==0: 959, discordant 0; runs with rejections: 1 (evaluations rejected: 1)
+  rej S8 c2_side ACO-G s19: 1 disagreements, 1 corrected, best orig 9.9742 -> verified 4.4327, first [[501, 9.974173, 2.216336]]
+=================== revision_analysis.py D
+code : 0
+   PSO-G 3.695 [3.657,3.729] {3.636,3.737} | 3.741 [3.709,3.766] {3.681,3.785} | 3.789 [3.775,3.810] {3.753,3.822} | 3.839 [3.828,3.846] {3.809,3.855} | 3.850 [3.844,3.856] {3.836,3.875}
+   DGA-F 3.712 [3.676,3.738] {3.615,3.768} | 3.742 [3.727,3.767] {3.705,3.789} | 3.768 [3.757,3.789] {3.742,3.807} | 3.789 [3.764,3.807] {3.756,3.815} | 3.802 [3.787,3.810] {3.769,3.834}
+   DGA-D 3.703 [3.651,3.728] {3.629,3.743} | 3.742 [3.721,3.764] {3.681,3.799} | 3.759 [3.734,3.791] {3.700,3.799} | 3.787 [3.742,3.797] {3.720,3.801} | 3.797 [3.779,3.803] {3.751,3.833}
+=================== revision_checks.py D
+code : 0
+D: 480/480 runs, duplicates 0; corrected==0: 473, discordant 0; runs with rejections: 7 (evaluations rejected: 8)
+  rej S4 c3_combo ACO-G s14: 2 disagreements, 2 corrected, best orig 3.9936 -> verified 3.8425, first [[375, 3.805313, 1.846134], [636, 3.831527, 1.867012]]
+  rej S4 c3_combo ACO-G s18: 1 disagreements, 1 corrected, best orig 4.2152 -> verified 3.8705, first [[455, 4.215194, 1.912354]]
+  rej S4 c3_combo ACO-G s19: 1 disagreements, 1 corrected, best orig 4.0770 -> verified 3.8464, first [[640, 4.076967, 1.911183]]
+  rej S4 c3_combo ACO-G s3: 1 disagreements, 1 corrected, best orig 3.8093 -> verified 3.8099, first [[486, 3.799582, 1.879269]]
+  rej S4 c3_combo ACO-G s4: 1 disagreements, 1 corrected, best orig 3.8907 -> verified 3.8527, first [[402, 3.890682, 1.866936]]
+  rej S4 c3_combo ACO-G s11: 1 disagreements, 1 corrected, best orig 3.9591 -> verified 3.8751, first [[408, 3.959133, 1.908036]]
+  rej S4 c3_combo ACO-G s5: 1 disagreements, 1 corrected, best orig 4.1699 -> verified 3.8839, first [[326, 4.169895, 1.873605]]
+=================== revision_analysis.py E
+code : 0
+   PSO-G 3.905 [3.855,4.009] {3.818,4.020} | 4.039 [3.988,4.090] {3.946,4.108} | 4.143 [4.109,4.175] {4.089,4.213} | 4.217 [4.202,4.237] {4.193,4.250} | 4.238 [4.224,4.251] {4.210,4.260}
+   DGA-F 3.893 [3.819,3.939] {3.800,4.023} | 3.938 [3.878,3.985] {3.828,4.023} | 3.979 [3.940,4.026] {3.918,4.062} | 4.044 [4.020,4.083] {3.998,4.102} | 4.073 [4.049,4.093] {4.022,4.125}
+   DGA-D 3.875 [3.812,3.983] {3.786,4.002} | 3.965 [3.890,4.018] {3.812,4.066} | 4.018 [3.965,4.066] {3.928,4.076} | 4.029 [4.001,4.068] {3.981,4.082} | 4.037 [4.027,4.072] {3.997,4.101}
+=================== revision_checks.py E
+code : 0
+  rej S8 c3_combo GA-G s6: 1 disagreements, 1 corrected, best orig 4.3801 -> verified 4.1903, first [[315, 4.380076, 2.085728]]
+  rej S8 c3_combo GA-G s10: 1 disagreements, 1 corrected, best orig 4.3403 -> verified 4.2355, first [[542, 4.282975, 2.101805]]
+  rej S8 c3_combo GA-G s17: 1 disagreements, 1 corrected, best orig 4.4159 -> verified 4.2061, first [[687, 4.41589, 2.085085]]
+  rej S8 c3_combo PSO-G s4: 1 disagreements, 1 corrected, best orig 4.5410 -> verified 4.2595, first [[216, 4.541009, 2.043144]]
+  rej S8 c3_combo PSO-G s6: 1 disagreements, 1 corrected, best orig 4.3452 -> verified 4.2565, first [[434, 4.345166, 2.106728]]
+  rej S8 c3_combo PSO-G s7: 1 disagreements, 1 corrected, best orig 4.3331 -> verified 4.2329, first [[492, 4.333076, 2.051094]]
+  rej S8 c3_combo PSO-G s16: 1 disagreements, 1 corrected, best orig 4.2621 -> verified 4.2621, first [[318, 4.177842, 2.053449]]
+  rej S8 c3_combo PSO-U s17: 1 disagreements, 1 corrected, best orig 3.3135 -> verified 3.3135, first [[13, 3.432417, 1.686011]]
+=================== exp4_optimiser_comparison.py --restat
+code : 0
+restat: /work/data/exp4_optimiser_comparison.json rewritten from its own per-seed records (no FE solve).
+2026-11-21T21:03:50Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

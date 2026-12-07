@@ -1,0 +1,16 @@
+# commande : ssh sd-92569 cd ~/work/z24337499 && diff pkg/solids/OUTPUT_D_REV_2026-11-18.txt runv_1.15.2/solids/OUTPUT_D_REV_2026-11-18.txt; diff pkg/solids/OUTPUT_E_REV_2026-11-18.txt runv_1.15.2/solids/OUTPUT_E_REV_2026-11-18.txt
+# début    : 2026-11-21T21:58:59Z
+# ----
+11,12c11,12
+<   c2_side: gen time ratio F/D 18.5x (>=10x MET); M2' p=nan; M4 p=0.823 (median D 3.7794, F 3.7743)
+<   c3_combo: gen time ratio F/D 16.8x (>=10x MET); M2' p=nan; M4 p=0.344 (median D 3.7967, F 3.8017)
+---
+>   c2_side: gen time ratio F/D 18.5x (>=10x MET); M2' p=1; M4 p=0.823 (median D 3.7794, F 3.7743)
+>   c3_combo: gen time ratio F/D 16.8x (>=10x MET); M2' p=1; M4 p=0.344 (median D 3.7967, F 3.8017)
+11c11
+<   c2_side: gen time ratio F/D 3234.4x (>=10x MET); M2' p=nan; M4 p=0.0574 (median D 3.7364, F 3.7190)
+---
+>   c2_side: gen time ratio F/D 3234.4x (>=10x MET); M2' p=1; M4 p=0.0574 (median D 3.7364, F 3.7190)
+# ----
+# code de sortie : 1
+# durée (s)      : 0

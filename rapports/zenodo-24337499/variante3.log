@@ -1,0 +1,27 @@
+# commande : ssh sd-92569 cat ~/work/z24337499/variante3.log
+# début    : 2026-11-21T22:25:50Z
+# ----
+################ numpy 2.3.3 scipy 1.16.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+35ba6323cbcee2ccc2115d38cb132b521bc4be314c8de080ded8e2b83a3b6660
+3.12.16 numpy 2.3.3 scipy 1.16.2
+revision_tables code : 0
+pkg/solids/OUTPUT_D_REV_2026-11-18.txt runv_1.16.2/solids/OUTPUT_D_REV_2026-11-18.txt differ: byte 875, line 11
+== OUTPUT_D_REV_2026-11-18.txt : DIFFERE (cmp)
+pkg/solids/OUTPUT_E_REV_2026-11-18.txt runv_1.16.2/solids/OUTPUT_E_REV_2026-11-18.txt differ: byte 886, line 11
+== OUTPUT_E_REV_2026-11-18.txt : DIFFERE (cmp)
+== tab_d.tex : identique (cmp)
+== tab_e.tex : identique (cmp)
+revision_analysis B code : 0
+== OUTPUT_B.txt : identique (cmp)
+revision_analysis D code : 0
+== OUTPUT_D.txt : identique (cmp)
+revision_analysis E code : 0
+== OUTPUT_E.txt : identique (cmp)
+=== fin 22:25:48Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

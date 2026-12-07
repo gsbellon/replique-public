@@ -1,0 +1,68 @@
+# commande : ssh sd-92569 cat ~/work/z24337499/variantes.log
+# début    : 2026-11-21T21:58:52Z
+# ----
+################ numpy 1.26.4 scipy 1.12.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+e175bb7df4d434199c69f4aa70af114a52df05e528d59e525701060a4e4e6d0b
+3.12.16 numpy 1.26.4 scipy 1.12.0
+revision_tables code : 0
+pkg/solids/OUTPUT_D_REV_2026-11-18.txt runv_1.12.0/solids/OUTPUT_D_REV_2026-11-18.txt differ: byte 875, line 11
+== OUTPUT_D_REV_2026-11-18.txt : DIFFERE (cmp)
+pkg/solids/OUTPUT_E_REV_2026-11-18.txt runv_1.12.0/solids/OUTPUT_E_REV_2026-11-18.txt differ: byte 886, line 11
+== OUTPUT_E_REV_2026-11-18.txt : DIFFERE (cmp)
+== tab_d.tex : identique (cmp)
+== tab_e.tex : identique (cmp)
+revision_analysis B code : 0
+pkg/solids/revision_2026-11/repeated_runs/OUTPUT_B.txt runv_1.12.0.analysis_B.out differ: byte 1, line 1
+== OUTPUT_B.txt : DIFFERE (cmp)
+0a1,2
+> /usr/local/lib/python3.12/site-packages/scipy/stats/_axis_nan_policy.py:531: UserWarning: Exact p-value calculation does not work if there are zeros. Switching to normal approximation.
+>   res = hypotest_fun_out(*samples, **kwds)
+8,13c10,15
+<   S4 c1_axial: med GA-G 5.000 vs GA-U 499.000; p asympt 3.20e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -0.99 [-1.00, -0.95]; Wilcoxon paired p 4.30e-05
+<   S4 c2_side: med GA-G 23.500 vs GA-U 689.000; p asympt 9.60e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.36e-05
+revision_analysis D code : 0
+pkg/solids/revision_2026-11/repeated_runs/OUTPUT_D.txt runv_1.12.0.analysis_D.out differ: byte 1, line 1
+== OUTPUT_D.txt : DIFFERE (cmp)
+0a1,2
+> /usr/local/lib/python3.12/site-packages/scipy/stats/_axis_nan_policy.py:531: UserWarning: Exact p-value calculation does not work if there are zeros. Switching to normal approximation.
+>   res = hypotest_fun_out(*samples, **kwds)
+14c16
+<   S4 c1_axial: med GA-G 79.500 vs GA-U 689.000; p asympt 3.99e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.42e-05
+---
+revision_analysis E code : 0
+pkg/solids/revision_2026-11/repeated_runs/OUTPUT_E.txt runv_1.12.0.analysis_E.out differ: byte 1753, line 17
+== OUTPUT_E.txt : DIFFERE (cmp)
+17c17
+<   S8 c1_axial: med GA-G 13.000 vs GA-U 689.000; p asympt 5.48e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.33e-05
+---
+>   S8 c1_axial: med GA-G 13.000 vs GA-U 689.000; p asympt 5.48e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+19c19
+<   S8 c3_combo: med GA-G 59.500 vs GA-U 689.000; p asympt 4.00e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.42e-05
+################ numpy 2.2.6 scipy 1.15.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+661f283cf72f5c82df0076e94391a78ab450cbeb89553f0c61025abb2b815ae1
+3.12.16 numpy 2.2.6 scipy 1.15.2
+revision_tables code : 0
+pkg/solids/OUTPUT_D_REV_2026-11-18.txt runv_1.15.2/solids/OUTPUT_D_REV_2026-11-18.txt differ: byte 875, line 11
+== OUTPUT_D_REV_2026-11-18.txt : DIFFERE (cmp)
+pkg/solids/OUTPUT_E_REV_2026-11-18.txt runv_1.15.2/solids/OUTPUT_E_REV_2026-11-18.txt differ: byte 886, line 11
+== OUTPUT_E_REV_2026-11-18.txt : DIFFERE (cmp)
+== tab_d.tex : identique (cmp)
+== tab_e.tex : identique (cmp)
+revision_analysis B code : 0
+== OUTPUT_B.txt : identique (cmp)
+revision_analysis D code : 0
+== OUTPUT_D.txt : identique (cmp)
+revision_analysis E code : 0
+== OUTPUT_E.txt : identique (cmp)
+=== fin 21:55:14Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

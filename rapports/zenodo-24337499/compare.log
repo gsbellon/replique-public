@@ -1,0 +1,199 @@
+# commande : ssh sd-92569 cd ~/work/z24337499 && sh compare.sh
+# début    : 2026-11-21T21:05:14Z
+# ----
+=== tables et sorties écrites par les scripts : cmp livré / régénéré
+== tab_cf.tex : identique (cmp)
+== OUTPUT_CF_2026-09-28.txt : identique (cmp)
+== tab_b_S4.tex : identique (cmp)
+== tab_b_S8.tex : identique (cmp)
+== tab_b_m2.tex : identique (cmp)
+== OUTPUT_B_2026-10-01.txt : identique (cmp)
+== tab_hb4.tex : identique (cmp)
+== tab_lp.tex : identique (cmp)
+== tab_thick.tex : identique (cmp)
+== tab_lp_cf.tex : identique (cmp)
+== tab_lp_full.tex : identique (cmp)
+== tab_lp_lpv.tex : identique (cmp)
+== tab_mesh_delivered.tex : identique (cmp)
+== tab_mesh_thick.tex : identique (cmp)
+== tab_fe.tex : identique (cmp)
+== OUTPUT_FE_2026-09-28.txt : identique (cmp)
+== tab_c.tex : identique (cmp)
+== OUTPUT_C_2026-10-01.txt : identique (cmp)
+== tab_d.tex : identique (cmp)
+== tab_e.tex : identique (cmp)
+pkg/solids/OUTPUT_D_REV_2026-11-18.txt run/solids/OUTPUT_D_REV_2026-11-18.txt differ: byte 875, line 11
+== OUTPUT_D_REV_2026-11-18.txt : DIFFERE (cmp)
+pkg/solids/OUTPUT_E_REV_2026-11-18.txt run/solids/OUTPUT_E_REV_2026-11-18.txt differ: byte 886, line 11
+== OUTPUT_E_REV_2026-11-18.txt : DIFFERE (cmp)
+== tab_delamination_mesh.tex : identique (cmp)
+== tab_feasibility_b.tex : identique (cmp)
+pkg/solids/fig_convergence_b.png run/solids/fig_convergence_b.png differ: byte 20, line 3
+== fig_convergence_b.png : DIFFERE (cmp)
+pkg/solids/fig_convergence_b.pdf run/solids/fig_convergence_b.pdf differ: byte 284, line 12
+== fig_convergence_b.pdf : DIFFERE (cmp)
+== fig_dfa.tex : identique (cmp)
+=== sha256 des tables livrées et régénérées
+da7cfd30bdfea3e69f9428d8ca707132ea5c7993e6435bacb1595ca2bd6234a9  pkg/solids/tab_b_S4.tex
+b54854fb9da5f2adc13e86dcb6945ea8ce86bf3d7077a5a4cd5576ed643a6a2b  pkg/solids/tab_b_S8.tex
+38aaa684bdab2314411cd7ae1ae0318afeb66b032de7d168862d1b4d0e76be94  pkg/solids/tab_b_m2.tex
+41c4a296fc62523b6f7ad800f37ab32be7ffcd067eea079a7bf7412527f05a3f  pkg/solids/tab_c.tex
+b8e5d728bd81d84f86fbc7254e0d3cbd22b3fa27e9841c00aafaee9390443088  pkg/solids/tab_cf.tex
+5e79c49c91a0c0b76fe161fe4465904160e85d6eeb61ddff0e2fa86c6aede3b4  pkg/solids/tab_d.tex
+2d6291cbb0c27ac83104c73b5f9982facf79c893c8a4bcd788776734a742a777  pkg/solids/tab_delamination_mesh.tex
+5b6fbe03ffd08836e825ad987445918ba083c4628dc3eed8750bcd2946f8b75c  pkg/solids/tab_e.tex
+44f9481c179f54523b9ce432831d71a904df84476d2f9eb20f76ba526553b7a9  pkg/solids/tab_fe.tex
+260fccf6c95595e26bee32606f413dc77c0da138c40fad9de305476f9a0d68e6  pkg/solids/tab_feasibility_b.tex
+7a5759ae23619e6d60e79d2409a781c75baa0dbe519c99fe7aac965591ac3df6  pkg/solids/tab_hb4.tex
+066e2f87bdf962badb9af228acaf93e48593a32b9bcdf1ae05007b6e23943476  pkg/solids/tab_lp.tex
+86a45fc4b3442427577b729282ba43a4562840e7ca9e7cf8a9e7437006526509  pkg/solids/tab_lp_cf.tex
+fd1f51cdcc23303360ede22d6aeec5b8989c910c7a73af09a635f380e58a927a  pkg/solids/tab_lp_full.tex
+c298606af1783550eafd9008a70199022fc5294e7fcf66e43c321ab016440cd9  pkg/solids/tab_lp_lpv.tex
+a49ccbd46e5c337dd08f206cba4c725dea1c77cebf2b1317acbffe8cb78cd0bc  pkg/solids/tab_mesh_delivered.tex
+4df28cedd4a6aefee8ddecc91a35062bd32f19f0f2cb065b096d42874a2c964f  pkg/solids/tab_mesh_thick.tex
+a4724bcfa3235b80bb7763ba5771f1e02d1ccd540dc62d72029b539eba44fbc6  pkg/solids/tab_thick.tex
+da7cfd30bdfea3e69f9428d8ca707132ea5c7993e6435bacb1595ca2bd6234a9  run/solids/tab_b_S4.tex
+b54854fb9da5f2adc13e86dcb6945ea8ce86bf3d7077a5a4cd5576ed643a6a2b  run/solids/tab_b_S8.tex
+38aaa684bdab2314411cd7ae1ae0318afeb66b032de7d168862d1b4d0e76be94  run/solids/tab_b_m2.tex
+41c4a296fc62523b6f7ad800f37ab32be7ffcd067eea079a7bf7412527f05a3f  run/solids/tab_c.tex
+b8e5d728bd81d84f86fbc7254e0d3cbd22b3fa27e9841c00aafaee9390443088  run/solids/tab_cf.tex
+5e79c49c91a0c0b76fe161fe4465904160e85d6eeb61ddff0e2fa86c6aede3b4  run/solids/tab_d.tex
+2d6291cbb0c27ac83104c73b5f9982facf79c893c8a4bcd788776734a742a777  run/solids/tab_delamination_mesh.tex
+5b6fbe03ffd08836e825ad987445918ba083c4628dc3eed8750bcd2946f8b75c  run/solids/tab_e.tex
+44f9481c179f54523b9ce432831d71a904df84476d2f9eb20f76ba526553b7a9  run/solids/tab_fe.tex
+260fccf6c95595e26bee32606f413dc77c0da138c40fad9de305476f9a0d68e6  run/solids/tab_feasibility_b.tex
+7a5759ae23619e6d60e79d2409a781c75baa0dbe519c99fe7aac965591ac3df6  run/solids/tab_hb4.tex
+066e2f87bdf962badb9af228acaf93e48593a32b9bcdf1ae05007b6e23943476  run/solids/tab_lp.tex
+86a45fc4b3442427577b729282ba43a4562840e7ca9e7cf8a9e7437006526509  run/solids/tab_lp_cf.tex
+fd1f51cdcc23303360ede22d6aeec5b8989c910c7a73af09a635f380e58a927a  run/solids/tab_lp_full.tex
+c298606af1783550eafd9008a70199022fc5294e7fcf66e43c321ab016440cd9  run/solids/tab_lp_lpv.tex
+a49ccbd46e5c337dd08f206cba4c725dea1c77cebf2b1317acbffe8cb78cd0bc  run/solids/tab_mesh_delivered.tex
+4df28cedd4a6aefee8ddecc91a35062bd32f19f0f2cb065b096d42874a2c964f  run/solids/tab_mesh_thick.tex
+a4724bcfa3235b80bb7763ba5771f1e02d1ccd540dc62d72029b539eba44fbc6  run/solids/tab_thick.tex
+=== sorties de revision_analysis.py contre OUTPUT_*.txt livrés
+pkg/solids/revision_2026-11/repeated_runs/OUTPUT_B.txt run_revision_analysis_B.out differ: byte 601, line 8
+== OUTPUT_B.txt : DIFFERE (cmp)
+pkg/solids/revision_2026-11/repeated_runs/OUTPUT_D.txt run_revision_analysis_D.out differ: byte 1381, line 14
+== OUTPUT_D.txt : DIFFERE (cmp)
+pkg/solids/revision_2026-11/repeated_runs/OUTPUT_E.txt run_revision_analysis_E.out differ: byte 1753, line 17
+== OUTPUT_E.txt : DIFFERE (cmp)
+=== exp4 --restat : data/exp4_optimiser_comparison.json (compare_json.py exact)
+RESULTAT: identique (atol=0.0, rtol=0.0)
+== exp4 json : identique (cmp)
+=== diff complet de revision_analysis.py (livré < ; régénéré >)
+-- B
+8,13c8,13
+<   S4 c1_axial: med GA-G 5.000 vs GA-U 499.000; p asympt 3.20e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -0.99 [-1.00, -0.95]; Wilcoxon paired p 4.30e-05
+<   S4 c2_side: med GA-G 23.500 vs GA-U 689.000; p asympt 9.60e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.36e-05
+<   S4 c3_combo: med GA-G 31.000 vs GA-U 689.000; p asympt 5.53e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.37e-05
+<   S8 c1_axial: med GA-G 5.000 vs GA-U 689.000; p asympt 1.55e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.30e-05
+<   S8 c2_side: med GA-G 16.000 vs GA-U 689.000; p asympt 1.83e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -0.98 [-1.00, -0.93]; Wilcoxon paired p 5.09e-05
+<   S8 c3_combo: med GA-G 24.500 vs GA-U 689.000; p asympt 3.96e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.39e-05
+---
+>   S4 c1_axial: med GA-G 5.000 vs GA-U 499.000; p asympt 3.20e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -0.99 [-1.00, -0.95]; Wilcoxon paired p 9.54e-07
+>   S4 c2_side: med GA-G 23.500 vs GA-U 689.000; p asympt 9.60e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+>   S4 c3_combo: med GA-G 31.000 vs GA-U 689.000; p asympt 5.53e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+>   S8 c1_axial: med GA-G 5.000 vs GA-U 689.000; p asympt 1.55e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+>   S8 c2_side: med GA-G 16.000 vs GA-U 689.000; p asympt 1.83e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -0.98 [-1.00, -0.93]; Wilcoxon paired p 1.91e-06
+>   S8 c3_combo: med GA-G 24.500 vs GA-U 689.000; p asympt 3.96e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+28,31c28,31
+<   S4 c3_combo: med ACO-G 42.500 vs ACO-U 689.000; p asympt 4.77e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -0.97 [-1.00, -0.90]; Wilcoxon paired p 4.40e-05
+<   S8 c1_axial: med ACO-G 35.500 vs ACO-U 689.000; p asympt 1.47e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.41e-05
+<   S8 c2_side: med ACO-G 23.000 vs ACO-U 689.000; p asympt 7.56e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.42e-05
+<   S8 c3_combo: med ACO-G 29.500 vs ACO-U 689.000; p asympt 3.98e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.41e-05
+---
+>   S4 c3_combo: med ACO-G 42.500 vs ACO-U 689.000; p asympt 4.77e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -0.97 [-1.00, -0.90]; Wilcoxon paired p 9.54e-07
+>   S8 c1_axial: med ACO-G 35.500 vs ACO-U 689.000; p asympt 1.47e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+>   S8 c2_side: med ACO-G 23.000 vs ACO-U 689.000; p asympt 7.56e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+>   S8 c3_combo: med ACO-G 29.500 vs ACO-U 689.000; p asympt 3.98e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+45c45
+<   S4 c2_side: med PSO-G 19.000 vs PSO-U 598.500; p asympt 3.12e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.42e-05
+---
+>   S4 c2_side: med PSO-G 19.000 vs PSO-U 598.500; p asympt 3.12e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+48,49c48,49
+<   S8 c2_side: med PSO-G 17.500 vs PSO-U 689.000; p asympt 1.20e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.39e-05
+<   S8 c3_combo: med PSO-G 24.000 vs PSO-U 689.000; p asympt 9.71e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.40e-05
+---
+>   S8 c2_side: med PSO-G 17.500 vs PSO-U 689.000; p asympt 1.20e-08 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+>   S8 c3_combo: med PSO-G 24.000 vs PSO-U 689.000; p asympt 9.71e-09 exact 5.00e-05 -> Holm 3.00e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+-- D
+14c14
+<   S4 c1_axial: med GA-G 79.500 vs GA-U 689.000; p asympt 3.99e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.42e-05
+---
+>   S4 c1_axial: med GA-G 79.500 vs GA-U 689.000; p asympt 3.99e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+-- E
+17c17
+<   S8 c1_axial: med GA-G 13.000 vs GA-U 689.000; p asympt 5.48e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.33e-05
+---
+>   S8 c1_axial: med GA-G 13.000 vs GA-U 689.000; p asympt 5.48e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+19c19
+<   S8 c3_combo: med GA-G 59.500 vs GA-U 689.000; p asympt 4.00e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.42e-05
+---
+>   S8 c3_combo: med GA-G 59.500 vs GA-U 689.000; p asympt 4.00e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+29c29
+<   S8 c1_axial: med ACO-G 105.000 vs ACO-U 689.000; p asympt 3.99e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.42e-05
+---
+>   S8 c1_axial: med ACO-G 105.000 vs ACO-U 689.000; p asympt 3.99e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+41c41
+<   S8 c1_axial: med PSO-G 37.000 vs PSO-U 689.000; p asympt 3.96e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.39e-05
+---
+>   S8 c1_axial: med PSO-G 37.000 vs PSO-U 689.000; p asympt 3.96e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+43c43
+<   S8 c3_combo: med PSO-G 79.000 vs PSO-U 689.000; p asympt 4.00e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 4.42e-05
+---
+>   S8 c3_combo: med PSO-G 79.000 vs PSO-U 689.000; p asympt 4.00e-09 exact 5.00e-05 -> Holm 1.50e-04; Cliff d -1.00 [-1.00, -1.00]; Wilcoxon paired p 9.54e-07
+=== diff complet des deux OUTPUT_*_REV qui diffèrent
+11,12c11,12
+<   c2_side: gen time ratio F/D 18.5x (>=10x MET); M2' p=nan; M4 p=0.823 (median D 3.7794, F 3.7743)
+<   c3_combo: gen time ratio F/D 16.8x (>=10x MET); M2' p=nan; M4 p=0.344 (median D 3.7967, F 3.8017)
+---
+>   c2_side: gen time ratio F/D 18.5x (>=10x MET); M2' p=1; M4 p=0.823 (median D 3.7794, F 3.7743)
+>   c3_combo: gen time ratio F/D 16.8x (>=10x MET); M2' p=1; M4 p=0.344 (median D 3.7967, F 3.8017)
+11c11
+<   c2_side: gen time ratio F/D 3234.4x (>=10x MET); M2' p=nan; M4 p=0.0574 (median D 3.7364, F 3.7190)
+---
+>   c2_side: gen time ratio F/D 3234.4x (>=10x MET); M2' p=1; M4 p=0.0574 (median D 3.7364, F 3.7190)
+=== figure : octets différents (cmp -l | wc -l) et tailles
+286681
+cmp: EOF on run/solids/fig_convergence_b.png after byte 287936
+-rw-rw-r-- 1 replab replab 289512 Nov 21 21:00 pkg/solids/fig_convergence_b.png
+-rw-rw-r-- 1 replab replab 287936 Nov 21 21:50 run/solids/fig_convergence_b.png
+=== sorties de revision_checks.py
+-- B
+B: 960/960 runs, duplicates 0; corrected==0: 959, discordant 0; runs with rejections: 1 (evaluations rejected: 1)
+  rej S8 c2_side ACO-G s19: 1 disagreements, 1 corrected, best orig 9.9742 -> verified 4.4327, first [[501, 9.974173, 2.216336]]
+-- D
+D: 480/480 runs, duplicates 0; corrected==0: 473, discordant 0; runs with rejections: 7 (evaluations rejected: 8)
+  rej S4 c3_combo ACO-G s14: 2 disagreements, 2 corrected, best orig 3.9936 -> verified 3.8425, first [[375, 3.805313, 1.846134], [636, 3.831527, 1.867012]]
+  rej S4 c3_combo ACO-G s18: 1 disagreements, 1 corrected, best orig 4.2152 -> verified 3.8705, first [[455, 4.215194, 1.912354]]
+  rej S4 c3_combo ACO-G s19: 1 disagreements, 1 corrected, best orig 4.0770 -> verified 3.8464, first [[640, 4.076967, 1.911183]]
+  rej S4 c3_combo ACO-G s3: 1 disagreements, 1 corrected, best orig 3.8093 -> verified 3.8099, first [[486, 3.799582, 1.879269]]
+  rej S4 c3_combo ACO-G s4: 1 disagreements, 1 corrected, best orig 3.8907 -> verified 3.8527, first [[402, 3.890682, 1.866936]]
+  rej S4 c3_combo ACO-G s11: 1 disagreements, 1 corrected, best orig 3.9591 -> verified 3.8751, first [[408, 3.959133, 1.908036]]
+  rej S4 c3_combo ACO-G s5: 1 disagreements, 1 corrected, best orig 4.1699 -> verified 3.8839, first [[326, 4.169895, 1.873605]]
+-- E
+E: 480/480 runs, duplicates 0; corrected==0: 467, discordant 0; runs with rejections: 13 (evaluations rejected: 16)
+  rej S8 c3_combo ACO-G s2: 2 disagreements, 2 corrected, best orig 4.4156 -> verified 4.2657, first [[464, 4.376838, 2.098279], [541, 4.415644, 2.08844]]
+  rej S8 c3_combo ACO-G s19: 2 disagreements, 2 corrected, best orig 4.4309 -> verified 4.2459, first [[168, 3.932339, 1.941524], [489, 4.430934, 2.080605]]
+  rej S8 c3_combo GA-G s11: 2 disagreements, 2 corrected, best orig 4.2443 -> verified 4.2040, first [[579, 4.224815, 2.078881], [644, 4.21156, 2.080783]]
+  rej S8 c3_combo ACO-G s7: 1 disagreements, 1 corrected, best orig 4.1100 -> verified 4.1100, first [[423, 4.049318, 1.993019]]
+  rej S8 c3_combo ACO-G s12: 1 disagreements, 1 corrected, best orig 4.2230 -> verified 4.2349, first [[162, 4.216989, 1.945749]]
+  rej S8 c3_combo GA-G s6: 1 disagreements, 1 corrected, best orig 4.3801 -> verified 4.1903, first [[315, 4.380076, 2.085728]]
+  rej S8 c3_combo GA-G s10: 1 disagreements, 1 corrected, best orig 4.3403 -> verified 4.2355, first [[542, 4.282975, 2.101805]]
+  rej S8 c3_combo GA-G s17: 1 disagreements, 1 corrected, best orig 4.4159 -> verified 4.2061, first [[687, 4.41589, 2.085085]]
+  rej S8 c3_combo PSO-G s4: 1 disagreements, 1 corrected, best orig 4.5410 -> verified 4.2595, first [[216, 4.541009, 2.043144]]
+  rej S8 c3_combo PSO-G s6: 1 disagreements, 1 corrected, best orig 4.3452 -> verified 4.2565, first [[434, 4.345166, 2.106728]]
+  rej S8 c3_combo PSO-G s7: 1 disagreements, 1 corrected, best orig 4.3331 -> verified 4.2329, first [[492, 4.333076, 2.051094]]
+  rej S8 c3_combo PSO-G s16: 1 disagreements, 1 corrected, best orig 4.2621 -> verified 4.2621, first [[318, 4.177842, 2.053449]]
+  rej S8 c3_combo PSO-U s17: 1 disagreements, 1 corrected, best orig 3.3135 -> verified 3.3135, first [[13, 3.432417, 1.686011]]
+=== diff -rq pkg run (tous les fichiers différents ou ajoutés)
+Files pkg/solids/fig_convergence_b.pdf and run/solids/fig_convergence_b.pdf differ
+Files pkg/solids/fig_convergence_b.png and run/solids/fig_convergence_b.png differ
+Only in run/solids: fig_dfa_standalone.tex
+Files pkg/solids/OUTPUT_D_REV_2026-11-18.txt and run/solids/OUTPUT_D_REV_2026-11-18.txt differ
+Files pkg/solids/OUTPUT_E_REV_2026-11-18.txt and run/solids/OUTPUT_E_REV_2026-11-18.txt differ
+Only in run/solids: revision_runs
+=== fin
+# ----
+# code de sortie : 0
+# durée (s)      : 1

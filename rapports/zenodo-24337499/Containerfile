@@ -1,0 +1,6 @@
+FROM docker.io/library/python@sha256:05a994d2344eb364cc186910f4fc8786a38215f39f00d0acc25bff33a08f4177
+# Image de base : python:3.12-slim (image_base.log) ; environment.yml du paquet demande python=3.12, numpy, scipy,
+# matplotlib sans versions : versions exactes choisies ici et relevées dans le rapport. CalculiX n'est pas inclus
+# (le paquet non plus) : seuls les scripts d'analyse qui lisent les enregistrements sont exécutés.
+# Réseau nécessaire à la construction seulement (PyPI) ; les exécutions restent --network none.
+RUN pip install --no-cache-dir numpy==2.1.1 scipy==1.14.1 matplotlib==3.9.2

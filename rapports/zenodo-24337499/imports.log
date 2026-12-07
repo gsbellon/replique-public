@@ -1,0 +1,310 @@
+# commande : ssh sd-92569 grep -rhE "^(import|from) " work/z24337499/pkg/solids --include=*.py --include=revision_tables.py
+# début    : 2026-11-21T20:00:40Z
+# ----
+import json, math, statistics as st, sys
+from pathlib import Path
+from fe_analysis_helpers import mw
+import json, random, sys
+import numpy as np
+from multiprocessing import Pool
+from relaxed_fe import CS, blf, f1, onehot, HERE
+from lang import SIGMA8, Spec, Language
+import json, sys
+from pathlib import Path
+from relaxed_fe import CS
+import lp_bound_fe2 as B2
+import json, math, random, sys
+from pathlib import Path
+import numpy as np
+from scipy.optimize import linprog
+import closed_form_benchmark as E4
+import math, re, statistics as st
+from pathlib import Path
+import numpy as np
+import matplotlib
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator, FormatStrFormatter
+import b_analysis as BA          # same data, same correction, same arm names
+from matplotlib.lines import Line2D
+import json, statistics as st
+from pathlib import Path
+from fe_analysis_helpers import mw
+import json, multiprocessing as mp, os, random, sys, time
+from pathlib import Path
+import heuristics as H
+import closed_form_benchmark as E4
+from lang import SIGMA4, SIGMA8, Spec, Language
+from optimisers import constrained_search as CS
+import json, statistics as st
+from pathlib import Path
+from scipy.stats import mannwhitneyu
+from fe_analysis_helpers import mw
+import json, sys
+import numpy as np
+from multiprocessing import Pool
+import lp_bound_fe as B
+import lp_bound_fe2 as B2
+from relaxed_fe import HERE
+from __future__ import annotations
+import os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+import numpy as np
+from optimisers import constrained_search as CS          # noqa: E402
+from fe.reference_cases import _parse_freqs              # noqa: E402
+from fe.materials import get_material                    # noqa: E402
+from fe.ccx_bin import CCX                               # noqa: E402
+import json, statistics as st
+from pathlib import Path
+from fe_analysis_helpers import mw
+import json, math
+from pathlib import Path
+import json, sys, time
+from pathlib import Path
+from lang import SIGMA4, SIGMA8, Spec, Language
+import numpy as np
+import json, sys, glob
+from pathlib import Path
+import math, random, sys
+from fractions import Fraction
+from pathlib import Path
+import heuristics_b as HB
+import closed_form_benchmark as E4
+from lang import SIGMA4, SIGMA8
+import json, multiprocessing as mp, os, platform, random, sys, time
+from pathlib import Path
+import heuristics_b as HB
+import run_b as RB
+import lamtable_py as LT
+from lang import SIGMA8
+from optimisers import constrained_search as CS
+import json, math, statistics as st, sys
+from pathlib import Path
+from fe_analysis_helpers import mw
+import os
+import ctypes, math, os, sys
+from pathlib import Path
+import heuristics_b as HB
+from heuristics_b import E4, Spec
+import random, sys
+from pathlib import Path
+import lamtable_py as LT
+import heuristics_b as HB
+from lang import Spec, Language
+import closed_form_benchmark as E4
+import json, multiprocessing as mp, os, platform, random, sys, time
+from pathlib import Path
+import heuristics_b as HB
+import run_b as RB
+from lang import SIGMA4
+from optimisers import constrained_search as CS
+import json
+from pathlib import Path
+from __future__ import annotations
+import math
+from dataclasses import dataclass, field
+import json, math, statistics as st, sys
+from pathlib import Path
+from fe_analysis_helpers import mw
+import os
+import os, subprocess, sys
+from pathlib import Path
+import json
+from pathlib import Path
+import json, multiprocessing as mp, sys
+import recover_b as RB
+from pathlib import Path
+import math, random, sys, collections
+import numpy as np
+from heuristics_b import Spec, Language
+from heuristics_c import PositionWeighted
+import json, sys, time
+from pathlib import Path
+import numpy as np
+from multiprocessing import Pool
+from scipy.optimize import linprog
+from relaxed_fe import CS, blf, f1, HERE
+import json
+from collections import Counter
+from pathlib import Path
+import json, multiprocessing as mp, os, platform, subprocess, sys, tempfile, shutil
+from pathlib import Path
+from recover_b import DELIVERED
+from optimisers import constrained_search as CS
+from fe import interlaminar as IL
+from fe.reference_cases import _parse_freqs
+from fe.ccx_bin import CCX
+import json
+from pathlib import Path
+import json, random, sys
+from multiprocessing import Pool
+from pathlib import Path
+import numpy as np
+import lamtable_py as LT
+import fe_panels as FP
+import json, sys
+from pathlib import Path
+from optimisers import constrained_search as CS
+from exp3b_c1_freq_constrained import full_screen
+import json, sys
+from pathlib import Path
+from relaxed_fe import CS
+import lp_bound_fe as B
+import json, multiprocessing as mp, sys
+from pathlib import Path
+import heuristics_b as HB
+from lang import SIGMA4, SIGMA8
+from optimisers import constrained_search as CS
+from fe.verification import check_scale_invariant
+from exp3b_c1_freq_constrained import full_screen
+import json, statistics as st
+from pathlib import Path
+import json, multiprocessing as mp, random, sys, time
+from pathlib import Path
+import heuristics_b as HB
+import heuristics_c as HC
+import run_b as RB
+from lang import SIGMA8
+import os
+from __future__ import annotations
+import argparse
+import pathlib
+import subprocess
+import sys
+from optimisers.laminate_language import MAXRUN, build_dfa  # noqa: E402
+import json, platform, random, statistics as st, sys, time
+from pathlib import Path
+import heuristics_b  # noqa: F401  (sets the paths of lang)
+from lang import SIGMA4, Spec, Language
+from optimisers import constrained_search as CS
+import json, multiprocessing as mp, random, sys, time
+from pathlib import Path
+import heuristics as H
+import closed_form_benchmark as E4
+from lang import SIGMA4, SIGMA8, Spec, Language
+from lp_bound_cf.json, (2) retrieval of the admissible half-stack whose (xi1, xi3) is nearest to it, done by
+import json, math, random, statistics as st, sys
+from pathlib import Path
+import heuristics as H
+import closed_form_benchmark as E4
+from lang import SIGMA4, SIGMA8, Spec, Language
+import json, multiprocessing as mp, sys
+from pathlib import Path
+import heuristics_c as HC
+import run_b as RB
+import run_e as RE
+import lamtable_py as LT
+from lang import SIGMA8
+from optimisers import constrained_search as CS
+import json, glob
+from pathlib import Path
+import random, sys, time
+from relaxed_fe import CS, blf, f1, onehot
+from fe.reference_cases import first_freq
+import json, platform
+from __future__ import annotations
+import os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+from fe.materials import get_material          # noqa: E402
+from fe.ccx_bin import CCX                     # noqa: E402
+from fe.reference_cases import _parse_freqs    # noqa: E402
+import numpy as np                                   # noqa: E402
+from relaxed_fe import rotated_C, PAIRS              # noqa: E402  (the validated mixture stiffness of the cantilever)
+import json, sys
+from pathlib import Path
+import json, multiprocessing as mp, sys
+from pathlib import Path
+import heuristics as H
+import closed_form_benchmark as E4
+from lang import SIGMA4, SIGMA8, Spec, Language
+from optimisers import constrained_search as CS
+from exp3b_c1_freq_constrained import full_screen
+from __future__ import annotations
+import random
+import sys
+import time
+from pathlib import Path
+from lang import Spec, Language, build_dfa, adiff                      # noqa: E402
+import closed_form_benchmark as E4                                              # noqa: E402
+from optimisers.constrained_search import repair, gen_guided           # noqa: E402
+from __future__ import annotations
+import math
+import random
+import sys
+import time
+from pathlib import Path
+from lang import Spec, Language, adiff                                  # noqa: E402
+import closed_form_benchmark as E4                                              # noqa: E402
+from optimisers.constrained_search import repair, gen_valid, gen_guided  # noqa: E402
+import json, sys
+from multiprocessing import Pool
+from pathlib import Path
+import fe_panels as FP
+import json, platform, random, sys, time
+from heuristics_b import Spec, Language, Weighted, calibrate_beta, gen_guided, DGA_SEEDS, HERE
+import random
+from scipy.stats import mannwhitneyu
+import json, multiprocessing as mp, sys
+from pathlib import Path
+import heuristics_b as HB
+import heuristics_c as HC
+import run_b as RB
+import run_d as RD
+from lang import SIGMA4
+from optimisers import constrained_search as CS
+import heapq, json, multiprocessing as mp, os, platform, sys, time
+from pathlib import Path
+import heuristics_b as HB
+from optimisers import constrained_search as CS
+from fe.verification import check_scale_invariant
+import json, multiprocessing as mp, random, sys, time
+from pathlib import Path
+import heuristics_b as HB
+from lang import SIGMA4, SIGMA8
+from optimisers import constrained_search as CS
+from optimisers.constrained_search import gen_valid, gen_guided
+import json, sys, time
+from pathlib import Path
+from lang import SIGMA4, SIGMA8, SIGMA12, Spec, Language, count_manufacturing
+from __future__ import annotations
+import json
+import math
+import multiprocessing as mp
+import random
+import sys
+import time
+from pathlib import Path
+from lang import SIGMA4, SIGMA8, Spec, Language, build_dfa, adiff        # noqa: E402
+from optimisers.constrained_search import repair, gen_guided           # noqa: E402
+import json, sys, glob
+from pathlib import Path
+from __future__ import annotations
+import copy, math, random
+import heuristics_b as HB
+from heuristics_b import E4, _pick_weighted
+import json, sys
+from pathlib import Path
+from relaxed_fe import CS
+import lp_bound_fe as B
+import json, random, statistics as st, sys
+from pathlib import Path
+from scipy.stats import wilcoxon
+from fe_analysis_helpers import mw
+import json, sys
+from pathlib import Path
+from optimisers import constrained_search as CS
+from exp3b_c1_freq_constrained import full_screen
+import json, sys
+import recover_b as RB
+from pathlib import Path
+import json
+from pathlib import Path
+import json, re, sys, time
+from pathlib import Path
+import numpy as np
+from multiprocessing import Pool
+from scipy.optimize import linprog
+import lp_bound_fe as B
+from relaxed_fe import CS, make_relaxed_deck, solve, f1, HERE
+# ----
+# code de sortie : 0
+# durée (s)      : 1
