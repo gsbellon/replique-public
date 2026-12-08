@@ -1,0 +1,99 @@
+# commande : ssh sd-92569 cd ~/work/z21358842 && python3 -I -c "import json,sys; 
+for p in (\"pkg/Replication package/code.ipynb\",\"runB/code.out.ipynb\"):
+    nb=json.load(open(p)); print(\"=====\",p)
+    for i in (19,20):
+        c=nb[\"cells\"][i]; print(\"--- cellule\",i); print(\"\".join(c[\"source\"])[-600:])
+        for o in c.get(\"outputs\",[]): print(\"OUT\",o.get(\"output_type\"),o.get(\"name\"),str(o.get(\"text\",\"\"))[:200])
+"
+# début    : 2026-12-08T20:00:38Z
+# ----
+===== pkg/Replication package/code.ipynb
+--- cellule 19
+" * 60)
+
+
+# ============================================================
+# Main
+# ============================================================
+
+if __name__ == "__main__":
+    print("=" * 60)
+    print("Figure 8 (overlaid): Prediction error distributions")
+    print("=" * 60)
+
+    X, y = load_california_housing()
+    print(f"Data: {X.shape[0]} samples, {X.shape[1]} features")
+
+    LAMBDAS = [10, 400, 1000]
+    N_SIMS = 1000
+
+    predictions, true_y = run_simulation(X, y, LAMBDAS, n_sims=N_SIMS)
+    plot_figure8_overlaid(predictions, true_y, LAMBDAS)
+    print_stats(predictions, true_y, LAMBDAS)
+OUT stream stdout ['============================================================\n', 'Figure 8 (overlaid): Prediction error distributions\n', '============================================================\n', 'Downloadi
+OUT display_data None 
+OUT stream stdout ['Figure 8 (overlaid) saved to figure8_overlaid.png!\n', '\n', '============================================================\n', '  Lambda |       Bias |    Std Dev |        MSE\n', '-----------------
+--- cellule 20
+, x_bias ** 2 + x_variance)
+    payoff_2 = calc_payoff(predict[0, index] - bias[cas, index], 
+                           x_bias, x_bias ** 2 + x_variance + eps, 
+                           x_bias, x_bias ** 2 + x_variance)
+    partB[index] = (payoff_2 - payoff_1) / eps
+    ret += partA[index] * partB[index]
+#     print(index, ret)
+#     print(partA[index], partB[index])
+#     print()
+# print(ret)
+
+AA = sum(partA[i] * partB[i] for i in range(len(partA))) / len(partA)
+BB = sum(partA[i] for i in range(len(partA))) * sum(partB[i] for i in range(len(partB))) / len(partB) / len(partB)
+
+print(AA, BB)
+OUT stream stderr ['/var/folders/1q/_3lcmwr15qx06db98drfzhpm0000gn/T/ipykernel_76171/1368487532.py:99: IntegrationWarning: The maximum number of subdivisions (50) has been achieved.\n', '  If increasing the limit yield
+OUT stream stdout ['-9.503421948454301 -23.454443815231546\n']
+===== runB/code.out.ipynb
+--- cellule 19
+" * 60)
+
+
+# ============================================================
+# Main
+# ============================================================
+
+if __name__ == "__main__":
+    print("=" * 60)
+    print("Figure 8 (overlaid): Prediction error distributions")
+    print("=" * 60)
+
+    X, y = load_california_housing()
+    print(f"Data: {X.shape[0]} samples, {X.shape[1]} features")
+
+    LAMBDAS = [10, 400, 1000]
+    N_SIMS = 1000
+
+    predictions, true_y = run_simulation(X, y, LAMBDAS, n_sims=N_SIMS)
+    plot_figure8_overlaid(predictions, true_y, LAMBDAS)
+    print_stats(predictions, true_y, LAMBDAS)
+OUT stream stdout ['============================================================\n', 'Figure 8 (overlaid): Prediction error distributions\n', '============================================================\n', 'Downloadi
+OUT display_data None 
+OUT stream stdout ['Figure 8 saved to figure8_overlaid.png!\n', '\n', '============================================================\n', '  Lambda |       Bias |    Std Dev |        MSE\n', '----------------------------
+--- cellule 20
+, x_bias ** 2 + x_variance)
+    payoff_2 = calc_payoff(predict[0, index] - bias[cas, index], 
+                           x_bias, x_bias ** 2 + x_variance + eps, 
+                           x_bias, x_bias ** 2 + x_variance)
+    partB[index] = (payoff_2 - payoff_1) / eps
+    ret += partA[index] * partB[index]
+#     print(index, ret)
+#     print(partA[index], partB[index])
+#     print()
+# print(ret)
+
+AA = sum(partA[i] * partB[i] for i in range(len(partA))) / len(partA)
+BB = sum(partA[i] for i in range(len(partA))) * sum(partB[i] for i in range(len(partB))) / len(partB) / len(partB)
+
+print(AA, BB)
+OUT stream stdout ['-9.503421831794533 -23.45444380984293\n']
+# ----
+# code de sortie : 0
+# durée (s)      : 0

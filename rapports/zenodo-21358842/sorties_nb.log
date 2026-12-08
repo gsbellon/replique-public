@@ -1,0 +1,77 @@
+# commande : ssh sd-92569 python3 -I work/z21358842/sorties_nb.py "work/z21358842/pkg/Replication package/code.ipynb"
+# début    : 2026-12-07T20:14:36Z
+# ----
+== cellule 0 source : import gurobipy as gp / import numpy as np / import scipy.sparse as sp / from gurobipy
+== cellule 2 source : """ / Generate Figures 2, 3, 4, 5 from "Bias-Variance Games". /  / Uses nested scipy.i
+  stream stdout 175 car. '============================================================\nGenerating Figures 2-5 (Nested Quad Double Integral)\n===================================='
+   display_data ['image/png', 'text/plain']
+  stream stdout 16 car. 'Figure 2 saved!\n'
+   display_data ['image/png', 'text/plain']
+  stream stdout 16 car. 'Figure 3 saved!\n'
+   display_data ['image/png', 'text/plain']
+  stream stdout 16 car. 'Figure 4 saved!\n'
+   display_data ['image/png', 'text/plain']
+  stream stdout 175 car. 'Figure 5 saved!\n\n============================================================\nAll figures generated successfully!\n===================================='
+== cellule 4 source : """ / Generate Figures 6 from "Bias-Variance Games". / """ /  /  / import numpy as np / impo
+   display_data ['image/png', 'text/plain']
+  stream stdout 16 car. 'Figure 6 saved!\n'
+== cellule 5 source : """ / Generate Figures 7 from "Bias-Variance Games". / """ /  /  / import numpy as np / impo
+   display_data ['image/png', 'text/plain']
+  stream stdout 16 car. 'Figure 7 saved!\n'
+== cellule 6 source : 
+== cellule 7 source : 
+== cellule 9 source : """ / Generate ex post / expected payoff for Half-Normal and Exponential distribut
+  stream stdout 442 car. 'Verification:\n==================================================\n  Half-normal PDF integrates to: 1.000000 (should be 1.0)\n  Exponential PDF integrate'
+   display_data ['image/png', 'text/plain']
+  stream stdout 43 car. 'Figure 2 (Half-Normal, Exponential) saved!\n'
+   display_data ['image/png', 'text/plain']
+  stream stdout 80 car. 'Figure 3 (Half-Normal, Exponential) saved!\n\nAll figures generated successfully!\n'
+== cellule 10 source : 
+== cellule 11 source : 
+== cellule 12 source : 
+== cellule 13 source : """ / Generate ex post / expected payoff for Hyperbolic Secant, Raised Cosine, and
+  stream stdout 306 car. 'Verification:\n==================================================\n  Hyperbolic Secant: int=1.000000, mean=0.000000, var=1.000000\n  Raised Cosine:     i'
+   display_data ['image/png', 'text/plain']
+  stream stdout 16 car. 'Figure 2 saved!\n'
+   display_data ['image/png', 'text/plain']
+  stream stdout 53 car. 'Figure 3 saved!\n\nAll figures generated successfully!\n'
+== cellule 14 source : """ / Generate ex post / expected payoff for Bimodal Mixture Distributions. /  / Mixtu
+  stream stdout 253 car. 'Verification (theta = 0.5):\n==================================================\n  Normal mixture:  int=1.000000, mean=0.000000, var=1.000000\n  Laplace '
+   display_data ['image/png', 'text/plain']
+  stream stdout 16 car. 'Figure 2 saved!\n'
+   display_data ['image/png', 'text/plain']
+  stream stdout 53 car. 'Figure 3 saved!\n\nAll figures generated successfully!\n'
+== cellule 15 source : """ / Generate ex post / expected payoff for Normal distribution with different lo
+  stream stdout 162 car. '============================================================\nLoss Functions: MSE, MAE, L_p, Zero-sum\n================================================='
+   display_data ['image/png', 'text/plain']
+  stream stdout 16 car. 'Figure 2 saved!\n'
+   display_data ['image/png', 'text/plain']
+  stream stdout 16 car. 'Figure 3 saved!\n'
+   display_data ['image/png', 'text/plain']
+  stream stdout 61 car. 'L_p sweep figure saved!\n\nAll figures generated successfully!\n'
+== cellule 16 source : 
+== cellule 17 source : """ / Generate expected payoff for Normal distribution with varying tradeoff T and
+  stream stdout 163 car. '============================================================\nFigure 3: Normal EU with varying T and R\n================================================'
+   display_data ['image/png', 'text/plain']
+  stream stdout 32 car. 'Full-range phase diagram saved!\n'
+   display_data ['image/png', 'text/plain']
+  stream stdout 28 car. 'Zoomed phase diagram saved!\n'
+   display_data ['image/png', 'text/plain']
+  stream stdout 66 car. 'Representative panels saved!\n\nAll figures generated successfully!\n'
+== cellule 19 source : """ / Generate Figure 8 (overlaid version): Distribution of prediction errors for / 
+  stream stdout 249 car. '============================================================\nFigure 8 (overlaid): Prediction error distributions\n====================================='
+   display_data ['image/png', 'text/plain']
+  stream stdout 427 car. 'Figure 8 (overlaid) saved to figure8_overlaid.png!\n\n============================================================\n  Lambda |       Bias |    Std Dev | '
+== cellule 20 source :  / #Assumption A5 validation under red-wine data /  / import numpy as np / import pandas
+  stream stderr 1604 car. '/var/folders/1q/_3lcmwr15qx06db98drfzhpm0000gn/T/ipykernel_76171/1368487532.py:99: IntegrationWarning: The maximum number of subdivisions (50) has bee'
+  stream stdout 39 car. '-9.503421948454301 -23.454443815231546\n'
+== cellule 21 source :  / #Assumption A5 validation under white-wine data /  / import numpy as np / import pand
+  stream stderr 1604 car. '/var/folders/1q/_3lcmwr15qx06db98drfzhpm0000gn/T/ipykernel_76171/1795151881.py:99: IntegrationWarning: The maximum number of subdivisions (50) has bee'
+  stream stdout 39 car. '-389.2980184798575 -0.9166935981805814\n'
+== cellule 22 source :  / #Assumption A5 validation under California housing prices data /  / import numpy as
+  stream stderr 2549 car. '/var/folders/1q/_3lcmwr15qx06db98drfzhpm0000gn/T/ipykernel_76171/3044638256.py:110: IntegrationWarning: The maximum number of subdivisions (50) has be'
+  stream stdout 41 car. '-1.3652075089590965 -0.11953583769649946\n'
+== cellule 23 source : 
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,8 @@
+FROM docker.io/library/python@sha256:dad5b29e3506c35e0fd222736f4d4ef25d21b219acdd73f7bb41d59996ca8e0d
+# Image de base : python:3.9-slim (digest.log). Le README annonce Python 3.10 (« last run with Python 3.10 ») et 3.8 ou plus
+# aux instructions ; le notebook livré porte un noyau 3.9.6. On prend 3.9, pour lequel existent des roues des versions exactes
+# de requirements.txt (matplotlib 3.4.0, numpy 1.21.0, scipy 1.7.0, pandas 1.3.0, scikit-learn 1.0.0, seaborn 0.11.0, jupyter 1.0.0).
+# requirements.txt tel que livré, sans ajout (gurobipy, que la cellule 0 importe, n'y figure pas : voir le rapport).
+# Réseau nécessaire à la construction seulement.
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt

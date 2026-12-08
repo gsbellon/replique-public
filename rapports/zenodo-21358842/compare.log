@@ -1,0 +1,46 @@
+# commande : ssh sd-92569 cd ~/work/z21358842 && bash compare.sh
+# début    : 2026-12-08T20:00:23Z
+# ----
+extraction livrée, code 0
+extraction régénérée, code 0
+  243 ref_stdout.csv
+  243 new_stdout.csv
+  486 total
+== compare_csv.py --rtol 1e-6 --atol 1e-9
+ligne 199, colonne valeur: ' (overlaid) saved to figure' -> ' saved to figure'
+ligne 232, colonne sortie: '1' -> '0'
+ligne 233, colonne sortie: '1' -> '0'
+ligne 234, colonne sortie: '1' -> '0'
+ligne 235, colonne sortie: '1' -> '0'
+ligne 236, colonne sortie: '1' -> '0'
+ligne 237, colonne sortie: '1' -> '0'
+ligne 238, colonne sortie: '1' -> '0'
+ligne 239, colonne sortie: '1' -> '0'
+ligne 240, colonne sortie: '1' -> '0'
+ligne 241, colonne sortie: '1' -> '0'
+ligne 242, colonne sortie: '1' -> '0'
+ligne 243, colonne sortie: '1' -> '0'
+RESULTAT: differe (13)
+== figures PNG (hors verdict, empreintes ; livrées : images dans le notebook, régénérées : fichiers de runB/)
+cf240eae5139d8ae7328c8414275f2fcce53bddd3a72c3cc65fecdd7157d5b61  runB/figure2_bimodal.png
+a116cf772176d864abbe5aed3c99b4efe230765398bce36e1068b751661098f0  runB/figure2_halfnormal_exponential.png
+d485d2ac08c780d1fd2caa744b61b7efca66189a8191be1abe9232ba62ab9b29  runB/figure2_loss_functions.png
+3559419ca5bc835ddd4fc98c74d234e21d112a8b9acd126e96bc91eb799627bf  runB/figure2.png
+5455df8fd47d9a94323e1905b9adef825783eb155de4145ace9abb6dc6317908  runB/figure2_sech_cosine_wigner.png
+013ed0ccf6fec64c35426f5c9ba0cf42f9cfbc7922a2fc3feae41dead6f76c8d  runB/figure3_bimodal.png
+7cf8d15df5acdba4acf251e41bc292d85e9ba58b72d970dc07ff36de074e27a2  runB/figure3_halfnormal_exponential.png
+e63851469e3404b8d945dbc22f7a1094d9e380d69ddf4a65e6d33563f5b7acf3  runB/figure3_loss_functions.png
+4ee8ac13822a6b2533d445458e9e9dc4e95f80a21e4d2c4c718ac99b4c3b0d9a  runB/figure3.png
+962ca4bd2d81e57dd76156d2350ddd06007f0c902be5001aba5a916fcc52c2fe  runB/figure3_sech_cosine_wigner.png
+a1c1e5aec3c77b18827b0ec2208ce97d2c715a8b6225255efbe8a0211fe106cf  runB/figure3_TR_panels.png
+8eb6d420311ad4680591fa49f636bdca4c2c36261a87c9bcd4a80c86ac30d4d5  runB/figure3_TR_phase_diagram.png
+60c35af81786a9bbf0a59496222f7287c5b386868af58f69f3434a61dd30b334  runB/figure3_TR_zoomed.png
+2db82faa2c48ebd2b53aea44e060a3c9808097563b6f50c52985b2ee377db4d1  runB/figure4.png
+13aeb1819d30fd089979ba0c815eefe519350bcc5681de66ab6dc7de613bef4a  runB/figure5.png
+e37766fb634d9ebb05d5e66f4556171d87014fe8d1ad68702dd65602b5c7d0ff  runB/figure6.png
+98856cefa83d00286774855993fbc6c2f7a891577fcc9b4ef03e54277327cc12  runB/figure7.png
+19e682538521a2acd6e2ddf5074653c58b0242e4252994df928d91ee284a0177  runB/figure8.png
+23c67bf4ae31606414ee131989512cec494cee5a61e1a4de8046bab702eb0290  runB/figure_lp_sweep.png
+# ----
+# code de sortie : 0
+# durée (s)      : 0

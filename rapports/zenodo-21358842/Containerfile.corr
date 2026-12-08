@@ -1,0 +1,6 @@
+FROM localhost/replab-biasvar
+# Correction « Hors paquet » n° 2 : sur l'image construite d'après requirements.txt tel que livré, matplotlib-inline (dépendance
+# non épinglée de jupyter 1.0.0, résolue en 0.2.2) échoue à l'import avec matplotlib 3.4.0 épinglé :
+# « module 'matplotlib' has no attribute '__version_info__' » (runB0.log). On épingle matplotlib-inline à 0.1.6, version qui ne
+# fait pas ce test. Rien d'autre ne change. Réseau nécessaire à la construction seulement.
+RUN pip install --no-cache-dir matplotlib-inline==0.1.6

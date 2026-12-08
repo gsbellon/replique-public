@@ -1,0 +1,18 @@
+# commande : ssh sd-92569 cd ~/work/z21358842 && tail -n 5 run_B_total.log && ls runB && pgrep -af nbconvert
+# début    : 2026-12-07T20:18:48Z
+# ----
+lignes retirées : ['import gurobipy as gp', 'from gurobipy import GRB']
+début B : 2026-12-07T20:18:44Z
+[NbConvertApp] Converting notebook code.corr.ipynb to notebook
+code.corr.ipynb
+code.ipynb
+LICENSE.txt
+README.pdf
+requirements.txt
+winequality
+1144543 podman run --rm --network none --cap-drop all --security-opt no-new-privileges --read-only --tmpfs /tmp -v /home/replab/work/z21358842/runB:/work:rw -v /home/replab/work/z21358842/sk_data:/sk_data:ro -w /work -e HOME=/tmp -e MPLCONFIGDIR=/tmp -e JUPYTER_RUNTIME_DIR=/tmp -e JUPYTER_DATA_DIR=/tmp -e PYTHONDONTWRITEBYTECODE=1 -e SCIKIT_LEARN_DATA=/sk_data localhost/replab-biasvar-corr timeout 72000 jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output /work/code.out.ipynb code.corr.ipynb
+1144561 timeout 72000 jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output /work/code.out.ipynb code.corr.ipynb
+1144563 /usr/local/bin/python3.9 /usr/local/bin/jupyter-nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output /work/code.out.ipynb code.corr.ipynb
+# ----
+# code de sortie : 0
+# durée (s)      : 0

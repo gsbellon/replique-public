@@ -1,0 +1,8 @@
+# commande : ssh sd-92569 cd ~/work/z21358842 && bash sans_sortie.sh
+# début    : 2026-12-08T20:00:58Z
+# ----
+ligne 199, colonne valeur: ' (overlaid) saved to figure' -> ' saved to figure'
+RESULTAT: differe (1)
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,317 @@
+# commande : ssh sd-92569 sh work/extrait.sh
+# début    : 2026-12-07T20:14:21Z
+# ----
+md5:318047b101a37afef7beca4990660f1f
+318047b101a37afef7beca4990660f1f  paquet.zip
+         README — Replication Package for
+             “Bias-Variance Games”
+
+ Yiding Feng, Ronen Gradwohl, Jason Hartline, Aleck Johnsen, Denis Nekipelov
+
+
+
+Overview
+This replication package contains the data and code necessary to reproduce all
+numerical simulation results, empirical analyses, and figures reported in the
+manuscript “Bias-Variance Games” (submitted to Quantitative Economics).
+The paper combines theoretical analysis with two types of computational results:
+  • Numerical simulations (Section 4.4 and Appendix C): computation of
+    ex post and expected utility curves under various distributional assump-
+    tions (Normal, Laplace, Logistic, Uniform, and others), utility function
+    specifications, and bias-variance tradeoff parameters.
+  • Empirical analysis (Section 6 and Appendix D): ridge-regression experi-
+    ments on publicly available benchmark datasets (California housing prices
+    and wine quality), including two-player bias-variance games and validation
+    of theoretical assumptions.
+All code is provided in a single Jupyter notebook, code.ipynb. Results are
+organized in separate cells within this notebook, with markdown annotations
+indicating which part of the manuscript each cell corresponds to. All figures and
+numerical results in the paper and appendices can be reproduced by running
+the cells in code.ipynb in sequence.
+Theoretical results (Sections 2–5, Appendices A, B, E–G) are proven analytically
+and do not require computational replication. Figure 1 is a pure illustrative
+figure and is not included in the replication code.
+
+
+Data Availability and Provenance Statements
+Statement about Rights
+  □ I certify that the author(s) of the manuscript have legitimate access to and
+    permission to use the data used in this manuscript.
+
+
+
+
+                                       1
+The data used in this paper are publicly available benchmark datasets distributed
+under open licenses. The authors did not collect any primary data.
+
+Summary of Availability
+   □ All data are publicly available.
+
+Details on each Data Source
+
+Data.Name                      Data.Files                Location        Provided     Citation
+“California Housing Prices”    Downloaded by code        —               FALSE        Pace and Barry (1997)
+“Wine Quality (Red)”           winequality-red.csv       winequality/    TRUE         Cortez et al. (2009)
+“Wine Quality (White)”         winequality-white.csv     winequality/    TRUE         Cortez et al. (2009)
+
+
+California Housing Prices Data
+The California housing prices data were first utilized by Pace and Barry (1997)
+and are included in the Python scikit-learn library (Pedregosa et al., 2011). The
+dataset contains 20,640 observations on 9 features (median income, housing
+median age, average rooms, average bedrooms, population, average occupancy,
+latitude, longitude, and ocean proximity) with the target variable being the
+median house value. The data are downloaded directly within code.ipynb via
+sklearn.datasets.fetch_california_housing(). An internet connection is
+required to download this dataset at runtime. The dataset is in the public
+domain.
+Data source: https://scikit-learn.org/stable/modules/generated/sklearn.dataset
+s.fetch_california_housing.html
+
+Wine Quality Data
+The wine quality data were designed and utilized by Cortez et al. (2009). The
+dataset records 11 physicochemical input features (fixed acidity, volatile acidity,
+citric acid, residual sugar, chlorides, free sulfur dioxide, total sulfur dioxide,
+density, pH, sulphates, alcohol) and one output variable (quality score) for 6,497
+observations, partitioned into red wine (1,599 observations) and white wine (4,898
+observations) sub-datasets. The data can be downloaded from the UCI Machine
+Learning Repository at https://archive.ics.uci.edu/ml/datasets/wine+quality.
+Copies are provided as part of this archive. The dataset is available under a
+Creative Commons Attribution 4.0 International (CC BY 4.0) license.
+Datafiles: winequality/winequality-red.csv, winequality/winequality-white.csv
+
+
+
+
+                                        2
+Dataset List
+  • sklearn.datasets.fetch_california_housing(), 20,640 obs, 9 fea-
+    tures + target; downloaded at runtime; used for Figures 6, 8 and
+    Appendix D
+  • winequality/winequality-red.csv UCI ML Repository / Cortez et al.
+    (2009); 1,599 obs, 11 features + target; used for Figure 7 and Appendix D
+  • winequality/winequality-white.csv; UCI ML Repository / Cortez et
+    al. (2009); 4,898 obs, 11 features + target; used for Appendix D
+All provided data files are in non-proprietary CSV format with header rows
+describing the variables. No proprietary software is required to read the data.
+The data are raw; all cleaning, transformations, and analysis are performed
+within code.ipynb.
+
+
+Computational Requirements
+Software Requirements
+  □ The replication package contains a requirements.txt file that lists
+    all Python dependencies. Install them by running pip install -r
+    requirements.txt.
+  • Python 3.10 (code was last run with Python 3.10)
+        – jupyter (notebook or lab)
+        – numpy (1.21+)
+        – scipy (1.7+)
+        – pandas (1.3+)
+        – matplotlib (3.4+)
+        – seaborn (0.11+)
+        – scikit-learn (1.0+)
+All packages are open-source and available via PyPI. An active internet connec-
+tion is required to download the California housing dataset at runtime. No other
+operating-system-specific requirements.
+
+Controlled Randomness
+  □ Random seed is set manually within code.ipynb at the beginning of each
+    Monte Carlo simulation to ensure reproducibility. The specific seed values
+    are hardcoded in the notebook cells and should not be modified.
+
+
+
+
+                                       3
+Memory, Runtime, Storage Requirements
+Summary
+Approximate time needed to reproduce the analyses on a standard (2024) desktop
+machine:
+  □ <10 minutes (Section 4.4: Figures 2–5)
+  □ 60–90 minutes (Section 6: Figures 6–7)
+  □ <10 minutes (Appendix C)
+  □ 2–10 hours (Appendix D: Figure 8 and Assumption A5)
+Approximate storage space needed:
+  □ < 25 MBytes (the provided datasets total approximately 2 MB; outputs
+    add negligible space)
+
+Details
+
+Notebook Section     Cell Title                 Figures                      Runtime
+Section 4.4          “Section 4.4”              Figures 2, 3, 4, 5           <5 minutes
+Section 6            “Section 6” (2 cells)      Figures 6, 7                 ∼70 minutes
+Appendix C           “Appendix C” (5 cells)     Appendix C robustness        ∼10 minutes
+Appendix D           “Appendix D” (4 cells)     Figure 8, Assumption A5      ∼8 hours
+
+
+The total runtime to execute all cells in code.ipynb on a standard laptop with 4
+cores and 8 GB RAM is approximately 7–12 hours, with Appendix D accounting
+for the vast majority of the computation time.
+The code was last run on a 4-core Intel-based laptop with 16 GB RAM.
+
+
+Description of Programs/Code
+All code for generating the computational results is contained in a single Jupyter
+notebook:
+  • code.ipynb — Contains all code to reproduce numerical simulation re-
+    sults (Section 4.4, Appendix C) and empirical analysis results (Section 6,
+    Appendix D).
+The notebook is organized into cells with markdown annotations indicating
+which figure or section of the manuscript each cell corresponds to. Results are
+presented in the following cells:
+
+
+
+
+                                        4
+Section 4.4 — Numerical Simulations (1 cell)
+Cell titled “Section 4.4” produces Figures 2–5:
+  • Figure 2 — Ex post utility curves for Normal and Laplace distributions
+  • Figure 3 — Expected utility curves for Logistic and Uniform distributions
+  • Figure 4 — Expected utility with varying rewards (R = 0.5 and R = 5)
+  • Figure 5 — Expected utility with varying tradeoffs (T = 0.5 and T = 5)
+
+Section 6 — Empirical Analysis (2 cells)
+Cells titled “Section 6” produce Figures 6–7:
+  • Figure 6 — Single-player and two-player utility curves for California
+    housing data
+  • Figure 7 — Single-player and two-player utility curves for red wine quality
+    data
+
+Appendix C — Additional Numerical Robustness Checks
+(5 cells)
+Cells titled “Appendix C” produce the following results:
+  • Skewness variations (normal, half-normal, exponential)
+  • Kurtosis variations (Laplace, hyperbolic secant, logistic, normal, raised
+    cosine, Wigner semicircle, uniform)
+  • Bimodal mixture distributions (normal and Laplace mixtures)
+  • Alternative loss functions (MSE, MAE, |a|p for p ∈ [3, 20], zero-sum)
+  • Grid search over (R, T ) ∈ [0 : 0.5 : 1000] × [0 : 0.5 : 1000]
+
+Appendix D — Empirical Demonstration of Assumptions
+(4 cells)
+Cells titled “Appendix D” produce the following results:
+  • Assumption A1 — Verification of normality of prediction errors (Figure
+    8)
+  • Assumption A5 — Verification of negative correlation condition
+All figures generated by the notebook are saved in PNG format in the parent
+directory of the replication package.
+
+
+
+
+                                        5
+License for Code
+The code is licensed under the MIT license. See LICENSE.txt for details.
+
+
+Instructions to Replicators
+  1. Install Python 3.8 or higher.
+  2. Install required packages: pip install -r requirements.txt (this in-
+     cludes Jupyter and all Python dependencies).
+  3. Verify that the wine quality data files are present in the winequality/ di-
+     rectory (winequality-red.csv and winequality-white.csv). The Cali-
+     fornia housing data will be downloaded automatically at runtime (internet
+     connection required).
+  4. Launch Jupyter: jupyter notebook code.ipynb
+  5. Run all cells in sequence (Cell > Run All). All figures will be generated and
+     saved in PNG format in the parent directory of the replication package.
+
+Running Individual Sections
+Because results are organized in separate cells with markdown annotations, you
+can also navigate directly to the cells corresponding to a specific section:
+
+          To reproduce                 Navigate to
+          Figures 2–5                  Cell titled “Section 4.4”
+          Figures 6–7                  Two cells titled “Section 6”
+          Appendix C results           Five cells titled “Appendix C”
+          Figure 8, Assumption A5      Four cells titled “Appendix D”
+
+
+
+List of Tables and Programs
+The provided code reproduces:
+  □ All numbers provided in text in the paper (for Sections 4.4, 6, and Appen-
+    dices C–D)
+  □ All computationally generated figures in the paper (Figures 2–8)
+  □ All computationally generated figures and numerical results in the approved
+    online appendices
+Theoretical results (Sections 2–5, Appendices A, B, E–G) are proven analytically
+and do not require computational replication. Figure 1 is a pure illustrative
+figure and is not included in the replication code.
+
+
+
+                                       6
+Figure/Table #    Location in code.ipynb           Output file      Note
+Figure 2          Cell: “Section 4.4”              figure2.png      Ex post utility: Normal, Laplace
+Figure 3          Cell: “Section 4.4”              figure3.png      Expected utility: Logistic, Uniform
+Figure 4          Cell: “Section 4.4”              figure4.png      Rewards R ∈ {0.5, 5}
+Figure 5          Cell: “Section 4.4”              figure5.png      Tradeoffs T ∈ {0.5, 5}
+Figure 6          Cell: “Section 6”                figure6.png      California housing: single and two-player
+Figure 7          Cell: “Section 6”                figure7.png      Red wine quality: single and two-player
+Figure 8          Cell: “Appendix D”               figure8.png      Prediction error distributions
+                                                                    Skewness, kurtosis, bimodal,
+Appendix C        Cells: “Appendix C” (5 cells)    Multiple files    loss functions, grid search
+Appendix D        Cells: “Appendix D” (4 cells)    Multiple files   Assumptions A1, A5 verification
+
+
+
+References
+Cortez, Paulo, António Cerdeira, Fernando Almeida, Telmo Matos, and José
+Reis. 2009. “Modeling Wine Preferences by Data Mining from Physicochemical
+Properties.” Decision Support Systems, 47(4), 547–553. https://doi.org/10.1016/
+j.dss.2009.05.016. Dataset: https://archive.ics.uci.edu/ml/datasets/wine+qua
+lity
+Pace, R. Kelley, and Ronald Barry. 1997. “Sparse Spatial Autoregressions.”
+Statistics & Probability Letters, 33(3), 291–297. https://doi.org/10.1016/S0167-
+7152(96)00140-X. Dataset: https://scikit-learn.org/stable/modules/generated
+/sklearn.datasets.fetch_california_housing.html
+Pedregosa, Fabian, Gaél Varoquaux, Alexandre Gramfort, Vincent Michel,
+Bertrand Thirion, Olivier Grisel, Mathieu Blondel, et al. 2011. “Scikit-learn:
+Machine Learning in Python.” Journal of Machine Learning Research, 12,
+2825–2830.
+
+
+
+
+                                        7
+== requirements
+jupyter==1.0.0
+numpy==1.21.0
+scipy==1.7.0
+pandas==1.3.0
+matplotlib==3.4.0
+seaborn==0.11.0
+scikit-learn==1.0.0
+== notebook
+{'display_name': 'Python 3 (ipykernel)', 'language': 'python', 'name': 'python3'} 3.9.6
+0 code 11 0
+1 markdown 1 0
+2 code 431 9
+3 markdown 1 0
+4 code 178 2
+5 code 181 2
+6 code 0 0
+7 code 0 0
+8 markdown 1 0
+9 code 366 5
+10 code 0 0
+11 code 0 0
+12 code 0 0
+13 code 423 5
+14 code 266 5
+15 code 325 7
+16 code 0 0
+17 code 235 7
+18 markdown 1 0
+19 code 191 3
+20 code 127 2
+21 code 127 2
+22 code 138 2
+23 code 0 0
+# ----
+# code de sortie : 0
+# durée (s)      : 3

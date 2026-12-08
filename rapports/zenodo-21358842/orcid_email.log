@@ -1,0 +1,16 @@
+# commande : ssh sd-92569 for o in 0000-0002-8258-6994 0000-0001-6332-641X 0000-0001-5505-6819 0000-0001-7764-9842 0000-0003-4734-265X; do echo "== $o"; curl -sS -m 30 -H "Accept: application/json" https://pub.orcid.org/v3.0/$o/email; echo; done
+# début    : 2026-12-08T20:01:12Z
+# ----
+== 0000-0002-8258-6994
+{"last-modified-date":{"value":1725971765425},"email":[{"created-date":{"value":1725970875309},"last-modified-date":{"value":1725971765425},"source":{"source-orcid":{"uri":"https://orcid.org/0000-0002-8258-6994","path":"0000-0002-8258-6994","host":"orcid.org"},"source-client-id":null,"source-name":{"value":"Yiding Feng"},"assertion-origin-orcid":null,"assertion-origin-client-id":null,"assertion-origin-name":null},"email":"ydfeng@ust.hk","path":null,"visibility":"public","verified":true,"primary":false,"put-code":null}],"path":"/0000-0002-8258-6994/email"}
+== 0000-0001-6332-641X
+{"last-modified-date":null,"email":[],"path":"/0000-0001-6332-641X/email"}
+== 0000-0001-5505-6819
+{"last-modified-date":null,"email":[],"path":"/0000-0001-5505-6819/email"}
+== 0000-0001-7764-9842
+{"last-modified-date":null,"email":[],"path":"/0000-0001-7764-9842/email"}
+== 0000-0003-4734-265X
+{"last-modified-date":null,"email":[],"path":"/0000-0003-4734-265X/email"}
+# ----
+# code de sortie : 0
+# durée (s)      : 2

@@ -1,0 +1,7 @@
+# commande : ssh sd-92569 cd ~/work/z21358842 && grep -rioE "[a-z0-9._-]+@[a-z0-9.-]+" readme.txt fiche.json requirements.txt; pdftotext "pkg/Replication package/README.pdf" - | grep -iE "[a-z0-9._-]+@[a-z0-9.-]+|contact"
+# début    : 2026-12-08T20:01:12Z
+# ----
+grep: requirements.txt: No such file or directory
+# ----
+# code de sortie : 1
+# durée (s)      : 0

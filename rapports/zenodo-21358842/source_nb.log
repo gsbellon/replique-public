@@ -1,0 +1,248 @@
+# commande : ssh sd-92569 python3 -I work/z21358842/source_nb.py "work/z21358842/pkg/Replication package/code.ipynb" 0 19
+# début    : 2026-12-07T20:14:54Z
+# ----
+=== cellule 0
+import gurobipy as gp
+import numpy as np
+import scipy.sparse as sp
+from gurobipy import GRB
+import pickle
+import random
+from scipy.integrate import quad
+
+import matplotlib.pyplot as plt
+
+import math
+=== cellule 19
+"""
+Generate Figure 8 (overlaid version): Distribution of prediction errors for
+three values of lambda, all in one figure.
+
+For the California housing prices data, plot the distribution (over random
+choices of training data) of the prediction error on a fixed test point for
+lambda = 1, 100, 1000.
+
+Demonstrates:
+  1. Normality of prediction errors (Assumption A1)
+  2. Bias-variance tradeoff: lower lambda -> higher variance, lower bias
+"""
+
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
+from matplotlib import rcParams
+from scipy import stats
+
+rcParams.update({
+    'figure.dpi': 150,
+    'font.size': 10,
+    'axes.labelsize': 11,
+    'axes.titlesize': 12,
+    'legend.fontsize': 9,
+    'xtick.labelsize': 9,
+    'ytick.labelsize': 9
+})
+
+
+# ============================================================
+# 1. Load California housing data
+# ============================================================
+
+def load_california_housing():
+    """Load and preprocess California housing data."""
+    try:
+        from sklearn.datasets import fetch_california_housing
+        print("Downloading California housing dataset...")
+        dataset = fetch_california_housing()
+    except Exception as e:
+        print(f"sklearn download failed: {e}")
+        print("Trying direct download from UCI...")
+        url = ("https://raw.githubusercontent.com/ageron/handson-ml2/master/"
+               "datasets/housing/housing.csv")
+        df = pd.read_csv(url)
+        # Simple feature engineering matching the original
+        df['Price'] = df['median_house_value'] / 100000.0
+        df['AveRooms'] = df['total_rooms'] / df['households']
+        df['AveBedrms'] = df['total_bedrooms'] / df['households']
+        df['AveOccup'] = df['population'] / df['households']
+        df['Log_AveRooms'] = np.log(df['AveRooms'])
+        df['Log_AveBedrms'] = np.log(df['AveBedrms'])
+        df['Log_Population'] = np.log(df['population'])
+        df['Log_MedInc'] = np.log(df['median_income'])
+        df['Log_AveOccup'] = np.log(df['AveOccup'])
+        feature_cols = ['longitude', 'latitude', 'housing_median_age',
+                        'Log_AveRooms', 'Log_AveBedrms', 'Log_Population',
+                        'Log_MedInc', 'Log_AveOccup']
+        X = df[feature_cols].values.astype(float)
+        y = df['Price'].values.astype(float)
+        # Standardize
+        X = (X - X.mean(axis=0)) / X.std(axis=0)
+        y = (y - y.mean()) / y.std()
+        return X, y
+
+    raw_df = pd.DataFrame(dataset.data, columns=dataset.feature_names)
+    raw_df['Price'] = dataset.target
+
+    # Log-transform features where orders of magnitude matter
+    raw_df['Price'] = raw_df['Price'].apply(np.log)
+    raw_df['Log_AveRooms'] = raw_df['AveRooms'].apply(np.log)
+    raw_df['Log_AveBedrms'] = raw_df['AveBedrms'].apply(np.log)
+    raw_df['Log_Population'] = raw_df['Population'].apply(np.log)
+    raw_df['Log_MedInc'] = raw_df['MedInc'].apply(np.log)
+    raw_df['Log_AveOccup'] = raw_df['AveOccup'].apply(np.log)
+
+    # Standardize
+    df = (raw_df - raw_df.mean()) / raw_df.std()
+    X = df.drop('Price', axis=1).values
+    y = df['Price'].values
+    return X, y
+
+
+# ============================================================
+# 2. Monte Carlo simulation
+# ============================================================
+
+def run_simulation(X, y, lambdas, n_sims=1000, train_size=500):
+    """
+    Run Monte Carlo: for each lambda, collect predictions on a fixed test point
+    across random training samples.
+    """
+    test_x = X[0:1, :]
+    true_y = y[0]
+
+    X_pool = X[1:]
+    y_pool = y[1:]
+
+    predictions = {lam: [] for lam in lambdas}
+
+    for cas in range(n_sims):
+        train_x, _, train_y, _ = train_test_split(
+            X_pool, y_pool, 
+            train_size=train_size, 
+            shuffle=True, random_state = cas
+        )
+
+        for lam in lambdas:
+            ridge = Ridge(alpha=lam)
+            ridge.fit(train_x, train_y)
+            pred = ridge.predict(test_x)[0]
+            predictions[lam].append(pred)
+
+    return predictions, true_y
+
+
+# ============================================================
+# 3. Plot overlaid histograms (all in one figure)
+# ============================================================
+
+def plot_figure8_overlaid(predictions, true_y, lambdas):
+    """Plot all three histograms + normal fits overlaid in a single figure."""
+    fig, ax = plt.subplots(1, 1, figsize=(8, 5))
+
+    colors = ['#2E86AB', '#A23B72', '#F18F01']
+    linestyles = ['-', '--', '-.']
+
+    for idx, lam in enumerate(lambdas):
+        preds = np.array(predictions[lam])
+        errors = preds - true_y
+
+        # Histogram (semi-transparent, so overlaps are visible)
+        ax.hist(errors, bins=50, density=True, alpha=0.35,
+                color=colors[idx], edgecolor='white', linewidth=0.3,
+                label=f'$\\lambda={lam}$')
+
+        # Normal fit curve
+        mu, sigma = stats.norm.fit(errors)
+        x_range = np.linspace(errors.min(), errors.max(), 300)
+        ax.plot(x_range, stats.norm.pdf(x_range, mu, sigma),
+                color=colors[idx], lw=2.0, ls=linestyles[idx],
+                label=f'Fit: $\\mu$={mu:.3f}, $\\sigma$={sigma:.3f}')
+
+    ax.set_xlabel(r"Prediction error $\hat{y} - y$")
+    ax.set_ylabel("Density")
+    ax.set_title(r"Distribution of prediction errors (California housing, fixed test point)")
+    ax.legend(loc='upper right', fontsize=9, frameon=True)
+    ax.grid(True, alpha=0.3)
+
+    plt.tight_layout()
+    plt.savefig('figure8.png', dpi=300, bbox_inches='tight')
+    plt.show()
+    print("Figure 8 saved to figure8_overlaid.png!")
+
+
+# ============================================================
+# 4. Print summary statistics
+# ============================================================
+
+def print_stats(predictions, true_y, lambdas):
+    """Print bias, std, and MSE for each lambda."""
+    print("\n" + "=" * 60)
+    print(f"{'Lambda':>8} | {'Bias':>10} | {'Std Dev':>10} | {'MSE':>10}")
+    print("-" * 60)
+    for lam in lambdas:
+        errs = np.array(predictions[lam]) - true_y
+        print(f"{lam:8d} | {errs.mean():10.4f} | {errs.std():10.4f} | {np.mean(errs**2):10.4f}")
+    print("=" * 60)
+
+
+# ============================================================
+# Main
+# ============================================================
+
+if __name__ == "__main__":
+    print("=" * 60)
+    print("Figure 8 (overlaid): Prediction error distributions")
+    print("=" * 60)
+
+    X, y = load_california_housing()
+    print(f"Data: {X.shape[0]} samples, {X.shape[1]} features")
+
+    LAMBDAS = [10, 400, 1000]
+    N_SIMS = 1000
+
+    predictions, true_y = run_simulation(X, y, LAMBDAS, n_sims=N_SIMS)
+    plot_figure8_overlaid(predictions, true_y, LAMBDAS)
+    print_stats(predictions, true_y, LAMBDAS)
+=== lignes repérées, toutes cellules
+0 import gurobipy as gp
+0 from gurobipy import GRB
+2 plt.savefig('figure2.png', dpi=300, bbox_inches='tight')
+2 plt.savefig('figure3.png', dpi=300, bbox_inches='tight')
+2 plt.savefig('figure4.png', dpi=300, bbox_inches='tight')
+2 plt.savefig('figure5.png', dpi=300, bbox_inches='tight')
+4 dataset = sklearn.datasets.fetch_california_housing()
+4 dataset = sklearn.datasets.fetch_california_housing()
+4 with open("fig6.pkl", "wb") as f:
+4 plt.savefig('figure6.png', dpi=300, bbox_inches='tight')
+5 with open('winequality/winequality-red.csv', newline='') as csvfile:
+5 with open('winequality/winequality-white.csv', newline='') as csvfile:
+5 with open("fig7.pkl", "wb") as f:
+5 plt.savefig('figure7.png', dpi=300, bbox_inches='tight')
+9 plt.savefig('figure2_halfnormal_exponential.png', dpi=300, bbox_inches='tight')
+9 plt.savefig('figure3_halfnormal_exponential.png', dpi=300, bbox_inches='tight')
+13 plt.savefig('figure2_sech_cosine_wigner.png', dpi=300, bbox_inches='tight')
+13 plt.savefig('figure3_sech_cosine_wigner.png', dpi=300, bbox_inches='tight')
+14 plt.savefig('figure2_bimodal.png', dpi=300, bbox_inches='tight')
+14 plt.savefig('figure3_bimodal.png', dpi=300, bbox_inches='tight')
+15 plt.savefig('figure2_loss_functions.png', dpi=300, bbox_inches='tight')
+15 plt.savefig('figure3_loss_functions.png', dpi=300, bbox_inches='tight')
+15 plt.savefig('figure_lp_sweep.png', dpi=300, bbox_inches='tight')
+17 plt.savefig('figure3_TR_phase_diagram.png', dpi=300, bbox_inches='tight')
+17 plt.savefig('figure3_TR_zoomed.png', dpi=300, bbox_inches='tight')
+17 plt.savefig('figure3_TR_panels.png', dpi=300, bbox_inches='tight')
+19 from sklearn.datasets import fetch_california_housing
+19 dataset = fetch_california_housing()
+19 url = ("https://raw.githubusercontent.com/ageron/handson-ml2/master/"
+19 df = pd.read_csv(url)
+19 X_pool = X[1:]
+19 y_pool = y[1:]
+19 X_pool, y_pool,
+19 plt.savefig('figure8.png', dpi=300, bbox_inches='tight')
+20 with open('winequality/winequality-red.csv', newline='') as csvfile:
+21 with open('winequality/winequality-white.csv', newline='') as csvfile:
+22 dataset = sklearn.datasets.fetch_california_housing()
+# ----
+# code de sortie : 0
+# durée (s)      : 0
