@@ -1,0 +1,71 @@
+# commande : ssh sd-92569 cat ~/work/z24498719/run_total.log
+# début    : 2026-11-28T20:00:25Z
+# ----
+2026-11-25T20:06:11Z
+8
+[runA] début all : 2026-11-25T20:06:12Z
+[runA] code all : 0 ; durée (s) : 2853
+87s] score state post5 cluster -0.1188 [-0.2052, -0.0212] pooled 0.1584 [0.1019, 0.2178]
+[  2798s] score state post15 cluster -0.1247 [-0.222, -0.0175] pooled 0.162 [0.1019, 0.2221]
+[  2816s] concede pre post5 cluster 0.0038 [-0.0758, 0.0751] pooled 0.2093 [0.158, 0.2546]
+[  2826s] concede pre post15 cluster -0.2677 [-0.3886, -0.1589] pooled -0.012 [-0.0878, 0.0614]
+[  2840s] concede state post5 cluster -0.0196 [-0.1049, 0.0688] pooled 0.1924 [0.1392, 0.245]
+[  2852s] concede state post15 cluster -0.2175 [-0.3102, -0.1215] pooled 0.0544 [-0.0111, 0.1182]
+[  2852s] ✓ /work/docs/ijpas_r2.json
+[runA] début clipgrid_indpooled : 2026-11-25T20:53:45Z
+[runA] code clipgrid_indpooled : 0 ; durée (s) : 248
+acc': (-0.0337, 0.0833), 'miscontrol_rate': (-0.0822, 0.1175), 'foul_per_def_action': (-0.0391, 0.0836)}
+[   177s] concede indpooled post5 {'short_pass_acc': (0.0291, 0.1495), 'miscontrol_rate': (-0.0893, 0.0675), 'foul_per_def_action': (0.0324, 0.1145)}
+[   214s] concede indpooled post10 {'short_pass_acc': (-0.155, -0.0295), 'miscontrol_rate': (-0.1189, 0.0104), 'foul_per_def_action': (0.0327, 0.1226)}
+[   248s] concede indpooled post15 {'short_pass_acc': (-0.1163, 0.0289), 'miscontrol_rate': (-0.2073, -0.0255), 'foul_per_def_action': (-0.0163, 0.0868)}
+[   248s] ✓ /work/docs/ijpas_r2.json
+[runA] début crosscheck : 2026-11-25T20:57:53Z
+[runA] code crosscheck : 0 ; durée (s) : 24
+ post15 {'d': -0.2175, 'n_event': 1925, 'n_control': 21851, 'ref_d': -0.2175, 'ref_n_event': 1925, 'ref_n_control': 21851, 'agree': True}
+concede pre post5 {'d': 0.0038, 'n_event': 2890, 'n_control': 38870, 'ref_d': 0.0038, 'ref_n_event': 2890, 'ref_n_control': 38870, 'agree': True}
+concede pre post10 {'d': -0.302, 'n_event': 2239, 'n_control': 29484, 'ref_d': -0.302, 'ref_n_event': 2239, 'ref_n_control': 29484, 'agree': True}
+concede pre post15 {'d': -0.2677, 'n_event': 1704, 'n_control': 21912, 'ref_d': -0.2677, 'ref_n_event': 1704, 'ref_n_control': 21912, 'agree': True}
+✓ all agree: True
+FIN runA
+[runB] début passes : 2026-11-25T20:06:12Z
+[runB] code passes : 0 ; durée (s) : 137
+': [0.6627, 0.0265, 1.2698], 'passes_per_window_diff': [-1.167, -1.4183, -0.8946]}
+concede post10 {'observed_minus_control_pp': [-0.2986, -1.1283, 0.5208], 'expected_minus_control_pp': [0.5851, 0.2744, 0.904], 'obs_minus_exp_vs_control_pp': [-0.8837, -1.6452, -0.1208], 'passes_per_window_diff': [-0.2443, -0.5397, 0.0371]}
+concede post15 {'observed_minus_control_pp': [0.4707, -0.3975, 1.3103], 'expected_minus_control_pp': [0.8019, 0.4478, 1.1493], 'obs_minus_exp_vs_control_pp': [-0.3312, -1.0711, 0.4059], 'passes_per_window_diff': [-0.1162, -0.4328, 0.1768]}
+✓ /work/docs/ijpas_r2_passes.json
+[runB] début heldout : 2026-11-25T20:08:29Z
+[runB] code heldout : 0 ; durée (s) : 102
+ UEFA Women's Euro 2022 matches 31 ref -0.1018 prim -0.3187 [-1.0717, 0.3971] pooled 0.1496 n 29
+concede UEFA Women's Euro 2025 matches 31 ref 0.0888 prim 0.0379 [-0.6033, 0.6639] pooled 0.1179 n 29
+concede stage_league matches 704 ref -0.1685 prim -0.1153 [-0.2675, 0.0361] pooled 0.1281 n 681
+concede stage_league_phase2 matches 40 ref -0.5079 prim 0.1732 [-0.3057, 0.6576] pooled 0.2758 n 39
+concede stage_group matches 48 ref -0.0102 prim -0.2579 [-0.8207, 0.2666] pooled 0.0982 n 47
+concede stage_knockout matches 24 ref 0.0235 prim nan None pooled nan n 18
+✓ /work/docs/ijpas_r2_heldout.json
+[runB] début tracka : 2026-11-25T20:10:11Z
+[runB] code tracka : 0 ; durée (s) : 395
+ the parameter space.
+  mm = smf.mixedlm("z ~ event", dat, groups=dat["unit_id"]).fit(reml=True)
+/work/analysis/momentum/run_tracka_tables.py:74: SingularMatrixWarning: The random effects covariance matrix is singular.
+  mm = smf.mixedlm("z ~ event", dat, groups=dat["unit_id"]).fit(reml=True)
+/work/analysis/momentum/run_tracka_tables.py:74: ConvergenceWarning: The Hessian matrix at the estimated parameter values is not positive definite.
+  mm = smf.mixedlm("z ~ event", dat, groups=dat["unit_id"]).fit(reml=True)
+concede post15 LMM b=-0.055 (SE 0.012) var_unit=0.0000
+✓ docs/tracka_tables.json
+[runB] début pytest : 2026-11-25T20:16:46Z
+[runB] code pytest : 0 ; durée (s) : 2
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.7.0
+rootdir: /work
+plugins: typeguard-4.6.1, platformdirs-4.14.8
+collected 3 items
+
+tests/test_football_adapter.py ...                                       [100%]
+
+============================== 3 passed in 1.31s ===============================
+FIN runB
+2026-11-25T20:58:17Z
+FIN
+# ----
+# code de sortie : 0
+# durée (s)      : 0

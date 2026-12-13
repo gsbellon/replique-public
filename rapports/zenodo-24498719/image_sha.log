@@ -1,0 +1,20 @@
+# commande : ssh sd-92569 sha256sum ~/images/zenodo-24498719.tar; podman image inspect replab-ijpas --format "{{.Id}}"; ls -l ~/images/
+# début    : 2026-11-28T20:00:50Z
+# ----
+f6c49d09a3ccf9a7b6b319a933955d0fc2fc52c6ff43a8d445faee27abd36013  /home/replab/images/zenodo-24498719.tar
+7037f4ad725a3538550c9af159bd335b28f914f4b84139b63d89daaf468bd3ff
+total 8969488
+-rw-r--r-- 1 replab replab 1113088512 Nov 13 21:06 zenodo-24141273-corrige.tar
+-rw-r--r-- 1 replab replab 1112391680 Nov 13 21:02 zenodo-24141273.tar
+-rw-r--r-- 1 replab replab  640268288 Nov 15 21:01 zenodo-24182616.tar
+-rw-r--r-- 1 replab replab  509244416 Nov 14 21:01 zenodo-24218418.tar
+-rw-r--r-- 1 replab replab 1583239168 Nov 17 21:02 zenodo-24274262.tar
+-rw-r--r-- 1 replab replab 1249671680 Nov 18 21:06 zenodo-24294269.tar
+-rw-r--r-- 1 replab replab  835024384 Nov 24 21:15 zenodo-24317267.tar
+-rw-r--r-- 1 replab replab  356189184 Nov 20 21:13 zenodo-24331415.tar
+-rw-r--r-- 1 replab replab  447391744 Nov 21 21:01 zenodo-24337499.tar
+-rw-r--r-- 1 replab replab  450022400 Nov 23 21:02 zenodo-24353093.tar
+-rw-r--r-- 1 replab replab  888156672 Nov 25 21:05 zenodo-24498719.tar
+# ----
+# code de sortie : 0
+# durée (s)      : 2

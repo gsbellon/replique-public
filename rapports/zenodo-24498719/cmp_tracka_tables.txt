@@ -1,0 +1,145 @@
+# commande : ssh sd-92569 cat ~/work/z24498719/cmp/tracka_tables.txt
+# début    : 2026-11-28T20:00:30Z
+# ----
+$.competitions.African Cup of Nations.events_score: 56 -> 53
+$.competitions.African Cup of Nations.events_concede: 57 -> 53
+$.competitions.Copa America.events_score: 36 -> 33
+$.competitions.Copa America.events_concede: 36 -> 33
+$.competitions.FA Women's Super League.events_score: 560 -> 522
+$.competitions.FA Women's Super League.events_concede: 560 -> 522
+$.competitions.FIFA World Cup.events_score: 145 -> 134
+$.competitions.FIFA World Cup.events_concede: 145 -> 134
+$.competitions.La Liga.events_score: 410 -> 358
+$.competitions.La Liga.events_concede: 410 -> 358
+$.competitions.Ligue 1.events_score: 374 -> 339
+$.competitions.Ligue 1.events_concede: 374 -> 339
+$.competitions.Premier League.events_score: 419 -> 350
+$.competitions.Premier League.events_concede: 420 -> 350
+$.competitions.Serie A.events_score: 413 -> 356
+$.competitions.Serie A.events_concede: 413 -> 357
+$.competitions.UEFA Euro.events_score: 111 -> 97
+$.competitions.UEFA Euro.events_concede: 111 -> 97
+$.competitions.Women's World Cup.events_score: 124 -> 121
+$.competitions.Women's World Cup.events_concede: 124 -> 123
+$.metric_d.score|post5|short_pass_acc[0]: -0.001 -> -0.023
+$.metric_d.score|post5|short_pass_acc[1]: -0.057 -> -0.085
+$.metric_d.score|post5|short_pass_acc[2]: 0.055 -> 0.036
+$.metric_d.score|post5|short_pass_acc[3]: 2309 -> 2252
+$.metric_d.score|post5|miscontrol_rate[0]: 0.031 -> 0.043
+$.metric_d.score|post5|miscontrol_rate[1]: -0.025 -> -0.013
+$.metric_d.score|post5|miscontrol_rate[2]: 0.086 -> 0.099
+$.metric_d.score|post5|miscontrol_rate[3]: 2347 -> 2379
+$.metric_d.score|post5|foul_per_def_action[0]: 0.036 -> 0.041
+$.metric_d.score|post5|foul_per_def_action[1]: -0.017 -> -0.014
+$.metric_d.score|post5|foul_per_def_action[2]: 0.088 -> 0.093
+$.metric_d.score|post5|foul_per_def_action[3]: 2186 -> 2145
+$.metric_d.score|post10|short_pass_acc[0]: 0.002 -> 0.001
+$.metric_d.score|post10|short_pass_acc[1]: -0.047 -> -0.05
+$.metric_d.score|post10|short_pass_acc[2]: 0.057 -> 0.053
+$.metric_d.score|post10|short_pass_acc[3]: 2579 -> 2273
+$.metric_d.score|post10|miscontrol_rate[1]: -0.007 -> -0.01
+$.metric_d.score|post10|miscontrol_rate[2]: 0.093 -> 0.099
+$.metric_d.score|post10|miscontrol_rate[3]: 2586 -> 2314
+$.metric_d.score|post10|foul_per_def_action[0]: 0.002 -> 0.019
+$.metric_d.score|post10|foul_per_def_action[1]: -0.051 -> -0.035
+$.metric_d.score|post10|foul_per_def_action[2]: 0.051 -> 0.073
+$.metric_d.score|post10|foul_per_def_action[3]: 2410 -> 2118
+$.metric_d.score|post15|short_pass_acc[0]: 0.023 -> 0.02
+$.metric_d.score|post15|short_pass_acc[1]: -0.026 -> -0.036
+$.metric_d.score|post15|short_pass_acc[3]: 2949 -> 2293
+$.metric_d.score|post15|miscontrol_rate[0]: -0.008 -> 0.02
+$.metric_d.score|post15|miscontrol_rate[1]: -0.049 -> -0.032
+$.metric_d.score|post15|miscontrol_rate[2]: 0.042 -> 0.073
+$.metric_d.score|post15|miscontrol_rate[3]: 2960 -> 2335
+$.metric_d.score|post15|foul_per_def_action[0]: -0.015 -> 0.004
+$.metric_d.score|post15|foul_per_def_action[1]: -0.06 -> -0.055
+$.metric_d.score|post15|foul_per_def_action[2]: 0.03 -> 0.06
+$.metric_d.score|post15|foul_per_def_action[3]: 2751 -> 2138
+$.metric_d.concede|post5|short_pass_acc[0]: 0.062 -> 0.064
+$.metric_d.concede|post5|short_pass_acc[1]: 0.006 -> 0.013
+$.metric_d.concede|post5|short_pass_acc[2]: 0.118 -> 0.125
+$.metric_d.concede|post5|short_pass_acc[3]: 2363 -> 2356
+$.metric_d.concede|post5|miscontrol_rate[0]: -0.032 -> -0.017
+$.metric_d.concede|post5|miscontrol_rate[1]: -0.086 -> -0.071
+$.metric_d.concede|post5|miscontrol_rate[2]: 0.025 -> 0.04
+$.metric_d.concede|post5|miscontrol_rate[3]: 2361 -> 2358
+$.metric_d.concede|post5|foul_per_def_action[1]: 0.007 -> 0.003
+$.metric_d.concede|post5|foul_per_def_action[2]: 0.116 -> 0.114
+$.metric_d.concede|post5|foul_per_def_action[3]: 2215 -> 2197
+$.metric_d.concede|post10|short_pass_acc[0]: -0.096 -> -0.076
+$.metric_d.concede|post10|short_pass_acc[1]: -0.143 -> -0.129
+$.metric_d.concede|post10|short_pass_acc[2]: -0.046 -> -0.018
+$.metric_d.concede|post10|short_pass_acc[3]: 2591 -> 2280
+$.metric_d.concede|post10|miscontrol_rate[0]: -0.097 -> -0.045
+$.metric_d.concede|post10|miscontrol_rate[1]: -0.151 -> -0.102
+$.metric_d.concede|post10|miscontrol_rate[2]: -0.046 -> 0.011
+$.metric_d.concede|post10|miscontrol_rate[3]: 2605 -> 2323
+$.metric_d.concede|post10|foul_per_def_action[0]: 0.03 -> 0.065
+$.metric_d.concede|post10|foul_per_def_action[1]: -0.017 -> 0.012
+$.metric_d.concede|post10|foul_per_def_action[2]: 0.078 -> 0.12
+$.metric_d.concede|post10|foul_per_def_action[3]: 2447 -> 2181
+$.metric_d.concede|post15|short_pass_acc[0]: -0.059 -> -0.046
+$.metric_d.concede|post15|short_pass_acc[1]: -0.105 -> -0.101
+$.metric_d.concede|post15|short_pass_acc[2]: -0.013 -> 0.008
+$.metric_d.concede|post15|short_pass_acc[3]: 2979 -> 2319
+$.metric_d.concede|post15|miscontrol_rate[0]: -0.097 -> -0.081
+$.metric_d.concede|post15|miscontrol_rate[1]: -0.144 -> -0.14
+$.metric_d.concede|post15|miscontrol_rate[2]: -0.05 -> -0.026
+$.metric_d.concede|post15|miscontrol_rate[3]: 2984 -> 2347
+$.metric_d.concede|post15|foul_per_def_action[0]: -0.006 -> 0.013
+$.metric_d.concede|post15|foul_per_def_action[1]: -0.051 -> -0.041
+$.metric_d.concede|post15|foul_per_def_action[2]: 0.041 -> 0.069
+$.metric_d.concede|post15|foul_per_def_action[3]: 2800 -> 2189
+$.raw_sp.score|post5[0]: 0.81 -> 0.3
+$.raw_sp.score|post5[1]: 0.08 -> -0.52
+$.raw_sp.score|post5[2]: 1.51 -> 1.12
+$.raw_sp.score|post5[3]: 2345 -> 2278
+$.raw_sp.score|post5[4]: 81.6 -> 81.7
+$.raw_sp.score|post5[5]: 82.4 -> 82.0
+$.raw_sp.score|post10[0]: 1.36 -> 1.22
+$.raw_sp.score|post10[1]: 0.66 -> 0.49
+$.raw_sp.score|post10[2]: 2.01 -> 1.99
+$.raw_sp.score|post10[3]: 2620 -> 2301
+$.raw_sp.score|post10[4]: 81.8 -> 81.7
+$.raw_sp.score|post10[5]: 83.2 -> 82.9
+$.raw_sp.score|post15[0]: 1.45 -> 1.08
+$.raw_sp.score|post15[1]: 0.79 -> 0.26
+$.raw_sp.score|post15[2]: 2.02 -> 1.85
+$.raw_sp.score|post15[3]: 2995 -> 2326
+$.raw_sp.score|post15[5]: 83.4 -> 83.0
+$.raw_sp.concede|post5[0]: 2.1 -> 1.94
+$.raw_sp.concede|post5[1]: 1.46 -> 1.3
+$.raw_sp.concede|post5[2]: 2.72 -> 2.64
+$.raw_sp.concede|post5[3]: 2391 -> 2373
+$.raw_sp.concede|post5[5]: 84.4 -> 84.2
+$.raw_sp.concede|post10[0]: 0.06 -> -0.13
+$.raw_sp.concede|post10[1]: -0.65 -> -0.86
+$.raw_sp.concede|post10[2]: 0.73 -> 0.63
+$.raw_sp.concede|post10[3]: 2620 -> 2296
+$.raw_sp.concede|post10[4]: 82.2 -> 82.0
+$.raw_sp.concede|post10[5]: 82.3 -> 81.9
+$.raw_sp.concede|post15[0]: 0.51 -> 0.47
+$.raw_sp.concede|post15[1]: -0.11 -> -0.27
+$.raw_sp.concede|post15[2]: 1.11 -> 1.27
+$.raw_sp.concede|post15[3]: 3016 -> 2340
+$.raw_sp.concede|post15[4]: 82.3 -> 82.2
+$.raw_sp.concede|post15[5]: 82.8 -> 82.7
+$.lmm.score|post5[0]: -0.001 -> 0.006
+$.lmm.score|post5[2]: 0.913718925491438 -> 0.6167791449951583
+$.lmm.score|post10[1]: 0.011 -> 0.012
+$.lmm.score|post10[2]: 0.8414014210257429 -> 0.8341635791278992
+$.lmm.score|post15[0]: -0.019 -> -0.009
+$.lmm.score|post15[1]: 0.01 -> 0.012
+$.lmm.score|post15[2]: 0.06662924687203846 -> 0.42856113296759146
+$.lmm.concede|post5[0]: 0.007 -> 0.014
+$.lmm.concede|post5[2]: 0.55878893521942 -> 0.2410503234178718
+$.lmm.concede|post10[0]: -0.073 -> -0.044
+$.lmm.concede|post10[1]: 0.011 -> 0.012
+$.lmm.concede|post10[2]: 4.3380154685560346e-11 -> 0.00022644942928857616
+$.lmm.concede|post15[0]: -0.064 -> -0.055
+$.lmm.concede|post15[1]: 0.01 -> 0.012
+$.lmm.concede|post15[2]: 4.3577575992704753e-10 -> 4.348480449786887e-06
+RESULTAT: differe (138)
+# ----
+# code de sortie : 0
+# durée (s)      : 0

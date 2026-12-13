@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 cd ~/work/z24498719 && cat suiteA.log suiteB.log; tail -c 300 runA.all.out
+# début    : 2026-11-25T20:07:33Z
+# ----
+[runA] début all : 2026-11-25T20:06:12Z
+[runB] début passes : 2026-11-25T20:06:12Z
+[    25s] ▶ main
+[    74s] score pre post5 unit -0.3711 [-0.4546, -0.2859] all -0.4105 pooled -0.0947 n 2911 39121
+# ----
+# code de sortie : 0
+# durée (s)      : 0

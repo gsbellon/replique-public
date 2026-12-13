@@ -1,0 +1,9 @@
+# commande : ssh sd-92569 cd work/z24498719/pkg/beatsbywoni-post-goal-technical-performance-499b4bc/results && grep -o -h -i '"[A-Za-z_|]*\(time\|elapsed\|sec\|date\|path\|host\|version\|stamp\|dur\|runtime\)[A-Za-z_|]*":' R1/ijpas_r2.json R2/ijpas_r2.json R2/ijpas_r2_kickoff.json R1/ijpas_r2_heldout.json R1/ijpas_r2_passes.json R1/ijpas_r2_crosscheck.json R2/tracka_tables.json | sort | uniq -c | head -40
+# début    : 2026-11-25T20:05:43Z
+# ----
+      1 "date":
+      4 "time_trend":
+      2 "versions":
+# ----
+# code de sortie : 0
+# durée (s)      : 1

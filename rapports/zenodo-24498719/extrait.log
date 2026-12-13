@@ -1,0 +1,21 @@
+# commande : ssh sd-92569 sh work/extrait_24498719.sh
+# début    : 2026-11-25T20:04:05Z
+# ----
+analysis
+CITATION.cff
+configs
+data
+figures
+LICENSE
+LICENSE-DATA
+logs
+plans
+README.md
+requirements.txt
+results
+src
+tests
+57M	pkg
+# ----
+# code de sortie : 0
+# durée (s)      : 0

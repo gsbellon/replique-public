@@ -1,0 +1,24 @@
+# commande : ssh sd-92569 cat ~/work/z24498719/cmp/ijpas_r2.txt
+# début    : 2026-11-28T20:00:30Z
+# ----
+$.score|variant|v2_own: clé manquante dans le nouveau
+$.concede|variant|v2_own: clé manquante dans le nouveau
+$.score|variant|v2_cont: clé manquante dans le nouveau
+$.concede|variant|v2_cont: clé manquante dans le nouveau
+$._meta.generated: '2026-11-08 19:39' -> '2026-11-25 20:54'
+$.score|depend.crossed_unit_level.p: 0.02818159632063425 -> 0.028184644601385877
+$.score|depend.crossed_unit_level.var_components.team: 0.01748 -> 0.01749
+$.concede|depend.lmm_team_unit.params.Intercept: 0.0012 -> 0.0016
+$.concede|depend.lmm_team_unit.params.event: -0.1017 -> -0.1019
+$.concede|depend.lmm_team_unit.se.Intercept: 0.0045 -> 0.004
+$.concede|depend.lmm_team_unit.p.Intercept: 0.7896076474876759 -> 0.6929518300775046
+$.concede|depend.lmm_team_unit.method: 'lbfgs' -> 'powell'
+$.concede|depend.lmm_team_unit.llf: -25912.98 -> -25786.4
+$.concede|depend.lmm_team_unit.var_components.unit: 0.00591 -> 0.0
+$.concede|depend.lmm_team_unit.group_var: 4e-05 -> 0.0
+$.concede|depend.lmm_team_unit.resid_var: 0.39276 -> 0.39434
+$.concede|depend.lmm_team_unit.boundary_variance: False -> True
+RESULTAT: differe (17)
+# ----
+# code de sortie : 0
+# durée (s)      : 0

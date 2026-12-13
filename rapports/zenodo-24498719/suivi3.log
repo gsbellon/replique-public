@@ -1,0 +1,11 @@
+# commande : ssh sd-92569 tail -n 5 work/z24498719/run_total.log
+# début    : 2026-11-28T20:00:18Z
+# ----
+
+============================== 3 passed in 1.31s ===============================
+FIN runB
+2026-11-25T20:58:17Z
+FIN
+# ----
+# code de sortie : 0
+# durée (s)      : 1

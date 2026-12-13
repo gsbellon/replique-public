@@ -1,0 +1,208 @@
+# commande : ssh sd-92569 cd ~/work/z24498719 && sh lance_build.sh
+# début    : 2026-11-25T20:04:32Z
+# ----
+STEP 1/2: FROM docker.io/library/python@sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d
+STEP 2/2: RUN pip install --no-cache-dir numpy==2.5.3 pandas==3.0.5 scipy==1.18.1 statsmodels==0.15.0 glum==3.4.1 pyarrow==26.0.1 statsbombpy==1.22.0 PyYAML==6.0.3 matplotlib==3.11.2 pillow==12.3.0 pydantic==2.13.5 pytest==9.1.1
+Collecting numpy==2.5.3
+  Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pandas==3.0.5
+  Downloading pandas-3.0.5-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+Collecting scipy==1.18.1
+  Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting statsmodels==0.15.0
+  Downloading statsmodels-0.15.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+Collecting glum==3.4.1
+  Downloading glum-3.4.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.8 kB)
+Collecting pyarrow==26.0.1
+  Downloading pyarrow-26.0.1-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting statsbombpy==1.22.0
+  Downloading statsbombpy-1.22.0-py3-none-any.whl.metadata (63 kB)
+Collecting PyYAML==6.0.3
+  Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting matplotlib==3.11.2
+  Downloading matplotlib-3.11.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting pillow==12.3.0
+  Downloading pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pydantic==2.13.5
+  Downloading pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+Collecting pytest==9.1.1
+  Downloading pytest-9.1.1-py3-none-any.whl.metadata (7.6 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==3.0.5)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting patsy>=0.5.6 (from statsmodels==0.15.0)
+  Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+Collecting packaging>=21.3 (from statsmodels==0.15.0)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting formulaic>=1.1.0 (from statsmodels==0.15.0)
+  Downloading formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+Collecting joblib (from glum==3.4.1)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.0 (from glum==3.4.1)
+  Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting numexpr (from glum==3.4.1)
+  Downloading numexpr-2.14.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.0 kB)
+Collecting scikit-learn>=1.1.0 (from glum==3.4.1)
+  Downloading scikit_learn-1.9.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting tabmat>=4.1.5 (from glum==3.4.1)
+  Downloading tabmat-4.3.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Collecting tqdm (from glum==3.4.1)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting requests (from statsbombpy==1.22.0)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting requests-cache (from statsbombpy==1.22.0)
+  Downloading requests_cache-1.3.3-py3-none-any.whl.metadata (9.4 kB)
+Collecting inflect (from statsbombpy==1.22.0)
+  Downloading inflect-7.6.0-py3-none-any.whl.metadata (25 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.11.2)
+  Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib==3.11.2)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib==3.11.2)
+  Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.11.2)
+  Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pyparsing>=3 (from matplotlib==3.11.2)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting annotated-types>=0.6.0 (from pydantic==2.13.5)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.46.5 (from pydantic==2.13.5)
+  Downloading pydantic_core-2.46.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=4.14.1 (from pydantic==2.13.5)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from pydantic==2.13.5)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting iniconfig>=1.0.1 (from pytest==9.1.1)
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy<2,>=1.5 (from pytest==9.1.1)
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.7.2 (from pytest==9.1.1)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting interface-meta>=1.2.0 (from formulaic>=1.1.0->statsmodels==0.15.0)
+  Downloading interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting wrapt>=1.17.0rc1 (from formulaic>=1.1.0->statsmodels==0.15.0)
+  Downloading wrapt-2.6.0.dev1-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting tzdata (from python-dateutil>=2.8.2->pandas==3.0.5)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.1.0->glum==3.4.1)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting cloudpickle>=3.0 (from joblib->glum==3.4.1)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting jaraco.functools (from inflect->statsbombpy==1.22.0)
+  Downloading jaraco_functools-4.6.0-py3-none-any.whl.metadata (2.9 kB)
+Collecting more_itertools>=8.5.0 (from inflect->statsbombpy==1.22.0)
+  Downloading more_itertools-11.2.1-py3-none-any.whl.metadata (42 kB)
+Collecting typeguard>=4.0.1 (from inflect->statsbombpy==1.22.0)
+  Downloading typeguard-4.6.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting charset_normalizer<4,>=2 (from requests->statsbombpy==1.22.0)
+  Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->statsbombpy==1.22.0)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->statsbombpy==1.22.0)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->statsbombpy==1.22.0)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting attrs>=21.2 (from requests-cache->statsbombpy==1.22.0)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting cattrs>=22.2 (from requests-cache->statsbombpy==1.22.0)
+  Downloading cattrs-26.2.1-py3-none-any.whl.metadata (8.5 kB)
+Collecting platformdirs>=2.5 (from requests-cache->statsbombpy==1.22.0)
+  Downloading platformdirs-4.14.8-py3-none-any.whl.metadata (5.7 kB)
+Collecting url-normalize>=2.0 (from requests-cache->statsbombpy==1.22.0)
+  Downloading url_normalize-4.0.0-py3-none-any.whl.metadata (38 kB)
+Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 105.2 MB/s  0:00:00
+Downloading pandas-3.0.5-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (10.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.9/10.9 MB 117.0 MB/s  0:00:00
+Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 114.3 MB/s  0:00:00
+Downloading statsmodels-0.15.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 62.2 MB/s  0:00:00
+Downloading glum-3.4.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (2.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.6/2.6 MB 12.0 MB/s  0:00:00
+Downloading pyarrow-26.0.1-cp313-cp313-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 108.3 MB/s  0:00:00
+Downloading statsbombpy-1.22.0-py3-none-any.whl (18 kB)
+Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 220.4 MB/s  0:00:00
+Downloading matplotlib-3.11.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 114.7 MB/s  0:00:00
+Downloading pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 91.4 MB/s  0:00:00
+Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+Downloading pydantic_core-2.46.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 119.5 MB/s  0:00:00
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (384 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 118.1 MB/s  0:00:00
+Downloading formulaic-1.2.2-py3-none-any.whl (118 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading interface_meta-2.0.1-py3-none-any.whl (15 kB)
+Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 120.0 MB/s  0:00:00
+Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 120.7 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading scikit_learn-1.9.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.1/9.1 MB 106.3 MB/s  0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading tabmat-4.3.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.5/7.5 MB 11.7 MB/s  0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading wrapt-2.6.0.dev1-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (248 kB)
+Downloading inflect-7.6.0-py3-none-any.whl (37 kB)
+Downloading more_itertools-11.2.1-py3-none-any.whl (74 kB)
+Downloading typeguard-4.6.1-py3-none-any.whl (37 kB)
+Downloading jaraco_functools-4.6.0-py3-none-any.whl (11 kB)
+Downloading numexpr-2.14.2-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (448 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading requests_cache-1.3.3-py3-none-any.whl (70 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading cattrs-26.2.1-py3-none-any.whl (74 kB)
+Downloading platformdirs-4.14.8-py3-none-any.whl (94 kB)
+Downloading url_normalize-4.0.0-py3-none-any.whl (35 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: wrapt, urllib3, tzdata, typing-extensions, tqdm, threadpoolctl, PyYAML, pyparsing, pygments, pyarrow, pluggy, platformdirs, pillow, packaging, numpy, narwhals, more_itertools, kiwisolver, interface-meta, iniconfig, idna, fonttools, cycler, cloudpickle, charset_normalizer, certifi, attrs, annotated-types, url-normalize, typing-inspection, typeguard, scipy, requests, python-dateutil, pytest, pydantic-core, patsy, numexpr, joblib, jaraco.functools, contourpy, cattrs, scikit-learn, requests-cache, pydantic, pandas, matplotlib, inflect, statsbombpy, formulaic, tabmat, statsmodels, glum
+
+Successfully installed PyYAML-6.0.3 annotated-types-0.8.0 attrs-26.1.0 cattrs-26.2.1 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 formulaic-1.2.2 glum-3.4.1 idna-3.20 inflect-7.6.0 iniconfig-2.3.1 interface-meta-2.0.1 jaraco.functools-4.6.0 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 more_itertools-11.2.1 narwhals-2.29.0 numexpr-2.14.2 numpy-2.5.3 packaging-26.4 pandas-3.0.5 patsy-1.0.3 pillow-12.3.0 platformdirs-4.14.8 pluggy-1.7.0 pyarrow-26.0.1 pydantic-2.13.5 pydantic-core-2.46.5 pygments-2.21.0 pyparsing-3.3.3 pytest-9.1.1 python-dateutil-4.0.0 requests-2.34.2 requests-cache-1.3.3 scikit-learn-1.9.1 scipy-1.18.1 statsbombpy-1.22.0 statsmodels-0.15.0 tabmat-4.3.2 threadpoolctl-3.8.0 tqdm-4.70.1 typeguard-4.6.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 url-normalize-4.0.0 urllib3-2.8.0 wrapt-2.6.0.dev1
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+COMMIT replab-ijpas
+--> 7037f4ad725a
+Successfully tagged localhost/replab-ijpas:latest
+7037f4ad725a3538550c9af159bd335b28f914f4b84139b63d89daaf468bd3ff
+code de sortie build : 0
+mkdir -p failed for path /root/.config/matplotlib: [Errno 30] Read-only file system: '/root/.config'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-hopl2cmb because there was an issue with the default path (/root/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+3.13.18 (main, Nov 24 2026, 05:01:16) [GCC 14.2.0]
+numpy 2.5.3 pandas 3.0.5 scipy 1.18.1 statsmodels 0.15.0 glum 3.4.1 pyarrow 26.0.1 matplotlib 3.11.2
+Copying blob sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698
+Copying blob sha256:44c47efe01a11b4195ee9e7ec5f9a2b5d3470b9d598a60e249274490a466289a
+Copying blob sha256:4a70c909e606e9b43c928c8e3a4e2597f16851acb82fe02120cd6cf54bc6b79e
+Copying blob sha256:38d5992455ab6eb72ae9048fbf38b995a0158315199c3be290c129bd76b6f69d
+Copying blob sha256:13d5a0ebd6e8bc0bafaa4cce57687b62ecc4ccf90b7cbb05c8efc829efe7d682
+Copying config sha256:7037f4ad725a3538550c9af159bd335b28f914f4b84139b63d89daaf468bd3ff
+Writing manifest to image destination
+code de sortie save : 0
+f6c49d09a3ccf9a7b6b319a933955d0fc2fc52c6ff43a8d445faee27abd36013  /home/replab/images/zenodo-24498719.tar
+7037f4ad725a3538550c9af159bd335b28f914f4b84139b63d89daaf468bd3ff
+# ----
+# code de sortie : 0
+# durée (s)      : 52

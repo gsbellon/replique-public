@@ -1,0 +1,36 @@
+# commande : ssh sd-92569 cd work/z24498719/pkg/beatsbywoni-post-goal-technical-performance-499b4bc && grep -n "docs/\|data/\|ROOT\|argv" analysis/momentum/r2_crosscheck.py analysis/momentum/r1_passes.py analysis/momentum/r1_heldout.py analysis/momentum/run_tracka_tables.py | head -90
+# début    : 2026-11-25T20:05:34Z
+# ----
+analysis/momentum/r2_crosscheck.py:4:  python3 -m analysis.momentum.r2_crosscheck  → docs/ijpas_r2_crosscheck.json
+analysis/momentum/r2_crosscheck.py:13:ROOT = Path(__file__).resolve().parents[2]
+analysis/momentum/r2_crosscheck.py:14:REF = json.loads((ROOT / "docs/ijpas_r2.json").read_text())
+analysis/momentum/r2_crosscheck.py:32:    led = pd.read_parquet(ROOT / "data/interim/goal_ledger.parquet"); out = {}
+analysis/momentum/r2_crosscheck.py:34:        raw = pd.read_parquet(ROOT / "data/features" / FN[side]); raw = raw[raw.metric.isin(EXEC)]
+analysis/momentum/r2_crosscheck.py:67:    (ROOT / "docs/ijpas_r2_crosscheck.json").write_text(json.dumps(out, indent=1)); print("✓ all agree:", out["all_agree"])
+analysis/momentum/r1_passes.py:3:  python3 -m analysis.momentum.r1_passes extract <events_dir_or_"sb">   # 패스 수준 표 → data/interim/passes_unpressured_short.parquet
+analysis/momentum/r1_passes.py:4:  python3 -m analysis.momentum.r1_passes analyse                          # 창 배정 + xPass 모형 + 사건/통제 비교 → docs/ijpas_r1_passes.json
+analysis/momentum/r1_passes.py:15:ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT))
+analysis/momentum/r1_passes.py:19:PASSES = ROOT / "data/interim/passes_unpressured_short.parquet"
+analysis/momentum/r1_passes.py:20:OUT = ROOT / "docs/ijpas_r2_passes.json"
+analysis/momentum/r1_passes.py:25:    cfg = yaml.safe_load(open(ROOT / "configs/sb_competitions.yaml", encoding="utf-8"))
+analysis/momentum/r1_passes.py:37:        ml = json.loads((ROOT / "data/interim/match_list.json").read_text())
+analysis/momentum/r1_passes.py:158:    if sys.argv[1] == "extract":
+analysis/momentum/r1_passes.py:159:        extract(sys.argv[2])
+analysis/momentum/r1_heldout.py:3:  python3 -m analysis.momentum.r1_heldout ingest [cache_dir]   # 이벤트 적재 → data/features/heldout_{score,concede}.parquet
+analysis/momentum/r1_heldout.py:4:  python3 -m analysis.momentum.r1_heldout analyse              # 앵커 창 참조/주/풀링 추정 → docs/ijpas_r1_heldout.json
+analysis/momentum/r1_heldout.py:16:ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT))
+analysis/momentum/r1_heldout.py:20:CFG = ROOT / "configs/sb_heldout.yaml"
+analysis/momentum/r1_heldout.py:21:FEAT = {"score": ROOT / "data/features/heldout_football_momentum_long.parquet", "concede": ROOT / "data/features/heldout_football_long.parquet"}
+analysis/momentum/r1_heldout.py:22:OUT = ROOT / "docs/ijpas_r2_heldout.json"
+analysis/momentum/r1_heldout.py:82:    return load(side, features_dir=FEAT[side].parent, exclusion="dismissal_window", ledger=ROOT / "data/interim/goal_ledger_heldout.parquet", files={side: FEAT[side].name})
+analysis/momentum/r1_heldout.py:86:    if sys.argv[1] == "ingest":
+analysis/momentum/r1_heldout.py:87:        ingest(sys.argv[2] if len(sys.argv) > 2 else None)
+analysis/momentum/run_tracka_tables.py:6:→ docs/tracka_tables.json
+analysis/momentum/run_tracka_tables.py:14:ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT))
+analysis/momentum/run_tracka_tables.py:23:venue = json.loads((ROOT / "data/interim/football_venue.json").read_text())
+analysis/momentum/run_tracka_tables.py:34:    df = pd.read_parquet(ROOT / "data/features" / fn)
+analysis/momentum/run_tracka_tables.py:81:(ROOT / "docs/tracka_tables.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+analysis/momentum/run_tracka_tables.py:82:print("✓ docs/tracka_tables.json")
+# ----
+# code de sortie : 0
+# durée (s)      : 0

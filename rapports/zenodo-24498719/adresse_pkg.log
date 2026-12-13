@@ -1,0 +1,7 @@
+# commande : ssh sd-92569 cd work/z24498719/pkg/beatsbywoni-post-goal-technical-performance-499b4bc && grep -rIo '[A-Za-z0-9._-]*@[A-Za-z0-9.-]*' README.md CITATION.cff .zenodo.json LICENSE LICENSE-DATA plans configs requirements.txt
+# début    : 2026-11-25T20:07:33Z
+# ----
+CITATION.cff:beatsbywoni@hanyang.ac.kr
+# ----
+# code de sortie : 0
+# durée (s)      : 0

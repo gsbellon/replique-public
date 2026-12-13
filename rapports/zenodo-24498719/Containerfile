@@ -1,0 +1,4 @@
+FROM docker.io/library/python@sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d
+# Image de base : python:3.13-slim (image_base.log). Le README du paquet annonce Python 3.13.
+# Versions exactes de requirements.txt du paquet (inspection.log), recopiées ici ; réseau nécessaire à la construction seulement.
+RUN pip install --no-cache-dir numpy==2.5.3 pandas==3.0.5 scipy==1.18.1 statsmodels==0.15.0 glum==3.4.1 pyarrow==26.0.1 statsbombpy==1.22.0 PyYAML==6.0.3 matplotlib==3.11.2 pillow==12.3.0 pydantic==2.13.5 pytest==9.1.1

@@ -1,0 +1,21 @@
+# commande : ssh sd-92569 cd ~/work/z24498719 && bash compare.sh
+# début    : 2026-11-28T20:00:26Z
+# ----
+ijpas_r2 : RESULTAT: differe (17) ; 18 lignes
+ijpas_r2_crosscheck : RESULTAT: identique (atol=1e-09, rtol=1e-06) ; 1 lignes
+ijpas_r2_passes : RESULTAT: identique (atol=1e-09, rtol=1e-06) ; 1 lignes
+ijpas_r2_heldout : RESULTAT: identique (atol=1e-09, rtol=1e-06) ; 1 lignes
+tracka_tables : RESULTAT: differe (138) ; 139 lignes
+ac388dab6a207251482e0d1a4f31e28e675f26ceb437cf6eb15aaaf07d8ba94e  /home/replab/work/z24498719/pkg/beatsbywoni-post-goal-technical-performance-499b4bc/results/R2/ijpas_r2.json
+cf103a1f858ea920d1595646f0af54a91b1b23d21c9ead2ff162a63bb3ab49b3  runA/docs/ijpas_r2.json
+f1a67c91c235233eb000a5df1ed8fbe14f1031f3cbdaf0fb687cf2286ab460f2  /home/replab/work/z24498719/pkg/beatsbywoni-post-goal-technical-performance-499b4bc/results/R1/ijpas_r2_crosscheck.json
+f1a67c91c235233eb000a5df1ed8fbe14f1031f3cbdaf0fb687cf2286ab460f2  runA/docs/ijpas_r2_crosscheck.json
+52a324518b8e7ae059115081ba55b23b70e0eef602b580cf611d966bc9accb16  /home/replab/work/z24498719/pkg/beatsbywoni-post-goal-technical-performance-499b4bc/results/R1/ijpas_r2_passes.json
+52a324518b8e7ae059115081ba55b23b70e0eef602b580cf611d966bc9accb16  runB/docs/ijpas_r2_passes.json
+4410ad1c4fa67aa41fa05337989f896e5d2b8de180a328793335bd0775e05153  /home/replab/work/z24498719/pkg/beatsbywoni-post-goal-technical-performance-499b4bc/results/R1/ijpas_r2_heldout.json
+4410ad1c4fa67aa41fa05337989f896e5d2b8de180a328793335bd0775e05153  runB/docs/ijpas_r2_heldout.json
+a8369699f14d404442c4188432ef219070cdc8ad380c1191ddaba3568c571357  /home/replab/work/z24498719/pkg/beatsbywoni-post-goal-technical-performance-499b4bc/results/R2/tracka_tables.json
+861bf257f7cb55f4c0716ceee895b1e251b15019dd9409ddd7bb0bb04df90d92  runB/docs/tracka_tables.json
+# ----
+# code de sortie : 0
+# durée (s)      : 1
