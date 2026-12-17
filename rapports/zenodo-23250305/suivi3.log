@@ -1,0 +1,17 @@
+# commande : ssh sd-92569 grep -E '^(==|--|run_all|conteneur|FIN|DEBUT)' ~/work/z23250305/run_total.log
+# début    : 2026-12-17T20:03:56Z
+# ----
+DEBUT 2026-12-17T20:03:34Z
+DEBUT_IN 2026-12-17T20:03:36Z
+== AJUSTE ==
+== FDI muestra completa ==
+== FDI móvil ==
+== por tramo de déficit ==
+== Granger ==
+== Correlaciones ==
+== Rupturas == []
+== H3: coeficiente del FDI por variante, dependiente y rezago ==
+== IRF fiscal acum 12m ==
+# ----
+# code de sortie : 0
+# durée (s)      : 0

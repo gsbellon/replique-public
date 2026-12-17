@@ -1,0 +1,9 @@
+# commande : ssh sd-92569 sleep 240; tail -n 3 ~/work/z23250305/run_total.log
+# début    : 2026-12-17T20:04:00Z
+# ----
+                 diferencias_p_AIC=2 REAL_ESTATE     0.527  0.125  0.803              True 262  2      0.525
+                 diferencias_p_AIC=2    GOLD_RET     0.169 -0.565  0.895             False 262  2      0.525
+                 diferencias_p_AIC=2 CORP_SPREAD    -0.165 -0.376  0.045             False 262  2      0.525
+# ----
+# code de sortie : 0
+# durée (s)      : 240

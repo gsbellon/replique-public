@@ -1,0 +1,16 @@
+# commande : ssh sd-92569 podman pull docker.io/library/python:3.13-slim-bookworm && podman image inspect --format '{{.Digest}} {{.Id}}' docker.io/library/python:3.13-slim-bookworm
+# début    : 2026-12-17T20:02:11Z
+# ----
+Trying to pull docker.io/library/python:3.13-slim-bookworm...
+Getting image source signatures
+Copying blob sha256:8b82bf5a48c9ab96df55f5902a30d94e01930c54489652440b0402a2a88d7181
+Copying blob sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
+Copying blob sha256:ec575e739f90cae763d9aeb6467ce6e6b31c4387a029dfbb654e4994efcedfb1
+Copying blob sha256:7fcbe89daf3349bb70a9e2cd8b1c310bf9a70ce67a8c041b2f7adef819ba68a8
+Copying config sha256:fc433adf148d2ac0f7880a71d2b0e6a3dcbe8789ffe2f357012577277cad6a64
+Writing manifest to image destination
+fc433adf148d2ac0f7880a71d2b0e6a3dcbe8789ffe2f357012577277cad6a64
+sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6 fc433adf148d2ac0f7880a71d2b0e6a3dcbe8789ffe2f357012577277cad6a64
+# ----
+# code de sortie : 0
+# durée (s)      : 2

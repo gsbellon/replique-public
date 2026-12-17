@@ -1,0 +1,51 @@
+# commande : ssh sd-92569 cd ~/work/z23250305/src && unzip -q -o ../pkg.zip && cat Art96_replication_package_v2/README.md Art96_replication_package_v2/run_all.py Art96_replication_package_v2/pipeline/README.md
+# début    : 2026-12-17T20:01:58Z
+# ----
+# Replication package, version 2.0.0 (revision) - Fiscal transmission to asset prices in the United States: evidence from deficit shocks, 2002-2024
+
+Authors: Jorge A. Restrepo-Morales (Universidad Autonoma del Peru, ORCID 0000-0001-9764-6622), Emerson Andres Giraldo Betancur (Tecnologico de Antioquia, ORCID 0000-0002-1779-1262), Eduar Antonio Rodriguez Flores (Universidad Autonoma del Peru, ORCID 0000-0003-0807-6686), Freddy Zea Restrepo (Tecnologico de Antioquia, ORCID 0009-0005-1882-8433).
+
+Concept DOI of this package (all versions): https://doi.org/10.5281/zenodo.23039734. Version 1.0.0: https://doi.org/10.5281/zenodo.23039735. This version (2.0.0): https://doi.org/10.5281/zenodo.23250305
+
+## Contents
+- pipeline/datos_crudos/  raw downloads with the download date in the file name (FRED API JSON and CSV, LBMA gold PM fixing JSON, yfinance CSV, fiscal policy uncertainty index and the federal interest payments of the national accounts, downloaded on 8 October 2026; industrial production, consumer prices and the ten-year yield, downloaded on 8 October 2026).
+- pipeline/01_construir_panel.py ... 03_robustez.py  panel, recursive VAR(3), Monte Carlo bands (normally distributed innovations, 500 replications, fixed seed), fiscal dominance ratios, rolling windows, Granger tests, correlations, distributional regressions and the robustness checks of Table 9.
+- pipeline/04a  unit roots and stationarity (ADF, PP, KPSS, Zivot-Andrews), eigenvalue moduli of the companion matrix, BDS test of the residuals, treatments of persistence (Tables 10 and 11).
+- pipeline/04b  recursive wild bootstrap bands, differencing rules, sup-F tests of Andrews with wild bootstrap p-values (999 replications) and CUSUM (Table 12), local projections by state with Newey-West errors, Markov switching regressions, fiscal policy uncertainty, primary deficit.
+- pipeline/04c, 04d, 04e  disaggregation and fragility of the dominance ratios and of the distributional regression, sub-sample VARs (Table 13), wild bootstrap intervals of the ratios (Table 4, Panel C).
+- pipeline/04f  residual diagnostics (Jarque-Bera, ARCH, Portmanteau for lags one to six) and the tests of the statements about method.
+- pipeline/04g  dominance ratios of Table 4 at full precision (the output files carry six decimals).
+- pipeline/04h  house prices in first differences (Table 11).
+- pipeline/04i  local projections with lag-augmented specifications and HC3 standard errors, exclusions by episode, and the VAR with industrial production, inflation and the ten-year yield (Tables 11 and 13).
+- manuscrito/  the text of the submitted version (manuscrito_v1.md) and of the revision (manuscrito_R1.md), the scripts that build it from the output files, the 84 tests that compare each statement of the text with the outputs (verificar_afirmaciones_R1.py), the registry that links each statement of method to its evidence (CLAIMS_REGISTRO_R1.md), and the verification of the new references against Crossref.
+- tools/blindaje_afirmaciones.py  checks every figure of the text against the output files (including figures that coincide only through double rounding), the registry of statements, the word limit of the abstract and the absence of language that belongs to a reply letter.
+
+## Reproduce
+    python run_all.py
+No network access is needed: everything regenerates from pipeline/datos_crudos/. Re-downloading requires a free FRED API key in pipeline/.env (FRED_API_KEY=...).
+Python 3.13, pandas 2.3, numpy 2.3, statsmodels 0.14.5, scipy 1.16, ruptures 1.1, matplotlib 3.10, yfinance, python-docx, PyMuPDF.
+
+## What changed in version 2.0.0
+See CHANGES_v2.md.
+# -*- coding: utf-8 -*-
+"""Regenera todas las salidas desde pipeline/datos_crudos (sin red) y comprueba el texto contra ellas. Uso: python run_all.py"""
+import pathlib, subprocess, sys
+AQUI = pathlib.Path(__file__).parent; P = AQUI / "pipeline"
+for s in ["01_construir_panel.py", "02_svar.py", "03_robustez.py", "04a_estacionariedad_persistencia.py", "04b_regimenes_rupturas_fpu.py", "04c_dominancia_distribucion_fragilidad.py",
+          "04d_submuestras_var.py", "04e_intervalos_dominancia.py", "04f_verificar_afirmaciones_metodo.py", "04g_cifras_exactas_tabla4.py", "04h_diferencia_vivienda.py", "04i_lp_robusta_y_controles_macro.py"]:
+    print("== " + s); r = subprocess.run([sys.executable, s], cwd=P, env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
+    if r.returncode: sys.exit("FALLO en " + s)
+r = subprocess.run([sys.executable, "verificar_afirmaciones_R1.py"], cwd=AQUI / "manuscrito"); sys.exit(r.returncode)
+# Pipeline del Art. 96 (datos reales)
+
+- `datos_crudos/` JSON de FRED (API, fecha en el nombre), `lbma_gold_pm_*.json`, CSV de yfinance.
+- `01_construir_panel.py` → `salidas/panel_mensual.csv`, `panel_svar.csv` (2002-01..2024-01), `dfa_trimestral.csv`,
+  `comprobacion_deficit.csv` (déficit móvil frente a la serie anual oficial), `fig01_series.png`.
+- `02_svar.py` → tablas `t01`..`t09`, `resultados.json`, `fig02_irf_fiscal.png`, `fig03_fdi_movil.png`,
+  `fig04_correlaciones_moviles.png`. Ejecutar con `PYTHONIOENCODING=utf-8`.
+- `RESULTADOS_DATOS_REALES.md` cuadro comparado borrador vs datos reales y decisiones pendientes.
+- `.env` con `FRED_API_KEY` (no se comparte; solo hace falta para volver a descargar). En este equipo `requests`
+  no llega a FRED: usar `curl` (ver comandos en la sesión del 28-sep) o `urllib`.
+# ----
+# code de sortie : 0
+# durée (s)      : 0

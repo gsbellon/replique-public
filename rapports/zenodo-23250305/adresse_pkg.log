@@ -1,0 +1,9 @@
+# commande : ssh sd-92569 cd ~/work/z23250305/src && grep -rIo -i -E '[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]+' --include=*.md --include=*.py --include=*.json Art96_replication_package_v2 | sort -u | head -20
+# début    : 2026-12-17T20:03:38Z
+# ----
+Art96_replication_package_v2/manuscrito/construir_docx_R1.py:jorgerestrepo@autonoma.edu.pe
+Art96_replication_package_v2/manuscrito/referencias_crossref.py:jrestrepo@tdea.edu.co
+Art96_replication_package_v2/manuscrito/verificar_refs_nuevas.py:jorgerestrepo@autonoma.edu.pe
+# ----
+# code de sortie : 0
+# durée (s)      : 1

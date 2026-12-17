@@ -1,0 +1,113 @@
+== manuscrito/verificacion_afirmaciones_R1.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/comprobacion_deficit.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/descriptivos_svar.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/dfa_trimestral.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/fig01_series.png
+src/Art96_replication_package_v2/pipeline/salidas/fig01_series.png run/pipeline/salidas/fig01_series.png differ: byte 137, line 3
+RESULTAT: differe (cmp)
+== pipeline/salidas/fig02_irf_fiscal.png
+src/Art96_replication_package_v2/pipeline/salidas/fig02_irf_fiscal.png run/pipeline/salidas/fig02_irf_fiscal.png differ: byte 137, line 3
+RESULTAT: differe (cmp)
+== pipeline/salidas/fig03_fdi_movil.png
+src/Art96_replication_package_v2/pipeline/salidas/fig03_fdi_movil.png run/pipeline/salidas/fig03_fdi_movil.png differ: byte 137, line 3
+RESULTAT: differe (cmp)
+== pipeline/salidas/fig04_correlaciones_moviles.png
+src/Art96_replication_package_v2/pipeline/salidas/fig04_correlaciones_moviles.png run/pipeline/salidas/fig04_correlaciones_moviles.png differ: byte 137, line 3
+RESULTAT: differe (cmp)
+== pipeline/salidas/fig05_distribucion_ajustado_observado.png
+src/Art96_replication_package_v2/pipeline/salidas/fig05_distribucion_ajustado_observado.png run/pipeline/salidas/fig05_distribucion_ajustado_observado.png differ: byte 137, line 3
+RESULTAT: differe (cmp)
+== pipeline/salidas/panel_mensual.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/panel_svar.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/resultados.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t01_seleccion_rezagos.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t02_ajuste_var.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t02b_whiteness_por_p.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t03_irf_acum12_fiscal.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t03b_irf_acum12_monetario.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t03c_irf_niveles_fiscal.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t03d_irf_niveles_monetario.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t04_fdi_muestra_completa.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t05_fdi_movil.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t05b_fdi_por_tramo_deficit.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t06_granger_subperiodos.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t07_correlaciones.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t08_rupturas.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t09_h3_dfa.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t10_robustez_irf.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t11_raices_unitarias.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t12_modulos_propios.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t13_bds_residuos.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t14_irf_tratamientos.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t15_irf_wild_bootstrap.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t16_diferencias_variantes.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t17_rupturas_supF.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t18_cusum.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t19_lp_regimenes.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t20_markov_switching.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t21_irf_fpu.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t22_irf_saldo_primario.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t23_dominancia_desagregada.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t24_dominancia_conteo.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t25_distribucion_diagnosticos.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t26_fragilidad_sp500.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t27_markov_contraste.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t28_irf_submuestras.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t29_fdi_wild_ci.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t30_diagnosticos_residuos.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t31_portmanteau_p1a6.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t32_fdi_exacto.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t33_diferencias_vivienda.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t34_var_controles_macro.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t35_lp_estados_lagaug_hc3.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t36_lp_exclusiones.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/verificacion_metodo.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)

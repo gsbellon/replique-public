@@ -1,0 +1,72 @@
+# commande : ssh sd-92569 cd ~/work/z23250305/src/Art96_replication_package_v2 && grep -rhE '^\s*(import|from) ' pipeline/*.py manuscrito/verificar_afirmaciones_R1.py
+# début    : 2026-12-17T20:02:07Z
+# ----
+import glob, json, pathlib
+import numpy as np
+import pandas as pd
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import json, pathlib, warnings
+import numpy as np, pandas as pd
+from statsmodels.tsa.api import VAR
+from statsmodels.regression.linear_model import OLS
+import statsmodels.api as sm
+import statsmodels.tsa.vector_ar.util as _vutil
+import ruptures as rpt
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+import json, pathlib, warnings
+import numpy as np, pandas as pd
+from statsmodels.tsa.api import VAR
+import statsmodels.tsa.vector_ar.util as _vutil
+import glob, json as _json
+import json, pathlib, warnings
+import numpy as np, pandas as pd
+from statsmodels.tsa.api import VAR
+from statsmodels.tsa.stattools import adfuller, kpss, zivot_andrews, bds
+from arch.unitroot import PhillipsPerron
+import statsmodels.api as sm
+import statsmodels.tsa.vector_ar.util as _vutil
+import json, pathlib, warnings, glob
+import numpy as np, pandas as pd
+from statsmodels.tsa.api import VAR
+import statsmodels.api as sm
+from statsmodels.stats.diagnostic import breaks_cusumolsresid
+from statsmodels.tsa.regime_switching.markov_regression import MarkovRegression
+import statsmodels.tsa.vector_ar.util as _vutil
+import json, pathlib, warnings
+import numpy as np, pandas as pd
+import statsmodels.api as sm
+from statsmodels.tsa.api import VAR
+from statsmodels.tsa.regime_switching.markov_regression import MarkovRegression
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+import json, pathlib, warnings
+import numpy as np, pandas as pd
+from statsmodels.tsa.api import VAR
+import statsmodels.tsa.vector_ar.util as _vutil
+import json, pathlib, warnings
+import numpy as np, pandas as pd
+from statsmodels.tsa.api import VAR
+import json, pathlib, sys, warnings
+import numpy as np, pandas as pd
+from statsmodels.tsa.api import VAR
+from statsmodels.stats.diagnostic import het_arch
+from statsmodels.stats.stattools import jarque_bera
+import inspect, statsmodels.tsa.vector_ar.var_model as vm, statsmodels.tsa.vector_ar.util as ut
+import pathlib, warnings
+import numpy as np, pandas as pd
+from statsmodels.tsa.api import VAR
+import pathlib, warnings
+import numpy as np, pandas as pd
+from statsmodels.tsa.api import VAR
+import statsmodels.tsa.vector_ar.util as _vutil
+import pathlib, warnings, glob
+import numpy as np, pandas as pd
+import statsmodels.api as sm
+from statsmodels.tsa.api import VAR
+import statsmodels.tsa.vector_ar.util as _vutil
+import json, pathlib, sys, glob, warnings
+import numpy as np, pandas as pd
+from statsmodels.tsa.api import VAR
+# ----
+# code de sortie : 0
+# durée (s)      : 0

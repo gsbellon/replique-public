@@ -1,0 +1,563 @@
+DEBUT 2026-12-17T20:03:34Z
+8
+DEBUT_IN 2026-12-17T20:03:36Z
+corr oro LBMA vs futuros GC=F, retornos mensuales 2002-2024: 0.9782 n = 265
+panel completo: 1990-01-01 a 2026-09-01 (441, 13)
+ventana SVAR: 2002-01-01 a 2024-01-01 (265, 8) | NaN por columna: {'DEF_GDP': 0, 'FED_RATE': 0, 'SP500_RET': 0, 'GOLD_RET': 0, 'REAL_ESTATE': 0, 'CORP_SPREAD': 0, 'VIX': 0, 'M2_GROWTH': 0}
+
+Descriptivos ventana SVAR:
+              count    mean    std     min     25%     50%     75%     max
+DEF_GDP      265.0   5.063  3.523  -0.578   2.633   3.716   7.194  18.950
+FED_RATE     265.0   1.502  1.709   0.050   0.130   1.000   2.200   5.330
+SP500_RET    265.0   0.543  4.405 -18.564  -1.769   1.151   3.203  11.942
+GOLD_RET     265.0   0.757  4.820 -19.095  -2.267   0.840   3.788  13.026
+REAL_ESTATE  265.0   0.376  0.659  -1.629   0.023   0.418   0.789   1.886
+CORP_SPREAD  265.0   1.051  0.410   0.550   0.830   0.960   1.160   3.380
+VIX          265.0  19.612  8.327  10.125  13.975  17.473  22.540  62.669
+M2_GROWTH    265.0   6.584  4.822  -4.641   4.709   6.105   7.365  26.778
+
+Déficit móvil 12m vs oficial (pp):
+             oficial_pct_pib  movil_12m_pct_pib  diferencia_pp
+2002-09-01             1.44               1.46           0.01
+2003-09-01             3.30               3.34           0.05
+2004-09-01             3.38               3.43           0.05
+2005-09-01             2.44               2.48           0.04
+2006-09-01             1.80               1.82           0.02
+2007-09-01             1.11               1.13           0.02
+2008-09-01             3.10               3.07          -0.03
+2009-09-01             9.76               9.79           0.03
+2010-09-01             8.60               8.70           0.09
+2011-09-01             8.33               8.38           0.05
+2012-09-01             6.62               6.76           0.14
+2013-09-01             4.03               4.08           0.05
+2014-09-01             2.75               2.77           0.02
+2015-09-01             2.42               2.39          -0.03
+2016-09-01             3.11               3.15           0.04
+2017-09-01             3.39               3.43           0.04
+2018-09-01             3.77               3.81           0.04
+2019-09-01             4.57               4.62           0.06
+2020-09-01            14.48              14.68           0.20
+2021-09-01            11.69              12.03           0.34
+2022-09-01             5.27               5.38           0.11
+2023-09-01             6.07               6.19           0.12
+2024-09-01             6.20               6.31           0.12
+== AJUSTE ==
+ p_base(AIC)                      3
+p_BIC                            2
+p_AIC                            3
+p_HQ                             2
+n_efectivo                     262
+K                                8
+params_por_ecuacion             25
+loglik                -1994.784334
+AIC                      -5.948938
+BIC                      -3.225011
+HQIC                     -4.854132
+modulo_raiz_min           1.042273
+estable                       True
+portmanteau12_stat      808.304111
+portmanteau12_p                0.0
+
+== FDI muestra completa ==
+                      SP500_RET  GOLD_RET  REAL_ESTATE  FDI_agregado  FEVD_SP500_RET  FEVD_GOLD_RET  FEVD_REAL_ESTATE  FDI_fevd
+base                     3.395     0.346        5.036         2.926           0.539          0.629             4.803     1.990
+monetario_primero        4.649     0.432        3.605         2.895           0.607          0.576             4.164     1.782
+financieras_primero     19.250     0.226        3.272         7.582           2.397          0.949            10.060     4.469
+base_p2                  3.666     0.101        4.126         2.631           0.645          0.068             1.941     0.885
+politica_GS2            30.781     0.526        8.538        13.282           0.804          0.155             2.994     1.318
+
+== FDI móvil ==
+ {
+ "ventana_meses": 84,
+ "p": 1,
+ "n": 182,
+ "desde": "2008-12-01",
+ "hasta": "2024-01-01",
+ "media": 2.413316861385139,
+ "sd": 5.816574852583572,
+ "min": 0.14649314440437464,
+ "max": 69.05777490375259,
+ "fecha_max": "2014-10-01",
+ "pct_periodos_fdi_gt_1": 55.494505494505496,
+ "media_en_recesion": 3.258079033610149,
+ "media_fuera_recesion": 2.3693696963560917,
+ "t_media_menos_1_HAC12": 2.150765527030006,
+ "p_bilateral": 0.03149471134079844,
+ "mediana": 1.1266211217013464,
+ "n_ventanas_recesion": 9,
+ "n_ventanas_expansion": 173
+}
+
+== por tramo de déficit ==
+          prob_fdi_gt_1_%  fdi_medio  n_meses
+DEF_GDP                                     
+<3%                93.10       7.06       29
+3-6%               52.17       1.56       69
+6-9%               33.33       1.29       48
+>9%                61.11       1.81       36
+
+== Granger ==
+             periodo       F  p_valor  n_efectivo  rezagos
+0         2002-2007  3.0616   0.0307          69        3
+1         2008-2009  2.5210   0.0782          21        3
+2         2010-2019  2.3457   0.0737         117        3
+3         2020-2024  0.1887   0.9038          46        3
+4  muestra completa  2.0643   0.1040         262        3
+
+== Correlaciones ==
+                         par  corr_1990_2001  n_pre  corr_2002_2024    n  corr_crisis_borrador  n_crisis  corr_no_crisis  n_no_crisis  z_fisher_crisis_vs_no  p_fisher  corr_recesion_NBER  n_recesion
+0     SP500_RET vs GOLD_RET          -0.134    143           0.061  265                 0.098        73           0.035          192                  0.453     0.651               0.051          20
+1  SP500_RET vs REAL_ESTATE          -0.092    143           0.137  265                 0.251        73          -0.012          192                  1.922     0.055               0.303          20
+2   GOLD_RET vs REAL_ESTATE          -0.018    143          -0.066  265                -0.043        73          -0.089          192                  0.335     0.738               0.003          20
+3        CORP_SPREAD vs VIX           0.323    144           0.741  265                 0.778        73           0.605          192                  2.420     0.016               0.672          20
+
+== Rupturas == []
+
+== H3: coeficiente del FDI por variante, dependiente y rezago ==
+                                                                            coef                                                                  p                                                          
+variante_FDI                                                            FDI_fevd FDI_fevd_GS2 FDI_irf FDI_irf_GS2 log_FDI_fevd log_FDI_irf FDI_fevd FDI_fevd_GS2 FDI_irf FDI_irf_GS2 log_FDI_fevd log_FDI_irf
+dependiente                                                 rezago_trim                                                                                                                                      
+PROXY = inflacion de activos 12m - IPC interanual (mensual) 0                NaN          NaN -0.0426         NaN          NaN         NaN      NaN          NaN  0.5262         NaN          NaN         NaN
+dBOTTOM50_SHARE (pp/trim)                                   0             0.0003      -0.0086 -0.0038      0.0005      -0.0038     -0.0135   0.8635       0.4014  0.0002      0.8326       0.4986      0.1468
+                                                            1             0.0008      -0.0197  0.0002      0.0028       0.0005     -0.0129   0.6497       0.1031  0.9216      0.2011       0.9483      0.2157
+dTOP10_SHARE (pp/trim)                                      0             0.0040       0.0750  0.0037     -0.0012       0.0230      0.0267   0.4123       0.0039  0.0770      0.8079       0.1636      0.2914
+                                                            1             0.0002       0.0611 -0.0020     -0.0017       0.0066      0.0057   0.9633       0.0761  0.3276      0.7744       0.7286      0.8300
+dTOP1_SHARE (pp/trim)                                       0            -0.0003       0.0800  0.0102     -0.0004      -0.0007      0.0484   0.9645       0.1690  0.0054      0.9740       0.9831      0.2455
+                                                            1             0.0013      -0.0113  0.0065     -0.0054       0.0010      0.0044   0.8036       0.8969  0.0366      0.6116       0.9769      0.9206
+
+== IRF fiscal acum 12m ==
+       variable  acum_12m  banda90_inf  banda90_sup  significativa_90  max_resp  h_max  min_resp  h_min
+0      DEF_GDP     5.742        3.527        6.814              True     0.587      2     0.294     12
+1     FED_RATE    -0.072       -0.829        0.587             False     0.009     12    -0.013      1
+2    M2_GROWTH     1.842       -1.614        4.698             False     0.286      1     0.052     12
+3  CORP_SPREAD    -0.268       -0.539       -0.010              True     0.009      0    -0.030      9
+4          VIX    -3.244       -9.152        1.441             False    -0.040      0    -0.311      3
+5  REAL_ESTATE     0.554        0.151        0.976              True     0.065      4    -0.006      0
+6     GOLD_RET     0.165       -0.941        1.142             False     0.411      2    -0.103      1
+7    SP500_RET     1.966        0.691        2.913              True     0.370      0     0.054     12
+  saldo_nivel: d.e. del choque fiscal (impacto) = 5.115 pp de PIB anualizado; DEF_M media 5.22, sd 7.94
+     especificacion      variable  acum_12m  inf90  sup90  significativa_90   n  p
+               base     SP500_RET     1.966  0.691  2.913              True 262  3
+               base   REAL_ESTATE     0.554  0.151  0.976              True 262  3
+               base      GOLD_RET     0.165 -0.941  1.142             False 262  3
+  monetario_primero     SP500_RET     2.003  0.905  3.121              True 262  3
+  monetario_primero   REAL_ESTATE     0.544  0.138  0.961              True 262  3
+  monetario_primero      GOLD_RET     0.201 -0.869  1.126             False 262  3
+financieras_primero     SP500_RET     1.694  0.555  2.614              True 262  3
+financieras_primero   REAL_ESTATE     0.578  0.209  0.907              True 262  3
+financieras_primero      GOLD_RET     0.198 -0.838  0.939             False 262  3
+                 p2     SP500_RET     1.801  0.829  2.920              True 263  2
+                 p2   REAL_ESTATE     0.462  0.109  0.845              True 263  2
+                 p2      GOLD_RET     0.055 -0.841  0.958             False 263  2
+        oro_futuros     SP500_RET     1.953  0.864  3.013              True 262  3
+        oro_futuros   REAL_ESTATE     0.543  0.077  0.942              True 262  3
+        oro_futuros      GOLD_RET     0.282 -0.817  1.278             False 262  3
+        saldo_nivel DEF_M_impacto     5.115    NaN    NaN              True 262  3
+        saldo_nivel     SP500_RET     2.485  0.966  3.580              True 262  3
+        saldo_nivel   REAL_ESTATE     0.511  0.022  0.900              True 262  3
+        saldo_nivel      GOLD_RET     0.454 -0.726  1.397             False 262  3
+== RAICES UNITARIAS (p-valores; ADF/PP: H0 raiz unitaria; KPSS: H0 estacionaria; ZA: H0 raiz unitaria sin ruptura) ==
+   variable  ADF_c_p  ADF_ct_p  PP_c_p  PP_ct_p  KPSS_c_p  KPSS_ct_p  ZA_c_p  ZA_ct_p  KSS_stat
+    DEF_GDP    0.157     0.334   0.101    0.263     0.022       0.10   0.824    0.371    -3.923
+   FED_RATE    0.017     0.087   0.518    0.882     0.100       0.01   0.058    0.140    -0.742
+  M2_GROWTH    0.002     0.007   0.100    0.314     0.100       0.10   0.128    0.001    -4.000
+CORP_SPREAD    0.002     0.010   0.032    0.110     0.100       0.10   0.080    0.129    -4.319
+        VIX    0.001     0.006   0.000    0.001     0.100       0.10   0.084    0.133    -2.154
+REAL_ESTATE    0.191     0.401   0.056    0.181     0.100       0.01   0.471    0.408    -3.439
+   GOLD_RET    0.000     0.000   0.000    0.000     0.099       0.10   0.000    0.001    -3.585
+  SP500_RET    0.000     0.000   0.000    0.000     0.100       0.10   0.000    0.001    -0.710
+
+== MODULOS (autovalores de la companera, VAR(3), 24) ==
+ [0.959 0.953 0.945 0.945 0.859 0.859 0.763 0.607 0.607 0.554 0.535 0.535
+ 0.484 0.484 0.481 0.481 0.421 0.421 0.4   0.4   0.339 0.339 0.328 0.214]
+
+== BDS residuos ==
+    ecuacion  BDS_dim2_stat  BDS_dim2_p  BDS_dim3_stat  BDS_dim3_p
+    DEF_GDP         2.2340      0.0255         3.7341      0.0002
+   FED_RATE         4.2745      0.0000         4.3521      0.0000
+  M2_GROWTH         4.4141      0.0000         5.2508      0.0000
+CORP_SPREAD         4.4438      0.0000         5.3314      0.0000
+        VIX         3.7887      0.0002         3.8353      0.0001
+REAL_ESTATE         7.1140      0.0000         7.4950      0.0000
+   GOLD_RET         0.4937      0.6215         0.1454      0.8844
+  SP500_RET         4.4223      0.0000         5.8107      0.0000
+
+Variables que no rechazan raiz unitaria (ADF y PP, p > 0.10): ['DEF_GDP']
+
+== IRF acumulada a 12 m por tratamiento ==
+                       especificacion    variable  acum_12m  inf90  sup90  significativa_90   n  p  sd_choque
+                   base_niveles_VAR3   SP500_RET     1.966  0.803  3.144              True 262  3      0.519
+                   base_niveles_VAR3 REAL_ESTATE     0.554  0.129  0.965              True 262  3      0.519
+                   base_niveles_VAR3    GOLD_RET     0.165 -0.992  1.086             False 262  3      0.519
+                   base_niveles_VAR3 CORP_SPREAD    -0.268 -0.548  0.004             False 262  3      0.519
+        niveles_con_tendencia_lineal   SP500_RET     1.719  0.654  2.833              True 262  3      0.516
+        niveles_con_tendencia_lineal REAL_ESTATE     0.515  0.121  0.878              True 262  3      0.516
+        niveles_con_tendencia_lineal    GOLD_RET     0.506 -0.668  1.367             False 262  3      0.516
+        niveles_con_tendencia_lineal CORP_SPREAD    -0.241 -0.513 -0.021              True 262  3      0.516
+                        niveles_VAR2   SP500_RET     1.801  0.791  2.802              True 263  2      0.522
+                        niveles_VAR2 REAL_ESTATE     0.462  0.115  0.840              True 263  2      0.522
+                        niveles_VAR2    GOLD_RET     0.055 -0.930  1.033             False 263  2      0.522
+                        niveles_VAR2 CORP_SPREAD    -0.171 -0.469  0.012             False 263  2      0.522
+diferencias_en_persistentes(DEF_GDP)   SP500_RET     1.422  0.252  2.335              True 261  3      0.519
+diferencias_en_persistentes(DEF_GDP) REAL_ESTATE     0.704  0.242  1.004              True 261  3      0.519
+diferencias_en_persistentes(DEF_GDP)    GOLD_RET    -0.171 -1.050  0.731             False 261  3      0.519
+diferencias_en_persistentes(DEF_GDP) CORP_SPREAD    -0.221 -0.493  0.054             False 261  3      0.519
+                 diferencias_p_AIC=2   SP500_RET     1.144  0.103  1.878              True 262  2      0.525
+                 diferencias_p_AIC=2 REAL_ESTATE     0.527  0.125  0.803              True 262  2      0.525
+                 diferencias_p_AIC=2    GOLD_RET     0.169 -0.565  0.895             False 262  2      0.525
+                 diferencias_p_AIC=2 CORP_SPREAD    -0.165 -0.376  0.045             False 262  2      0.525
+== 1. IRF acumulada 12 m con bootstrap wild (90 %) ==
+    variable  acum_12m  wild_inf90  wild_sup90  significativa_90  reps_validas
+  SP500_RET     1.966       0.626       2.835              True           500
+REAL_ESTATE     0.554       0.109       0.784              True           500
+   GOLD_RET     0.165      -0.771       0.913             False           500
+CORP_SPREAD    -0.268      -0.440      -0.006              True           500
+        VIX    -3.244      -7.609       0.994             False           500
+  M2_GROWTH     1.842      -1.772       4.040             False           500
+   FED_RATE    -0.072      -0.691       0.573             False           500
+
+== 2. diferencias ==
+                  regla                    diferenciadas    variable  acum_12m  inf90  sup90  significativa_90   n
+               dif_DEF                          DEF_GDP   SP500_RET     1.422  0.301  2.321              True 261
+               dif_DEF                          DEF_GDP REAL_ESTATE     0.704  0.239  1.009              True 261
+               dif_DEF                          DEF_GDP    GOLD_RET    -0.171 -1.082  0.804             False 261
+               dif_DEF                          DEF_GDP CORP_SPREAD    -0.221 -0.487  0.064             False 261
+           dif_DEF_FED                 DEF_GDP,FED_RATE   SP500_RET     1.261  0.180  2.309              True 261
+           dif_DEF_FED                 DEF_GDP,FED_RATE REAL_ESTATE     0.648  0.214  0.996              True 261
+           dif_DEF_FED                 DEF_GDP,FED_RATE    GOLD_RET    -0.043 -1.126  0.810             False 261
+           dif_DEF_FED                 DEF_GDP,FED_RATE CORP_SPREAD    -0.205 -0.445  0.036             False 261
+dif_DEF_FED_SPREAD_VIX DEF_GDP,FED_RATE,CORP_SPREAD,VIX   SP500_RET     1.794  0.314  2.913              True 261
+dif_DEF_FED_SPREAD_VIX DEF_GDP,FED_RATE,CORP_SPREAD,VIX REAL_ESTATE     0.785  0.289  1.119              True 261
+dif_DEF_FED_SPREAD_VIX DEF_GDP,FED_RATE,CORP_SPREAD,VIX    GOLD_RET     0.093 -0.955  1.145             False 261
+dif_DEF_FED_SPREAD_VIX DEF_GDP,FED_RATE,CORP_SPREAD,VIX CORP_SPREAD    -0.062 -0.102 -0.009              True 261
+
+== 3a. sup-F (ruptura desconocida, recorte 15 %) ==
+    ecuacion coeficientes_sometidos_a_prueba    supF fecha_ruptura_candidata  p_bootstrap_wild  reps
+  SP500_RET          todos_los_coeficientes  2.9049              2009-03-01             0.065   999
+  SP500_RET            solo_rezagos_DEF_GDP 10.4860              2009-03-01             0.002   999
+REAL_ESTATE          todos_los_coeficientes  2.7247              2013-05-01             0.123   999
+REAL_ESTATE            solo_rezagos_DEF_GDP  3.0823              2010-03-01             0.618   999
+
+== 3b. CUSUM de residuos OLS ==
+    ecuacion  CUSUM_stat  CUSUM_p
+    DEF_GDP      1.0839   0.1906
+   FED_RATE      0.5279   0.9433
+  M2_GROWTH      0.8514   0.4632
+CORP_SPREAD      0.5527   0.9201
+        VIX      0.6766   0.7498
+REAL_ESTATE      0.7844   0.5698
+   GOLD_RET      0.8447   0.4734
+  SP500_RET      0.6379   0.8105
+
+== 4. LP por regimen (h=12) ==
+             estado    variable  h  efecto_estado_bajo  ee_bajo  efecto_estado_alto  ee_alto  diferencia  p_diferencia   n  meses_estado_alto
+     recesion_NBER   SP500_RET 12               0.877    0.822               7.481    2.213       6.604         0.004 250                 20
+     recesion_NBER REAL_ESTATE 12               0.784    0.513               1.991    0.590       1.207         0.106 250                 20
+     recesion_NBER    GOLD_RET 12               1.085    0.848              -1.202    1.822      -2.287         0.314 250                 20
+FPU_alta(>mediana)   SP500_RET 12              -2.446    1.820               2.568    0.780       5.014         0.014 250                124
+FPU_alta(>mediana) REAL_ESTATE 12               0.645    0.385               0.939    0.528       0.294         0.642 250                124
+FPU_alta(>mediana)    GOLD_RET 12               1.111    1.377               0.500    0.688      -0.611         0.649 250                124
+
+== 5. Markov-switching ==
+    variable  sigma_regimen0  sigma_regimen1  regimen_volatil  suma_coef_choque_reg0  suma_coef_choque_reg1  prob_media_regimen_volatil  meses_prob>0.5_volatil   loglik   n
+  SP500_RET           2.419           5.978                1                  0.695                  0.827                       0.376                      88 -714.569 259
+REAL_ESTATE           0.139           0.827                1                  0.060                  0.091                       0.620                     160 -161.796 259
+
+== 6. VAR con FPU ==
+ especificacion    variable  acum_12m  inf90  sup90  significativa_90   n
+   FPU_segunda   SP500_RET     1.898  0.729  3.015              True 262
+   FPU_segunda REAL_ESTATE     0.506  0.076  0.883              True 262
+   FPU_segunda    GOLD_RET     0.279 -0.843  1.238             False 262
+   FPU_segunda CORP_SPREAD    -0.266 -0.518 -0.010              True 262
+   FPU_segunda         FPU     0.364 -0.005  0.650             False 262
+   FPU_primera   SP500_RET     1.844  0.614  2.883              True 262
+   FPU_primera REAL_ESTATE     0.468  0.073  0.846              True 262
+   FPU_primera    GOLD_RET     0.340 -0.807  1.241             False 262
+   FPU_primera CORP_SPREAD    -0.283 -0.550 -0.036              True 262
+   FPU_primera         FPU     0.218 -0.147  0.476             False 262
+
+== 7. deficit primario ==
+    variable  acum_12m  inf90  sup90  significativa_90   n  media_DEF_PRIM  media_interes_pct_PIB  corr_DEF_PRIM_DEF
+  SP500_RET     1.977  0.674  3.067              True 262            2.46                  2.602              0.999
+REAL_ESTATE     0.552  0.097  0.971              True 262            2.46                  2.602              0.999
+   GOLD_RET     0.181 -0.939  1.124             False 262            2.46                  2.602              0.999
+CORP_SPREAD    -0.268 -0.525 -0.013              True 262            2.46                  2.602              0.999
+
+OK
+== 1a. Tabla 4 desagregada ==
+      especificacion  IRF_media  IRF_mediana  IRF_media_sin_vivienda  IRF_vivienda_sobre_suma  FEVD_media  FEVD_mediana  FEVD_media_sin_vivienda  FEVD_vivienda_sobre_suma
+               base       2.93         3.40                    1.87                     0.57        1.99          0.63                     0.58                      0.80
+  monetario_primero       2.90         3.60                    2.54                     0.42        1.78          0.61                     0.59                      0.78
+financieras_primero       7.58         3.27                    9.74                     0.14        4.47          2.40                     1.67                      0.75
+            base_p2       2.63         3.67                    1.88                     0.52        0.88          0.64                     0.36                      0.73
+       politica_GS2      13.28         8.54                   15.65                     0.21        1.32          0.80                     0.48                      0.76
+
+== 1b. cuantas de las 5 especificaciones con razon > 1 ==
+      activo  IRF_gt1_de5  FEVD_gt1_de5  IRF_mediana_5  FEVD_mediana_5
+  SP500_RET            5             1           4.65            0.64
+   GOLD_RET            0             0           0.35            0.58
+REAL_ESTATE            5             5           4.13            4.16
+   agregado            5             4           2.93            1.78
+
+== 2. diagnosticos distributivos ==
+                                             0            1               2
+dependiente                        TOP1_SHARE  TOP10_SHARE  BOTTOM50_SHARE
+n_trimestres                               61           61              61
+constante                               0.134        0.008           0.071
+constante_p                             0.162        0.913           0.042
+coef_DEF                                0.045       -0.009          -0.006
+p_DEF                                   0.001        0.203           0.056
+media_DEF                               6.336        6.336           6.336
+constante_centrada(cambio_medio)        0.046       -0.038           0.025
+cambio_observado_total_pp                 2.8         -2.3             1.5
+cambio_ajustado_total_pp                  2.8         -2.3             1.5
+acumulacion_ingenua_coef_x_DEF_pp      17.523       -3.366          -2.302
+razon_ingenua_sobre_observado           6.258        1.464          -1.535
+R2_aj                                   0.132         0.35           0.207
+corr_ajustado_observado                 0.436        0.627            0.51
+
+   rezago de un trimestre:    dependiente  coef_DEF_rezago1      p  n
+    TOP1_SHARE            0.0127 0.2621 61
+   TOP10_SHARE           -0.0126 0.0519 61
+BOTTOM50_SHARE           -0.0021 0.4464 61
+
+== 3. fragilidad (LP, efecto acumulado de un choque fiscal de 1 d.e.) ==
+                                     modelo    variable  h   n  efecto    ee     p  efecto_en_estado_1  p_diferencia
+                        LP_base_sin_estado   SP500_RET 12 250   1.457 0.825 0.078                 NaN           NaN
+           LP_con_interaccion_post_mar2009   SP500_RET 12 250  -4.146 1.449 0.004               2.670         0.000
+LP_sin_ventanas_de_crisis(2008-09,2020-21)   SP500_RET 12 178   0.130 1.223 0.915                 NaN           NaN
+            LP_solo_fuera_de_recesion_NBER   SP500_RET 12 206   0.486 0.813 0.550                 NaN           NaN
+                        LP_base_sin_estado REAL_ESTATE 12 250   0.876 0.430 0.042                 NaN           NaN
+           LP_con_interaccion_post_mar2009 REAL_ESTATE 12 250   0.372 0.504 0.460               1.038         0.450
+LP_sin_ventanas_de_crisis(2008-09,2020-21) REAL_ESTATE 12 178   1.521 0.312 0.000                 NaN           NaN
+            LP_solo_fuera_de_recesion_NBER REAL_ESTATE 12 206   0.625 0.516 0.225                 NaN           NaN
+                        LP_base_sin_estado    GOLD_RET 12 250   0.627 0.696 0.368                 NaN           NaN
+           LP_con_interaccion_post_mar2009    GOLD_RET 12 250   0.312 1.172 0.790               0.856         0.696
+LP_sin_ventanas_de_crisis(2008-09,2020-21)    GOLD_RET 12 178  -0.462 1.060 0.663                 NaN           NaN
+            LP_solo_fuera_de_recesion_NBER    GOLD_RET 12 206   1.366 0.866 0.115                 NaN           NaN
+
+== 4. Markov: contraste ==
+    variable  dif_suma_coef(reg0-reg1)    ee      z     p  sigma_reg0  sigma_reg1
+  SP500_RET                    -0.132 1.275 -0.104 0.917       2.419       5.978
+REAL_ESTATE                    -0.030 0.135 -0.224 0.823       0.139       0.827
+
+OK
+                             especificacion    variable  acum_12m  inf90  sup90  significativa_90   n  p  sd_choque                muestra
+                      VAR8_p3_desde_2009-03   SP500_RET     0.563 -0.312  1.307             False 176  3      0.548 2009-03-01..2024-01-01
+                      VAR8_p3_desde_2009-03 REAL_ESTATE    -0.073 -0.328  0.368             False 176  3      0.548 2009-03-01..2024-01-01
+                      VAR8_p3_desde_2009-03    GOLD_RET     0.643 -1.095  1.456             False 176  3      0.548 2009-03-01..2024-01-01
+                      VAR8_p2_desde_2009-03   SP500_RET     0.537 -0.218  1.232             False 177  2      0.545 2009-03-01..2024-01-01
+                      VAR8_p2_desde_2009-03 REAL_ESTATE     0.039 -0.161  0.380             False 177  2      0.545 2009-03-01..2024-01-01
+                      VAR8_p2_desde_2009-03    GOLD_RET     0.564 -0.912  1.469             False 177  2      0.545 2009-03-01..2024-01-01
+                   VAR5_p2_muestra_completa   SP500_RET     2.096  1.044  3.306              True 263  2      0.587 2002-01-01..2024-01-01
+                   VAR5_p2_muestra_completa REAL_ESTATE     0.554  0.152  0.957              True 263  2      0.587 2002-01-01..2024-01-01
+                      VAR5_p2_hasta_2009-02   SP500_RET    -1.279 -2.804  1.679             False  84  2      0.209 2002-01-01..2009-02-01
+                      VAR5_p2_hasta_2009-02 REAL_ESTATE    -0.089 -0.427  0.498             False  84  2      0.209 2002-01-01..2009-02-01
+                      VAR5_p2_desde_2009-03   SP500_RET     0.979  0.096  1.727              True 177  2      0.660 2009-03-01..2024-01-01
+                      VAR5_p2_desde_2009-03 REAL_ESTATE     0.553  0.220  0.970              True 177  2      0.660 2009-03-01..2024-01-01
+VAR5_p2_hasta_2007-11(antes_de_la_recesion)   SP500_RET     0.856 -0.620  1.753             False  69  2      0.175 2002-01-01..2007-11-01
+VAR5_p2_hasta_2007-11(antes_de_la_recesion) REAL_ESTATE     0.211 -0.167  0.652             False  69  2      0.175 2002-01-01..2007-11-01
+            razon  observada   p5  mediana_boot   p95  prop_replicas_gt1  reps
+    IRF_SP500_RET       3.40 0.56          2.01 26.05               0.81   500
+   FEVD_SP500_RET       0.54 0.12          0.42  1.19               0.10   500
+     IRF_GOLD_RET       0.35 0.05          0.60  7.73               0.34   500
+    FEVD_GOLD_RET       0.63 0.16          0.63  2.43               0.29   500
+  IRF_REAL_ESTATE       5.04 0.40          2.13 21.69               0.78   500
+ FEVD_REAL_ESTATE       4.80 0.20          1.75 13.94               0.66   500
+     IRF_agregado       2.93 0.75          2.47 17.52               0.88   500
+    FEVD_agregado       1.99 0.35          1.03  5.24               0.52   500
+     IRF_mediana3       3.40 0.50          1.60  5.95               0.75   500
+    FEVD_mediana3       0.63 0.21          0.65  2.19               0.26   500
+ IRF_sin_vivienda       1.87 0.50          1.62 15.15               0.76   500
+FEVD_sin_vivienda       0.58 0.23          0.58  1.53               0.17   500
+PASS muestra: 265 meses de 2002-01 a 2024-01 | n=265
+PASS AIC elige 3 rezagos | AIC=3
+PASS BIC elige 2 | BIC=2
+PASS HQ elige 2 | HQ=2
+PASS VAR(3): 262 observaciones efectivas y 25 parametros por ecuacion | nobs=262, k=25
+PASS VAR(3) estable; modulo minimo de raiz 1.04 | min=1.0423
+PASS Portmanteau ajustado (12 rezagos) rechaza para p = 1, 2, 3, 4, 5 y 6 | p-valores max=2.76e-08
+PASS 182 ventanas de 84 meses con fin entre 2008-12 y 2024-01 | n=182, 2008-12-01..2024-01-01
+   ecuacion  ARCH_LM12  ARCH_LM12_p        JB  JB_p  asimetria  curtosis
+    DEF_GDP    54.8601       0.0000  248.6543   0.0     0.4690    7.6795
+   FED_RATE     7.0326       0.8555 3870.1703   0.0    -2.6687   21.0563
+  M2_GROWTH    73.9895       0.0000  309.1530   0.0     0.0017    8.3216
+CORP_SPREAD     4.6726       0.9680 6933.4034   0.0     2.6935   27.6191
+        VIX     2.0087       0.9994 8600.4044   0.0     3.8333   30.0009
+REAL_ESTATE    43.7587       0.0000  452.1579   0.0     0.5307    9.3476
+   GOLD_RET     7.0557       0.8539   27.3049   0.0    -0.3956    4.3694
+  SP500_RET    32.8097       0.0010   54.9157   0.0    -0.8667    4.4233
+PASS ARCH-LM(12): rechazo en deficit, M2, vivienda y S&P; sin rechazo en FED, spread, VIX y oro | con rechazo: ['DEF_GDP', 'M2_GROWTH', 'REAL_ESTATE', 'SP500_RET']
+PASS Jarque-Bera rechaza normalidad en las 8 ecuaciones | curtosis 4.4 a 30.0
+PASS las bandas del manuscrito (cum_errband_mc) simulan con innovaciones NORMALES, no con residuos remuestreados | metodo: Monte Carlo parametrico gaussiano (Sims-Zha)
+
+RESULTADO: todo PASS
+                     SP500_RET  GOLD_RET  REAL_ESTATE  FDI_agregado  FEVD_SP500_RET  FEVD_GOLD_RET  FEVD_REAL_ESTATE  FDI_fevd
+base                    3.3951    0.3460       5.0357        2.9256          0.5387         0.6294            4.8032    1.9904
+monetario_primero       4.6485    0.4318       3.6050        2.8951          0.6069         0.5761            4.1643    1.7824
+financieras_primero    19.2497    0.2258       3.2719        7.5825          2.3974         0.9485           10.0596    4.4685
+base_p2                 3.6662    0.1014       4.1262        2.6313          0.6451         0.0681            1.9414    0.8848
+politica_GS2           30.7808    0.5263       8.5378       13.2816          0.8044         0.1554            2.9945    1.3181
+                          regla                                diferenciadas    variable  acum_12m  inf90  sup90  significativa_90   n
+                   dif_VIVIENDA                                  REAL_ESTATE   SP500_RET     1.690  0.577  2.793              True 261
+                   dif_VIVIENDA                                  REAL_ESTATE REAL_ESTATE     0.066  0.004  0.114              True 261
+                   dif_VIVIENDA                                  REAL_ESTATE    GOLD_RET     0.234 -0.818  1.138             False 261
+                   dif_VIVIENDA                                  REAL_ESTATE CORP_SPREAD    -0.133 -0.455  0.109             False 261
+dif_DEF_FED_SPREAD_VIX_VIVIENDA DEF_GDP,FED_RATE,CORP_SPREAD,VIX,REAL_ESTATE   SP500_RET     1.260  0.039  2.351              True 261
+dif_DEF_FED_SPREAD_VIX_VIVIENDA DEF_GDP,FED_RATE,CORP_SPREAD,VIX,REAL_ESTATE REAL_ESTATE     0.126  0.070  0.176              True 261
+dif_DEF_FED_SPREAD_VIX_VIVIENDA DEF_GDP,FED_RATE,CORP_SPREAD,VIX,REAL_ESTATE    GOLD_RET     0.512 -0.616  1.528             False 261
+dif_DEF_FED_SPREAD_VIX_VIVIENDA DEF_GDP,FED_RATE,CORP_SPREAD,VIX,REAL_ESTATE CORP_SPREAD    -0.050 -0.091 -0.001              True 261
+== 1. VAR con controles macro ==
+    especificacion    variable  acum_12m  inf90  sup90  significativa_90   n  k_variables
+     macro_IP_CPI   SP500_RET     2.057  0.804  3.234              True 262           10
+     macro_IP_CPI REAL_ESTATE     0.603  0.169  0.968              True 262           10
+     macro_IP_CPI    GOLD_RET     0.132 -0.939  1.153             False 262           10
+     macro_IP_CPI CORP_SPREAD    -0.330 -0.584 -0.081              True 262           10
+     macro_IP_CPI   IP_GROWTH     0.335  0.026  0.662              True 262           10
+     macro_IP_CPI    CPI_INFL     0.082 -0.017  0.177             False 262           10
+macro_IP_CPI_GS10   SP500_RET     1.673  0.434  2.657              True 262           11
+macro_IP_CPI_GS10 REAL_ESTATE     0.608  0.139  0.964              True 262           11
+macro_IP_CPI_GS10    GOLD_RET     0.395 -0.626  1.241             False 262           11
+macro_IP_CPI_GS10 CORP_SPREAD    -0.299 -0.549 -0.047              True 262           11
+macro_IP_CPI_GS10   IP_GROWTH     0.378  0.084  0.674              True 262           11
+macro_IP_CPI_GS10    CPI_INFL     0.070 -0.036  0.174             False 262           11
+
+== 2. LP por estado, lag-augmented HC3 (h=12) ==
+             estado    variable  h  p_diferencia_NW  efecto_estado_bajo  ee_bajo  efecto_estado_alto  ee_alto  diferencia  ee_dif  p_diferencia   n  meses_estado_alto
+     recesion_NBER   SP500_RET 12            0.004               1.506    1.130               7.263    6.182       5.757   6.212         0.354 249                 20
+     recesion_NBER REAL_ESTATE 12            0.106               0.799    0.466               2.044    1.076       1.245   1.205         0.302 249                 20
+FPU_alta(>mediana)   SP500_RET 12            0.014              -0.711    1.909               2.481    1.526       3.192   2.234         0.153 249                124
+FPU_alta(>mediana) REAL_ESTATE 12            0.642               0.694    0.536               0.902    0.499       0.208   0.736         0.778 249                124
+     desde_mar2009   SP500_RET 12            0.000              -3.372    2.817               2.818    1.377       6.191   3.028         0.041 249                167
+     desde_mar2009 REAL_ESTATE 12            0.450               0.479    0.689               1.009    0.499       0.529   0.878         0.547 249                167
+
+== 3. LP exclusiones ==
+    variable episodios_excluidos inferencia  h  efecto    ee     p   n
+  SP500_RET    muestra_completa     NW_h+3 12   1.457 0.825 0.078 250
+  SP500_RET    muestra_completa HC3_lagaug 12   1.885 1.320 0.153 249
+  SP500_RET         sin_2008-09     NW_h+3 12   1.095 0.664 0.099 214
+  SP500_RET         sin_2008-09 HC3_lagaug 12   1.537 0.961 0.110 213
+  SP500_RET         sin_2020-21     NW_h+3 12   0.890 1.119 0.427 214
+  SP500_RET         sin_2020-21 HC3_lagaug 12   0.809 1.741 0.642 213
+  SP500_RET           sin_ambos     NW_h+3 12   0.130 1.223 0.915 178
+  SP500_RET           sin_ambos HC3_lagaug 12   1.090 1.292 0.399 177
+  SP500_RET   sin_recesion_NBER     NW_h+3 12   0.486 0.813 0.550 206
+  SP500_RET   sin_recesion_NBER HC3_lagaug 12   1.132 0.878 0.197 205
+REAL_ESTATE    muestra_completa     NW_h+3 12   0.876 0.430 0.042 250
+REAL_ESTATE    muestra_completa HC3_lagaug 12   0.870 0.403 0.031 249
+REAL_ESTATE         sin_2008-09     NW_h+3 12   0.956 0.335 0.004 214
+REAL_ESTATE         sin_2008-09 HC3_lagaug 12   0.865 0.384 0.024 213
+REAL_ESTATE         sin_2020-21     NW_h+3 12   1.321 0.367 0.000 214
+REAL_ESTATE         sin_2020-21 HC3_lagaug 12   0.992 0.485 0.041 213
+REAL_ESTATE           sin_ambos     NW_h+3 12   1.521 0.312 0.000 178
+REAL_ESTATE           sin_ambos HC3_lagaug 12   1.190 0.386 0.002 177
+REAL_ESTATE   sin_recesion_NBER     NW_h+3 12   0.625 0.516 0.225 206
+REAL_ESTATE   sin_recesion_NBER HC3_lagaug 12   0.654 0.494 0.185 205
+PASS D_deficit_media_5_1 | 5.063
+PASS D_deficit_mayor_9_dos_tramos_largos_y_un_mes | largos=[('2009-07', '2010-06'), ('2020-04', '2022-02')], cortos=[1]
+PASS D_panel_265_obs_8_variables_262_efectivas | (265, 8), nobs VAR(3)=262
+PASS D_piso_tasa_dic2008_dic2015_y_abr2020_mar2022 | [('2008-12', '2015-12'), ('2020-04', '2022-03')]
+PASS E_recesion_NBER_20_meses_dos_episodios | [('2008-01', '2009-06'), ('2020-03', '2020-04')]
+PASS F_ventana_oct2014_71_de_84_meses_en_el_piso_y_empieza_nov2007 | 71 de 84
+PASS F_vivienda_IRF_mayor_3_en_5_y_FEVD_mayor_1_en_5_y_mayor_3_en_3 | IRF>3: 5; FEVD>1: 5; FEVD>3: 3
+PASS E_VAR5_completo_2_10_fuera_del_rango_de_submuestras_y_vivienda_VAR8_desde_2009_no_significativa | 2.10 fuera de [-1.28, 0.98]; vivienda -0.07
+PASS E_LP_completa_146_a_013_con_ee_122 | 1.46 -> 0.13, ee 1.22
+PASS R_LP_robusta_equity_completa_189_p153_y_ruptura_mar2009_p041_frente_a_NW_p000 | post p=0.041, NW p=0.0002
+PASS R_LP_robusta_estados_equity_no_significativos_rec_p354_fpu_p153_y_NW_004_014 | 0.354, 0.153
+PASS R_LP_robusta_equity_sin_crisis_109_ee129_y_sin_NBER_113_ee088_no_significativos | p>0.10 en ambos
+PASS R_LP_robusta_vivienda_positiva_y_significativa_en_cuatro_muestras_no_sin_NBER_y_estados_no_significativos | efectos [np.float64(0.87), np.float64(0.86), np.float64(0.99), np.float64(1.19)]; p estados [np.float64(0.302), np.float64(0.778), np.float64(0.547)]
+PASS R_VAR_con_controles_macro_equity_y_vivienda_significativos_y_produccion_no_cae | ver t34
+PASS F_los_8_intervalos_de_la_Tabla_4C_incluyen_uno | 8 de 8
+PASS D_deficit_maximo_19 | 18.95 en 2021-03-01
+PASS D_fed_menor_025_41pct | 41.1
+PASS D_comprobacion_deficit_034_y_21_de_23 | max=0.340, <0.15: 21 de 23
+PASS D_comprobacion_menor_035_todos_los_anos | intro: 'within 0.35 points in every fiscal year'
+PASS D_corr_oro_futuros_0978 | 0.9782
+PASS D_maximos_spread_dic2008_vix_nov2008
+PASS D_factores_SP4_casas27_oro7 | S&P 4.29, casas 2.70, oro 7.27
+PASS R_H1_sp_re_spread_significativos
+PASS R_H2_oro_no_significativo | acum 0.17; pico 0.41
+PASS R_sp_impacto_no_significativo | impacto 0.37
+PASS R_sp_respuesta_mensual_positiva_todo_el_horizonte | min=0.054
+PASS R_vivienda_pico_mes4_y_8_meses_significativos | 4, 8
+PASS R_spread_cerca_de_cero_al_impacto_y_negativo_desde_el_mes3 | h0=0.0087; h3..12 max=-0.0177; sig=8
+PASS R_spread_acumulado_banda_excluye_cero_por_poco | sup=-0.010
+PASS R_vix_y_fed_no_responden_en_ningun_horizonte
+PASS R_m2_sube_tres_meses_y_acumulado_no_significativo
+PASS R_monetario_m2_cae_y_deficit_cae_con_bandas_que_excluyen_cero
+PASS R_monetario_activos_no_significativos_y_signo_equivocado_vix_spread
+PASS R_choque_monetario_impacto_012_y_persistente_mes11
+PASS R_choque_fiscal_052_e_impacto_059_mes2
+PASS F_agregado_IRF_mayor_1_en_las_5_y_FEVD_en_4_VAR2_unica_menor
+PASS F_oro_menor_1_en_toda_especificacion_ambas_metricas
+PASS F_vivienda_mayor_3_en_toda_especificacion_con_fed
+PASS F_vivienda_mayor_1_en_diez_de_diez
+PASS F_equity_5_de_5_IRF_y_1_de_5_FEVD
+PASS F_mediana_FEVD_menor_1_en_4_de_5_y_media_sin_vivienda_menor_1_en_4_de_5
+PASS F_vivienda_participa_73_a_80_FEVD_y_14_a_57_IRF
+PASS F_intervalos_agregados_incluyen_uno_en_ambas_metricas
+PASS F_rolling_182_ventanas_media_2_41_mediana_1_13_55pct_t_2_15 | pct=55.49
+PASS F_rolling_maximo_69_octubre_2014_minimo_015
+PASS F_recesion_mayor_en_3_de_4_variantes_y_9_ventanas
+PASS C_ningun_par_de_activos_difiere_al_5pct_y_menor_p_0_055 | [np.float64(0.651), np.float64(0.055), np.float64(0.738)]
+PASS C_oro_y_vivienda_incorrelados_en_todas_las_submuestras | max|r|=0.089
+PASS C_spread_vix_unico_par_con_p_menor_5pct
+PASS C_segmentacion_binaria_sin_rupturas_y_correlaciones_cruzan_cero_varias_veces | rupturas=[]; cruces=29
+PASS C_granger_2002_2007_signif_2008_2009_21obs_2020_2024_no
+PASS H_deficit_top1_seis_variantes_significativo_y_con_rezago_no | p max L0=0.0019; p min L1=0.262
+PASS H_coef_deficit_top1_entre_039_y_046_y_con_rezago_entre_010_y_013
+PASS H_razon_dominancia_no_robusta_log_025_fevd_096_gs2_mayor_016_y_010_y_unica_signif_top10_fevd_gs2
+PASS H_proxy_del_borrador_deficit_1_11_t_3_25_y_razon_p_053 | ver t09; cifras en NUMEROS
+PASS H_acumulacion_ingenua_17_5_es_6_3_veces_lo_observado
+PASS S_oro_no_significativo_en_las_seis_especificaciones
+PASS S_sp_y_vivienda_significativos_en_las_seis_especificaciones
+PASS S_saldo_en_nivel_5_1_pp_anualizado_043_anual
+PASS S_VAR2_cambio_menor_que_el_ancho_de_las_bandas
+PASS U_deficit_no_rechaza_ADF_PP_ZA_y_KPSS_rechaza_5pct
+PASS U_fed_rechaza_ADF_y_no_PP_vivienda_no_rechaza_ninguno_al_5pct
+PASS U_otras_cinco_rechazan_ADF_constante_al_1pct
+PASS U_autovalor_max_096_cuatro_mayores_09_y_quinto_086_y_24_en_total
+PASS U_BDS_rechaza_en_7_de_8_todas_menos_oro
+PASS U_sp_y_vivienda_significativos_en_wild_tendencia_diferencias_FPU_y_primario | 24 de 24
+PASS U_oro_no_significativo_en_ninguna_fila_de_la_tabla_11 | 0 significativas
+PASS U_FPU_no_responde_al_choque_fiscal_en_ninguna_ordenacion
+PASS U_primario_media_246_corr_0999
+PASS U_wild_spread_sigue_significativo
+PASS B_supF_S&P_rezagos_deficit_p_0_002_y_todos_0_065_vivienda_no_significativo
+PASS B_candidata_ruptura_SP_marzo_2009_en_recesion_NBER
+PASS B_CUSUM_no_rechaza_en_las_8_ecuaciones_p_entre_019_y_094
+PASS E_LP_sp_negativo_antes_de_mar2009_positivo_despues_y_diferencia_significativa
+PASS E_LP_sp_sin_crisis_cerca_de_cero_y_fuera_de_recesion_no_significativo
+PASS E_H5_equities_recesion_p004_y_FPU_p014_vivienda_no
+PASS E_vivienda_LP_positiva_completa_y_sin_crisis_diferencias_entre_estados_no_significativas
+PASS E_VAR_8_variables_desde_2009_ni_sp_ni_vivienda_significativos
+PASS E_VAR_5_variables_hasta_2009_02_no_significativo_84_obs_y_desde_2009_03_significativo
+PASS E_markov_regimen_volatil_y_coeficientes_iguales
+PASS E_LP_completa_sp_menor_que_VAR
+PASS L_referencias_nuevas_verificadas_en_Crossref_todas_con_titulo_coincidente | 23 referencias verificadas (22 citadas; Sims y Zha 1999 ya no se cita)
+PASS L_referencias_de_JRFM_en_la_lista_maximo_2 | 2
+PASS L_sin_marcadores_pendientes
+
+RESULTADO: 84 pruebas, todas PASS
+== 01_construir_panel.py
+== 02_svar.py
+== 03_robustez.py
+== 04a_estacionariedad_persistencia.py
+== 04b_regimenes_rupturas_fpu.py
+== 04c_dominancia_distribucion_fragilidad.py
+== 04d_submuestras_var.py
+== 04e_intervalos_dominancia.py
+== 04f_verificar_afirmaciones_metodo.py
+== 04g_cifras_exactas_tabla4.py
+== 04h_diferencia_vivienda.py
+== 04i_lp_robusta_y_controles_macro.py
+run_all.py code 0 durée 620 s
+FIN_IN 2026-12-17T20:13:56Z
+55 /work/.ecrits.txt
+conteneur code 0 durée 622 s fin 2026-12-17T20:13:56Z
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/t36_lp_exclusiones.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== pipeline/salidas/verificacion_metodo.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+FIN 2026-12-17T20:13:57Z

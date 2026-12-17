@@ -1,0 +1,8 @@
+FROM docker.io/library/python@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
+# Image de base : python:3.13-slim-bookworm (image_base.log : empreinte du manifeste ; Python 3.13 comme le README).
+# Dépendances : le README donne pandas 2.3, numpy 2.3, statsmodels 0.14.5, scipy 1.16, ruptures 1.1, matplotlib 3.10 ;
+# versions exactes choisies dans ces séries (requirements.txt), `arch` ajouté car importé par 04a (PhillipsPerron) et absent du README.
+# yfinance, python-docx, PyMuPDF ne sont pas importés par run_all.py : non installés. Versions résolues relevées (pip freeze).
+# Réseau nécessaire à la construction seulement ; l'exécution reste --network none.
+COPY requirements.txt /opt/requirements.txt
+RUN pip install --no-cache-dir -r /opt/requirements.txt && pip freeze > /opt/freeze.txt

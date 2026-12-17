@@ -1,0 +1,12 @@
+# commande : ssh sd-92569 sleep 420; grep -E '^(run_all|conteneur|FIN|FALLO|Traceback)' ~/work/z23250305/run_total.log; tail -n 2 ~/work/z23250305/run_total.log
+# début    : 2026-12-17T20:08:04Z
+# ----
+run_all.py code 0 durée 620 s
+FIN_IN 2026-12-17T20:13:56Z
+conteneur code 0 durée 622 s fin 2026-12-17T20:13:56Z
+FIN 2026-12-17T20:13:57Z
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+FIN 2026-12-17T20:13:57Z
+# ----
+# code de sortie : 0
+# durée (s)      : 420
