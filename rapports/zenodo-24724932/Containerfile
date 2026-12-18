@@ -1,0 +1,6 @@
+FROM docker.io/library/python@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
+# Image de base : python:3.13-slim-bookworm (empreinte du manifeste relevée par le rapport 23250305, image_base.log ; Python 3.13 comme le README).
+# Dépendances : exactement le requirements.txt du paquet (copie identique). Aucun import de PyMuPDF dans run_all.py ni scripts/ hors download_r1 (imports.log) : non installé.
+# Versions résolues relevées (pip freeze). Réseau nécessaire à la construction seulement ; l'exécution reste --network none.
+COPY requirements.txt /opt/requirements.txt
+RUN pip install --no-cache-dir -r /opt/requirements.txt && pip freeze > /opt/freeze.txt

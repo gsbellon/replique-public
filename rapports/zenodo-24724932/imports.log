@@ -1,0 +1,18 @@
+# commande : ssh sd-92569 cd ~/work/z24724932/replication_package && grep -rhoE '^\s*(import|from) [A-Za-z_0-9.]+' scripts run_all.py --include=*.py --exclude-dir=download_r1 | sort -u
+# début    : 2026-12-18T20:02:32Z
+# ----
+from scipy
+import datetime
+import io
+    import itertools
+import itertools
+import json
+import matplotlib
+import matplotlib.dates
+import matplotlib.pyplot
+import numpy
+import os
+import pandas
+# ----
+# code de sortie : 0
+# durée (s)      : 0

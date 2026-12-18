@@ -1,0 +1,62 @@
+== data/processed/cofer_2022q4.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== data/processed/panel_monthly_v33.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== data/processed/panel_notaB.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== data/processed/panel_v4_exante.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== outputs/COTEJO_LATAM_v32_v33.csv
+SANS HOMOLOGUE LIVRE
+== outputs/FUENTES_LATAM_v33.json
+SANS HOMOLOGUE LIVRE
+== outputs/figures/fig1_real_yields_v5.png
+SANS HOMOLOGUE LIVRE
+== outputs/figures/fig2_incidence_heatmap_v5.png
+SANS HOMOLOGUE LIVRE
+== outputs/figures/fig3_level_slope_v5.png
+SANS HOMOLOGUE LIVRE
+== outputs/r1/figures/fig1_real_yields_r1.png
+SANS HOMOLOGUE LIVRE
+== outputs/r1/figures/fig2_group_averages_r1.png
+SANS HOMOLOGUE LIVRE
+== outputs/r1/figures/fig3_level_slope_r1.png
+SANS HOMOLOGUE LIVRE
+== outputs/r1/tables/t1_descriptive.tex
+SANS HOMOLOGUE LIVRE
+== outputs/r1/tables/t3_level_slope.tex
+SANS HOMOLOGUE LIVRE
+== outputs/r1/tables/t4_mechanisms.tex
+SANS HOMOLOGUE LIVRE
+== outputs/r1/tables/t6_robustness.tex
+SANS HOMOLOGUE LIVRE
+== outputs/r1/tables/t7_measures.tex
+SANS HOMOLOGUE LIVRE
+== outputs/r1/tables/t9_samples.tex
+SANS HOMOLOGUE LIVRE
+== outputs/r1/tables/tA2_moderators.tex
+SANS HOMOLOGUE LIVRE
+== outputs/r1/tables/tA3_gelbach.tex
+SANS HOMOLOGUE LIVRE
+== outputs/results_r1.json
+SANS HOMOLOGUE LIVRE
+== outputs/results_r1_datos.json
+SANS HOMOLOGUE LIVRE
+== outputs/results_v5.json
+SANS HOMOLOGUE LIVRE
+== outputs/tables/t1_descriptive.tex
+SANS HOMOLOGUE LIVRE
+== outputs/tables/t2_passthrough.tex
+SANS HOMOLOGUE LIVRE
+== outputs/tables/t3_level_slope.tex
+SANS HOMOLOGUE LIVRE
+== outputs/tables/t4_mechanisms.tex
+SANS HOMOLOGUE LIVRE
+== outputs/tables/t5_reference.tex
+SANS HOMOLOGUE LIVRE
+== outputs/tables/t6_robustness.tex
+SANS HOMOLOGUE LIVRE
+== outputs/tables/t7_measures.tex
+SANS HOMOLOGUE LIVRE
+== outputs/tables/t8_sources.tex
+SANS HOMOLOGUE LIVRE

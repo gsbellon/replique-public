@@ -1,0 +1,806 @@
+# commande : ssh sd-92569 cat ~/work/z24724932/run_total.log
+# début    : 2026-12-18T20:39:13Z
+# ----
+DEBUT 2026-12-18T20:03:38Z
+8
+135 livre.sha256
+DEBUT_IN 2026-12-18T20:03:40Z
+
+=== 62_cofer_descarga.py
+Crudo COFER verificado (SHA-256 aa23debdc83a7d40..., descargado 2026-11-11T12:04:46-05:00)
+country currency     share
+    BRA      BRL  0.000000
+    CAN      CAD  2.387765
+    CHE      CHF  0.228349
+    CHL      CLP  0.000000
+    COL      COP  0.000000
+    DEU      EUR 20.371275
+    GBR      GBP  4.899592
+    HUN      HUF  0.000000
+    JPN      JPY  5.541938
+    KOR      KRW  0.000000
+    MEX      MXN  0.000000
+    PER      PEN  0.000000
+    POL      PLN  0.000000
+    SWE      SEK  0.000000
+    USA      USD 58.516326
+    ZAF      ZAR  0.000000
+-> /work/data/processed/cofer_2022q4.csv
+    done in 0 s
+
+=== 35_ronda2_referencia_exante.py
+Meses con indexado por país: {'BRA': 115, 'CAN': 120, 'GBR': 120, 'USA': 120}
+
+(1) Validación de la referencia común contra indexados
+  BRA: corr(r_exante, r_index) = 0.87; media r_exante 7.66 vs r_index 5.28; % meses <0: expost 0 | exante-meta 0 | indexado 0
+  CAN: corr(r_exante, r_index) = 0.94; media r_exante 0.00 vs r_index 0.69; % meses <0: expost 54 | exante-meta 60 | indexado 7
+  GBR: corr(r_exante, r_index) = 0.96; media r_exante -0.13 vs r_index -1.44; % meses <0: expost 74 | exante-meta 72 | indexado 78
+  USA: corr(r_exante, r_index) = 0.94; media r_exante 0.48 vs r_index 0.49; % meses <0: expost 37 | exante-meta 36 | indexado 22
+
+(2) % de meses reprimidos, 16 países, 2015-2024 (misma muestra)
+            expost  exante
+Avanzadas     63.2    69.7
+Emergentes    17.9     8.0
+Por país (expost -> exante): {'BRA': (0, 0), 'CAN': (54, 60), 'CHE': (75, 91), 'CHL': (21, 2), 'COL': (12, 0), 'DEU': (82, 78), 'GBR': (74, 72), 'HUN': (51, 36), 'JPN': (79, 100), 'KOR': (23, 42), 'MEX': (0, 0), 'PER': (14, 0), 'POL': (46, 27), 'SWE': (81, 79), 'USA': (37, 36), 'ZAF': (0, 0)}
+
+Meses reprimidos ex post que también lo son ex ante (política) / solo por sorpresa:
+             mean  size
+em_dummy               
+Avanzadas   0.779   607
+Emergentes  0.331   172
+  2015-2020: exante<0 AE 85.2 % | EM 10.4 %; expost<0 AE 55.4 | EM 9.7
+  2021-2023: exante<0 AE 52.8 % | EM 5.9 %; expost<0 AE 87.8 | EM 40.3
+  2024: exante<0 AE 27.1 % | EM 0.0 %; expost<0 AE 36.5 | EM 0.0
+
+(3) Asimetría avanzadas/emergentes con la referencia ex ante (MPL y nivel), EF de año
+  rep_expost ~ EM                                      em_dummy   b=-0.453 se=0.104 p_wild=0.002 MDE80=0.291 N=1920 G=16
+  rep_exante ~ EM                                      em_dummy   b=-0.617 se=0.091 p_wild=0.001 MDE80=0.256 N=1920 G=16
+  r_exante ~ EM (nivel, pp)                            em_dummy   b= 4.438 se=0.833 p_wild=0.001 MDE80=2.332 N=1920 G=16
+
+(4) Pass-through inflación -> rendimiento nominal
+  base: EF país+año                                    pi_em      b= 0.215 se=0.052 p_wild=0.003 MDE80=0.146 N=1920 G=16
+  EF país + bloque×año                                 pi_em      b= 0.133 se=0.055 p_wild=0.049 MDE80=0.153 N=1920 G=16
+  sin 2021-2023                                        pi_em      b= 0.351 se=0.161 p_wild=0.047 MDE80=0.450 N=1344 G=16
+  sorpresa (π − meta) en lugar de π                    sor_em     b= 0.212 se=0.051 p_wild=0.003 MDE80=0.142 N=1920 G=16
+
+(5) PWT, entre países: var(brecha) = 9.56; parte atribuible a la referencia = 99 %; corr(brecha, irr) = -0.80; corr(brecha, r) = 0.01
+    done in 35 s
+
+=== 36_nota_medicion_expectativas.py
+Cobertura de expectativa de mercado/encuesta (meses): {'BRA': 115, 'CAN': 120, 'DEU': 120, 'GBR': 120, 'USA': 120}
+
+(1) Expectativa disponible frente a la meta (países con dato): acuerdo de signo de la tasa ex ante y sesgo de nivel
+  USA: expectativa media 1.88 vs meta 2.00; acuerdo de signo r_ea vs (y−meta) = 86 %; % meses r_ea<0 22 vs con meta 36
+  DEU: expectativa media 1.88 vs meta 2.00; acuerdo de signo r_ea vs (y−meta) = 98 %; % meses r_ea<0 80 vs con meta 78
+  GBR: expectativa media 2.29 vs meta 2.00; acuerdo de signo r_ea vs (y−meta) = 89 %; % meses r_ea<0 66 vs con meta 72
+  CAN: expectativa media 1.62 vs meta 2.00; acuerdo de signo r_ea vs (y−meta) = 82 %; % meses r_ea<0 42 vs con meta 60
+  BRA: expectativa media 6.35 vs meta 3.97; acuerdo de signo r_ea vs (y−meta) = 100 %; % meses r_ea<0 0 vs con meta 0
+  GBR sin cuña RPI-IPC: % r_ea<0 = 78
+
+(2) Tasas reales negativas anticipadas y no anticipadas (16 países, 120 meses, misma muestra)
+  mejor expectativa: AE: ex post<0 63.2 %, anticipada 65.2 %, de los ex post<0 anticipados 75.5 % (n=607) | EM: ex post<0 17.9 %, anticipada 8.0 %, de los ex post<0 anticipados 33.1 % (n=172)
+  solo meta (ronda 2): AE: ex post<0 63.2 %, anticipada 69.7 %, de los ex post<0 anticipados 77.9 % (n=607) | EM: ex post<0 17.9 %, anticipada 8.0 %, de los ex post<0 anticipados 33.1 % (n=172)
+  sin JPN y CHE: AE: ex post<0 58.6 %, anticipada 55.1 %, de los ex post<0 anticipados 67.3 % (n=422) | EM: ex post<0 17.9 %, anticipada 8.0 %, de los ex post<0 anticipados 33.1 % (n=172)
+  2015-2020: AE: ex post<0 55.4 %, anticipada 77.8 %, de los ex post<0 anticipados 92.5 % (n=319) | EM: ex post<0 9.7 %, anticipada 10.4 %, de los ex post<0 anticipados 71.4 % (n=56)
+  2021-2023: AE: ex post<0 87.8 %, anticipada 52.8 %, de los ex post<0 anticipados 54.9 % (n=253) | EM: ex post<0 40.3 %, anticipada 5.9 %, de los ex post<0 anticipados 14.7 % (n=116)
+  2024: AE: ex post<0 36.5 %, anticipada 27.1 %, de los ex post<0 anticipados 68.6 % (n=35) | EM: ex post<0 0.0 %, anticipada 0.0 %, de los ex post<0 anticipados nan % (n=0)
+
+(3) Leave-one-country-out: brecha de bloque en % de meses con tasa anticipada negativa (AE − EM)
+  base 57.2 pp; rango sin un país: 52.2 a 63.4 pp; mínimo al quitar JPN
+  por país, % meses anticipada<0: {'BRA': 0, 'CAN': 42, 'CHE': 91, 'CHL': 2, 'COL': 0, 'DEU': 80, 'GBR': 66, 'HUN': 36, 'JPN': 100, 'KOR': 42, 'MEX': 0, 'PER': 0, 'POL': 27, 'SWE': 79, 'USA': 22, 'ZAF': 0}
+    done in 1 s
+
+=== 51_panel_v33_latam_verificado.py
+/work/scripts/51_panel_v33_latam_verificado.py:59: FutureWarning: Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  cl = pd.to_numeric(pd.Series(jc["value"], index=pd.PeriodIndex(jc["period"], freq="M")).replace("NA", np.nan), errors="coerce")
+  MEX: 31 meses interpolados dentro de la ventana 2015-2024
+country         var   n  mean_old  mean_new   mae  max_abs
+    MEX   yield_10y 120     7.653     7.581 0.225    0.820
+    MEX     cpi_yoy 120     4.737     4.737 0.013    0.390
+    MEX policy_rate 120     6.933     6.899 0.098    0.724
+    BRA   yield_10y 120    11.447    10.839 0.669    2.308
+    BRA     cpi_yoy 120     5.870     5.845 0.035    1.050
+    BRA policy_rate 120     9.456     9.462 0.178    1.500
+    CHL   yield_10y 120     4.931     4.607 0.425    1.948
+    CHL     cpi_yoy 120     4.549     4.648 0.158    1.091
+    CHL policy_rate 120     4.144     4.138 0.125    1.500
+    COL   yield_10y 120     8.240     8.378 0.543    1.810
+    COL     cpi_yoy 120     5.833     5.817 0.026    0.874
+    COL policy_rate 120     6.360     6.293 0.225    1.930
+    PER   yield_10y 120     6.153     5.966 0.391    1.123
+    PER     cpi_yoy 120     3.625     3.574 0.086    1.275
+    PER policy_rate 120     3.658     3.702 0.090    1.000
+
+Incidencia por país, v3.2 -> v3.3:
+  MEX: 0.0 -> 0.0
+  BRA: 0.0 -> 0.8
+  CHL: 20.8 -> 37.5
+  COL: 11.7 -> 10.0
+  PER: 14.2 -> 13.3
+  AE: 63.2 -> 63.2
+  EM: 17.9 -> 19.8
+    done in 1 s
+
+=== 39_v5_resultados_unicos.py
+H2 {'b': -0.05036891406304903, 'se': 0.01393676302024967, 'p': 0.177, 'N': 1920, 'G': 16} {'gap': np.float64(0.187), 'absorbed': np.float64(0.005), 'share': np.float64(2.0), 'ci_lo': np.float64(-22.0), 'ci_hi': np.float64(23.0)} {'gap': np.float64(0.13), 'absorbed': np.float64(0.005), 'share': np.float64(4.0), 'ci_lo': np.float64(-36.0), 'ci_hi': np.float64(86.0)}
+H3a {'b': 0.00512483254747854, 'se': 0.02169827953218328, 'p': 0.82, 'N': 1728, 'G': 16} {'gap': np.float64(0.188), 'absorbed': np.float64(-0.029), 'share': np.float64(-15.0), 'ci_lo': np.float64(-86.0), 'ci_hi': np.float64(13.0)} {'gap': np.float64(0.109), 'absorbed': np.float64(-0.037), 'share': np.float64(-34.0), 'ci_lo': np.float64(-221.0), 'ci_hi': np.float64(34.0)}
+H3b {'b': 0.01472082693430396, 'se': 0.020836721726584823, 'p': 0.59, 'N': 1608, 'G': 15} {'gap': np.float64(0.178), 'absorbed': np.float64(0.002), 'share': np.float64(1.0), 'ci_lo': np.float64(-7.0), 'ci_hi': np.float64(20.0)} {'gap': np.float64(0.082), 'absorbed': np.float64(0.011), 'share': np.float64(14.0), 'ci_lo': np.float64(-52.0), 'ci_hi': np.float64(135.0)}
+H4 {'b': 0.002031626452712817, 'se': 0.030856388466771953, 'p': 0.965, 'N': 1620, 'G': 15} {'gap': np.float64(0.172), 'absorbed': np.float64(-0.038), 'share': np.float64(-22.0), 'ci_lo': np.float64(-91.0), 'ci_hi': np.float64(45.0)} {'gap': np.float64(0.109), 'absorbed': np.float64(-0.027), 'share': np.float64(-25.0), 'ci_lo': np.float64(-276.0), 'ci_hi': np.float64(243.0)}
+H5 {'b': -0.009880028677660047, 'se': 0.0445139101408896, 'p': 0.899, 'N': 1800, 'G': 15} {'gap': np.float64(0.201), 'absorbed': np.float64(-0.097), 'share': np.float64(-48.0), 'ci_lo': np.float64(-104.0), 'ci_hi': np.float64(89.0)} {'gap': np.float64(0.137), 'absorbed': np.float64(-0.078), 'share': np.float64(-57.0), 'ci_lo': np.float64(-228.0), 'ci_hi': np.float64(245.0)}
+{
+ "inc_AE": 63.2,
+ "inc_EM": 19.8,
+ "H1_lpm": {
+  "b": -0.43437499999999873,
+  "se": 0.10680402232492284,
+  "p": 0.002,
+  "N": 1920,
+  "G": 16
+ },
+ "H1_perm": {
+  "gap_country_mean": 43.4,
+  "p_one_sided": 0.0013986013986013986,
+  "assignments": 12870
+ },
+ "H1_loo": {
+  "min": 40.6,
+  "max": 49.1,
+  "min_drop": "MEX"
+ },
+ "inc_2015_2020": {
+  "AE": 55.4,
+  "EM": 12.0
+ },
+ "inc_2021_2023": {
+  "AE": 87.8,
+  "EM": 42.0
+ },
+ "inc_2024": {
+  "AE": 36.5,
+  "EM": 0.0
+ },
+ "EM_2123_neg_months": 121,
+ "EM_2123_share_pi_above_target_2pp": 88.4,
+ "EM_2123_mean_pi_minus_target": 7.89,
+ "AE_1520_share_pi_below_target": 78.4,
+ "PT": {
+  "base": {
+   "b": 0.18725592461270474,
+   "se": 0.041225417149933344,
+   "p": 0.001,
+   "N": 1920,
+   "G": 16,
+   "ae_slope": 0.031914496623282274
+  },
+  "bloc_year": {
+   "b": 0.1301463800124188,
+   "se": 0.05186449895049123,
+   "p": 0.042,
+   "N": 1920,
+   "G": 16
+  },
+  "excl_2021_2023": {
+   "b": 0.36360859765241926,
+   "se": 0.14489411099439517,
+   "p": 0.022,
+   "N": 1344,
+   "G": 16
+  },
+  "surprise": {
+   "b": 0.1835612418777898,
+   "se": 0.04054812330969583,
+   "p": 0.001,
+   "N": 1920,
+   "G": 16
+  },
+  "y2015_2020": {
+   "b": 0.25970007475986906,
+   "se": 0.19348682981648951,
+   "p": 0.275,
+   "N": 1152,
+   "G": 16,
+   "ae_slope": 0.0759857490088065
+  },
+  "y2021_2024": {
+   "b": 0.16465644340209212,
+   "se": 0.03897175988619635,
+   "p": 0.001,
+   "N": 768,
+   "G": 16,
+   "ae_slope": 0.005856210555153507
+  }
+ },
+ "level_slope": {
+  "year": {
+   "slope_gap": 0.187,
+   "EM_with_AE_slope": 30.2,
+   "AE_with_EM_slope": 58.2,
+   "slope_pp_EM": 10.4,
+   "slope_pp_AE": 5.0,
+   "gap_pp": 43.4
+  },
+  "bloc_year": {
+   "slope_gap": 0.13,
+   "EM_with_AE_slope": 27.9,
+   "AE_with_EM_slope": 60.0,
+   "slope_pp_EM": 8.1,
+   "slope_pp_AE": 3.2,
+   "gap_pp": 43.4
+  }
+ },
+ "reference": {
+  "HLW": {
+   "CAN": {
+    "zero": 54.2,
+    "rstar": 100.0,
+    "rstar_mean": 1.71,
+    "months": 120
+   },
+   "DEU": {
+    "zero": 82.5,
+    "rstar": 93.3,
+    "rstar_mean": 0.48,
+    "months": 120
+   },
+   "USA": {
+    "zero": 36.7,
+    "rstar": 75.8,
+    "rstar_mean": 1.12,
+    "months": 120
+   }
+  },
+  "R16": {
+   "zero": 61.7,
+   "rstar": 61.7,
+   "switch": 64,
+   "months": 420,
+   "countries": 7
+  }
+ }
+}
+    done in 385 s
+
+=== 43_validacion_aci.py
+{'aci_corr_country_years': np.float64(0.63), 'aci_n': 89, 'aci_corr_country_means': np.float64(0.82), 'aci_countries': 15}
+    done in 0 s
+
+=== 44_recalculo_independiente.py
+{'AE_share_independent': np.float64(63.5), 'AE_months_independent': 960, 'AE_countries_identical': 7, 'CHL_inc_oecd': np.float64(37.5), 'CHL_mean_abs_diff_yield': np.float64(0.0), 'EM_share_with_CHL_oecd': np.float64(19.8), 'gap_with_CHL_oecd': np.float64(43.4)}
+    done in 0 s
+
+=== 46_v5_respuesta_referee.py
+{
+ "level_tests": {
+  "r~em": {
+   "b": 2.802,
+   "p_perm": 0.009,
+   "n": 16,
+   "corr": 0.65
+  },
+  "inc~em": {
+   "b": -43.438,
+   "p_perm": 0.003,
+   "n": 16,
+   "corr": -0.73
+  },
+  "r~fxres": {
+   "b": -0.545,
+   "p_perm": 0.333,
+   "n": 16,
+   "corr": -0.24
+  },
+  "inc~fxres": {
+   "b": 4.261,
+   "p_perm": 0.705,
+   "n": 16,
+   "corr": 0.14
+  },
+  "r~ma_pt": {
+   "b": -0.707,
+   "p_perm": 0.461,
+   "n": 16,
+   "corr": -0.2
+  },
+  "inc~ma_pt": {
+   "b": 17.317,
+   "p_perm": 0.184,
+   "n": 16,
+   "corr": 0.35
+  },
+  "r~ma_aci": {
+   "b": -2.054,
+   "p_perm": 0.25,
+   "n": 15,
+   "corr": -0.32
+  },
+  "inc~ma_aci": {
+   "b": 29.393,
+   "p_perm": 0.244,
+   "n": 15,
+   "corr": 0.33
+  },
+  "r~fof": {
+   "b": -0.428,
+   "p_perm": 0.51,
+   "n": 15,
+   "corr": -0.18
+  },
+  "inc~fof": {
+   "b": 4.144,
+   "p_perm": 0.623,
+   "n": 15,
+   "corr": 0.13
+  },
+  "r~forpriv": {
+   "b": 0.029,
+   "p_perm": 0.964,
+   "n": 15,
+   "corr": 0.01
+  },
+  "inc~forpriv": {
+   "b": -4.58,
+   "p_perm": 0.608,
+   "n": 15,
+   "corr": -0.14
+  },
+  "r~em+fxres": {
+   "b_x": 0.033,
+   "b_em": 2.827,
+   "p_perm_within_bloc": 0.855,
+   "n": 16
+  },
+  "r~em+ma_pt": {
+   "b_x": 0.854,
+   "b_em": 3.371,
+   "p_perm_within_bloc": 0.414,
+   "n": 16
+  },
+  "r~em+ma_aci": {
+   "b_x": -2.097,
+   "b_em": 2.88,
+   "p_perm_within_bloc": 0.244,
+   "n": 15
+  },
+  "r~em+fof": {
+   "b_x": -0.742,
+   "b_em": 3.07,
+   "p_perm_within_bloc": 0.124,
+   "n": 15
+  },
+  "r~em+forpriv": {
+   "b_x": -1.444,
+   "b_em": 4.762,
+   "p_perm_within_bloc": 0.009,
+   "n": 15
+  }
+ },
+ "pivot_country_mean": {
+  "EM_with_AE_slope": 20.9,
+  "slope_pp_EM": 1.1,
+  "AE_with_EM_slope": 69.0,
+  "slope_pp_AE": -5.7
+ },
+ "PT_month_FE": {
+  "b": 0.2028054468633096,
+  "se": 0.04378856737942414,
+  "p": 0.001,
+  "N": 1920,
+  "G": 16
+ },
+ "PT_diff12": {
+  "b": 0.16149492899150503,
+  "se": 0.03344306277386843,
+  "p": 0.002,
+  "N": 1728,
+  "G": 16
+ },
+ "PT_controls_fx_us10": {
+  "b": 0.13245812426952613,
+  "se": 0.04212798549541797,
+  "p": 0.022,
+  "N": 1920,
+  "G": 16
+ }
+}
+    done in 44 s
+
+=== 47_v5_tablas_ronda1.py
+{'AE': np.float64(74.1), 'EM': np.float64(40.3), 'N': 1766, 'gap': np.float64(33.8)}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Specification & $\pi\times$EM & SE & wild $p$ & $N$ \\
+\midrule
+Baseline (country and year FE) & 0.187 & (0.041) & [0.001] & 1,920 \\
+Country and year-month FE & 0.203 & (0.044) & [0.001] & 1,920 \\
+12-month differences, country and year FE & 0.161 & (0.033) & [0.002] & 1,728 \\
+Controls: depreciation (and $\times$EM), US 10-year yield $\times$EM & 0.132 & (0.042) & [0.022] & 1,920 \\
+\midrule
+\multicolumn{5}{@{}l}{Counterfactual slope share of the incidence gap: pivot at zero inflation 10.4 (EM side) and 5.0 (AE side) points;} \\
+\multicolumn{5}{@{}l}{pivot at each country's mean inflation 1.1 and -5.7 points, of a gap of 43.4.} \\
+\multicolumn{5}{@{}l}{Incidence with the policy rate instead of the 10-year yield: AE 74.1\%, EM 40.3\% (gap 33.8 points; $N$ = 1,766).} \\
+\bottomrule
+\end{tabular}
+    done in 0 s
+
+=== 50_v5_ronda2_cierre.py
+{'h': 'H2', 'kind': 'across', 'b': -0.545, 'se': 0.579, 'mde80': 1.62, 'p': 0.333, 'n': 16, 'p_holm': 1.0}
+{'h': 'H2', 'kind': 'within', 'b': 0.033, 'se': 0.514, 'mde80': 1.44, 'p': 0.855, 'n': 16, 'p_holm': 1.0}
+{'h': 'H3a', 'kind': 'across', 'b': -0.707, 'se': 0.945, 'mde80': 2.65, 'p': 0.461, 'n': 16, 'p_holm': 1.0}
+{'h': 'H3a', 'kind': 'within', 'b': 0.854, 'se': 0.886, 'mde80': 2.48, 'p': 0.414, 'n': 16, 'p_holm': 1.0}
+{'h': 'H3b', 'kind': 'across', 'b': -2.054, 'se': 1.709, 'mde80': 4.78, 'p': 0.25, 'n': 15, 'p_holm': 1.0}
+{'h': 'H3b', 'kind': 'within', 'b': -2.097, 'se': 1.3, 'mde80': 3.64, 'p': 0.244, 'n': 15, 'p_holm': 1.0}
+{'h': 'H4', 'kind': 'across', 'b': -0.428, 'se': 0.634, 'mde80': 1.77, 'p': 0.51, 'n': 15, 'p_holm': 1.0}
+{'h': 'H4', 'kind': 'within', 'b': -0.742, 'se': 0.484, 'mde80': 1.35, 'p': 0.124, 'n': 15, 'p_holm': 1.0}
+{'h': 'H5', 'kind': 'across', 'b': 0.029, 'se': 0.64, 'mde80': 1.79, 'p': 0.964, 'n': 15, 'p_holm': 1.0}
+{'h': 'H5', 'kind': 'within', 'b': -1.444, 'se': 0.433, 'mde80': 1.21, 'p': 0.009, 'n': 15, 'p_holm': 0.09}
+tablas 2 y 4 y figura 1 regeneradas
+    done in 2 s
+
+=== 52_v5_ronda2_analisis.py
+/work/scripts/52_v5_ronda2_analisis.py:69: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  dlt = p.groupby("year").apply(lambda g: 0.0).to_dict()
+H2 {'year': {'gamma0': np.float64(0.187), 'absorbed': np.float64(0.005), 'share': np.float64(2.0), 'abs_ci_lo': np.float64(-0.046), 'abs_ci_hi': np.float64(0.041), 'share_ci_lo': np.float64(-24.0), 'share_ci_hi': np.float64(22.0), 'near_singular': 0, 'failed': 0, 'rules_out_33': True, 'rules_out_50': True, 'rules_out_67': True}, 'bloc_year': {'gamma0': np.float64(0.13), 'absorbed': np.float64(0.005), 'share': np.float64(4.0), 'abs_ci_lo': np.float64(-0.037), 'abs_ci_hi': np.float64(0.047), 'share_ci_lo': np.float64(-28.0), 'share_ci_hi': np.float64(36.0), 'near_singular': 16, 'failed': 0, 'rules_out_33': False, 'rules_out_50': True, 'rules_out_67': True}}
+H3a {'year': {'gamma0': np.float64(0.188), 'absorbed': np.float64(-0.029), 'share': np.float64(-15.0), 'abs_ci_lo': np.float64(-0.154), 'abs_ci_hi': np.float64(0.023), 'share_ci_lo': np.float64(-82.0), 'share_ci_hi': np.float64(12.0), 'near_singular': 0, 'failed': 0, 'rules_out_33': True, 'rules_out_50': True, 'rules_out_67': True}, 'bloc_year': {'gamma0': np.float64(0.109), 'absorbed': np.float64(-0.037), 'share': np.float64(-34.0), 'abs_ci_lo': np.float64(-0.177), 'abs_ci_hi': np.float64(0.023), 'share_ci_lo': np.float64(-162.0), 'share_ci_hi': np.float64(21.0), 'near_singular': 19, 'failed': 0, 'rules_out_33': True, 'rules_out_50': True, 'rules_out_67': True}}
+H3b {'year': {'gamma0': np.float64(0.178), 'absorbed': np.float64(0.002), 'share': np.float64(1.0), 'abs_ci_lo': np.float64(-0.014), 'abs_ci_hi': np.float64(0.037), 'share_ci_lo': np.float64(-8.0), 'share_ci_hi': np.float64(21.0), 'near_singular': 0, 'failed': 0, 'rules_out_33': True, 'rules_out_50': True, 'rules_out_67': True}, 'bloc_year': {'gamma0': np.float64(0.082), 'absorbed': np.float64(0.011), 'share': np.float64(14.0), 'abs_ci_lo': np.float64(-0.013), 'abs_ci_hi': np.float64(0.05), 'share_ci_lo': np.float64(-16.0), 'share_ci_hi': np.float64(61.0), 'near_singular': 51, 'failed': 0, 'rules_out_33': False, 'rules_out_50': False, 'rules_out_67': True}}
+H4 {'year': {'gamma0': np.float64(0.172), 'absorbed': np.float64(-0.038), 'share': np.float64(-22.0), 'abs_ci_lo': np.float64(-0.15), 'abs_ci_hi': np.float64(0.051), 'share_ci_lo': np.float64(-87.0), 'share_ci_hi': np.float64(30.0), 'near_singular': 0, 'failed': 0, 'rules_out_33': True, 'rules_out_50': True, 'rules_out_67': True}, 'bloc_year': {'gamma0': np.float64(0.109), 'absorbed': np.float64(-0.027), 'share': np.float64(-25.0), 'abs_ci_lo': np.float64(-0.143), 'abs_ci_hi': np.float64(0.116), 'share_ci_lo': np.float64(-132.0), 'share_ci_hi': np.float64(107.0), 'near_singular': 26, 'failed': 0, 'rules_out_33': False, 'rules_out_50': False, 'rules_out_67': False}}
+H5 {'year': {'gamma0': np.float64(0.201), 'absorbed': np.float64(-0.097), 'share': np.float64(-48.0), 'abs_ci_lo': np.float64(-0.184), 'abs_ci_hi': np.float64(0.154), 'share_ci_lo': np.float64(-92.0), 'share_ci_hi': np.float64(77.0), 'near_singular': 0, 'failed': 0, 'rules_out_33': False, 'rules_out_50': False, 'rules_out_67': False}, 'bloc_year': {'gamma0': np.float64(0.137), 'absorbed': np.float64(-0.078), 'share': np.float64(-57.0), 'abs_ci_lo': np.float64(-0.166), 'abs_ci_hi': np.float64(0.119), 'share_ci_lo': np.float64(-121.0), 'share_ci_hi': np.float64(87.0), 'near_singular': 21, 'failed': 0, 'rules_out_33': False, 'rules_out_50': False, 'rules_out_67': False}}
+{
+ "forward": {
+  "trailing_same_window_12": {
+   "AE": 66.2,
+   "EM": 22.0,
+   "gap": 44.2,
+   "p_perm": 0.0019,
+   "N": 1728,
+   "months": "2015-01/2023-12"
+  },
+  "f12": {
+   "AE": 66.9,
+   "EM": 25.2,
+   "gap": 41.7,
+   "p_perm": 0.0005,
+   "N": 1728,
+   "months": "2015-01/2023-12"
+  },
+  "trailing_same_window_24": {
+   "AE": 64.7,
+   "EM": 19.3,
+   "gap": 45.4,
+   "p_perm": 0.0011,
+   "N": 1536,
+   "months": "2015-01/2022-12"
+  },
+  "f24": {
+   "AE": 75.1,
+   "EM": 28.0,
+   "gap": 47.1,
+   "p_perm": 0.0005,
+   "N": 1536,
+   "months": "2015-01/2022-12"
+  }
+ },
+ "expectations": {
+  "USA": {
+   "trailing": 36.7,
+   "expect10": 21.7,
+   "indexed": 22.5,
+   "N_indexed": 120,
+   "trailing_2015_20": 20.8,
+   "expect10_2015_20": 22.2,
+   "indexed_2015_20": 15.3,
+   "N_indexed_2015_20": 72,
+   "trailing_2021_23": 80.6,
+   "expect10_2021_23": 27.8,
+   "indexed_2021_23": 44.4,
+   "N_indexed_2021_23": 36
+  },
+  "DEU": {
+   "trailing": 82.5,
+   "expect10": 80.0,
+   "indexed": null,
+   "N_indexed": 0,
+   "trailing_2015_20": 83.3,
+   "expect10_2015_20": 100.0,
+   "indexed_2015_20": null,
+   "N_indexed_2015_20": 0,
+   "trailing_2021_23": 100.0,
+   "expect10_2021_23": 66.7,
+   "indexed_2021_23": null,
+   "N_indexed_2021_23": 0
+  },
+  "GBR": {
+   "trailing": 74.2,
+   "expect10": 65.8,
+   "indexed": 78.3,
+   "N_indexed": 120,
+   "trailing_2015_20": 73.6,
+   "expect10_2015_20": 81.9,
+   "indexed_2015_20": 100.0,
+   "N_indexed_2015_20": 72,
+   "trailing_2021_23": 97.2,
+   "expect10_2021_23": 55.6,
+   "indexed_2021_23": 61.1,
+   "N_indexed_2021_23": 36
+  },
+  "CAN": {
+   "trailing": 54.2,
+   "expect10": 41.7,
+   "indexed": 6.7,
+   "N_indexed": 120,
+   "trailing_2015_20": 48.6,
+   "expect10_2015_20": 52.8,
+   "indexed_2015_20": 8.3,
+   "N_indexed_2015_20": 72,
+   "trailing_2021_23": 83.3,
+   "expect10_2021_23": 33.3,
+   "indexed_2021_23": 5.6,
+   "N_indexed_2021_23": 36
+  },
+  "BRA": {
+   "trailing": 0.8,
+   "expect10": null,
+   "indexed": 0.0,
+   "N_indexed": 115,
+   "trailing_2015_20": 0.0,
+   "expect10_2015_20": null,
+   "indexed_2015_20": 0.0,
+   "N_indexed_2015_20": 67,
+   "trailing_2021_23": 2.8,
+   "expect10_2021_23": null,
+   "indexed_2021_23": 0.0,
+   "N_indexed_2021_23": 36
+  }
+ },
+ "level_gap_mean_r": 2.8,
+ "level_r_AE": -0.85,
+ "level_r_EM": 1.96,
+ "level_decomposition": {
+  "intercepts": 4.53,
+  "beta_minus_1_x_dpi": -2.65,
+  "gamma_x_pi_EM": 0.92,
+  "sum": 2.8,
+  "gap_mean_r": 2.8,
+  "beta": 0.032,
+  "gamma": 0.187,
+  "d_pi": 2.74,
+  "pi_EM_bar": 4.91
+ },
+ "cf_range": {
+  "zero_EM_yearFE": {
+   "pp": 10.4,
+   "share": 24.0
+  },
+  "zero_AE_yearFE": {
+   "pp": 5.0,
+   "share": 12.0
+  },
+  "zero_EM_blocFE": {
+   "pp": 8.1,
+   "share": 19.0
+  },
+  "zero_AE_blocFE": {
+   "pp": 3.2,
+   "share": 7.0
+  },
+  "mean_EM_yearFE": {
+   "pp": 1.1,
+   "share": 3.0
+  },
+  "mean_AE_yearFE": {
+   "pp": -5.7,
+   "share": -13.0
+  }
+ },
+ "cf_range_minmax": {
+  "min": -13.0,
+  "max": 24.0
+ },
+ "PT_loo_range": {
+  "min": 0.158,
+  "max": 0.208,
+  "min_drop": "COL",
+  "max_drop": "POL"
+ },
+ "PT_drop_JPN_HUN_POL_BRA": {
+  "b": 0.20181995757070992,
+  "se": 0.07739908274806274,
+  "p": 0.021,
+  "N": 1440,
+  "G": 12
+ },
+ "PT_drop_MEX_interp": {
+  "b": 0.18550877496194537,
+  "se": 0.041377206330269416,
+  "p": 0.001,
+  "N": 1889,
+  "G": 16
+ },
+ "PT_beta_AE": {
+  "base": 0.032,
+  "bloc_year": 0.076,
+  "excl_2021_2023": -0.006
+ },
+ "H5_within_loo": {
+  "min": -1.6,
+  "max": -1.18,
+  "min_drop": "PER",
+  "max_drop": "HUN",
+  "all": {
+   "BRA": -1.27,
+   "CAN": -1.45,
+   "CHE": -1.51,
+   "COL": -1.59,
+   "DEU": -1.56,
+   "GBR": -1.44,
+   "HUN": -1.18,
+   "JPN": -1.57,
+   "KOR": -1.41,
+   "MEX": -1.44,
+   "PER": -1.6,
+   "POL": -1.24,
+   "SWE": -1.49,
+   "USA": -1.45,
+   "ZAF": -1.44
+  }
+ },
+ "moderator_descriptives": {
+  "H2": {
+   "AE_mean": 0.38,
+   "AE_sd": 1.34,
+   "EM_mean": -0.38,
+   "EM_sd": 0.0,
+   "countries": 16,
+   "missing": [],
+   "N": 1920
+  },
+  "H3a": {
+   "AE_mean": 0.41,
+   "AE_sd": 0.48,
+   "EM_mean": -0.26,
+   "EM_sd": 0.59,
+   "countries": 16,
+   "missing": [],
+   "N": 1728
+  },
+  "H3b": {
+   "AE_mean": 0.04,
+   "AE_sd": 0.17,
+   "EM_mean": 0.05,
+   "EM_sd": 0.47,
+   "countries": 15,
+   "missing": [
+    "USA"
+   ],
+   "N": 1608
+  },
+  "H4": {
+   "AE_mean": -0.2,
+   "AE_sd": 1.1,
+   "EM_mean": 0.17,
+   "EM_sd": 0.9,
+   "countries": 15,
+   "missing": [
+    "JPN"
+   ],
+   "N": 1620
+  },
+  "H5": {
+   "AE_mean": -0.54,
+   "AE_sd": 0.74,
+   "EM_mean": 0.62,
+   "EM_sd": 0.92,
+   "countries": 15,
+   "missing": [
+    "CHL"
+   ],
+   "N": 1800
+  }
+ }
+}
+    done in 349 s
+
+=== 55_tabla4_paneles.py
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textit{Panel A. Gap in comovement ($\hat{\gamma}$), panel of country-months}} \\
+\midrule
+ & $\pi\times X$ & wild $p$ & Holm $p$ & Share absorbed, year FE & Share absorbed, bloc$\times$year FE \\
+Hypothesis and moderator & & & & [95\% CI] & [95\% CI] \\
+\midrule
+H2: Reserve-currency share (COFER) & -0.050 & 0.177 & 0.885 & 2\% [-24, 22] & 4\% [-28, 36] \\
+H3a: De facto autonomy, rate pass-through & 0.005 & 0.820 & 1.000 & -15\% [-82, 12] & -34\% [-162, 21] \\
+H3b: De facto autonomy, ACI-type index & 0.015 & 0.590 & 1.000 & 1\% [-8, 21] & 14\% [-16, 61] \\
+H4: Fear of floating, FX intervention & 0.002 & 0.965 & 1.000 & -22\% [-87, 30] & -25\% [-132, 107] \\
+H5: Private foreign holdings, 2010--2014 & -0.010 & 0.899 & 1.000 & -48\% [-92, 77] & -57\% [-121, 87] \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Panel B. Level: country mean real yield on country mean of $X$}} \\
+\midrule
+ & Across countries: $b$ & [95\% CI] & MDE & Within groups: $b$ & [95\% CI]; perm. $p$; Holm $p$ \\
+\midrule
+H2: Reserve-currency share (COFER) ($n$ = 16) & -0.55 & [-1.79, 0.70] & 1.62 & 0.03 & [-1.08, 1.14]; 0.855; 1.000 \\
+H3a: De facto autonomy, rate pass-through ($n$ = 16) & -0.71 & [-2.73, 1.32] & 2.65 & 0.85 & [-1.06, 2.77]; 0.414; 1.000 \\
+H3b: De facto autonomy, ACI-type index ($n$ = 15) & -2.05 & [-5.75, 1.64] & 4.78 & -2.10 & [-4.93, 0.74]; 0.244; 1.000 \\
+H4: Fear of floating, FX intervention ($n$ = 15) & -0.43 & [-1.80, 0.94] & 1.77 & -0.74 & [-1.80, 0.31]; 0.124; 1.000 \\
+H5: Private foreign holdings, 2010--2014 ($n$ = 15) & 0.03 & [-1.35, 1.41] & 1.79 & -1.44 & [-2.39, -0.50]; 0.009; 0.090 \\
+\bottomrule
+\end{tabular}
+    done in 0 s
+
+=== 49_software_versiones.py
+{'python': '3.13.18', 'pandas': '2.3.3', 'numpy': '2.3.3', 'scipy': '1.16.2', 'matplotlib': '3.10.8'}
+    done in 0 s
+
+=== 58_v5_ronda3_analisis.py
+H2 {'b': -0.55, 'dX': -0.77, 'gap': 2.8, 'b_star': -3.65, 'share': np.float64(15.0), 'share_lo': -19.0, 'share_hi': 49.0, 'n': 16}
+H3a {'b': -0.71, 'dX': -0.67, 'gap': 2.8, 'b_star': -4.2, 'share': np.float64(17.0), 'share_lo': -31.0, 'share_hi': 65.0, 'n': 16}
+H3b {'b': -2.05, 'dX': 0.01, 'gap': 2.87, 'b_star': 413.82, 'share': np.float64(-0.0), 'share_lo': -1.0, 'share_hi': 0.0, 'n': 15}
+H4 {'b': -0.43, 'dX': 0.37, 'gap': 2.8, 'b_star': 7.59, 'share': np.float64(-6.0), 'share_lo': -24.0, 'share_hi': 12.0, 'n': 15}
+H5 {'b': 0.03, 'dX': 1.16, 'gap': 3.09, 'b_star': 2.66, 'share': np.float64(1.0), 'share_lo': -51.0, 'share_hi': 53.0, 'n': 15}
+{'b': -0.11886298740171067, 'se': 0.05236569112895833, 'p': 0.199, 'N': 1800, 'G': 15, 'share_point': np.float64(-3.0)} {'b': -0.15784389576203925, 'se': 0.056358216372501505, 'p': 0.018, 'N': 1920, 'G': 16, 'share_point': np.float64(6.0)}
+    done in 15 s
+
+=== 59_tableA1_us_cpi.py
+Tabla A1 corregida
+    done in 0 s
+
+=== 65_r1_analisis.py
+CF year {"zero": {"shap_slope_EM_share": {"pt": 20.023981, "lo": 10.430642, "hi": 43.789414}, "shap_level_EM_share": {"pt": 140.167866, "lo": 109.478001, "hi": 195.994941}, "shap_slope_AE_share": {"pt": 10.431655, "lo": 4.150925, "hi": 23.68916}, "shap_level_AE_share": {"pt": 129.376499, "lo": 99.900098, "hi": 192.840288}}, "mean": {"shap_slope_EM_share": {"pt": -2.757794, "lo": -9.052004, "hi": 2.958461}, "shap_level_EM_share": {"pt": 76.378897, "lo": 50.978638, "hi": 105.023109}, "shap_slope_AE_share": {"pt": -4.556355, "lo": -11.148119, "hi": -1.043581}, "shap_level_AE_share": {"pt": 125.659472, "lo": 105.517199, "hi": 151.634987}}}
+CF bloc_year {"zero": {"shap_slope_EM_share": {"pt": 14.628297, "lo": 1.83253, "hi": 31.972122}, "shap_level_EM_share": {"pt": 145.323741, "lo": 111.851955, "hi": 211.356473}, "shap_slope_AE_share": {"pt": 6.594724, "lo": 0.795206, "hi": 17.164556}, "shap_level_AE_share": {"pt": 130.815348, "lo": 98.293219, "hi": 201.611347}}, "mean": {"shap_slope_EM_share": {"pt": -2.517986, "lo": -6.852195, "hi": 2.52575}, "shap_level_EM_share": {"pt": 78.776978, "lo": 51.952372, "hi": 105.608849}, "shap_slope_AE_share": {"pt": -2.517986, "lo": -8.210309, "hi": -0.27304}, "shap_level_AE_share": {"pt": 122.422062, "lo": 103.839606, "hi": 148.171475}}}
+blocmonth {'b': 0.13999647846487434, 'se': 0.05712440049201266, 'p': 0.045, 'N': 1920, 'G': 16} DK {'year': {'b': 0.18725592461270882, 'se_DK': 0.02622335744204557, 'p_normal': 9.279244039817058e-13, 'lag': 4, 'T': 120}, 'bloc_year': {'b': 0.13014638001241022, 'se_DK': 0.0372313797798169, 'p_normal': 0.0004729796190792168, 'lag': 4, 'T': 120}, 'year_month': {'b': 0.20280544686327934, 'se_DK': 0.03113584283246674, 'p_normal': 7.33861860169327e-11, 'lag': 4, 'T': 120}}
+US baseline_yearFE {'beta_AE': 0.03191449662327676, 'beta_EM': 0.2191704212359815} 0.18725592461270474 0.001
+US published_controls_yearFE {'beta_AE': 0.07849642732933726, 'beta_EM': 0.2109545515988634} 0.13245812426952613 0.022
+US us10_main_and_interaction_yearFE {'beta_AE': 0.036416097972378506, 'beta_EM': 0.2075023086878699} 0.1710862107154914 0.012
+US us10_main_and_interaction_noFX_yearFE {'beta_AE': 0.036753748133269495, 'beta_EM': 0.2075034892672803} 0.1707497411340108 0.012
+US us10_interaction_yearmonthFE {'beta_AE': 0.031037895340638905, 'beta_EM': 0.20350324140029832} 0.1724653460596594 0.013
+GB H2 {'gamma_base': np.float64(0.187256), 'gamma_mod': np.float64(0.182632), 'absorbed': np.float64(0.004624), 'abs_ci': [-0.045734, 0.04128], 'share_ratio_ci': [-22.250685, 23.440602], 'share_ratio_ci_bonf5': [-35.380306, 70.007927], 'absorbed_minus_half_gap_ci': [-0.179199, -0.039939], 'rejects_50': True, 'rejects_50_bonf5': False}
+GB H3a {'gamma_base': np.float64(0.188428), 'gamma_mod': np.float64(0.217226), 'absorbed': np.float64(-0.028798), 'abs_ci': [-0.153653, 0.023002], 'share_ratio_ci': [-86.180874, 13.268864], 'share_ratio_ci_bonf5': [-107.421538, 41.262496], 'absorbed_minus_half_gap_ci': [-0.267488, -0.055903], 'rejects_50': True, 'rejects_50_bonf5': True}
+GB H3b {'gamma_base': np.float64(0.177584), 'gamma_mod': np.float64(0.175493), 'absorbed': np.float64(0.002091), 'abs_ci': [-0.014293, 0.03666], 'share_ratio_ci': [-7.269026, 20.220688], 'share_ratio_ci_bonf5': [-13.637966, 32.076478], 'absorbed_minus_half_gap_ci': [-0.155328, -0.0425], 'rejects_50': True, 'rejects_50_bonf5': True}
+GB H4 {'gamma_base': np.float64(0.171935), 'gamma_mod': np.float64(0.209584), 'absorbed': np.float64(-0.037648), 'abs_ci': [-0.149858, 0.051441], 'share_ratio_ci': [-90.686545, 45.145701], 'share_ratio_ci_bonf5': [-133.185671, 94.676508], 'absorbed_minus_half_gap_ci': [-0.251515, -0.007385], 'rejects_50': True, 'rejects_50_bonf5': False}
+GB H5 {'gamma_base': np.float64(0.200548), 'gamma_mod': np.float64(0.297681), 'absorbed': np.float64(-0.097133), 'abs_ci': [-0.183828, 0.15379], 'share_ratio_ci': [-103.80215, 89.128266], 'share_ratio_ci_bonf5': [-135.579613, 143.876553], 'absorbed_minus_half_gap_ci': [-0.301849, 0.068803], 'rejects_50': False, 'rejects_50_bonf5': False}
+LEV H2 {'share_pooled': np.float64(14.914399), 'share_pooled_ci': [6.596786, 56.237071], 'share_within': np.float64(-0.899391), 'share_within_ci': [-12.984716, 26.725716]}
+LEV H2_dummy {'share_pooled': np.float64(37.943672), 'share_pooled_ci': [8.825581, 81.166511], 'share_within': np.float64(6.915508), 'share_within_ci': [-14.827754, 43.578611]}
+LEV H3a {'share_pooled': np.float64(16.823014), 'share_pooled_ci': [-18.392621, 86.234648], 'share_within': np.float64(-20.314814), 'share_within_ci': [-78.406976, 61.404583]}
+LEV H3b {'share_pooled': np.float64(-0.496454), 'share_pooled_ci': [-32.194597, 49.372829], 'share_within': np.float64(-0.506722), 'share_within_ci': [-59.800819, 32.903001]}
+LEV H4 {'share_pooled': np.float64(-5.640474), 'share_pooled_ci': [-26.007059, 29.022817], 'share_within': np.float64(-9.779736), 'share_within_ci': [-83.125738, 14.229116]}
+LEV H5 {'share_pooled': np.float64(1.084292), 'share_pooled_ci': [-37.440565, 51.087455], 'share_within': np.float64(-54.242869), 'share_within_ci': [-233.654315, -6.477245]}
+FOF ceros {'test': {'b': -0.04509357013142721, 'se': 0.04717419820255715, 'p': 0.436, 'N': 1296, 'G': 12}, 'gelbach_year': {'gamma_base': np.float64(0.186875), 'absorbed': np.float64(0.000169), 'share': np.float64(0.090544), 'share_ratio_ci': [-37.943231, 41.607031]}, 'level': {'n': 12, 'share_pooled': np.float64(24.534559), 'share_within': np.float64(20.73869), 'b_pooled': np.float64(-1.679117)}}
+SG {'inc': {'LatAm': np.float64(12.333333), 'CEE': np.float64(48.333333), 'ZAF': np.float64(0.0)}, 'inc_2021_2023': {'LatAm': np.float64(27.777778), 'CEE': np.float64(98.611111), 'ZAF': np.float64(0.0)}, 'pi_lat': (0.27225397191018985, 0.014), 'pi_cee': (0.14172695909936195, 0.013), 'pi_zaf': (-0.04918086487376801, 0.401), 'without_HUN_POL': (0.2532008289355132, 0.014), 'without_HUN_POL_inc_EM': np.float64(10.277778)}
+OK results_r1.json
+    done in 604 s
+
+=== 66_r1_datos_nuevos.py
+R2.9 {'b': 0.012143762285311728, 'se': 0.030620329120757853, 'p': 0.715, 'N': 1728, 'G': 16} {'gamma_base': 0.188428, 'absorbed': -0.031838, 'share': -16.896692, 'share_ci': [-77.507719, 45.437204]} {'n': 16, 'share_pooled': -4.951232, 'share_pooled_ci': [-24.101209, 26.480747], 'share_within': -12.004174, 'share_within_ci': [-86.359157, 8.508493], 'b_pooled': -0.290822}
+R2.4 {'DEU_to_EA20': (40.729166, 0.18628936233663143, 0.001), 'DEU_to_FRA': (42.291666, 0.1837167867699402, 0.001), 'DEU_to_ITA': (36.354166, 0.17575395470689967, 0.001), 'add_FRA_ITA': (40.708333, 0.16689307377326654, 0.003)}
+R2.5 52.5 {'N': 120, 'neg_y10': 36.666667, 'neg_risk_neutral': 24.166667, 'mean_term_premium': -0.404617}
+R2.3 42.462963 {'b': 0.12278770200163255, 'se': 0.041329510788432285, 'p': 0.002, 'N': 3360, 'G': 28} {'shap_slope_EM': -1.962495, 'shap_level_EM': 86.938509, 'shap_slope_AE': -2.289577, 'shap_level_AE': 115.460096, 'gap': 42.462963}
+R2.10 {'b': -0.030019915795628925, 'se': 0.032543453852952466, 'p': 0.382, 'N': 960, 'G': 8} {'gamma_base': 0.187256, 'absorbed': -0.009457, 'share': -5.050275, 'share_ci': [-46.837275, 28.457281]}
+R2.2 {'AE': {'debt_mean': 88.81, 'liq_mean': 0.966641, 'liq_2015_2020': 0.363346, 'liq_2021_2023': 2.309178, 'liq_cum': 9.666408}, 'EM': {'debt_mean': 54.9125, 'liq_mean': 0.3684, 'liq_2015_2020': 0.06139, 'liq_2021_2023': 1.105219, 'liq_cum': 3.683998}} {'n': 16, 'share_pooled': 10.466803, 'share_pooled_ci': [-3.543326, 47.116475], 'share_within': -5.273112, 'share_within_ci': [-27.198441, 18.026547], 'b_pooled': -0.008651}
+OK -> /work/outputs/results_r1_datos.json
+    done in 424 s
+
+=== 67_r1_tablas_figuras.py
+tabla t1_descriptive.tex
+tabla t3_level_slope.tex
+tabla t4_mechanisms.tex
+tabla t6_robustness.tex
+tabla tA3_gelbach.tex
+tabla t9_samples.tex
+tabla t7_measures.tex
+tabla tA2_moderators.tex
+figuras OK
+    done in 3 s
+
+All steps finished.
+run_all.py code 0 durée 1864 s
+FIN_IN 2026-12-18T20:34:44Z
+32 /work/.ecrits.txt
+conteneur code 0 durée 1866 s fin 2026-12-18T20:34:44Z
+SANS HOMOLOGUE LIVRE
+== outputs/tables/t7_measures.tex
+SANS HOMOLOGUE LIVRE
+== outputs/tables/t8_sources.tex
+SANS HOMOLOGUE LIVRE
+FIN 2026-12-18T20:34:45Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

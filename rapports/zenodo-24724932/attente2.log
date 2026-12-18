@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 sleep 580; tail -n 4 ~/work/z24724932/run_total.log
+# début    : 2026-12-18T20:10:45Z
+# ----
+Tabla A1 corregida
+    done in 0 s
+
+=== 65_r1_analisis.py
+# ----
+# code de sortie : 0
+# durée (s)      : 580

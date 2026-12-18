@@ -1,0 +1,26 @@
+# commande : ssh sd-92569 wc -l ~/work/z24724932/run/.ecrits.txt; grep -c . ~/work/z24724932/livre.sha256; ls ~/work/z24724932/run/data/processed ~/work/z24724932/run/data/processed/fof_autonomy_2026-11-10; sha256sum ~/work/z24724932/run/data/processed/panel_monthly_v32.csv ~/work/z24724932/replication_package/data/processed/panel_monthly_v32.csv; grep -rn "python\|Python" ~/work/z24724932/run_total.log | head -5
+# début    : 2026-12-18T20:39:20Z
+# ----
+32 /home/replab/work/z24724932/run/.ecrits.txt
+135
+/home/replab/work/z24724932/run/data/processed:
+cofer_2022q4.csv
+fof_autonomy_2026-11-10
+panel_monthly_v32.csv
+panel_monthly_v33.csv
+panel_notaB.csv
+panel_v4_exante.csv
+
+/home/replab/work/z24724932/run/data/processed/fof_autonomy_2026-11-10:
+country_summary.csv
+FoF_autonomy_methods_results.md
+fof_autonomy_panel_annual_2015_2024.csv
+fof_autonomy_panel_monthly_2015_2024.csv
+fof_autonomy_repression.png
+repression_link_regressions.csv
+6219170f0019e250980651f5c3c1b05ade7491a4adacd89b5bb0f68e7e66efe9  /home/replab/work/z24724932/run/data/processed/panel_monthly_v32.csv
+6219170f0019e250980651f5c3c1b05ade7491a4adacd89b5bb0f68e7e66efe9  /home/replab/work/z24724932/replication_package/data/processed/panel_monthly_v32.csv
+727:{'python': '3.13.18', 'pandas': '2.3.3', 'numpy': '2.3.3', 'scipy': '1.16.2', 'matplotlib': '3.10.8'}
+# ----
+# code de sortie : 0
+# durée (s)      : 0

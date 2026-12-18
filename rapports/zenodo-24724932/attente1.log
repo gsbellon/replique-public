@@ -1,0 +1,11 @@
+# commande : ssh sd-92569 sleep 420; tail -n 5 ~/work/z24724932/run_total.log
+# début    : 2026-12-18T20:03:42Z
+# ----
+ }
+}
+    done in 385 s
+
+=== 43_validacion_aci.py
+# ----
+# code de sortie : 0
+# durée (s)      : 420

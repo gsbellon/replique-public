@@ -1,0 +1,12 @@
+# commande : ssh sd-92569 sleep 540; tail -n 6 ~/work/z24724932/run_total.log
+# début    : 2026-12-18T20:20:28Z
+# ----
+FOF ceros {'test': {'b': -0.04509357013142721, 'se': 0.04717419820255715, 'p': 0.436, 'N': 1296, 'G': 12}, 'gelbach_year': {'gamma_base': np.float64(0.186875), 'absorbed': np.float64(0.000169), 'share': np.float64(0.090544), 'share_ratio_ci': [-37.943231, 41.607031]}, 'level': {'n': 12, 'share_pooled': np.float64(24.534559), 'share_within': np.float64(20.73869), 'b_pooled': np.float64(-1.679117)}}
+SG {'inc': {'LatAm': np.float64(12.333333), 'CEE': np.float64(48.333333), 'ZAF': np.float64(0.0)}, 'inc_2021_2023': {'LatAm': np.float64(27.777778), 'CEE': np.float64(98.611111), 'ZAF': np.float64(0.0)}, 'pi_lat': (0.27225397191018985, 0.014), 'pi_cee': (0.14172695909936195, 0.013), 'pi_zaf': (-0.04918086487376801, 0.401), 'without_HUN_POL': (0.2532008289355132, 0.014), 'without_HUN_POL_inc_EM': np.float64(10.277778)}
+OK results_r1.json
+    done in 604 s
+
+=== 66_r1_datos_nuevos.py
+# ----
+# code de sortie : 0
+# durée (s)      : 540

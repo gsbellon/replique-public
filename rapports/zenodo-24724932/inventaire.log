@@ -1,0 +1,61 @@
+# commande : ssh sd-92569 cd ~/work/z24724932/replication_package && find . -type f -not -path './data/raw/*' | sort && grep -rlE 'urlopen|requests|http' scripts | head -30
+# début    : 2026-12-18T20:02:11Z
+# ----
+./data/processed/cofer_2022q4.csv
+./data/processed/fof_autonomy_2026-11-10/country_summary.csv
+./data/processed/fof_autonomy_2026-11-10/FoF_autonomy_methods_results.md
+./data/processed/fof_autonomy_2026-11-10/fof_autonomy_panel_annual_2015_2024.csv
+./data/processed/fof_autonomy_2026-11-10/fof_autonomy_panel_monthly_2015_2024.csv
+./data/processed/fof_autonomy_2026-11-10/fof_autonomy_repression.png
+./data/processed/fof_autonomy_2026-11-10/repression_link_regressions.csv
+./data/processed/panel_monthly_v32.csv
+./data/processed/panel_monthly_v33.csv
+./data/processed/panel_notaB.csv
+./data/processed/panel_v4_exante.csv
+./README.md
+./requirements.txt
+./run_all.py
+./scripts/35_ronda2_referencia_exante.py
+./scripts/36_nota_medicion_expectativas.py
+./scripts/39_v5_resultados_unicos.py
+./scripts/43_validacion_aci.py
+./scripts/44_recalculo_independiente.py
+./scripts/46_v5_respuesta_referee.py
+./scripts/47_v5_tablas_ronda1.py
+./scripts/49_software_versiones.py
+./scripts/50_v5_ronda2_cierre.py
+./scripts/51_panel_v33_latam_verificado.py
+./scripts/52_v5_ronda2_analisis.py
+./scripts/55_tabla4_paneles.py
+./scripts/58_v5_ronda3_analisis.py
+./scripts/59_tableA1_us_cpi.py
+./scripts/62_cofer_descarga.py
+./scripts/65_r1_analisis.py
+./scripts/66_r1_datos_nuevos.py
+./scripts/67_r1_tablas_figuras.py
+./scripts/download_r1/65d_datos_r1_buscar_enlaces.py
+./scripts/download_r1/65d_datos_r1_deuda.py
+./scripts/download_r1/65d_datos_r1_dos_anos.py
+./scripts/download_r1/65d_datos_r1_inversores.py
+./scripts/download_r1/65d_datos_r1_mof_acm_procesar.py
+./scripts/download_r1/65d_datos_r1_mof_acm.py
+./scripts/download_r1/65d_datos_r1_oecd.py
+./scripts/download_r1/65d_datos_r1_oecd_trimestral.py
+./scripts/download_r1/65d_datos_r1_pib_japon.py
+./scripts/download_r1/65d_datos_r1_prueba_red.py
+./scripts/download_r1/65d_datos_r1_util.py
+scripts/download_r1/65d_datos_r1_oecd.py
+scripts/download_r1/65d_datos_r1_inversores.py
+scripts/download_r1/65d_datos_r1_prueba_red.py
+scripts/download_r1/65d_datos_r1_util.py
+scripts/download_r1/65d_datos_r1_deuda.py
+scripts/download_r1/65d_datos_r1_buscar_enlaces.py
+scripts/download_r1/65d_datos_r1_dos_anos.py
+scripts/download_r1/65d_datos_r1_mof_acm_procesar.py
+scripts/download_r1/65d_datos_r1_pib_japon.py
+scripts/download_r1/65d_datos_r1_oecd_trimestral.py
+scripts/download_r1/65d_datos_r1_mof_acm.py
+scripts/62_cofer_descarga.py
+# ----
+# code de sortie : 0
+# durée (s)      : 0

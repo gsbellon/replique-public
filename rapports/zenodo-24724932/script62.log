@@ -1,0 +1,122 @@
+# commande : ssh sd-92569 cd ~/work/z24724932/replication_package && cat scripts/62_cofer_descarga.py && grep -n 'assert' scripts/65_r1_analisis.py | head -20 && grep -c assert scripts/*.py
+# début    : 2026-12-18T20:02:15Z
+# ----
+# -*- coding: utf-8 -*-
+"""Art. 02 v5.0.1 (11-nov-2026): cuota de moneda de reserva desde IMF COFER (vía DBnomics), en lugar de las constantes
+tecleadas en 01_data_collection_v2.py / _v3.py (USA 58.4, DEU 20.5, JPN 5.5, GBR 4.9, CAD 2.38, CHE 0.23, SWE 0.25).
+
+Serie: IMF/COFER Q.W00.RAXGFXAR{USD,EURO,JPY,GBP,CAD,CHF}RT_PT (participación de cada moneda en las reservas asignadas
+del mundo, %), trimestre 2022-Q4 (el mismo trimestre que usaban las constantes).
+
+Comportamiento:
+  - Si data/raw/imf_cofer_2026-11-11/dbnomics_imf_cofer.json NO existe, o se pasa --descargar, descarga la respuesta de la
+    API de DBnomics, la guarda cruda y escribe PROCEDENCIA.json (URL, fecha, bytes, SHA-256).
+  - Si ya existe (caso del paquete de replicación, que corre sin red), verifica el SHA-256 contra PROCEDENCIA.json y usa el
+    fichero guardado.
+Salida: data/processed/cofer_2022q4.csv (country, currency, share).
+Mapeo: USA->USD, DEU->EUR, JPN->JPY, GBR->GBP, CAN->CAD, CHE->CHF. SWE, KOR y los ocho emergentes = 0: el FMI no publica
+sus monedas por separado en COFER (van en «other currencies»)."""
+import datetime, hashlib, json, os, sys, urllib.parse, urllib.request
+import pandas as pd
+sys.stdout.reconfigure(encoding="utf-8")
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = os.path.join(B, "data", "raw", "imf_cofer_2026-11-11")
+F = os.path.join(RAW, "dbnomics_imf_cofer.json")
+PROC = os.path.join(RAW, "PROCEDENCIA.json")
+OUT = os.path.join(B, "data", "processed", "cofer_2022q4.csv")
+PER = "2022-Q4"
+IND = {"USD": "RAXGFXARUSDRT_PT", "EUR": "RAXGFXAREURORT_PT", "JPY": "RAXGFXARJPYRT_PT",
+       "GBP": "RAXGFXARGBPRT_PT", "CAD": "RAXGFXARCADRT_PT", "CHF": "RAXGFXARCHFRT_PT"}
+DIM = {"FREQ": ["Q"], "REF_AREA": ["W00"], "INDICATOR": list(IND.values())}
+URL = ("https://api.db.nomics.world/v22/series/IMF/COFER?"
+       + urllib.parse.urlencode({"dimensions": json.dumps(DIM, separators=(",", ":")), "observations": 1,
+                                 "format": "json", "limit": 1000}))
+PAIS = {"USA": "USD", "DEU": "EUR", "JPN": "JPY", "GBR": "GBP", "CAN": "CAD", "CHE": "CHF"}
+CERO = {"SWE": "SEK", "KOR": "KRW", "MEX": "MXN", "BRA": "BRL", "CHL": "CLP", "COL": "COP", "PER": "PEN",
+        "POL": "PLN", "ZAF": "ZAR", "HUN": "HUF"}
+sha = lambda b: hashlib.sha256(b).hexdigest()
+
+if "--descargar" in sys.argv or not os.path.exists(F):
+    os.makedirs(RAW, exist_ok=True)
+    req = urllib.request.Request(URL, headers={"User-Agent": "replication-script/1.0"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        raw = r.read()
+    open(F, "wb").write(raw)
+    json.dump({
+        "fuente": "IMF, Currency Composition of Official Foreign Exchange Reserves (COFER), vía DBnomics",
+        "url": URL,
+        "fecha_descarga": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "fichero": os.path.basename(F), "bytes": len(raw), "sha256": sha(raw),
+        "series": {k: f"IMF/COFER/Q.W00.{v}" for k, v in IND.items()},
+        "periodo_usado": PER,
+        "unidad": "porcentaje de las reservas asignadas del mundo (allocated reserves)",
+        "monedas_no_publicadas": ("El FMI no publica en COFER por separado SEK, KRW, MXN, BRL, CLP, COP, PEN, PLN, ZAR ni HUF "
+                                  "(solo USD, EUR, JPY, GBP, CAD, CHF, AUD, CNY y 'other currencies'). Por eso SWE, KOR y "
+                                  "los ocho emergentes llevan cuota 0 en el panel. La constante anterior de SWE (0.25) no "
+                                  "tenía fuente y se pone a 0."),
+        "mapeo_pais_moneda": PAIS,
+    }, open(PROC, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print(f"Descargado: {len(raw)} bytes, SHA-256 {sha(raw)}")
+else:
+    raw = open(F, "rb").read()
+    pr = json.load(open(PROC, encoding="utf-8"))
+    assert pr["bytes"] == len(raw) and pr["sha256"] == sha(raw), "El crudo de COFER no coincide con PROCEDENCIA.json"
+    print(f"Crudo COFER verificado (SHA-256 {pr['sha256'][:16]}..., descargado {pr['fecha_descarga']})")
+
+d = json.loads(raw.decode("utf-8"))
+docs = d["series"]["docs"]
+assert d["series"]["num_found"] == 6 and len(docs) == 6, "Se esperaban 6 series de COFER"
+val = {}
+for s in docs:
+    cur = [k for k, v in IND.items() if s["dimensions"]["INDICATOR"] == v]
+    assert len(cur) == 1 and s["dimensions"]["REF_AREA"] == "W00" and s["dimensions"]["FREQ"] == "Q"
+    val[cur[0]] = float(s["value"][s["period"].index(PER)])
+assert set(val) == set(IND)
+# cotejo contra lo leído a mano el 11-nov-2026 y contra las constantes anteriores (diferencia < 0,2 pp)
+REF = {"USD": 58.516, "EUR": 20.371, "JPY": 5.542, "GBP": 4.900, "CAD": 2.388, "CHF": 0.228}
+OLD = {"USD": 58.4, "EUR": 20.5, "JPY": 5.5, "GBP": 4.9, "CAD": 2.38, "CHF": 0.23}
+for k in IND:
+    assert abs(val[k] - REF[k]) < 0.001, f"{k}: {val[k]} frente a {REF[k]}"
+    assert abs(val[k] - OLD[k]) < 0.2, f"{k}: {val[k]} lejos de la constante anterior {OLD[k]}"
+assert 85 < sum(val.values()) < 95  # el resto es AUD, CNY y otras
+
+rows = [(c, m, round(val[m], 6)) for c, m in PAIS.items()] + [(c, m, 0.0) for c, m in CERO.items()]
+o = pd.DataFrame(rows, columns=["country", "currency", "share"]).sort_values("country").reset_index(drop=True)
+assert len(o) == 16 and o.country.is_unique and (o.share >= 0).all()
+assert (o[o.country.isin(CERO)].share == 0).all() and o.loc[o.country == "SWE", "share"].item() == 0
+o.to_csv(OUT, index=False)
+print(o.to_string(index=False))
+print(f"-> {OUT}")
+3:Salida: outputs/results_r1.json (results_v5.json NO se toca). Antes de variar, reproduce las cifras publicadas (asserts).
+18:assert round(100 * p[p.em_dummy == 0].neg.mean(), 1) == R["inc_AE"] == 63.2
+19:assert round(100 * p[p.em_dummy == 1].neg.mean(), 1) == R["inc_EM"] == 19.8
+21:cb = coef(p, "yield_10y", ["pi", "pi_em"], ("country", "year")); assert abs(cb["pi_em"] - R["PT"]["base"]["b"]) < 1e-9
+53:assert abs(CA["2015_2024"]["y10_minus_bei_neg"] - 41.7) < 0.15 and abs(CA["2015_2024"]["long_minus_bei_neg_equals_rrb_neg"] - 6.7) < 0.15
+70:assert abs(UK["1.0"]["2015_2024"] - 65.8) < 0.15 and abs(UK["1.0"]["2021_2023"] - 55.6) < 0.15
+109:        assert abs(pt["zero"]["slope_EM"] - R["level_slope"]["year"]["EM_with_AE_slope"]) < 0.06
+110:        assert abs(pt["mean"]["slope_EM"] - R["referee"]["pivot_country_mean"]["EM_with_AE_slope"]) < 0.06
+147:assert abs(wild(q, "yield_10y", ["pi", "pi_em", "dE", "dE_em", "us10_em"], "pi_em", B=9)["b"] - R["referee"]["PT_controls_fx_us10"]["b"]) < 1e-9
+184:        assert abs(round(b0 - b1, 3) - pub["absorbed"]) < 1e-9 and abs(round(pct(absd, 97.5), 3) - pub["abs_ci_hi"]) < 1e-9   # mismas réplicas que el script 52
+208:        assert abs(round(bp, 2) - R["ronda3"]["level_share_of_gap"][h]["b"]) < 1e-9
+273:assert Z["policy_rate"]["N"] == R["short_rate"]["N"]
+scripts/35_ronda2_referencia_exante.py:2
+scripts/36_nota_medicion_expectativas.py:0
+scripts/39_v5_resultados_unicos.py:2
+scripts/43_validacion_aci.py:0
+scripts/44_recalculo_independiente.py:0
+scripts/46_v5_respuesta_referee.py:0
+scripts/47_v5_tablas_ronda1.py:0
+scripts/49_software_versiones.py:0
+scripts/50_v5_ronda2_cierre.py:0
+scripts/51_panel_v33_latam_verificado.py:4
+scripts/52_v5_ronda2_analisis.py:1
+scripts/55_tabla4_paneles.py:0
+scripts/58_v5_ronda3_analisis.py:0
+scripts/59_tableA1_us_cpi.py:1
+scripts/62_cofer_descarga.py:9
+scripts/65_r1_analisis.py:12
+scripts/66_r1_datos_nuevos.py:11
+scripts/67_r1_tablas_figuras.py:7
+# ----
+# code de sortie : 0
+# durée (s)      : 0

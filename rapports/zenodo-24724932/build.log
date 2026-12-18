@@ -1,0 +1,109 @@
+# commande : ssh sd-92569 cd ~/work/z24724932 && sh lance_build.sh
+# début    : 2026-12-18T20:03:03Z
+# ----
+STEP 1/3: FROM docker.io/library/python@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
+STEP 2/3: COPY requirements.txt /opt/requirements.txt
+--> 55ac0d6e60c3
+STEP 3/3: RUN pip install --no-cache-dir -r /opt/requirements.txt && pip freeze > /opt/freeze.txt
+Collecting pandas==2.3.3 (from -r /opt/requirements.txt (line 1))
+  Downloading pandas-2.3.3-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (91 kB)
+Collecting numpy==2.3.3 (from -r /opt/requirements.txt (line 2))
+  Downloading numpy-2.3.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting scipy==1.16.2 (from -r /opt/requirements.txt (line 3))
+  Downloading scipy-1.16.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (62 kB)
+Collecting matplotlib==3.10.8 (from -r /opt/requirements.txt (line 4))
+  Downloading matplotlib-3.10.8-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (52 kB)
+Collecting openpyxl==3.1.5 (from -r /opt/requirements.txt (line 5))
+  Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting xlrd==2.0.2 (from -r /opt/requirements.txt (line 6))
+  Downloading xlrd-2.0.2-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.3.3->-r /opt/requirements.txt (line 1))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2020.1 (from pandas==2.3.3->-r /opt/requirements.txt (line 1))
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.3.3->-r /opt/requirements.txt (line 1))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.10.8->-r /opt/requirements.txt (line 4))
+  Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib==3.10.8->-r /opt/requirements.txt (line 4))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.10.8->-r /opt/requirements.txt (line 4))
+  Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.10.8->-r /opt/requirements.txt (line 4))
+  Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib==3.10.8->-r /opt/requirements.txt (line 4))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=8 (from matplotlib==3.10.8->-r /opt/requirements.txt (line 4))
+  Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib==3.10.8->-r /opt/requirements.txt (line 4))
+  Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+Collecting et-xmlfile (from openpyxl==3.1.5->-r /opt/requirements.txt (line 5))
+  Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+Downloading pandas-2.3.3-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.3/12.3 MB 120.0 MB/s  0:00:00
+Downloading numpy-2.3.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 118.6 MB/s  0:00:00
+Downloading scipy-1.16.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (35.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.7/35.7 MB 117.5 MB/s  0:00:00
+Downloading matplotlib-3.10.8-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 117.7 MB/s  0:00:00
+Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+Downloading xlrd-2.0.2-py2.py3-none-any.whl (96 kB)
+Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (384 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 117.9 MB/s  0:00:00
+Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 118.4 MB/s  0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 117.8 MB/s  0:00:00
+Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Installing collected packages: pytz, xlrd, tzdata, pyparsing, pillow, packaging, numpy, kiwisolver, fonttools, et-xmlfile, cycler, scipy, python-dateutil, openpyxl, contourpy, pandas, matplotlib
+
+Successfully installed contourpy-1.4.0 cycler-0.12.1 et-xmlfile-2.0.0 fonttools-4.69.1 kiwisolver-1.5.1 matplotlib-3.10.8 numpy-2.3.3 openpyxl-3.1.5 packaging-26.4 pandas-2.3.3 pillow-13.0.0 pyparsing-3.3.4 python-dateutil-4.0.0 pytz-2026.6 scipy-1.16.2 tzdata-2026.6 xlrd-2.0.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+COMMIT replab-24724932
+--> ede825112190
+Successfully tagged localhost/replab-24724932:latest
+ede82511219059e552763aecd37d593d52425351d3273861003ca6a2584ae742
+code de sortie build : 0
+Python 3.13.18
+contourpy==1.4.0
+cycler==0.12.1
+et_xmlfile==2.0.0
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.10.8
+numpy==2.3.3
+openpyxl==3.1.5
+packaging==26.4
+pandas==2.3.3
+pillow==13.0.0
+pyparsing==3.3.4
+python-dateutil==4.0.0
+pytz==2026.6
+scipy==1.16.2
+tzdata==2026.6
+xlrd==2.0.2
+Copying blob sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530
+Copying blob sha256:4a8147b5796f3e7a29ed304fabdba66bf8bb85569df5a9da876f4b1ba47ca1e2
+Copying blob sha256:c6402831a234783a6ee71674626773b634d11de4ba8cf6965ea7278a467dc690
+Copying blob sha256:b27989fcfcaee264d91c9980a3cb75c827fa2f75f65c19b7ba7fec713d77b694
+Copying blob sha256:02ea173c021197b91c20c0b465c5685c5462e6b70590b5e6d0fcbf1fc924f524
+Copying blob sha256:27898ee279449c60a305688153d32e027ba2ffe7f616a14c1f7be206d11ce736
+Copying config sha256:ede82511219059e552763aecd37d593d52425351d3273861003ca6a2584ae742
+Writing manifest to image destination
+code de sortie save : 0
+e92c948967cb011ba42c8cec4e02530bfab15e56fff97de0e538b5894102abcd  /home/replab/images/zenodo-24724932.tar
+ede82511219059e552763aecd37d593d52425351d3273861003ca6a2584ae742
+# ----
+# code de sortie : 0
+# durée (s)      : 29

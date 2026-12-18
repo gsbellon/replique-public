@@ -1,0 +1,9 @@
+# commande : ssh sd-92569 mkdir -p ~/work/z24724932 && cd ~/work/z24724932 && curl -sS -m 300 -o pkg.zip https://zenodo.org/api/records/24724932/files/repression_v6.0.0_replication_zenodo.zip/content && md5sum pkg.zip && unzip -q -o pkg.zip && ls
+# début    : 2026-12-18T20:01:57Z
+# ----
+ab24d2dcbb8894d22541540a0c476852  pkg.zip
+pkg.zip
+replication_package
+# ----
+# code de sortie : 0
+# durée (s)      : 7

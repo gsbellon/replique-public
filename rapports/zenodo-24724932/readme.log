@@ -1,0 +1,63 @@
+# commande : ssh sd-92569 cd ~/work/z24724932/replication_package && cat README.md
+# début    : 2026-12-18T20:02:23Z
+# ----
+# Replication package
+
+**Paper:** *Where the Gap Lies: Negative Real Sovereign Yields in Advanced and Emerging Economies, 2015–2024* (revised version submitted to *Economies*, manuscript economies-4748231).
+
+**Package version:** 6.0.0 (revised manuscript). **DOI of this version:** 10.5281/zenodo.24724932 (all versions: 10.5281/zenodo.22164189; previous version 5.0.1: 10.5281/zenodo.24144952).
+
+**Authors**
+
+1. Jorge A. Restrepo-Morales, Universidad Autónoma del Perú, Lima, Peru (corresponding author: jorgerestrepo@autonoma.edu.pe; ORCID 0000-0001-9764-6622)
+2. Emerson Andrés Giraldo Betancur, Tecnológico de Antioquia, Institución Universitaria, Medellín, Colombia (ORCID 0000-0002-1779-1262)
+3. Eduar Antonio Rodríguez Flores, Dirección de Investigación e Innovación, Universidad Autónoma del Perú, Lima, Peru (ORCID 0000-0003-0807-6686)
+4. Aquileo Camacho Vargas, Tecnológico de Antioquia, Institución Universitaria, Medellín, Colombia (ORCID 0000-0002-0872-4439)
+
+**License:** data CC BY 4.0 (third-party series keep the terms of their sources); code MIT.
+
+## How to reproduce
+
+1. Python 3.13 with the packages in `requirements.txt` (pandas, NumPy, SciPy, Matplotlib, openpyxl, xlrd, PyMuPDF are the main ones).
+2. From the root of the package: `python run_all.py`. It runs offline from the files in `data/` and writes everything to `outputs/`.
+   The full chain takes about 15 minutes on a laptop, most of it in the bootstraps of `52`, `65` and `66`.
+3. Every script starts by re-estimating the published model and stops (`assert`) if it does not reproduce the published numbers
+   (incidence 63.2% and 19.8%, comovement gap 0.187, permutation count 18 of 12,870, and so on).
+
+## What each output reproduces
+
+| Output | Manuscript |
+|---|---|
+| `outputs/results_v5.json`, `outputs/tables/`, `outputs/figures/` | Submitted version (steps 1–15) |
+| `outputs/results_r1.json` | Table 4 (bloc-by-month FE, Driscoll–Kraay, US yield), Table 5 (Shapley shares and intervals), Table 6 Panels A–B, Table 2 (Canada with matched maturities, counts), UK wedge, policy rate, subgroups, without Japan |
+| `outputs/results_r1_datos.json` | Table 6 Panel C (Japan, time-varying holdings, debt), Table 7 (euro area, 28 economies, two-year yields, ACM), Table 1 (debt and liquidation) |
+| `outputs/r1/tables/*.tex`, `outputs/r1/figures/*.png` | Tables 1–7, A2 and Figures 1, 2 and 4 of the revised manuscript |
+
+## Data
+
+- `data/raw/` holds every downloaded series used by the submitted version (FRED, OECD, IMF, BIS, central banks and treasuries,
+  Fang, Hardy and Lewis 2025, Holston–Laubach–Williams, Checo et al. 2026).
+- `data/raw/r1_datos_2026-12-01/` holds the series added in the revision, downloaded on 1 December 2026. Each subfolder has a
+  `PROCEDENCIA.md` file (in Spanish) with the exact URL, the series identifiers, the date of download and the transformation, and
+  the processed file used by the scripts:
+  OECD 10-year yields and CPI for twelve additional economies and the euro area; Ministry of Finance of Japan intervention records and
+  nominal GDP (World Bank); two-year yields (U.S. Treasury, Bank of Canada, Bundesbank, Ministry of Finance of Japan, Riksbank, ECB);
+  ACM term premium (Federal Reserve Bank of New York); emerging-market investor base (IMF, Arslanalp and Tsuda); general government
+  gross debt (IMF World Economic Outlook) and, for comparison, OECD Economic Outlook and World Bank debt series.
+- `scripts/download_r1/` contains the scripts that downloaded those series. They need an internet connection and are not part of
+  `run_all.py`. Two sources (IMF DataMapper and the IMF investor-base workbook) refuse automated downloads; they were downloaded in a
+  web browser from the official links given in `PROCEDENCIA.md`.
+
+## Notes
+
+- `data/processed/panel_monthly_v33.csv` contains a column `debt_gdp_gross` that is not used in any result; its values for Japan
+  are about 34 points above the IMF World Economic Outlook. The revised manuscript uses only the IMF series.
+- Comments inside the scripts are in Spanish; variable names and outputs are in English.
+- Random seeds are fixed (42) for every bootstrap and permutation draw.
+
+## How to cite
+
+Restrepo-Morales, J. A., Giraldo Betancur, E. A., Rodríguez Flores, E. A., & Camacho Vargas, A. (2026). Replication package for: Where the Gap Lies: Negative Real Sovereign Yields in Advanced and Emerging Economies, 2015–2024 (Version 6.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24724932
+# ----
+# code de sortie : 0
+# durée (s)      : 1
