@@ -1,0 +1,92 @@
+# commande : ssh sd-92569 cd ~/work/z25260437 && sh compare.sh
+# début    : 2026-12-20T20:00:18Z
+# ----
+=== 1. CSV (compare_csv.py --rtol 1e-6 --atol 1e-9)
+--- toy_example_welfare_1.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- toy_example_welfare_2.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- toy_example_varying_c.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- mkp_positive_welfare.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- mkp_negative_welfare.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== 2. Textes (cmp, puis diff)
+--- cmp section_2_results.txt
+code cmp : 0
+--- diff section_2_results.txt
+code diff : 0
+--- cmp mkp_results.txt
+code cmp : 0
+--- diff mkp_results.txt
+code diff : 0
+=== 3. Hors verdict : run_times.txt (livré, puis régénéré)
+examples/numerical/section 2 calculations.jl: 0.2 minutes
+examples/numerical/section 4 calculations.jl: 9.8 minutes
+examples/mkp/mkp.jl: 20.7 minutes
+examples/numerical/section 2 calculations.jl: 0.1 minutes
+examples/numerical/section 4 calculations.jl: 22.5 minutes
+examples/mkp/mkp.jl: 47.8 minutes
+=== 4. Fichiers de output/ : présents côté livré et côté régénéré
+pkg/Replication package/output:
+total 240
+-rw-rw-r-- 1 replab replab  13168 Dec 19 21:02 mkp_negative.pdf
+-rw-rw-r-- 1 replab replab    659 Dec 19 21:02 mkp_negative_welfare.csv
+-rw-rw-r-- 1 replab replab  14022 Dec 19 21:02 mkp_positive.pdf
+-rw-rw-r-- 1 replab replab 109711 Dec 19 21:02 mkp_positive_scatter.pdf
+-rw-rw-r-- 1 replab replab    666 Dec 19 21:02 mkp_positive_welfare.csv
+-rw-rw-r-- 1 replab replab   5762 Dec 19 21:02 mkp_results.txt
+-rw-rw-r-- 1 replab replab    150 Dec 19 21:02 run_times.txt
+-rw-rw-r-- 1 replab replab    396 Dec 19 21:02 section_2_results.txt
+-rw-rw-r-- 1 replab replab   7114 Dec 19 21:02 toy_example_dgp_1.pdf
+-rw-rw-r-- 1 replab replab   7208 Dec 19 21:02 toy_example_dgp_2.pdf
+-rw-rw-r-- 1 replab replab   1917 Dec 19 21:02 toy_example_varying_c.csv
+-rw-rw-r-- 1 replab replab  13347 Dec 19 21:02 toy_example_varying_c.pdf
+-rw-rw-r-- 1 replab replab  12186 Dec 19 21:02 toy_example_varying_c_robust.pdf
+-rw-rw-r-- 1 replab replab    942 Dec 19 21:02 toy_example_welfare_1.csv
+-rw-rw-r-- 1 replab replab  11438 Dec 19 21:02 toy_example_welfare_1.pdf
+-rw-rw-r-- 1 replab replab    894 Dec 19 21:02 toy_example_welfare_2.csv
+-rw-rw-r-- 1 replab replab   5800 Dec 19 21:02 toy_example_welfare_2.pdf
+
+run/output:
+total 240
+-rw-rw-r-- 1 replab replab  13168 Dec 19 22:19 mkp_negative.pdf
+-rw-rw-r-- 1 replab replab    659 Dec 19 22:19 mkp_negative_welfare.csv
+-rw-rw-r-- 1 replab replab  14022 Dec 19 21:54 mkp_positive.pdf
+-rw-rw-r-- 1 replab replab 109711 Dec 19 21:54 mkp_positive_scatter.pdf
+-rw-rw-r-- 1 replab replab    666 Dec 19 21:54 mkp_positive_welfare.csv
+-rw-rw-r-- 1 replab replab   5762 Dec 19 22:19 mkp_results.txt
+-rw-rw-r-- 1 replab replab    151 Dec 19 22:19 run_times.txt
+-rw-rw-r-- 1 replab replab    396 Dec 19 21:09 section_2_results.txt
+-rw-rw-r-- 1 replab replab   7114 Dec 19 21:18 toy_example_dgp_1.pdf
+-rw-rw-r-- 1 replab replab   7208 Dec 19 21:18 toy_example_dgp_2.pdf
+-rw-rw-r-- 1 replab replab   1917 Dec 19 21:31 toy_example_varying_c.csv
+-rw-rw-r-- 1 replab replab  13347 Dec 19 21:31 toy_example_varying_c.pdf
+-rw-rw-r-- 1 replab replab  12186 Dec 19 21:31 toy_example_varying_c_robust.pdf
+-rw-rw-r-- 1 replab replab    942 Dec 19 21:17 toy_example_welfare_1.csv
+-rw-rw-r-- 1 replab replab  11438 Dec 19 21:18 toy_example_welfare_1.pdf
+-rw-rw-r-- 1 replab replab    894 Dec 19 21:17 toy_example_welfare_2.csv
+-rw-rw-r-- 1 replab replab   5800 Dec 19 21:18 toy_example_welfare_2.pdf
+=== 5. PDF (sha256sum, information)
+5bd98e5814589c7674b19e2a424e5e855f3dc08f7cc0d1aed8dd0541b2110713  pkg/Replication package/output/mkp_negative.pdf
+ef2135be5d2930cf890bb439db9b59b92fd1012d67af4443945ca6441969e8ce  run/output/mkp_negative.pdf
+09f6f6baff7d573e8b1345b7e0756997949c5ecb86cbf7a046453d1159a76cdf  pkg/Replication package/output/mkp_positive.pdf
+6eb2dc14a3968baf266c2f8eb2af614683f0dad07d9fd937c8b6eb9477a57a0d  run/output/mkp_positive.pdf
+144123d6bac868b1a6f77b77f43991a4fe92f2bf7ac6bcb6091295542734f3c5  pkg/Replication package/output/mkp_positive_scatter.pdf
+589957623d337b117c081997ac518f618c7f1b1d8ec18d759e60cb8114abae68  run/output/mkp_positive_scatter.pdf
+c1b06c810658d681e5b5f054c37e11f6f2975c8502d3a5b9a03294532b05d537  pkg/Replication package/output/toy_example_dgp_1.pdf
+351b9f805ff0cf31917d9fcf49320c9d67b7d38177a48222e6b8312da62879cf  run/output/toy_example_dgp_1.pdf
+3cdb9fb3a78a9d5c5c62da74d61c1c7e1616d7e53e83e9aa113f5b5de1f6ea10  pkg/Replication package/output/toy_example_dgp_2.pdf
+33384836fc6fa156a203dfd27d11821888277f08b65f3c0347e949555f091ee9  run/output/toy_example_dgp_2.pdf
+4e9519efdec7767636205c677e79449cfc1d891a145149c712c833c0b15b7941  pkg/Replication package/output/toy_example_varying_c.pdf
+afde28dff987a2c3b507393238af9f021cde0a046b3438255741db0a04eb72e0  run/output/toy_example_varying_c.pdf
+166bca6aa5e502b23934ba5525537e7fe82d2e59fdb974c77615b121d017f4d3  pkg/Replication package/output/toy_example_varying_c_robust.pdf
+bcea58d6f3277b1e0a9fa60351782162e25863e8ed422860a3767ac0d0fe8fc5  run/output/toy_example_varying_c_robust.pdf
+41d4ea0dcfe0c003e75f83869b78c4ba066f08ebb0cbd97ecef097425414d846  pkg/Replication package/output/toy_example_welfare_1.pdf
+ca16bad9d69adecadbde33abe93c492303bc09dbfbbc919f2172846cc1085067  run/output/toy_example_welfare_1.pdf
+063263dd58c7fa4dbe82dc35f36d25b2572c5a845fb01c363037ec9dd0b75c04  pkg/Replication package/output/toy_example_welfare_2.pdf
+d459f9b8f0a5630b5f6b2dbb3c02d27979330a5f8374d504f287f170040f40bd  run/output/toy_example_welfare_2.pdf
+# ----
+# code de sortie : 0
+# durée (s)      : 0

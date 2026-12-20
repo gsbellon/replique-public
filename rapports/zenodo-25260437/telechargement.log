@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 sh work/telechargement.sh
+# début    : 2026-12-19T20:02:05Z
+# ----
+3ce16a407704c21d6dc9e379b3a75480  pkg.zip
+pkg.zip: OK
+code extraction : 0
+35
+# ----
+# code de sortie : 0
+# durée (s)      : 28

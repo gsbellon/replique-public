@@ -1,0 +1,617 @@
+# commande : ssh sd-92569 cd ~/work/z25260437 && sh lance_build.sh
+# début    : 2026-12-19T20:03:30Z
+# ----
+STEP 1/4: FROM docker.io/library/julia@sha256:b11ce0cc9e3f7e341947116aa7d4e813e7014a93b5883164bd727a11d1e3add9
+STEP 2/4: ENV JULIA_DEPOT_PATH=/opt/depot
+--> bae1a0b1647f
+STEP 3/4: COPY Project.toml Manifest.toml /opt/proj/
+--> 4740ad2fe523
+STEP 4/4: RUN julia --project=/opt/proj -e 'import Pkg; Pkg.instantiate(); Pkg.precompile()' && chmod -R a+rwX /opt/depot
+Precompiling packages...
+    761.3 ms  ✓ UUIDs
+    770.9 ms  ✓ Logging
+    940.3 ms  ✓ OpenSSL_jll
+    890.9 ms  ✓ Unicode
+    907.5 ms  ✓ MozillaCACerts_jll
+    951.2 ms  ✓ NetworkOptions
+    967.8 ms  ✓ nghttp2_jll
+   1050.6 ms  ✓ CompilerSupportLibraries_jll
+    735.9 ms  ✓ Zlib_jll
+    694.7 ms  ✓ LibSSH2_jll
+    834.5 ms  ✓ Base64
+    789.7 ms  ✓ p7zip_jll
+    942.2 ms  ✓ Printf
+    552.7 ms  ✓ LibGit2_jll
+    674.2 ms  ✓ LibCURL_jll
+   2779.0 ms  ✓ ArgTools
+    945.6 ms  ✓ LibCURL
+    661.5 ms  ✓ Tar
+   3747.6 ms  ✓ Dates
+   4063.0 ms  ✓ LibGit2
+    624.3 ms  ✓ TOML
+   4103.7 ms  ✓ Downloads
+  10503.8 ms  ✓ StyledStrings
+   2756.8 ms  ✓ JuliaSyntaxHighlighting
+   4961.2 ms  ✓ Markdown
+  62994.1 ms  ✓ Pkg
+  26 dependencies successfully precompiled in 82 seconds
+  Installing known registries into `/opt/depot`
+       Added `General` registry to /opt/depot/registries
+   Installed libdecor_jll ───────────────── v0.2.2+0
+   Installed x265_jll ───────────────────── v4.1.0+0
+   Installed libfdk_aac_jll ─────────────── v2.0.4+0
+   Installed Libmount_jll ───────────────── v2.42.4+0
+   Installed GR_jll ─────────────────────── v0.73.27+0
+   Installed JpegTurbo_jll ──────────────── v3.2.1+0
+   Installed HypergeometricFunctions ────── v0.3.31
+   Installed StatsFuns ──────────────────── v2.3.1
+   Installed Accessors ──────────────────── v0.1.46
+   Installed Opus_jll ───────────────────── v1.6.1+0
+   Installed Xorg_xkbcomp_jll ───────────── v1.5.0+0
+   Installed Preferences ────────────────── v1.6.1
+   Installed MutableArithmetics ─────────── v1.9.5
+   Installed LERC_jll ───────────────────── v4.3.0+0
+   Installed RelocatableFolders ─────────── v1.0.1
+   Installed InlineStrings ──────────────── v2.0.1
+   Installed Measures ───────────────────── v0.3.3
+   Installed Contour ────────────────────── v0.6.3
+   Installed ColorSchemes ───────────────── v3.32.0
+   Installed GR ─────────────────────────── v0.73.27
+   Installed Xorg_xcb_util_wm_jll ───────── v0.4.2+0
+   Installed Xorg_xcb_util_image_jll ────── v0.4.1+0
+   Installed PDMats ─────────────────────── v0.11.41
+   Installed PlotUtils ──────────────────── v1.5.1
+   Installed Roots ──────────────────────── v3.0.15
+   Installed RecipesPipeline ────────────── v0.6.12
+   Installed InvertedIndices ────────────── v1.3.1
+   Installed EnumX ──────────────────────── v1.0.7
+   Installed DelimitedFiles ─────────────── v1.9.1
+   Installed Cairo_jll ──────────────────── v1.18.8+1
+   Installed OpenBLAS32_jll ─────────────── v0.3.34+2
+   Installed libva_jll ──────────────────── v2.24.1+0
+   Installed Xorg_libSM_jll ─────────────── v1.2.6+0
+   Installed DataFrames ─────────────────── v1.8.3
+   Installed Fontconfig_jll ─────────────── v2.18.4+0
+   Installed Xorg_xcb_util_jll ──────────── v0.4.1+0
+   Installed Statistics ─────────────────── v1.11.5
+   Installed EpollShim_jll ──────────────── v0.0.20230411+1
+   Installed Xorg_libXau_jll ────────────── v1.0.13+0
+   Installed Xorg_libxkbfile_jll ────────── v1.2.0+0
+   Installed Xorg_libXinerama_jll ───────── v1.1.7+0
+   Installed Gamma ──────────────────────── v1.2.1
+   Installed DataStrings ────────────────── v1.1.0
+   Installed FiniteDiff ─────────────────── v2.33.0
+   Installed FFMPEG ─────────────────────── v0.4.6
+   Installed IrrationalConstants ────────── v0.2.7
+   Installed Missings ───────────────────── v1.2.1
+   Installed HiGHS_jll ──────────────────── v1.16.0+0
+   Installed Showoff ────────────────────── v1.1.1
+   Installed PtrArrays ──────────────────── v1.4.0
+   Installed Xorg_libpciaccess_jll ──────── v0.19.0+0
+   Installed JSON ───────────────────────── v1.13.4
+   Installed ADTypes ────────────────────── v1.24.0
+   Installed Xorg_xcb_util_keysyms_jll ──── v0.4.1+0
+   Installed SpecialFunctions ───────────── v2.9.2
+   Installed Pango_jll ──────────────────── v1.58.2+0
+   Installed xkbcommon_jll ──────────────── v1.13.0+0
+   Installed Bzip2_jll ──────────────────── v1.0.9+0
+   Installed MathOptInterface ───────────── v1.54.0
+   Installed CodecBzip2 ─────────────────── v0.8.5
+   Installed PlotThemes ─────────────────── v3.3.0
+   Installed StaticArraysCore ───────────── v1.4.5
+   Installed TranscodingStreams ─────────── v0.11.3
+   Installed NaNMath ────────────────────── v1.1.5
+   Installed SentinelArrays ─────────────── v1.4.11
+   Installed fzf_jll ────────────────────── v0.61.1+0
+   Installed XZ_jll ─────────────────────── v5.8.4+0
+   Installed HarfBuzz_jll ───────────────── v100.15001.0+0
+   Installed FriBidi_jll ────────────────── v1.0.19+0
+   Installed NLSolversBase ──────────────── v8.0.1
+   Installed GLFW_jll ───────────────────── v3.5.1+0
+   Installed UnicodeFun ─────────────────── v0.4.1
+   Installed Rmath_jll ──────────────────── v0.5.2+0
+   Installed FreeType2_jll ──────────────── v2.15.0+0
+   Installed CommonSubexpressions ───────── v0.3.1
+   Installed x264_jll ───────────────────── v10164.0.1+0
+   Installed StatsAPI ───────────────────── v1.8.0
+   Installed JLFzf ──────────────────────── v0.1.11
+   Installed DataStructures ─────────────── v0.19.7
+   Installed Colors ─────────────────────── v0.13.4
+   Installed Compat ─────────────────────── v4.18.1
+   Installed CodecZlib ──────────────────── v0.7.9
+   Installed JuMP ───────────────────────── v1.32.1
+   Installed StatsBase ──────────────────── v0.34.14
+   Installed Qt6Svg_jll ─────────────────── v6.10.2+0
+   Installed libaom_jll ─────────────────── v3.15.3+0
+   Installed libpng_jll ─────────────────── v1.6.59+1
+   Installed Scratch ────────────────────── v1.3.0
+   Installed ColorTypes ─────────────────── v0.12.5
+   Installed Xorg_libxcb_jll ────────────── v1.17.1+0
+   Installed Dbus_jll ───────────────────── v1.16.2+0
+   Installed mtdev_jll ──────────────────── v1.1.7+0
+   Installed DiffRules ──────────────────── v1.18.0
+   Installed CSV ────────────────────────── v1.3.0
+   Installed Plots ──────────────────────── v1.41.8
+   Installed eudev_jll ──────────────────── v3.2.14+0
+   Installed Xorg_libXext_jll ───────────── v1.3.8+0
+   Installed Zstd_jll ───────────────────── v1.6.0+1
+   Installed TableTraits ────────────────── v1.0.1
+   Installed TensorCore ─────────────────── v0.1.1
+   Installed Xorg_xcb_util_cursor_jll ───── v0.1.6+0
+   Installed DiffResults ────────────────── v1.1.0
+   Installed Expat_jll ──────────────────── v2.11.0+0
+   Installed PooledArrays ───────────────── v1.4.3
+   Installed Parsers ────────────────────── v3.0.6
+   Installed Libtiff_jll ────────────────── v4.7.3+0
+   Installed Setfield ───────────────────── v1.2.0
+   Installed PrettyTables ───────────────── v3.5.1
+   Installed Format ─────────────────────── v1.3.7
+   Installed ConstructionBase ───────────── v1.6.1
+   Installed JLLWrappers ────────────────── v1.8.0
+   Installed Libffi_jll ─────────────────── v3.4.7+0
+   Installed DataValueInterfaces ────────── v1.0.0
+   Installed PositiveFactorizations ─────── v0.2.4
+   Installed OrderedCollections ─────────── v2.0.3
+   Installed ColorVectorSpace ───────────── v0.11.3
+   Installed Xorg_libXrender_jll ────────── v0.9.13+0
+   Installed Ogg_jll ────────────────────── v1.3.6+0
+   Installed Xorg_libXi_jll ─────────────── v1.8.5+0
+   Installed LineSearches ───────────────── v7.8.2
+   Installed libinput_jll ───────────────── v1.28.1+0
+   Installed Vulkan_Loader_jll ──────────── v1.3.243+0
+   Installed libevdev_jll ───────────────── v1.13.4+0
+   Installed ArrayInterface ─────────────── v7.30.2
+   Installed Reexport ───────────────────── v1.2.2
+   Installed Qt6Declarative_jll ─────────── v6.10.2+2
+   Installed CompositionsBase ───────────── v0.1.2
+   Installed MacroTools ─────────────────── v0.5.16
+   Installed LogExpFunctions ────────────── v1.0.6
+   Installed Qt6ShaderTools_jll ─────────── v6.10.2+1
+   Installed OpenSpecFun_jll ────────────── v0.5.6+0
+   Installed Ghostscript_jll ────────────── v9.55.1+0
+   Installed AliasTables ────────────────── v1.1.3
+   Installed UnPack ─────────────────────── v1.0.2
+   Installed InverseFunctions ───────────── v0.1.18
+   Installed CommonSolve ────────────────── v0.2.14
+   Installed Libuuid_jll ────────────────── v2.42.4+0
+   Installed Durations ──────────────────── v1.4.1
+   Installed Xorg_libXcursor_jll ────────── v1.2.4+0
+   Installed HiGHS ──────────────────────── v1.27.0
+   Installed Xorg_xcb_util_renderutil_jll ─ v0.3.10+0
+   Installed DocStringExtensions ────────── v0.10.2
+   Installed DifferentiationInterface ───── v0.7.22
+   Installed Crayons ────────────────────── v4.2.0
+   Installed Pixman_jll ─────────────────── v0.46.4+0
+   Installed Rmath ──────────────────────── v0.9.0
+   Installed Xorg_libICE_jll ────────────── v1.1.2+0
+   Installed Wayland_jll ────────────────── v1.24.0+0
+   Installed Adapt ──────────────────────── v4.8.0
+   Installed Graphite2_jll ──────────────── v1.3.16+0
+   Installed Xorg_xtrans_jll ────────────── v1.6.0+0
+   Installed libass_jll ─────────────────── v0.17.5+0
+   Installed libdrm_jll ─────────────────── v2.4.134+0
+   Installed Latexify ───────────────────── v0.16.12
+   Installed Tables ─────────────────────── v1.14.0
+   Installed FFMPEG_jll ─────────────────── v9.0.2+0
+   Installed LLVMOpenMP_jll ─────────────── v23.1.1+0
+   Installed DataAPI ────────────────────── v1.16.0
+   Installed Xorg_libXrandr_jll ─────────── v1.5.6+0
+   Installed FixedPointNumbers ──────────── v0.8.6
+   Installed Xorg_xkeyboard_config_jll ──── v2.48.0+0
+   Installed RecipesBase ────────────────── v1.4.0
+   Installed Xorg_libXfixes_jll ─────────── v6.0.2+0
+   Installed Qt6Wayland_jll ─────────────── v6.10.2+1
+   Installed GettextRuntime_jll ─────────── v0.22.4+0
+   Installed Libiconv_jll ───────────────── v1.18.1
+   Installed PrecompileTools ────────────── v1.4.0
+   Installed Optim ──────────────────────── v2.3.2
+   Installed IteratorInterfaceExtensions ── v1.0.0
+   Installed Qt6Base_jll ────────────────── v6.10.2+2
+   Installed LazyJLLWrappers ────────────── v1.2.7
+   Installed LaTeXStrings ───────────────── v1.4.1
+   Installed libvorbis_jll ──────────────── v1.3.8+0
+   Installed LAME_jll ───────────────────── v3.100.3+0
+   Installed FillArrays ─────────────────── v1.19.0
+   Installed Glib_jll ───────────────────── v2.90.1+0
+   Installed Libglvnd_jll ───────────────── v1.7.1+1
+   Installed Requires ───────────────────── v1.3.1
+   Installed MathOptIIS ─────────────────── v0.2.1
+   Installed ForwardDiff ────────────────── v1.5.0
+   Installed QuadGK ─────────────────────── v2.11.3
+   Installed Parameters ─────────────────── v0.13.1
+   Installed Unzip ──────────────────────── v0.2.0
+   Installed Xorg_libXdmcp_jll ──────────── v1.1.6+0
+   Installed Xorg_libX11_jll ────────────── v1.8.14+0
+   Installed StringManipulation ─────────── v0.6.1
+   Installed StructUtils ────────────────── v2.12.1
+   Installed SortingAlgorithms ──────────── v1.2.3
+   Installed Distributions ──────────────── v0.25.135
+  Installing 82 artifacts
+   Installed artifact Pixman                   390.8 KiB
+   Installed artifact LLVMOpenMP               738.9 KiB
+   Installed artifact Bzip2                    503.5 KiB
+   Installed artifact Xorg_xcb_util_renderutil 32.1 KiB
+   Installed artifact Xorg_libpciaccess        26.2 KiB
+   Installed artifact Xorg_xtrans              48.2 KiB
+   Installed artifact Qt6ShaderTools           2.1 MiB
+   Installed artifact Qt6Wayland               1.4 MiB
+   Installed artifact Xorg_xcb_util_wm         147.9 KiB
+   Installed artifact Xorg_libXrender          436.0 KiB
+   Installed artifact HarfBuzz                 2.3 MiB
+   Installed artifact mtdev                    79.6 KiB
+   Installed artifact XZ                       1.6 MiB
+   Installed artifact Libuuid                  4.0 MiB
+   Installed artifact Xorg_libSM               164.1 KiB
+   Installed artifact FriBidi                  83.1 KiB
+   Installed artifact Pango                    1.1 MiB
+   Installed artifact OpenBLAS32               10.3 MiB
+   Installed artifact eudev                    3.9 MiB
+   Installed artifact Libglvnd                 833.5 KiB
+   Installed artifact libinput                 1.0 MiB
+   Installed artifact Xorg_xcb_util            39.5 KiB
+   Installed artifact Rmath                    121.8 KiB
+   Installed artifact Vulkan_Loader            177.3 KiB
+   Installed artifact Dbus                     489.8 KiB
+   Installed artifact Xorg_xkbcomp             275.1 KiB
+   Installed artifact GLFW                     191.7 KiB
+   Installed artifact Xorg_xcb_util_cursor     27.6 KiB
+   Installed artifact libdecor                 44.1 KiB
+   Installed artifact Xorg_libXau              36.6 KiB
+   Installed artifact Xorg_libXext             286.6 KiB
+   Installed artifact Cairo                    925.8 KiB
+   Installed artifact Xorg_xcb_util_image      54.3 KiB
+   Installed artifact libfdk_aac               2.8 MiB
+   Installed artifact x264                     2.1 MiB
+   Installed artifact xkbcommon                298.7 KiB
+   Installed artifact Xorg_libXi               1.6 MiB
+   Installed artifact fzf                      3.3 MiB
+   Installed artifact libaom                   6.6 MiB
+   Installed artifact LERC                     275.7 KiB
+   Installed artifact Xorg_libXinerama         25.5 KiB
+   Installed artifact libpng                   329.5 KiB
+   Installed artifact Xorg_xcb_util_keysyms    17.8 KiB
+   Installed artifact Libmount                 7.0 MiB
+   Installed artifact GettextRuntime           543.0 KiB
+   Installed artifact Glib                     8.0 MiB
+   Installed artifact Graphite2                120.3 KiB
+   Installed artifact Xorg_libXrandr           97.3 KiB
+   Installed artifact Libiconv                 2.0 MiB
+   Installed artifact Xorg_libxkbfile          91.1 KiB
+   Installed artifact x265                     1.4 MiB
+   Installed artifact libva                    237.5 KiB
+   Installed artifact Xorg_libxcb              2.1 MiB
+   Installed artifact Ghostscript              31.4 MiB
+   Installed artifact Xorg_libXdmcp            67.7 KiB
+   Installed artifact libass                   429.9 KiB
+   Installed artifact Qt6Svg                   386.4 KiB
+   Installed artifact GR                       20.4 MiB
+   Installed artifact Libffi                   44.2 KiB
+   Installed artifact libvorbis                271.0 KiB
+   Installed artifact Wayland                  390.6 KiB
+   Installed artifact libevdev                 117.1 KiB
+   Installed artifact Fontconfig               1.1 MiB
+   Installed artifact Opus                     960.9 KiB
+   Installed artifact HiGHS                    3.5 MiB
+   Installed artifact Xorg_libX11              4.8 MiB
+   Installed artifact OpenSpecFun              194.9 KiB
+   Installed artifact Expat                    322.1 KiB
+   Installed artifact LAME                     292.5 KiB
+   Installed artifact Zstd                     602.3 KiB
+   Installed artifact FreeType2                1.5 MiB
+   Installed artifact Ogg                      250.3 KiB
+   Installed artifact Xorg_libICE              384.9 KiB
+   Installed artifact libdrm                   372.6 KiB
+   Installed artifact Libtiff                  2.4 MiB
+   Installed artifact Xorg_xkeyboard_config    1.1 MiB
+   Installed artifact JpegTurbo                1.9 MiB
+   Installed artifact Xorg_libXfixes           59.0 KiB
+   Installed artifact Xorg_libXcursor          227.1 KiB
+   Installed artifact FFMPEG                   12.0 MiB
+   Installed artifact Qt6Declarative           23.8 MiB
+   Installed artifact Qt6Base                  23.1 MiB
+Precompiling packages...
+    747.1 ms  ✓ LaTeXStrings
+    744.3 ms  ✓ Contour
+    807.8 ms  ✓ TensorCore
+    808.2 ms  ✓ Future
+    851.4 ms  ✓ IteratorInterfaceExtensions
+    871.7 ms  ✓ PositiveFactorizations
+    918.8 ms  ✓ StatsAPI
+   1056.3 ms  ✓ DataStrings
+    615.7 ms  ✓ UnPack
+    787.8 ms  ✓ InverseFunctions
+    859.8 ms  ✓ Measures
+    932.4 ms  ✓ OpenLibm_jll
+    939.5 ms  ✓ SuiteSparse_jll
+   1314.1 ms  ✓ Serialization
+   1239.9 ms  ✓ Statistics
+    633.2 ms  ✓ DataValueInterfaces
+   2687.9 ms  ✓ Format
+   2039.6 ms  ✓ FillArrays
+    703.2 ms  ✓ Reexport
+   1068.6 ms  ✓ EnumX
+   1471.3 ms  ✓ Requires
+    920.9 ms  ✓ Mmap
+    792.3 ms  ✓ CompositionsBase
+   1436.4 ms  ✓ InlineStrings
+    971.4 ms  ✓ PtrArrays
+   1097.2 ms  ✓ PCRE2_jll
+   2640.6 ms  ✓ DocStringExtensions
+   1176.3 ms  ✓ TranscodingStreams
+   1070.3 ms  ✓ InvertedIndices
+   3987.5 ms  ✓ OrderedCollections
+   3606.4 ms  ✓ Unzip
+   1012.8 ms  ✓ Adapt
+    882.6 ms  ✓ DataAPI
+    824.7 ms  ✓ StaticArraysCore
+    678.0 ms  ✓ Showoff
+    855.0 ms  ✓ Scratch
+   3591.4 ms  ✓ ConstructionBase
+   5280.2 ms  ✓ IrrationalConstants
+   2544.9 ms  ✓ Durations
+   6982.4 ms  ✓ MacroTools
+   2878.4 ms  ✓ SentinelArrays
+   1763.2 ms  ✓ Preferences
+    669.4 ms  ✓ TableTraits
+    782.0 ms  ✓ InverseFunctions → InverseFunctionsDatesExt
+    800.2 ms  ✓ FillArrays → FillArraysStatisticsExt
+    911.3 ms  ✓ DelimitedFiles
+    783.9 ms  ✓ CompositionsBase → CompositionsBaseInverseFunctionsExt
+   5288.6 ms  ✓ Crayons
+    791.5 ms  ✓ InlineStrings → SerializationExt
+   4934.8 ms  ✓ StructUtils
+    859.8 ms  ✓ AliasTables
+   3632.4 ms  ✓ Compat
+   1102.2 ms  ✓ CodecZlib
+   3195.9 ms  ✓ NaNMath
+    865.3 ms  ✓ Parameters
+   5189.7 ms  ✓ InteractiveUtils
+    730.0 ms  ✓ DiffResults
+    988.1 ms  ✓ PooledArrays
+    771.5 ms  ✓ RelocatableFolders
+    918.4 ms  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+    882.1 ms  ✓ CommonSubexpressions
+    948.3 ms  ✓ JLLWrappers
+   1330.7 ms  ✓ LogExpFunctions
+    929.9 ms  ✓ PrecompileTools
+    924.4 ms  ✓ LazyJLLWrappers
+   3482.8 ms  ✓ DataStructures
+    746.3 ms  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+   3226.7 ms  ✓ Missings
+    996.2 ms  ✓ Compat → CompatLinearAlgebraExt
+   3810.8 ms  ✓ ArrayInterface
+   6520.7 ms  ✓ FixedPointNumbers
+   1195.0 ms  ✓ Graphite2_jll
+    951.8 ms  ✓ EpollShim_jll
+   1495.5 ms  ✓ Libmount_jll
+   2311.8 ms  ✓ Setfield
+   1051.4 ms  ✓ LLVMOpenMP_jll
+   1554.3 ms  ✓ Bzip2_jll
+   1308.5 ms  ✓ Xorg_libpciaccess_jll
+   1182.2 ms  ✓ Rmath_jll
+   4669.7 ms  ✓ Tables
+   1160.0 ms  ✓ Xorg_libICE_jll
+  10382.5 ms  ✓ SparseArrays
+   1354.7 ms  ✓ Xorg_libXau_jll
+   1477.2 ms  ✓ libfdk_aac_jll
+   1774.7 ms  ✓ libpng_jll
+   1483.7 ms  ✓ LERC_jll
+   1707.1 ms  ✓ LAME_jll
+   1347.7 ms  ✓ fzf_jll
+   1828.6 ms  ✓ JpegTurbo_jll
+   1155.0 ms  ✓ mtdev_jll
+   1312.3 ms  ✓ Ogg_jll
+   6383.9 ms  ✓ Accessors
+   1291.5 ms  ✓ Xorg_libXdmcp_jll
+   1765.7 ms  ✓ XZ_jll
+   1282.2 ms  ✓ x265_jll
+   1257.5 ms  ✓ x264_jll
+   1209.5 ms  ✓ libaom_jll
+   1075.2 ms  ✓ Xorg_xtrans_jll
+   1211.7 ms  ✓ Expat_jll
+   1667.0 ms  ✓ Zstd_jll
+   1508.3 ms  ✓ Opus_jll
+   1327.5 ms  ✓ libevdev_jll
+   1431.0 ms  ✓ eudev_jll
+   1608.8 ms  ✓ Libffi_jll
+   1475.4 ms  ✓ FriBidi_jll
+   1663.4 ms  ✓ OpenSpecFun_jll
+   1304.0 ms  ✓ Libuuid_jll
+   1539.6 ms  ✓ HiGHS_jll
+    858.7 ms  ✓ LogExpFunctions → LogExpFunctionsInverseFunctionsExt
+   1508.3 ms  ✓ OpenBLAS32_jll
+  10322.2 ms  ✓ Test
+    933.8 ms  ✓ CommonSolve
+   1511.8 ms  ✓ Gamma
+   1696.0 ms  ✓ ADTypes
+    976.7 ms  ✓ SortingAlgorithms
+    726.9 ms  ✓ ArrayInterface → ArrayInterfaceFillArraysExt
+    926.9 ms  ✓ ArrayInterface → ArrayInterfaceStaticArraysCoreExt
+   2877.7 ms  ✓ RecipesBase
+   1464.4 ms  ✓ Pixman_jll
+    862.5 ms  ✓ CodecBzip2
+   4114.1 ms  ✓ Libiconv_jll
+   2071.6 ms  ✓ FreeType2_jll
+   1312.8 ms  ✓ libdrm_jll
+   4109.2 ms  ✓ QuadGK
+   1475.5 ms  ✓ Rmath
+    739.1 ms  ✓ StructUtils → StructUtilsTablesExt
+    958.1 ms  ✓ SuiteSparse
+   1315.1 ms  ✓ Xorg_libSM_jll
+   1262.1 ms  ✓ Statistics → SparseArraysExt
+   1309.5 ms  ✓ FillArrays → FillArraysSparseArraysExt
+   1335.7 ms  ✓ Adapt → AdaptSparseArraysExt
+   1416.6 ms  ✓ ArrayInterface → ArrayInterfaceSparseArraysExt
+   5553.2 ms  ✓ ColorTypes
+   1164.6 ms  ✓ Accessors → LinearAlgebraExt
+   1774.7 ms  ✓ libvorbis_jll
+   1431.2 ms  ✓ Libtiff_jll
+   8562.4 ms  ✓ StringManipulation
+   1906.9 ms  ✓ Dbus_jll
+   1599.5 ms  ✓ libinput_jll
+   3339.7 ms  ✓ Ghostscript_jll
+   1559.2 ms  ✓ Wayland_jll
+    934.7 ms  ✓ Accessors → TestExt
+   1294.3 ms  ✓ InverseFunctions → InverseFunctionsTestExt
+   4020.1 ms  ✓ Xorg_libxcb_jll
+    763.6 ms  ✓ ADTypes → ADTypesConstructionBaseExt
+   1063.4 ms  ✓ FiniteDiff
+   1886.3 ms  ✓ HypergeometricFunctions
+   1647.2 ms  ✓ GettextRuntime_jll
+   1838.7 ms  ✓ Fontconfig_jll
+   4435.1 ms  ✓ SpecialFunctions
+   2064.1 ms  ✓ PDMats
+    772.2 ms  ✓ ColorTypes → StyledStringsExt
+   3844.8 ms  ✓ DifferentiationInterface
+   1366.0 ms  ✓ Xorg_xcb_util_jll
+   1424.0 ms  ✓ Xorg_libX11_jll
+   6214.7 ms  ✓ StatsBase
+   1318.6 ms  ✓ FiniteDiff → FiniteDiffSparseArraysExt
+   6196.2 ms  ✓ ColorVectorSpace
+   1456.3 ms  ✓ DiffRules
+  10717.6 ms  ✓ MutableArithmetics
+   2784.6 ms  ✓ Glib_jll
+   1169.0 ms  ✓ FillArrays → FillArraysPDMatsExt
+   7511.8 ms  ✓ Roots
+   1122.1 ms  ✓ DifferentiationInterface → DifferentiationInterfaceFiniteDiffExt
+   1447.2 ms  ✓ Xorg_xcb_util_image_jll
+   8261.2 ms  ✓ Latexify
+   1614.9 ms  ✓ DifferentiationInterface → DifferentiationInterfaceSparseArraysExt
+   1389.8 ms  ✓ Xorg_xcb_util_keysyms_jll
+   1299.9 ms  ✓ Xorg_xcb_util_renderutil_jll
+   1554.6 ms  ✓ Xorg_xcb_util_wm_jll
+   1432.3 ms  ✓ Xorg_libXext_jll
+   4890.2 ms  ✓ StatsFuns
+   1720.4 ms  ✓ Xorg_libXrender_jll
+   1403.4 ms  ✓ Xorg_libXfixes_jll
+   1553.5 ms  ✓ Xorg_libxkbfile_jll
+  10756.4 ms  ✓ Colors
+    929.6 ms  ✓ ColorVectorSpace → SpecialFunctionsExt
+   1408.2 ms  ✓ PDMats → StatsBaseExt
+   1372.1 ms  ✓ Latexify → SparseArraysExt
+   1419.0 ms  ✓ Xorg_xcb_util_cursor_jll
+   1386.6 ms  ✓ Xorg_libXinerama_jll
+    758.1 ms  ✓ StatsFuns → InverseFunctionsExt
+   1883.4 ms  ✓ Libglvnd_jll
+   1525.4 ms  ✓ Xorg_libXrandr_jll
+   1488.3 ms  ✓ Xorg_libXcursor_jll
+   1960.7 ms  ✓ Cairo_jll
+   1776.5 ms  ✓ Xorg_libXi_jll
+   3983.1 ms  ✓ NLSolversBase
+   1469.1 ms  ✓ libva_jll
+   1374.2 ms  ✓ Xorg_xkbcomp_jll
+   1570.8 ms  ✓ HarfBuzz_jll
+   1451.0 ms  ✓ Xorg_xkeyboard_config_jll
+   1648.2 ms  ✓ libass_jll
+   2138.0 ms  ✓ Pango_jll
+   1792.1 ms  ✓ xkbcommon_jll
+   4358.4 ms  ✓ LineSearches
+   1847.1 ms  ✓ Vulkan_Loader_jll
+   1899.9 ms  ✓ libdecor_jll
+  10060.6 ms  ✓ ForwardDiff
+   3114.1 ms  ✓ FFMPEG_jll
+   1434.1 ms  ✓ Roots → RootsForwardDiffExt
+   2414.4 ms  ✓ GLFW_jll
+   9455.5 ms  ✓ ColorSchemes
+   1218.6 ms  ✓ FFMPEG
+   3460.3 ms  ✓ Qt6Base_jll
+   4226.0 ms  ✓ DifferentiationInterface → DifferentiationInterfaceForwardDiffExt
+  10722.1 ms  ✓ Distributions
+   1950.4 ms  ✓ Qt6Svg_jll
+   2354.2 ms  ✓ Qt6ShaderTools_jll
+   2499.9 ms  ✓ GR_jll
+   7896.3 ms  ✓ Optim
+   1905.1 ms  ✓ Distributions → DistributionsTestExt
+  39463.4 ms  ✓ Parsers
+    533.2 ms  ✓ InlineStrings → ParsersExt
+   4174.5 ms  ✓ Qt6Declarative_jll
+    883.4 ms  ✓ Qt6Wayland_jll
+  14943.1 ms  ✓ PlotUtils
+   4646.3 ms  ✓ PlotThemes
+   6702.7 ms  ✓ RecipesPipeline
+  24462.2 ms  ✓ JSON
+    505.5 ms  ✓ JSON → JSONSerializationExt
+  74845.8 ms  ✓ REPL
+    945.8 ms  ✓ JLFzf
+   1990.6 ms  ✓ UnicodeFun
+   7677.8 ms  ✓ GR
+   7619.2 ms  ✓ Pkg → REPLExt
+  50870.2 ms  ✓ CSV
+    967.7 ms  ✓ CSV → CSVInlineStringsExt
+  34201.4 ms  ✓ PrettyTables
+  50352.9 ms  ✓ MathOptInterface
+   1922.6 ms  ✓ MathOptIIS
+   2041.2 ms  ✓ Optim → OptimMOIExt
+  11913.5 ms  ✓ HiGHS
+  78323.3 ms  ✓ Plots
+  55437.0 ms  ✓ DataFrames
+  40429.3 ms  ✓ JuMP
+   1550.4 ms  ✓ StructUtils → StructUtilsDataFramesExt
+   1574.5 ms  ✓ Latexify → DataFramesExt
+  238 dependencies successfully precompiled in 180 seconds. 26 already precompiled.
+COMMIT replab-evpc
+--> ef2f9bd8cc46
+Successfully tagged localhost/replab-evpc:latest
+ef2f9bd8cc4663bec499ab9f27a4fdefc8cb4f8bb4583b92a903baaa75f12923
+code de sortie build : 0
+1.12.6
+ERROR: IOError: open("/opt/depot/logs/manifest_usage.toml.pid", 194, 292): read-only file system (EROFS)
+Stacktrace:
+  [1] _uv_error(prefix::String, c::Int32)
+    @ Base ./libuv.jl:114
+  [2] uv_error
+    @ ./libuv.jl:113 [inlined]
+  [3] open(path::String, flags::UInt16, mode::UInt16)
+    @ Base.Filesystem ./filesystem.jl:190
+  [4] tryopen_exclusive(path::String, mode::UInt16)
+    @ FileWatching.Pidfile /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:218
+  [5] open_exclusive(path::String; mode::UInt16, poll_interval::Int64, wait::Bool, stale_age::Int64, refresh::Float64)
+    @ FileWatching.Pidfile /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:245
+  [6] open_exclusive
+    @ /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:238 [inlined]
+  [7] mkpidlock(at::String, pid::Int32; stale_age::Int64, refresh::Float64, kwopts::@Kwargs{})
+    @ FileWatching.Pidfile /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:69
+  [8] mkpidlock
+    @ /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:64 [inlined]
+  [9] mkpidlock(f::Pkg.Types.var"#write_env_usage##0#write_env_usage##1"{Vector{String}, String, Dates.DateTime, String}, at::String, pid::Int32; kwopts::@Kwargs{stale_age::Int64})
+    @ FileWatching.Pidfile /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:94
+ [10] mkpidlock
+    @ /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:93 [inlined]
+ [11] mkpidlock
+    @ /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:91 [inlined]
+ [12] write_env_usage(source_files::Vector{String}, usage_filepath::String)
+    @ Pkg.Types /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/Types.jl:684
+ [13] write_env_usage
+    @ /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/Types.jl:669 [inlined]
+ [14] Pkg.Types.EnvCache(env::Nothing)
+    @ Pkg.Types /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/Types.jl:426
+ [15] EnvCache
+    @ /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/Types.jl:394 [inlined]
+ [16] Context
+    @ /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/Types.jl:473 [inlined]
+ [17] status(pkgs::Vector{Pkg.Types.PackageSpec}; io::IOContext{IO}, kwargs::@Kwargs{mode::Pkg.Types.PackageMode})
+    @ Pkg.API /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/API.jl:160
+ [18] status(; name::Nothing, uuid::Nothing, version::Nothing, url::Nothing, rev::Nothing, path::Nothing, mode::Pkg.Types.PackageMode, subdir::Nothing, kwargs::@Kwargs{})
+    @ Pkg.API /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/API.jl:186
+ [19] top-level scope
+    @ none:1
+ [20] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [21] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [22] _start()
+    @ Base ./client.jl:550
+Copying blob sha256:6f94328331290cbd81edab450664d42da7b64c191416c9346cd5d28c84f76035
+Copying blob sha256:71fb8ec74849b1c51e9706cbb7187236773785033b85956c1071eeac35cbe306
+Copying blob sha256:2c573f45a5cf23f70442e5ba1c6a2e573814f21d1ef4b400a8579adf3ee2f2ee
+Copying blob sha256:7093931840cb780e6b3c9b8d4e0665bef7bb08ed6132ff0dea55d06344370c39
+Copying blob sha256:bbcdd3ee504f8638fefd01647dbeffca4c82c9858ba4b6fe5e2a31aeefbad55a
+Copying blob sha256:355f9d37bec5f9ced5f47e056a60dbe8c46b4b48571cfa14c12bcbc124af5e98
+Copying config sha256:ef2f9bd8cc4663bec499ab9f27a4fdefc8cb4f8bb4583b92a903baaa75f12923
+Writing manifest to image destination
+code de sortie save : 0
+640acabbd7182c1d4ced6a4f716e270b3be6e8c466d63e10fd0e6d2d576f8405  /home/replab/images/zenodo-25260437.tar
+ef2f9bd8cc4663bec499ab9f27a4fdefc8cb4f8bb4583b92a903baaa75f12923
+# ----
+# code de sortie : 0
+# durée (s)      : 324

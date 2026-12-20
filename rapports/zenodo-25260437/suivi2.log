@@ -1,0 +1,29 @@
+# commande : ssh sd-92569 cat work/z25260437/run_total.log; cat work/z25260437/logs/main.out
+# début    : 2026-12-19T20:09:25Z
+# ----
+DEBUT 2026-12-19T20:09:06Z
+versions code 0
+
+=== Running examples/numerical/section 2 calculations.jl ===
+
+
+KL distance between P and Q: 1.4556
+KL distance between P and Q': 1.4556
+
+Wasserstein distance between P and Q: 0.7
+Wasserstein distance between P and Q': 5.6
+
+KL distance between P' and Q: Inf
+KL distance between P' and Q': Inf
+KL distance between P' and P: Inf
+
+Wasserstein distance between P' and Q: 1.4
+Wasserstein distance between P' and Q': 6.5
+Wasserstein distance between P' and P: 0.9
+
+
+=== Running examples/numerical/section 4 calculations.jl ===
+
+# ----
+# code de sortie : 0
+# durée (s)      : 0

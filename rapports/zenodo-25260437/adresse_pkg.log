@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 grep -rIioE '[a-z0-9._-]+@[a-z0-9.-]+' 'work/z25260437/pkg/Replication package' --include=*.md --include=*.jl --include=*.R --include=*.toml --include=*.txt
+# début    : 2026-12-19T20:09:10Z
+# ----
+# ----
+# code de sortie : 1
+# durée (s)      : 0

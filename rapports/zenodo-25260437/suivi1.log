@@ -1,0 +1,33 @@
+# commande : ssh sd-92569 cat work/z25260437/run_total.log; ls -l work/z25260437/logs work/z25260437/run/output
+# début    : 2026-12-19T20:09:19Z
+# ----
+DEBUT 2026-12-19T20:09:06Z
+versions code 0
+work/z25260437/logs:
+total 20
+-rw-rw-r-- 1 replab replab   64 Dec 19 21:09 main.err
+-rw-rw-r-- 1 replab replab  522 Dec 19 21:09 main.out
+-rw-rw-r-- 1 replab replab 8309 Dec 19 21:09 versions.log
+
+work/z25260437/run/output:
+total 240
+-rw-rw-r-- 1 replab replab  13168 Dec 19 21:02 mkp_negative.pdf
+-rw-rw-r-- 1 replab replab    659 Dec 19 21:02 mkp_negative_welfare.csv
+-rw-rw-r-- 1 replab replab  14022 Dec 19 21:02 mkp_positive.pdf
+-rw-rw-r-- 1 replab replab 109711 Dec 19 21:02 mkp_positive_scatter.pdf
+-rw-rw-r-- 1 replab replab    666 Dec 19 21:02 mkp_positive_welfare.csv
+-rw-rw-r-- 1 replab replab   5762 Dec 19 21:02 mkp_results.txt
+-rw-rw-r-- 1 replab replab     58 Dec 19 21:09 run_times.txt
+-rw-rw-r-- 1 replab replab    396 Dec 19 21:09 section_2_results.txt
+-rw-rw-r-- 1 replab replab   7114 Dec 19 21:02 toy_example_dgp_1.pdf
+-rw-rw-r-- 1 replab replab   7208 Dec 19 21:02 toy_example_dgp_2.pdf
+-rw-rw-r-- 1 replab replab   1917 Dec 19 21:02 toy_example_varying_c.csv
+-rw-rw-r-- 1 replab replab  13347 Dec 19 21:02 toy_example_varying_c.pdf
+-rw-rw-r-- 1 replab replab  12186 Dec 19 21:02 toy_example_varying_c_robust.pdf
+-rw-rw-r-- 1 replab replab    942 Dec 19 21:02 toy_example_welfare_1.csv
+-rw-rw-r-- 1 replab replab  11438 Dec 19 21:02 toy_example_welfare_1.pdf
+-rw-rw-r-- 1 replab replab    894 Dec 19 21:02 toy_example_welfare_2.csv
+-rw-rw-r-- 1 replab replab   5800 Dec 19 21:02 toy_example_welfare_2.pdf
+# ----
+# code de sortie : 0
+# durée (s)      : 0

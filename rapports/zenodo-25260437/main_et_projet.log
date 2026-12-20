@@ -1,0 +1,84 @@
+# commande : ssh sd-92569 cd 'work/z25260437/pkg/Replication package' && cat main.jl Project.toml src/utils.jl && head -20 'examples/numerical/section 2 calculations.jl' && grep -n -i 'julia' Manifest.toml | head -3
+# début    : 2026-12-19T20:02:37Z
+# ----
+# Master script: runs all Julia code in the replication package.
+#
+# Usage (from the top-level folder of the package):
+#
+#     julia main.jl
+#
+# Each script is run in a separate Julia process. All figures and numerical results are
+# saved in the folder `output`. Run times are recorded in `output/run_times.txt`.
+#
+# The empirical application reads `examples/mkp/mkp.csv`, which is included in the package.
+# To regenerate that file from the original data, first follow the Stata and R steps
+# described in the README.
+
+root = @__DIR__
+output = joinpath(root, "output")
+mkpath(output)
+
+scripts = [
+    joinpath("examples", "numerical", "section 2 calculations.jl"),   # Section 2: Table 1 calculations
+    joinpath("examples", "numerical", "section 4 calculations.jl"),   # Section 4: Figures 1-3
+    joinpath("examples", "mkp", "mkp.jl"),                            # Section 5: Figures 4-6
+]
+
+open(joinpath(output, "run_times.txt"), "w") do io
+    for script in scripts
+        println()
+        println("=== Running ", script, " ===")
+        println()
+        t = @elapsed run(`$(Base.julia_cmd()) --project=$(root) $(joinpath(root, script))`)
+        println(io, script, ": ", round(t / 60, digits = 1), " minutes")
+        flush(io)
+    end
+end
+[deps]
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
+HiGHS = "87dc4568-4c63-4d18-b0c0-bb2238e4078b"
+JuMP = "4076af6c-e467-56ae-b986-b466b2749572"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Optim = "429524aa-4258-5aef-a3af-852621145aeb"
+Parameters = "d96e819e-fc66-5662-9728-84c9c7592b0a"
+Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
+# Helper function that prints to the console and also writes the same line to a results file
+# The calling script must first open the results file and assign it to the variable `results`, 
+# for example:
+#     results = open(joinpath(OUTPUT, "results.txt"), "w")
+
+function report(args...)
+    println(args...)
+    println(results, args...)
+    flush(results)
+end
+# Second toy example for discrete measures
+# Paths: ROOT is the top-level folder of the replication package; all output is saved in ROOT/output
+ROOT = normpath(joinpath(@__DIR__, "..", ".."))
+OUTPUT = joinpath(ROOT, "output")
+mkpath(OUTPUT)
+
+# Load packages
+import Pkg; Pkg.activate(ROOT); Pkg.instantiate()
+
+using JuMP
+using HiGHS
+using Optim
+using LinearAlgebra
+
+# Helper functions
+include("../../src/utils.jl")
+
+# Support points: each row is (y0, y1, x)
+support = [50 50 1;
+           50 80 1;
+3:julia_version = "1.12.6"
+530:    IJuliaExt = "IJulia"
+533:    IJulia = "7073ff75-c697-5162-941a-fcdaad2a7d2a"
+# ----
+# code de sortie : 0
+# durée (s)      : 0
