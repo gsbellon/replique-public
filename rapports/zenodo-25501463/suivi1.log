@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 cat ~/work/z25501463/run_total.log; ls ~/work/z25501463/logs; tail -c 600 ~/work/z25501463/logs/run1.log
+# début    : 2026-12-21T20:04:25Z
+# ----
+DEBUT 2026-12-21T20:04:21Z
+run1.log
+[NbConvertApp] Converting notebook notebooks/sma_oefa_replication.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,77 @@
+# commande : ssh sd-92569 cd ~/work/z25501463 && python3 -I inspecte_nb.py sma_oefa_replication_v1.7.1/notebooks/sma_oefa_replication.ipynb
+# début    : 2026-12-21T20:02:40Z
+# ----
+cellules : 72 | code : 47 | code avec sorties enregistrées : 0
+kernel : {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'}
+--- dernière cellule de code ---
+t2c, t2p = n["table2"]["Chile (SMA)"], n["table2"]["Peru (OEFA)"]
+rate = "Inspections per facility-year, 2019–2024: facilities with any agency action"
+# value as printed in the manuscript, value computed here, and the number of decimals printed in the manuscript:
+# a result passes if it rounds to the printed value
+paper = {
+    "Table 3: Peru vs Chile, fine (%)": (-93, n["eq1_fines"]["peru_pct"], 0),
+    "Table 3: previously sanctioned (%)": (128, n["eq1_fines"]["prior_sanction_pct"], 0),
+    "Table 3: poverty +1 SD (%)": (27, n["eq1_fines"]["poverty_pct_pooled"], 0),
+    "Table 3: no. of infractions, +10% (%)": (11, 100 * (1.1 ** n["eq1_fines"]["elasticity_n_infractions"] - 1), 0),
+    "Table 3: Peru vs Chile, same no. of infractions (%)": (-91, n["eq1_fines"]["peru_pct_holding_infractions"], 0),
+    "Table 2: median fine, Chile (USD)": (414913, t2c["Median fine per case (2024 USD)"], 0),
+    "Table 2: median fine, Peru (USD)": (17090, t2p["Median fine per case (2024 USD)"], 0),
+    "Table 2: fined cases, Chile": (64, t2c["Fined cases in Eq. 1"], 0),
+    "Table 2: procedures, Peru": (2930, t2p["Sanctioning procedures opened, 2019–2024"], 0),
+    "Table 4: share followed by PAS, Chile (%)": (9.7, n["eq2_pas"]["share_chile"]["snifa"], 1),
+    "Table 4: share followed by PAS, Peru (%)": (62.7, n["eq2_pas"]["share_peru"], 1),
+    "Table 4: Peru-Chile gap (pp)": (48.9, n["eq2_pas"]["gap_pp_baseline"], 1),
+    "Table 4: reactive inspection, Chile (pp)": (25.0, n["eq2_pas"]["by_country_pp"]["Chile_reactiva"], 1),
+    "Table 4: reactive inspection, Peru (pp)": (-11.4, n["eq2_pas"]["by_country_pp"]["Perú_reactiva"], 1),
+    "Table A2: one-to-one rule, Chile share (%)": (5.7, n["eq2_pas"]["share_chile"]["uno"], 1),
+    "Table A2: gap, one-to-one rule (pp)": (53.4, n["eq2_pas"]["gap_pp_by_link"]["uno"], 1),
+    "Table 5: gap in mining (pp)": (47, n["by_sector"]["Minería"]["gap_pp"], 0),
+    "Table 5: gap in hydrocarbons (pp)": (74, n["by_sector"]["Hidrocarburos"]["gap_pp"], 0),
+    "Table 5: gap in electricity (pp)": (43, n["by_sector"]["Electricidad"]["gap_pp"], 0),
+    "Table 5: fine in mining (%)": (-86, n["by_sector"]["Minería"]["fine_pct"], 0),
+    "Table A2: gap, 36-month rule (pp)": (29.0, n["eq2_pas"]["gap_pp_by_link"]["v36"], 1),
+    "Table A7: gap, logit (pp)": (48.3, n["eq2_pas"]["logit_ame_gap_pp"], 1),
+    "Table 2: insp. per facility-year, Chile (comparable)": (0.43, t2c[rate], 2),
+    "Table 2: insp. per facility-year, Peru": (0.41, t2p[rate], 2),
+    "Fig. A1: copper/other mining inspections, Chile": (6.9, n["copper_ratio_insp_per_fac_year"]["Chile"], 1),
+    "Fig. A1: copper/other mining inspections, Peru": (5.4, n["copper_ratio_insp_per_fac_year"]["Perú"], 1),
+    # v1.7 additions
+    "Table 6: procedures after Chilean inspections": (94, chain_cl["n_proc"], 0),
+    "Table 6: procedures after Peruvian inspections": (2067, chain_pe["n_proc"], 0),
+    "Table 6: Chilean procedures in a programme (%)": (45, 100 * chain_cl["res"]["programme"], 0),
+    "Table 6: Peru, closed by a letter (%)": (22, 100 * chain_pe["letter"], 0),
+    "Table A8: previous sanction, 3-year window (%)": (112, pw.prior_pct.iloc[1], 0),
+    "Table A8: reincidence, Chile": (0.842, bc.chile.iloc[0], 3),
+    "Table A8: reincidence, Peru": (0.815, bc.peru.iloc[0], 3),
+    "Table A8: gap, large firms (%)": (-95, al.pct.iloc[2], 0),
+    "Table A8: gap, Chile only minor charges (%)": (16, al.pct.iloc[5], 0),
+    "Table A9: copper, programme LPM": (-0.310, m_pdc.coef()["cobre"], 3),
+    "Table A9: gap, programme cases at Peruvian median (%)": (-73, bnd.pct.iloc[3], 0),
+}
+chk = pd.DataFrame(paper, index=["paper", "this notebook", "decimals"]).T
+chk["ok"] = [np.isclose(round(c, int(k)), p) for p, c, k in zip(chk["paper"], chk["this notebook"], chk["decimals"])]
+display(chk)
+assert chk.ok.all(), "Some results differ from the values printed in the manuscript"
+print("All main results match the manuscript.")
+--- sections (cellules markdown commençant par #) ---
+# Many small fines or few large ones? Two Latin American enforcement agencies in the mining and ener
+## 1. Set-up
+## 2. Data and descriptive statistics (Table 2)
+## 3. Where the agencies sanction (Fig. 1)
+## 4. Severity: how large are fines, and what goes with larger fines? (Fig. 2, Table 3)
+## 5. Frequency: how often does an inspection lead to a sanctioning procedure? (Fig. 3, Table 4)
+## 6. Appendix
+### 6.2 How Chilean procedures are matched to inspections (Table A2)
+### 6.3 Income versus multidimensional poverty (Table A3)
+### 6.4 State-owned companies (Table A4)
+### 6.5 Peru: does OEFA's poverty factor explain why fines are larger in poorer districts? (Table A5
+### 6.6 The full regressions, and a logit check (Tables A6 and A7)
+### 6.7 Material for extensions (not in the paper): what kind of infractions are fined in Peru
+### 6.8 The enforcement chain after an inspection (Table 6)
+### 6.9 The fine equation: previous sanctions, coefficients by country, more alike cases and complia
+### 6.10 Imposed and final fines (Table A14)
+### 6.11 Where the poverty gradient in Peruvian fines comes from (Tables A10–A13)
+## 7. Paper tables, the numbers quoted in the text, and a final check
+# ----
+# code de sortie : 0
+# durée (s)      : 0

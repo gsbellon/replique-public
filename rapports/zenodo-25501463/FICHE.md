@@ -1,0 +1,5 @@
+Titre : Replication package for: Many small fines or few large ones? Two Latin American enforcement agencies in the mining and energy transition (Zenodo 25501463, version 1.7.1, `fiche_zenodo.json`)
+Créateurs : « Authors withheld for peer review », sans affiliation ni ORCID dans la fiche (`fiche_zenodo.json`)
+Article lié : aucun lien dans la fiche
+Sujet : Un notebook Python avec des données publiques figées (registres des agences SMA du Chili et OEFA du Pérou) calcule les amendes, leur fréquence et leurs écarts entre les deux pays dans les secteurs minier et énergétique. La question de recherche, d'après le titre : l'application de la réglementation passe-t-elle par beaucoup de petites amendes ou par peu de grandes.
+Résultat : reproduit, portée paquet, couverture contrôles internes : le notebook s'exécute sans erreur (code 0, deux fois) et ses 37 contrôles contre les valeurs imprimées dans son manuscrit passent, à l'arrondi du manuscrit près ; aucune sortie de référence n'est livrée (`RAPPORT.md`, `final_run1.log`).

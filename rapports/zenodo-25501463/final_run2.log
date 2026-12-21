@@ -1,0 +1,48 @@
+# commande : ssh sd-92569 cd ~/work/z25501463 && python3 -I extrait_final.py run2/notebooks/sma_oefa_replication.ipynb
+# début    : 2026-12-21T20:11:24Z
+# ----
+cellules de code : 47 | avec sortie d'erreur : 0 [] | non exécutées : 0
+--- sorties de la dernière cellule de code ---
+[display_data]                                                          paper  this notebook  decimals    ok
+Table 3: Peru vs Chile, fine (%)                       -93.000     -93.142780       0.0  True
+Table 3: previously sanctioned (%)                     128.000     127.635352       0.0  True
+Table 3: poverty +1 SD (%)                              27.000      26.550726       0.0  True
+Table 3: no. of infractions, +10% (%)                   11.000      10.872359       0.0  True
+Table 3: Peru vs Chile, same no. of infractions...     -91.000     -90.707792       0.0  True
+Table 2: median fine, Chile (USD)                   414913.000  414913.447242       0.0  True
+Table 2: median fine, Peru (USD)                     17090.000   17090.233802       0.0  True
+Table 2: fined cases, Chile                             64.000      64.000000       0.0  True
+Table 2: procedures, Peru                             2930.000    2930.000000       0.0  True
+Table 4: share followed by PAS, Chile (%)                9.700       9.741697       1.0  True
+Table 4: share followed by PAS, Peru (%)                62.700      62.734324       1.0  True
+Table 4: Peru-Chile gap (pp)                            48.900      48.851392       1.0  True
+Table 4: reactive inspection, Chile (pp)                25.000      24.976525       1.0  True
+Table 4: reactive inspection, Peru (pp)                -11.400     -11.412316       1.0  True
+Table A2: one-to-one rule, Chile share (%)               5.700       5.682657       1.0  True
+Table A2: gap, one-to-one rule (pp)                     53.400      53.358583       1.0  True
+Table 5: gap in mining (pp)                             47.000      47.095933       0.0  True
+Table 5: gap in hydrocarbons (pp)                       74.000      74.099797       0.0  True
+Table 5: gap in electricity (pp)                        43.000      42.614177       0.0  True
+Table 5: fine in mining (%)                            -86.000     -86.416474       0.0  True
+Table A2: gap, 36-month rule (pp)                       29.000      28.980861       1.0  True
+Table A7: gap, logit (pp)                               48.300      48.291392       1.0  True
+Table 2: insp. per facility-year, Chile (compar...       0.430       0.427612       2.0  True
+Table 2: insp. per facility-year, Peru                   0.410       0.409239       2.0  True
+Fig. A1: copper/other mining inspections, Chile          6.900       6.915200       1.0  True
+Fig. A1: copper/other mining inspections, Peru           5.400       5.432384       1.0  True
+Table 6: procedures after Chilean inspections           94.000      94.000000       0.0  True
+Table 6: procedures after Peruvian inspections        2067.000    2067.000000       0.0  True
+Table 6: Chilean procedures in a programme (%)          45.000      44.680851       0.0  True
+Table 6: Peru, closed by a letter (%)                   22.000      21.848739       0.0  True
+Table A8: previous sanction, 3-year window (%)         112.000     112.025690       0.0  True
+Table A8: reincidence, Chile                             0.842       0.841929       3.0  True
+Table A8: reincidence, Peru                              0.815       0.815007       3.0  True
+Table A8: gap, large firms (%)                         -95.000     -95.310515       0.0  True
+Table A8: gap, Chile only minor charges (%)             16.000      16.294271       0.0  True
+Table A9: copper, programme LPM                         -0.310      -0.310168       3.0  True
+Table A9: gap, programme cases at Peruvian medi...     -73.000     -73.456143       0.0  True
+[stream] All main results match the manuscript.
+
+# ----
+# code de sortie : 0
+# durée (s)      : 0

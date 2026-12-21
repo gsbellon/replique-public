@@ -1,0 +1,31 @@
+# commande : ssh sd-92569 cd ~/work/z25501463/run1 && find outputs -type f | sort | xargs ls -l
+# début    : 2026-12-21T20:11:29Z
+# ----
+-rw-r--r-- 1 replab replab 1503883 Dec 21 21:04 outputs/figures/fig1_map.png
+-rw-r--r-- 1 replab replab   74400 Dec 21 21:04 outputs/figures/fig2_fines.png
+-rw-r--r-- 1 replab replab  135995 Dec 21 21:04 outputs/figures/fig3_path_to_sanction.png
+-rw-r--r-- 1 replab replab  122113 Dec 21 21:04 outputs/figures/figA1_copper.png
+-rw-r--r-- 1 replab replab    6249 Dec 21 21:07 outputs/manuscript_numbers.json
+-rw-r--r-- 1 replab replab     509 Dec 21 21:04 outputs/tables/copper_vs_other_mining.csv
+-rw-r--r-- 1 replab replab    1158 Dec 21 21:04 outputs/tables/effects_by_country.csv
+-rw-r--r-- 1 replab replab    1877 Dec 21 21:07 outputs/tables/extension_E1_levels.tex
+-rw-r--r-- 1 replab replab    1654 Dec 21 21:07 outputs/tables/extension_E2_intensity.tex
+-rw-r--r-- 1 replab replab    1486 Dec 21 21:07 outputs/tables/extension_E3_types.tex
+-rw-r--r-- 1 replab replab    1563 Dec 21 21:07 outputs/tables/extension_E4_robustness.tex
+-rw-r--r-- 1 replab replab     204 Dec 21 21:04 outputs/tables/f2_bands.csv
+-rw-r--r-- 1 replab replab    1298 Dec 21 21:04 outputs/tables/f2_poverty_factor_test.csv
+-rw-r--r-- 1 replab replab     559 Dec 21 21:04 outputs/tables/fig3_indicators.csv
+-rw-r--r-- 1 replab replab     427 Dec 21 21:04 outputs/tables/logit_ame.csv
+-rw-r--r-- 1 replab replab    4827 Dec 21 21:04 outputs/tables/main_estimates.csv
+-rw-r--r-- 1 replab replab   14982 Dec 21 21:07 outputs/tables/paper_tables.json
+-rw-r--r-- 1 replab replab   11832 Dec 21 21:07 outputs/tables/paper_tables.md
+-rw-r--r-- 1 replab replab    1602 Dec 21 21:04 outputs/tables/pas_link_robustness.csv
+-rw-r--r-- 1 replab replab     361 Dec 21 21:04 outputs/tables/poverty_location.csv
+-rw-r--r-- 1 replab replab    1907 Dec 21 21:04 outputs/tables/poverty_measures.csv
+-rw-r--r-- 1 replab replab    1946 Dec 21 21:04 outputs/tables/regional_2019_2024.csv
+-rw-r--r-- 1 replab replab     660 Dec 21 21:04 outputs/tables/sector_gaps.csv
+-rw-r--r-- 1 replab replab     512 Dec 21 21:04 outputs/tables/state_ownership.csv
+-rw-r--r-- 1 replab replab    1211 Dec 21 21:04 outputs/tables/table2_descriptives.csv
+# ----
+# code de sortie : 0
+# durée (s)      : 0

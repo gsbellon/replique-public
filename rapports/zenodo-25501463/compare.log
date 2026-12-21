@@ -1,0 +1,57 @@
+# commande : ssh sd-92569 cd ~/work/z25501463 && sh compare.sh
+# début    : 2026-12-21T20:11:40Z
+# ----
+=== 0. Fichiers présents d'un seul côté
+aucun
+=== 1. JSON
+--- ./manuscript_numbers.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/paper_tables.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== 2. CSV
+--- ./tables/copper_vs_other_mining.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/effects_by_country.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/f2_bands.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/f2_poverty_factor_test.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/fig3_indicators.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/logit_ame.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/main_estimates.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/pas_link_robustness.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/poverty_location.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/poverty_measures.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/regional_2019_2024.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/sector_gaps.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/state_ownership.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- ./tables/table2_descriptives.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== 3. TEX et MD (cmp)
+identique ./tables/extension_E1_levels.tex
+identique ./tables/extension_E2_intensity.tex
+identique ./tables/extension_E3_types.tex
+identique ./tables/extension_E4_robustness.tex
+identique ./tables/paper_tables.md
+=== 4. PNG (sha256sum, information, hors verdict)
+fb7a1dec584a3fdbbb5c66659b09fc3697144c7c96df08ad8e8274f061888b27  run1/outputs/./figures/fig1_map.png
+fb7a1dec584a3fdbbb5c66659b09fc3697144c7c96df08ad8e8274f061888b27  run2/outputs/./figures/fig1_map.png
+7ecb1c90e79415e82c489ac446c794e3f5c4651a215411247a35fd7c70944797  run1/outputs/./figures/fig2_fines.png
+7ecb1c90e79415e82c489ac446c794e3f5c4651a215411247a35fd7c70944797  run2/outputs/./figures/fig2_fines.png
+68484f608717ac2e72cca52afb03921ae70d26717e0cc816a3d55f0c5826e8fd  run1/outputs/./figures/fig3_path_to_sanction.png
+68484f608717ac2e72cca52afb03921ae70d26717e0cc816a3d55f0c5826e8fd  run2/outputs/./figures/fig3_path_to_sanction.png
+3d6b05c617acfc0743161810d1f311be261f2422e43a5737420a4bcff5fa46bc  run1/outputs/./figures/figA1_copper.png
+3d6b05c617acfc0743161810d1f311be261f2422e43a5737420a4bcff5fa46bc  run2/outputs/./figures/figA1_copper.png
+# ----
+# code de sortie : 0
+# durée (s)      : 1

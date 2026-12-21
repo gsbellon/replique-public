@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 sleep 240; cat ~/work/z25501463/run_total.log
+# début    : 2026-12-21T20:07:13Z
+# ----
+DEBUT 2026-12-21T20:04:21Z
+run1 : code 0 durée 163 s
+run2 : code 0 durée 163 s
+FIN 2026-12-21T20:09:47Z
+# ----
+# code de sortie : 0
+# durée (s)      : 240
