@@ -1,0 +1,88 @@
+# commande : ssh sd-92569 cd ~/work/z25408581 && sh compare.sh
+# début    : 2026-12-22T20:15:59Z
+# ----
+################ run1 contre le livré
+--- release_panel.csv (livré) contre rebuilt_panel.csv (régénéré, étape 2)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp panel : code 0
+--- Results/estimates.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp Results/estimates.csv : code 0
+--- Results/headline_decomposition.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp Results/headline_decomposition.csv : code 0
+--- Results/table_rows.tex
+cmp table_rows.tex : code 0
+--- Results/cpi_yield_sensitivity.pdf (hors verdict, information)
+cmp pdf : code 0
+fcc9eb8320c476bf316ca426ffc2361cce1e4b06b9abb876d0e2fcd3eb09f817  pkg/AEL_Replication/Results/cpi_yield_sensitivity.pdf
+fcc9eb8320c476bf316ca426ffc2361cce1e4b06b9abb876d0e2fcd3eb09f817  run1/Results/cpi_yield_sensitivity.pdf
+=== Fichiers livrés absents ou ajoutés après exécution
+11a12
+> ./rebuilt_panel.csv
+code diff listes : 1
+################ run2 contre le livré
+--- release_panel.csv (livré) contre rebuilt_panel.csv (régénéré, étape 2)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp panel : code 0
+--- Results/estimates.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp Results/estimates.csv : code 0
+--- Results/headline_decomposition.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp Results/headline_decomposition.csv : code 0
+--- Results/table_rows.tex
+cmp table_rows.tex : code 0
+--- Results/cpi_yield_sensitivity.pdf (hors verdict, information)
+cmp pdf : code 0
+fcc9eb8320c476bf316ca426ffc2361cce1e4b06b9abb876d0e2fcd3eb09f817  pkg/AEL_Replication/Results/cpi_yield_sensitivity.pdf
+fcc9eb8320c476bf316ca426ffc2361cce1e4b06b9abb876d0e2fcd3eb09f817  run2/Results/cpi_yield_sensitivity.pdf
+=== Fichiers livrés absents ou ajoutés après exécution
+11a12
+> ./rebuilt_panel.csv
+code diff listes : 1
+################ run1 contre run2 (tolérance nulle)
+--- rebuilt_panel.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- Results/estimates.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- Results/headline_decomposition.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+cmp table_rows run1/run2 : code 0
+cmp pdf run1/run2 : code 0
+=== Contrôles de somme du paquet (logs/)
+--- logs/run1.1_inputs.log
+Matched_CPI_Events/inputs/matched_events_bp.csv: OK
+CPI_Release_Records/inputs/inflation_local_closeout.csv: OK
+Monthly_CPI_Consensus/inputs/forex_factory_historical_snapshot.csv.gz: OK
+Contemporaneous_CPI_Previews/inputs/contemporaneous_previews.csv: OK
+Expanded_CPI_Consensus/additional_previews.csv: OK
+--- logs/run1.2_rebuild.log
+121 releases. Rebuilt panel matches the archived panel byte for byte.
+--- logs/run1.3_analysis.log
+Figure 1 saved to Results/cpi_yield_sensitivity.pdf
+105 overlapping-window releases and 121 extended-panel releases. All regression checks passed.
+--- logs/run1.4_results_sha.log
+Results/estimates.csv: OK
+Results/headline_decomposition.csv: OK
+Results/table_rows.tex: OK
+Results/cpi_yield_sensitivity.pdf: OK
+--- logs/run2.1_inputs.log
+Matched_CPI_Events/inputs/matched_events_bp.csv: OK
+CPI_Release_Records/inputs/inflation_local_closeout.csv: OK
+Monthly_CPI_Consensus/inputs/forex_factory_historical_snapshot.csv.gz: OK
+Contemporaneous_CPI_Previews/inputs/contemporaneous_previews.csv: OK
+Expanded_CPI_Consensus/additional_previews.csv: OK
+--- logs/run2.2_rebuild.log
+121 releases. Rebuilt panel matches the archived panel byte for byte.
+--- logs/run2.3_analysis.log
+Figure 1 saved to Results/cpi_yield_sensitivity.pdf
+105 overlapping-window releases and 121 extended-panel releases. All regression checks passed.
+--- logs/run2.4_results_sha.log
+Results/estimates.csv: OK
+Results/headline_decomposition.csv: OK
+Results/table_rows.tex: OK
+Results/cpi_yield_sensitivity.pdf: OK
+# ----
+# code de sortie : 0
+# durée (s)      : 1

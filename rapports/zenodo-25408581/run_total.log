@@ -1,0 +1,18 @@
+# commande : ssh sd-92569 cd ~/work/z25408581 && sh lance_run.sh
+# début    : 2026-12-22T20:15:37Z
+# ----
+DEBUT 2026-12-22T20:15:38Z
+run1 étape 1 (sha256 des entrées) : code 0
+run1 étape 2 (rebuild) : code 0
+run1 étape 3 (run_analysis) : code 0
+run1 étape 4 (sha256 des résultats, information) : code 0
+run1 durée 5 s
+run2 étape 1 (sha256 des entrées) : code 0
+run2 étape 2 (rebuild) : code 0
+run2 étape 3 (run_analysis) : code 0
+run2 étape 4 (sha256 des résultats, information) : code 0
+run2 durée 5 s
+FIN 2026-12-22T20:15:48Z
+# ----
+# code de sortie : 0
+# durée (s)      : 11

@@ -1,0 +1,5 @@
+Titre : Replication materials for Core Inflation News and Treasury Yields after Fed Liftoff (Zenodo 25408581, publié le 2026-12-19, `fiche_zenodo.json`)
+Créateurs : Hatipoglu, Ozan — Boğaziçi University — ORCID 0000-0001-5174-1253 (`fiche_zenodo.json`)
+Article lié : aucun lien dans la fiche
+Sujet : Des scripts Python reconstruisent un panel de 121 annonces d'inflation américaine (CPI) puis estiment, par régression, la réaction des rendements des bons du Trésor aux surprises d'inflation de base et d'inflation globale, avant et après le début du relèvement des taux de la Fed. La question de recherche, d'après le titre : les nouvelles sur l'inflation de base expliquent-elles les rendements après le relèvement.
+Résultat : reproduit, portée paquet, couverture régénération : le panel est reconstruit des cinq entrées archivées et les trois fichiers de résultats sont régénérés identiques à l'octet aux fichiers livrés (deux exécutions, code 0 ; la figure PDF aussi, hors verdict) (`RAPPORT.md`, `compare.log`).

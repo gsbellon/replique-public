@@ -1,0 +1,154 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-22T20:14:10Z
+# ----
+687a26742a0f90a2b510a7d8434b1f57  pkg.zip
+code extraction : 0
+Replication README
+
+*Core Inflation News and Treasury Yields after Fed Liftoff*
+
+## What you need
+
+The first thing you need is a copy of `release_panel.csv`. This is the file from which we estimate the regressions. For each CPI release, it contains the inflation forecasts, the headline and core inflation rates initially published by the Bureau of Labor Statistics and the changes in Treasury yields that day.
+
+There are two ways of obtaining this file. If you have access to the dataset we used, you can work with it directly. Alternatively, you can build it from the five archived data files described at the end of the README. We supply the code for doing both the data preparation and the regressions, but you will need to arrange authorized access to the data.
+
+## Reproducing the results
+
+### Preparing Python
+
+Once you have extracted the replication files, open the folder where you find `run_analysis.py`, `rebuild_release_panel.py` and `requirements.txt`. All the commands in this README are meant to be run from this folder. On a Mac, an easy way to get there is to open Terminal, type `cd ` and drag the folder from Finder into Terminal. Remember to leave a space after `cd`. Press Return.
+
+Next, make sure that you have Python 3.13 installed. This is the version with which we verified the results. Enter the following command in Terminal:
+
+```bash
+python3 --version
+```
+
+Terminal will tell you which version the command `python3` refers to on your computer. If it is 3.13, you can use the commands as written below. If you have several versions of Python installed and use `python3.13` to start Python 3.13, change the first word of the next command accordingly.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+It is quite possible that your computer already has some of the packages used in the paper, but in different versions. Rather than change the packages on your computer, we install the versions we need in a separate environment. The first line creates this environment in the replication folder; the second activates it.
+
+You can now install the packages for the paper. There is no need to look for them individually: their names and versions are all in `requirements.txt`. Run
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Running the regressions
+
+At this stage, you need `release_panel.csv`. Put a copy of it in the replication folder. If you have the five archived files and still need to prepare the dataset, turn to *Rebuilding the dataset* below. Once you have followed those instructions, resume the analysis here.
+
+Before going further, look at the `Results/` folder. It contains the results we obtained, and this is also where the program will write your results. Make a copy of that folder if you want to keep the two sets of files for comparison. You are now ready to run the regressions:
+
+```bash
+python -B run_analysis.py --panel release_panel.csv --output-dir Results
+```
+
+There is no need to move the dataset if you prefer to keep it in a different folder. You can use the same command from the replication folder. The only change is to replace `release_panel.csv` with the full path to the dataset on your computer. Put the path in quotation marks if it contains spaces. The program will write your results to `Results/` just as before.
+
+When the program finishes, you can check whether you have obtained exactly the same files as we did:
+
+```bash
+shasum -a 256 -c SHA256SUMS_Results.txt
+```
+
+We used the contents of our output files to calculate a checksum for each of them. When you run this command, you should see `OK` next to each of the files that matches ours. If a file fails this check, open it and see whether the estimates are the same as ours. It could be that we report an estimate as 1.20 and your file contains 1.200. The estimates agree, but the two files would fail the checksum comparison. If you find that the actual estimates have changed, make sure you used the same data and package versions before repeating the analysis.
+
+### Reading the results
+
+Open `Results/estimates.csv` and you can compare the estimated coefficients and confidence intervals with those reported in the paper. For the main results we use only dates for which both sets of forecasts are available. This gives us 105 CPI announcements between January 2014 and May 2024: 79 before the Fed began raising rates on March 16, 2022 and 26 after. Extending the analysis through January 2026 gives us a total of 121 announcements.
+
+Note that the unit of the inflation surprise in the regression is one tenth of a percentage point. For example, when monthly core inflation is 0.4% and the forecast was 0.3%, the surprise enters the regression as one. To interpret a coefficient of five, compare two announcements with core surprises of 0.1 and 0.2 percentage points. The fitted yield change for the second is five basis points higher than that for the first. In regressions that include headline surprises, this is for a given headline surprise.
+
+In `Results/headline_decomposition.csv`, you can see how the coefficient obtained from a regression on core surprises alone is related to the response to headline news. The file gives the calculations separately for the periods before and after liftoff.
+
+If you want to compile the paper using the table entries from your own regressions, copy `Results/table_rows.tex` into the folder containing the manuscript, replacing the file already there with the same name. The remaining row in that table, labelled Published Bloomberg, comes from Table~1 of Bauer, Pflueger, and Sunderam. We entered those published estimates directly in the manuscript rather than estimating them again.
+
+## Rebuilding the dataset
+
+If you have the original data files rather than the assembled `release_panel.csv`, you can reconstruct the latter before running the analysis. Follow the instructions under *Preparing Python* before beginning this exercise.
+
+First, obtain authorized copies of all five archived inputs listed below. Place them in the replication folder, creating the subfolders indicated by the paths. For example, the first file, `matched_events_bp.csv`, should be placed in the `inputs/` subfolder of `Matched_CPI_Events/`. Follow the same arrangement for the remaining files.
+
+Next, return to Terminal and make sure you are in the replication folder. Before assembling the dataset, check that the five files agree with those used in the original analysis:
+
+```bash
+shasum -a 256 -c SHA256SUMS_Inputs.txt
+```
+
+If any of the checks fails, check that the file is in the specified folder and that you have the correct archived version. Resolve any differences before continuing.
+
+After that, run the following command to assemble the dataset:
+
+```bash
+python -B rebuild_release_panel.py release_panel.csv
+```
+
+The program checks that the dataset it has assembled agrees with the checksum of the dataset used in the paper before saving the file. Once you have this file, you have the data needed to run the regressions. Return to the section *Running the regressions* and follow the instructions there.
+
+The dataset starts from release dates, Cleveland Fed forecast errors and changes in yields that we had already brought together in an earlier research exercise. We match this information by release date to the inflation figures as initially reported and the consensus forecasts. For readers who want to examine these observations, the sources are linked below. The data obtained from those links today may have changed since our analysis: the calendar may contain different dates and some series may have been revised. It is the archived copy of each of the five files that you need for this replication.
+
+## The five archived data files and their sources
+
+1. `Matched_CPI_Events/inputs/matched_events_bp.csv`
+
+   This file contains the CPI release dates, the information used to determine which announcements enter the sample, the Cleveland Fed forecast errors, and the changes in Treasury yields on the release dates. The forecasts come from the [Cleveland Fed's inflation nowcasting archive](https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting). The [two-year](https://fred.stlouisfed.org/series/DGS2) and [ten-year](https://fred.stlouisfed.org/series/DGS10) Treasury yield series come from FRED. The dates and observations had already been matched in an earlier research exercise.
+
+2. `CPI_Release_Records/inputs/inflation_local_closeout.csv`
+
+   For each CPI release, this file records headline and core monthly inflation as first reported by the Bureau of Labor Statistics. It also records the release information and links to the original documents. We use the [BLS CPI release archive](https://www.bls.gov/bls/news-release/cpi.htm) and the [historical CPI releases available through FRASER](https://fraser.stlouisfed.org/title/consumer-price-index-6838).
+
+3. `Monthly_CPI_Consensus/inputs/forex_factory_historical_snapshot.csv.gz`
+
+   We obtain the reported consensus forecasts for headline and core inflation from a previously archived copy of the Forex Factory economic calendar ([terms of use](https://www.forexfactory.com/notices#copyright)). It supplies forecasts for 113 announcements, including all 105 announcements in the main sample. Information on the archived copy is available [here](https://huggingface.co/datasets/Ehsanrs2/Forex_Factory_Calendar/blob/main/forex_factory_cache.csv).
+
+4. `Monthly_CPI_Consensus/inputs/contemporaneous_previews.csv`
+
+   For five later announcements, we use forecasts reported in news articles and market previews published before the corresponding CPI releases. See the links below.
+
+5. `Expanded_CPI_Consensus/additional_previews.csv`
+
+   We used previews in the same way for three more releases following the end of the calendar archive. With the preceding file, this covers all eight additional announcements.
+
+### Sources for the eight dated previews
+
+| **Release date** | **Recorded preview** |
+| --- | --- |
+| 2025-04-10 | [FXStreet](https://www.fxstreet.com/news/us-cpi-data-expected-to-show-inflation-eased-in-march-supporting-dovish-fed-rate-cut-path-202504100300) |
+| 2025-05-13 | [FXStreet](https://www.fxstreet.com/news/us-cpi-set-to-show-steady-inflation-as-focus-turns-to-early-tariff-impact-202505130300) |
+| 2025-06-11 | [KBC Research via FXStreet](https://www.fxstreet.com/analysis/todays-economic-calendar-centers-around-us-cpi-202506110619) |
+| 2025-07-15 | [FXStreet](https://www.fxstreet.com/news/pound-sterling-trades-with-caution-near-three-week-lows-ahead-of-us-inflation-data-202507150715) |
+| 2025-08-12 | [KBC Research via FXStreet](https://www.fxstreet.com/amp/analysis/us-july-inflation-numbers-lead-todays-agenda-202508120628) |
+| 2025-09-11 | [IG](https://www.ig.com/uk/news-and-trade-ideas/_what-to-expect-from-thursday-s-us-cpi-print-250909) |
+| 2025-10-24 | [FXStreet](https://www.fxstreet.com/amp/news/us-cpi-headline-inflation-set-to-rise-31-yoy-in-september-202510240300) |
+| 2026-01-13 | [KBC Research via FXStreet](https://www.fxstreet.com/analysis/regarding-the-eco-data-the-us-december-cpi-takes-center-stage-202601130746) |
+
+### Access to the data
+
+The submission includes the programs, `release_panel.csv` and the aggregate results. To reproduce the estimates, readers will need access either to `release_panel.csv` or to the five archived files from which it can be reconstructed. Those arranging access to the consensus forecasts should consult the [Forex Factory notices](https://www.forexfactory.com/notices) and the [information on the source and use of the archived calendar](https://huggingface.co/datasets/Ehsanrs2/Forex_Factory_Calendar#limitations-and-responsible-use).
+---- requirements.txt
+numpy==2.5.5
+pandas==2.2.3
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+---- SHA256SUMS_Results.txt
+a5c760478796bdc6547632db60f5a09ba07794c389ad3bf483735682949e904a  Results/estimates.csv
+d345c87f97699f41c169a80e545d91711cdc3a5ef9b1419bf43b66e57a63be40  Results/headline_decomposition.csv
+9d65d5b96d2421002a7b24734e9614392f5da760b6b2bb26b25db70b6d1cf438  Results/table_rows.tex
+fcc9eb8320c476bf316ca426ffc2361cce1e4b06b9abb876d0e2fcd3eb09f817  Results/cpi_yield_sensitivity.pdf
+---- SHA256SUMS_Inputs.txt
+e79f343221307cc17ba4a731ca72fadfdef63df6da848af7b488b41ecd796534  Matched_CPI_Events/inputs/matched_events_bp.csv
+e0542f5b46ab85c61ee7f40957b883b8db46df21a9396e4fac2f8617412c5e31  CPI_Release_Records/inputs/inflation_local_closeout.csv
+702f7c6bcb27e20d8122d01dbd02a3ef518c1817285b850c1e8663a569a7c653  Monthly_CPI_Consensus/inputs/forex_factory_historical_snapshot.csv.gz
+4ce5caa14bfc9533d5d81e2c0f2489c93513b8890138cfe4d554624faf8c0837  Contemporaneous_CPI_Previews/inputs/contemporaneous_previews.csv
+4de98c53a7bbdc4e7c2bf0d54eeb7eaaf2236a20e30563333bfec3f8e694bed2  Expanded_CPI_Consensus/additional_previews.csv
+# ----
+# code de sortie : 0
+# durée (s)      : 12

@@ -1,0 +1,17 @@
+# commande : ssh sd-92569 cd work/z25408581/pkg/AEL_Replication && grep -nE "requests|urllib|socket|http|subprocess|os.system|open\(|datetime|time\.|now\(|to_csv|savefig|write" run_analysis.py rebuild_release_panel.py
+# début    : 2026-12-22T20:14:27Z
+# ----
+run_analysis.py:124:def write_table(estimates, path):
+run_analysis.py:146:    path.write_text('\n'.join([*rows, '}']) + '\n', encoding='utf-8')
+run_analysis.py:149:def write_figure(estimates_csv, path):
+run_analysis.py:182:            fig.savefig(path, format='pdf', metadata={'CreationDate': None, 'ModDate': None})
+run_analysis.py:245:    estimates.to_csv(output_dir / 'estimates.csv', index=False, float_format='%.12g')
+run_analysis.py:246:    omitted.to_csv(output_dir / 'headline_decomposition.csv', index=False, float_format='%.12g')
+run_analysis.py:247:    write_table(estimates, output_dir / 'table_rows.tex')
+run_analysis.py:248:    write_figure(output_dir / 'estimates.csv', output_dir / 'cpi_yield_sensitivity.pdf')
+rebuild_release_panel.py:29:    archived_format = StringIO(assembled.to_csv(index=False, float_format='%.12g'))
+rebuild_release_panel.py:31:    file_bytes = panel.loc[:, list(COLUMNS)].to_csv(index=False, float_format='%.12g').encode('utf-8')
+rebuild_release_panel.py:37:    args.output.write_bytes(file_bytes)
+# ----
+# code de sortie : 0
+# durée (s)      : 1
