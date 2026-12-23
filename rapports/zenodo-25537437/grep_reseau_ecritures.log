@@ -1,0 +1,27 @@
+# commande : ssh sd-92569 cd ~/work/z25537437/pkg/Replication_package_WEM && grep -n -E "setwd|download|url\(|system\(|Sys\.time|Sys\.getenv|install\.packages|write\.csv|write_json|writeLines|toJSON|dir\.create|reference_outputs|outputs/|figures/" R/01_config.R R/03_run.R R/04_uncertainty.R R/06_maps.R
+# début    : 2026-12-23T20:01:50Z
+# ----
+R/03_run.R:9:dir.create("outputs", showWarnings = FALSE)
+R/03_run.R:125:w <- function(x, f) write.csv(x, file.path("outputs", f), row.names = FALSE)
+R/03_run.R:132:write.csv(rbind(`2025-2050` = l1, `2050-2100` = l2), "outputs/T3_lmdi.csv")
+R/03_run.R:216:writeLines(paste0("{\n", paste(sprintf('  "%s": %s', names(NUM),
+R/03_run.R:218:  collapse = ",\n"), "\n}"), "outputs/numbers_for_paper.json")
+R/03_run.R:233:cat("\nTUTTI I SEDICI TEST SUPERATI. Output in outputs/\n")
+R/04_uncertainty.R:57:write.csv(S13, "outputs/T13_sensitivita_sconto.csv", row.names = FALSE)
+R/04_uncertainty.R:73:write.csv(MCD, "outputs/mc_draws.csv", row.names = FALSE)
+R/04_uncertainty.R:81:write.csv(S14, "outputs/T14_monte_carlo.csv", row.names = FALSE)
+R/04_uncertainty.R:98:write.csv(S15, "outputs/T15_tornado.csv", row.names = FALSE)
+R/04_uncertainty.R:138:write.csv(S19, "outputs/T19_sensitivita_perdita_2100.csv", row.names = FALSE)
+R/04_uncertainty.R:156:write.csv(S10, "outputs/T10_sensitivita.csv", row.names = FALSE)
+R/04_uncertainty.R:167:write.csv(S20, "outputs/T20_variante_demografica.csv", row.names = FALSE)
+R/04_uncertainty.R:180:write.csv(S21, "outputs/T21_sensitivita_qualita_acqua.csv", row.names = FALSE)
+R/04_uncertainty.R:185:j <- readLines("outputs/numbers_for_paper.json")
+R/04_uncertainty.R:194:writeLines(c(j, extra, "}"), "outputs/numbers_for_paper.json")
+R/06_maps.R:6:##  possono comunque rigenerare in GIS da outputs/T24_per_mappe_GIS.csv.
+R/06_maps.R:11:  cat("usare outputs/T24_per_mappe_GIS.csv in ArcGIS o QGIS.\n")
+R/06_maps.R:14:stopifnot("eseguire prima R/03_run.R" = file.exists("outputs/T24_per_mappe_GIS.csv"))
+R/06_maps.R:15:G <- read.csv("outputs/T24_per_mappe_GIS.csv", fileEncoding = "UTF-8")
+R/06_maps.R:16:dir.create("figures", showWarnings = FALSE)
+# ----
+# code de sortie : 0
+# durée (s)      : 0

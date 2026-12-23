@@ -1,0 +1,90 @@
+# commande : ssh sd-92569 cd ~/work/z25537437 && sh lance_run_corrige.sh
+# début    : 2026-12-23T20:03:00Z
+# ----
+DEBUT 2026-12-23T20:03:00Z
+corr1 : code 0  durée 18 s
+Gini: totali 0.7154 | unitari 0.6724
+Bounded extrapolation: 68.351 vs 68.355 mld (-0.006%)
+
+TUTTI I SEDICI TEST SUPERATI. Output in outputs/
+[test MC] valori centrali = baseline aggregato; scarto vs per-sito +0.0103%
+
+=== INCERTEZZA ==========================================================
+     regime median_bn    p5   p95 media baseline
+   constant     68.67 43.25 110.1 71.69    68.36
+  declining     71.85 45.28 115.0 74.98    71.59
+ hyperbolic     88.27 57.70 135.9 91.46    87.96
+
+               parameter   low   high range_bn range_pct
+  benefit-transfer level 45.55 102.61  57.0604    83.468
+           discount rate 50.41 100.83  50.4231    73.759
+     income path to 2050 67.12  69.78   2.6516     3.879
+ post-2050 loss severity 67.87  68.70   0.8253     1.207
+
+sensibilita' scritte: T10, T13, T14, T15, T19, T20, T21
+
+########## 05_figures.R : figure ##########
+
+figure prodotte in figures/ (PNG 300 dpi e PDF):
+  fig03_trajectory, fig04_drivers, fig06_tornado, fig07_discount_premia,
+  fig08_lorenz, figS4_covariate_range, figS2_es_heatmap,
+  figS5_constant_vs_hyperbolic, fig05_monte_carlo
+
+########## 06_maps.R : mappe a bolle ##########
+pacchetto 'maps' assente: mappe saltate.
+usare outputs/T24_per_mappe_GIS.csv in ArcGIS o QGIS.
+
+########## 07_framework.R : schema metodologico ##########
+schema metodologico prodotto: fig01_framework
+
+########## 08_attention.R : figura concettuale finale ##########
+figura concettuale prodotta: fig09_influence_vs_attention
+
+########## COMPLETATO in 0.3 minuti ##########
+Output: outputs/ (22 tabelle, i draw del Monte Carlo e numbers_for_paper.json), figures/ (13 figure)
+R 4.3.2 | piattaforma x86_64-pc-linux-gnu
+corr2 : code 0  durée 16 s
+Gini: totali 0.7154 | unitari 0.6724
+Bounded extrapolation: 68.351 vs 68.355 mld (-0.006%)
+
+TUTTI I SEDICI TEST SUPERATI. Output in outputs/
+[test MC] valori centrali = baseline aggregato; scarto vs per-sito +0.0103%
+
+=== INCERTEZZA ==========================================================
+     regime median_bn    p5   p95 media baseline
+   constant     68.67 43.25 110.1 71.69    68.36
+  declining     71.85 45.28 115.0 74.98    71.59
+ hyperbolic     88.27 57.70 135.9 91.46    87.96
+
+               parameter   low   high range_bn range_pct
+  benefit-transfer level 45.55 102.61  57.0604    83.468
+           discount rate 50.41 100.83  50.4231    73.759
+     income path to 2050 67.12  69.78   2.6516     3.879
+ post-2050 loss severity 67.87  68.70   0.8253     1.207
+
+sensibilita' scritte: T10, T13, T14, T15, T19, T20, T21
+
+########## 05_figures.R : figure ##########
+
+figure prodotte in figures/ (PNG 300 dpi e PDF):
+  fig03_trajectory, fig04_drivers, fig06_tornado, fig07_discount_premia,
+  fig08_lorenz, figS4_covariate_range, figS2_es_heatmap,
+  figS5_constant_vs_hyperbolic, fig05_monte_carlo
+
+########## 06_maps.R : mappe a bolle ##########
+pacchetto 'maps' assente: mappe saltate.
+usare outputs/T24_per_mappe_GIS.csv in ArcGIS o QGIS.
+
+########## 07_framework.R : schema metodologico ##########
+schema metodologico prodotto: fig01_framework
+
+########## 08_attention.R : figura concettuale finale ##########
+figura concettuale prodotta: fig09_influence_vs_attention
+
+########## COMPLETATO in 0.3 minuti ##########
+Output: outputs/ (22 tabelle, i draw del Monte Carlo e numbers_for_paper.json), figures/ (13 figure)
+R 4.3.2 | piattaforma x86_64-pc-linux-gnu
+FIN 2026-12-23T20:03:34Z
+# ----
+# code de sortie : 0
+# durée (s)      : 34

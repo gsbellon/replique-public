@@ -1,0 +1,49 @@
+# commande : ssh sd-92569 cd ~/work/z25537437/pkg/Replication_package_WEM && grep -rIio "[a-z0-9._-]*@[a-z0-9.-]*" . ; cat CITATION.cff
+# début    : 2026-12-23T20:04:06Z
+# ----
+./reference_outputs/manuscript_claims_crosswalk.csv:@3
+./reference_outputs/manuscript_claims_crosswalk.csv:@3
+./reference_outputs/manuscript_claims_crosswalk.csv:@1
+./reference_outputs/manuscript_claims_crosswalk.csv:@5
+./reference_outputs/claims_crosswalk_all_documents.csv:@3
+./reference_outputs/claims_crosswalk_all_documents.csv:@3
+./reference_outputs/claims_crosswalk_all_documents.csv:@1
+./reference_outputs/claims_crosswalk_all_documents.csv:@5
+./python/reconcile_docs.py:@3
+./python/reconcile_docs.py:@3
+./python/reconcile_docs.py:@1
+./python/reconcile_docs.py:@5
+./python/reconcile_manuscript.py:@3
+./python/reconcile_manuscript.py:@3
+./python/reconcile_manuscript.py:@1
+./python/reconcile_manuscript.py:@5
+cff-version: 1.2.0
+message: "If you use this replication package, please cite the article and the package."
+title: "Replication package: Value of Italy's Ramsar wetlands to 2100: estimate, decomposition and sensitivity"
+authors:
+  - family-names: Giuffrida
+    given-names: Laura
+    affiliation: "University of Catania, Di3A"
+    orcid: "https://orcid.org/0009-0000-8496-8358"
+  - family-names: Signorello
+    given-names: Giovanni
+    affiliation: "University of Catania, Di3A"
+    orcid: "https://orcid.org/0000-0002-5140-4975"
+version: "1.0"
+date-released: "2026-12-21"
+license: MIT
+# doi: "10.5281/zenodo.XXXXXXX"   # to be added after deposit
+preferred-citation:
+  type: article
+  title: "Value of Italy's Ramsar wetlands to 2100: estimate, decomposition and sensitivity"
+  authors:
+    - family-names: Giuffrida
+      given-names: Laura
+    - family-names: Signorello
+      given-names: Giovanni
+  journal: "Wetlands Ecology and Management"
+  year: 2026
+  notes: "Submitted (under review)."
+# ----
+# code de sortie : 0
+# durée (s)      : 0

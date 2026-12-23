@@ -1,0 +1,272 @@
+# commande : ssh sd-92569 cd ~/work/z25537437 && sh compare.sh
+# début    : 2026-12-23T20:03:46Z
+# ----
+################ corr1 contre reference_outputs
+--- claims_crosswalk_all_documents.csv : SANS HOMOLOGUE régénéré dans outputs/
+--- manuscript_claims_crosswalk.csv : SANS HOMOLOGUE régénéré dans outputs/
+--- mc_draws.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- reruns_scenarios.csv : SANS HOMOLOGUE régénéré dans outputs/
+--- T10_sensitivita.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T13_sensitivita_sconto.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T14_monte_carlo.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T15_tornado.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T16_lorenz.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T17_benchmark_degroot.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T19_sensitivita_perdita_2100.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T1_siti_completa.csv
+ligne 6, colonne name: "Foce dell'Isonzo <96> Isola della Cona" -> "Foce dell'Isonzo – Isola della Cona"
+ligne 32, colonne name: 'Palude del Brus<e0> - Le Vallette' -> 'Palude del Brusà - Le Vallette'
+ligne 46, colonne name: "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marcedd<ec>" -> "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marceddì"
+ligne 47, colonne name: 'Stagno di C<e1>bras' -> 'Stagno di Cábras'
+RESULTAT: differe (4)
+--- T20_variante_demografica.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T21_sensitivita_qualita_acqua.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T22_range_covariate.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T23_bounded_extrapolation.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T24_per_mappe_GIS.csv
+ligne 18, colonne name: "Foce dell'Isonzo <96> Isola della Cona" -> "Foce dell'Isonzo – Isola della Cona"
+ligne 20, colonne name: "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marcedd<ec>" -> "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marceddì"
+ligne 29, colonne name: 'Stagno di C<e1>bras' -> 'Stagno di Cábras'
+ligne 30, colonne name: 'Palude del Brus<e0> - Le Vallette' -> 'Palude del Brusà - Le Vallette'
+RESULTAT: differe (4)
+--- T25_tabella_coefficienti.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T26_manoscritto_classe.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T27_manoscritto_tipologia.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T28_manoscritto_decomposizione.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T2_driver.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T3_lmdi.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T4_traiettoria_annuale.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T5_leave_one_out.csv
+ligne 18, colonne name: "Foce dell'Isonzo <96> Isola della Cona" -> "Foce dell'Isonzo – Isola della Cona"
+ligne 20, colonne name: "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marcedd<ec>" -> "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marceddì"
+ligne 29, colonne name: 'Stagno di C<e1>bras' -> 'Stagno di Cábras'
+ligne 30, colonne name: 'Palude del Brus<e0> - Le Vallette' -> 'Palude del Brusà - Le Vallette'
+RESULTAT: differe (4)
+--- T6_gini.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T7_tipologia.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T8_classe_costiera.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T9_fattori_sconto.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- numbers_for_paper.json
+$.mc_n_draws: clé en trop dans le nouveau
+$.mc_mediana_costante: clé en trop dans le nouveau
+$.mc_p5_costante: clé en trop dans le nouveau
+$.mc_p95_costante: clé en trop dans le nouveau
+$.tornado_piu_influente: clé en trop dans le nouveau
+RESULTAT: differe (5)
+=== fichiers de outputs/ sans homologue dans reference_outputs
+=== fichiers de reference_outputs non régénérés (hors figures)
+claims_crosswalk_all_documents.csv
+manuscript_claims_crosswalk.csv
+README.md
+reruns_scenarios.csv
+################ corr2 contre reference_outputs
+--- claims_crosswalk_all_documents.csv : SANS HOMOLOGUE régénéré dans outputs/
+--- manuscript_claims_crosswalk.csv : SANS HOMOLOGUE régénéré dans outputs/
+--- mc_draws.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- reruns_scenarios.csv : SANS HOMOLOGUE régénéré dans outputs/
+--- T10_sensitivita.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T13_sensitivita_sconto.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T14_monte_carlo.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T15_tornado.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T16_lorenz.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T17_benchmark_degroot.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T19_sensitivita_perdita_2100.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T1_siti_completa.csv
+ligne 6, colonne name: "Foce dell'Isonzo <96> Isola della Cona" -> "Foce dell'Isonzo – Isola della Cona"
+ligne 32, colonne name: 'Palude del Brus<e0> - Le Vallette' -> 'Palude del Brusà - Le Vallette'
+ligne 46, colonne name: "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marcedd<ec>" -> "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marceddì"
+ligne 47, colonne name: 'Stagno di C<e1>bras' -> 'Stagno di Cábras'
+RESULTAT: differe (4)
+--- T20_variante_demografica.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T21_sensitivita_qualita_acqua.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T22_range_covariate.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T23_bounded_extrapolation.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T24_per_mappe_GIS.csv
+ligne 18, colonne name: "Foce dell'Isonzo <96> Isola della Cona" -> "Foce dell'Isonzo – Isola della Cona"
+ligne 20, colonne name: "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marcedd<ec>" -> "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marceddì"
+ligne 29, colonne name: 'Stagno di C<e1>bras' -> 'Stagno di Cábras'
+ligne 30, colonne name: 'Palude del Brus<e0> - Le Vallette' -> 'Palude del Brusà - Le Vallette'
+RESULTAT: differe (4)
+--- T25_tabella_coefficienti.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T26_manoscritto_classe.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T27_manoscritto_tipologia.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T28_manoscritto_decomposizione.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T2_driver.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T3_lmdi.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T4_traiettoria_annuale.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T5_leave_one_out.csv
+ligne 18, colonne name: "Foce dell'Isonzo <96> Isola della Cona" -> "Foce dell'Isonzo – Isola della Cona"
+ligne 20, colonne name: "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marcedd<ec>" -> "Stagno di Corru S'Ittiri, Stagni di San Giovanni e Marceddì"
+ligne 29, colonne name: 'Stagno di C<e1>bras' -> 'Stagno di Cábras'
+ligne 30, colonne name: 'Palude del Brus<e0> - Le Vallette' -> 'Palude del Brusà - Le Vallette'
+RESULTAT: differe (4)
+--- T6_gini.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T7_tipologia.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T8_classe_costiera.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- T9_fattori_sconto.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- numbers_for_paper.json
+$.mc_n_draws: clé en trop dans le nouveau
+$.mc_mediana_costante: clé en trop dans le nouveau
+$.mc_p5_costante: clé en trop dans le nouveau
+$.mc_p95_costante: clé en trop dans le nouveau
+$.tornado_piu_influente: clé en trop dans le nouveau
+RESULTAT: differe (5)
+=== fichiers de outputs/ sans homologue dans reference_outputs
+=== fichiers de reference_outputs non régénérés (hors figures)
+claims_crosswalk_all_documents.csv
+manuscript_claims_crosswalk.csv
+README.md
+reruns_scenarios.csv
+################ corr1 contre corr2 (tolérance nulle)
+--- mc_draws.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T10_sensitivita.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T13_sensitivita_sconto.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T14_monte_carlo.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T15_tornado.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T16_lorenz.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T17_benchmark_degroot.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T19_sensitivita_perdita_2100.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T1_siti_completa.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T20_variante_demografica.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T21_sensitivita_qualita_acqua.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T22_range_covariate.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T23_bounded_extrapolation.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T24_per_mappe_GIS.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T25_tabella_coefficienti.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T26_manoscritto_classe.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T27_manoscritto_tipologia.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T28_manoscritto_decomposizione.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T2_driver.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T3_lmdi.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T4_traiettoria_annuale.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T5_leave_one_out.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T6_gini.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T7_tipologia.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T8_classe_costiera.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- T9_fattori_sconto.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+RESULTAT: identique (atol=0.0, rtol=0.0)
+################ figures (hors verdict, information) : sha256, livré puis régénéré (corr1)
+28ebc4dcbb0dfd41
+138e5c0dfe95af35
+0105d79d9960654d
+a6208003960ddfa1
+610eeedb2570d180
+4a0059ea168ac425
+48c7998ce7e6b52e
+134549f545c57802
+612d0cc148b35fb4
+a5e63b9a61bf662f
+ae515592f6580b4c
+c2be212ae7b3e020
+22e2b2d6d5659c03
+722402023581ca94
+2bef2624781e41c7
+9647e369d1b9b785
+bf5af8b9d3feb303
+b178bac1a11aeb48
+3d6ee995362b7da5
+e4ad141af2c298ac
+829546b5cca1a53d
+11d5e4888c3d23a5
+a019a79f1459cf6a
+9a678ec2e14a5383
+57632fdfa726312c
+8e159c823e09a735
+cb01bee1b72d899e
+00edeb2b4d54cee6
+b2bd635b4f144008
+48ba0f590b9c8090
+38bd32e02b0072d7
+f3d3e6271817a0e2
+c93e3b6281c8a024
+a9e9635fe1ce4196
+8fc13edf14fe03dc
+7b939496b9b3c28a
+41fceadbce0a7ef2
+f862d3196469d1b5
+3c0bdcde66411fd5
+2930b06c35fab44c
+01ef1014bb902f46
+797b32e450423de0
+59d45f9ab82456b0
+de9b15483e1122df
+3b990673eb0ed1de
+2b6785126146eefc
+3d08942d3927edd1
+49f6a5f7c0137310
+=== Fichiers du paquet modifiés par l'exécution (corr1 contre pkg)
+# ----
+# code de sortie : 1
+# durée (s)      : 2

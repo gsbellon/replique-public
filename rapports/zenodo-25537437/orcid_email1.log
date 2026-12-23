@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 curl -sS -m 30 -H "Accept: application/json" https://pub.orcid.org/v3.0/0000-0002-5140-4975/email
+# début    : 2026-12-23T20:04:07Z
+# ----
+{"last-modified-date":{"value":1770058518613},"email":[{"created-date":{"value":1770058284871},"last-modified-date":{"value":1770058518613},"source":{"source-orcid":{"uri":"https://orcid.org/0000-0002-5140-4975","path":"0000-0002-5140-4975","host":"orcid.org"},"source-client-id":null,"source-name":{"value":"Giovanni Signorello"},"assertion-origin-orcid":null,"assertion-origin-client-id":null,"assertion-origin-name":null},"email":"giovanni.signorello@unict.it","path":null,"visibility":"public","verified":true,"primary":false,"put-code":null}],"path":"/0000-0002-5140-4975/email"}# ----
+# code de sortie : 0
+# durée (s)      : 0

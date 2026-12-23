@@ -1,0 +1,5 @@
+Titre : Replication package for "Value of Italy's Ramsar wetlands to 2100: estimate, decomposition and sensitivity"
+Créateurs : Giuffrida, Laura (University of Catania, Di3A ; ORCID 0009-0000-8496-8358, selon CITATION.cff) ; Signorello, Giovanni (University of Catania, Di3A ; ORCID 0000-0002-5140-4975, selon CITATION.cff) — la fiche Zenodo (fiche_zenodo.json) porte les deux ORCID dans l'ordre inverse.
+Article lié : aucun lien dans la fiche (article soumis à Wetlands Ecology and Management, non paru).
+Sujet : Le paquet calcule la valeur actualisée 2025-2100 des zones humides Ramsar italiennes par transfert de bénéfices, avec analyses de sensibilité, décomposition et Monte Carlo. La question de recherche est la valeur nationale de ces sites (environ 68,4 milliards d'euros selon la fiche).
+Résultat : Verdict inexécutable, portée paquet, couverture régénération (copie corrigée seulement). `Rscript R/run_all.R` échoue car `tests/test_coerenza.R` est absent du paquet ; avec un remplaçant sans effet de ce fichier, 23 CSV sur 26 comparés sont identiques à la référence, 3 diffèrent par le codage de quatre noms de sites.

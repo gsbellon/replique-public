@@ -1,0 +1,57 @@
+# commande : ssh sd-92569 cd ~/work/z25537437 && sh lance_run.sh
+# début    : 2026-12-23T20:02:13Z
+# ----
+DEBUT 2026-12-23T20:02:14Z
+code pull/exists : 0
+[1] "R version 4.3.2 (2023-10-31)"
+ [1] "docopt"     "littler"    "base"       "boot"       "class"     
+ [6] "cluster"    "codetools"  "compiler"   "datasets"   "foreign"   
+[11] "graphics"   "grDevices"  "grid"       "KernSmooth" "lattice"   
+[16] "MASS"       "Matrix"     "methods"    "mgcv"       "nlme"      
+[21] "nnet"       "parallel"   "rpart"      "spatial"    "splines"   
+[26] "stats"      "stats4"     "survival"   "tcltk"      "tools"     
+[31] "utils"     
+Copying blob sha256:e0a9f5911802534ba097660206feabeb0247a81e409029167b30e2e1f2803b57
+Copying blob sha256:d8b8da0199e294e878c0c8924cc35a421ce1570f3d7b9938beea18fbeea23e56
+Copying blob sha256:9942138c6a0177038d3a0ac796971a29e16d67da782e8aab9db9a6a383448987
+Copying blob sha256:9a443ff3ed0e82fe6810caac20a8b186a36e2a4be5110087d203107065f5be59
+Copying blob sha256:ff287bda26c734b4617d00adb87789af6780c5417d870154a472fd30c1dbd99d
+Copying config sha256:f0b4e058dcfa5edab70ec64d2e0372e32eb8e5f37c490db5f3270f37639a2e7d
+Writing manifest to image destination
+code save : 0
+ddb4e12a34c02ce9246509a7cee78e56e15fe6ab64c6ddc69fc6d830c8eead59  /home/replab/images/zenodo-25537437.tar
+f0b4e058dcfa5edab70ec64d2e0372e32eb8e5f37c490db5f3270f37639a2e7d
+run1 : code 1  durée 0 s
+
+########## 03_run.R : pipeline principale e test ##########
+--- Configurazione ------------------------------------------------------
+PIL/cap 2025->2050: x1.3553 (+1.22%/anno) | 2025->2100: x2.9914 (+1.47%/anno)
+Popolazione: 2050 0.974448 | 2100 0.809427
+Scarsita': TRUE | Smearing: FALSE | CPI 1.751 x PPP 0.610275 = 1.068592
+-------------------------------------------------------------------------
+Error in file(filename, "r", encoding = encoding) : 
+  cannot open the connection
+Calls: source -> withVisible -> eval -> eval -> source -> file
+In addition: Warning message:
+In file(filename, "r", encoding = encoding) :
+  cannot open file 'tests/test_coerenza.R': No such file or directory
+Execution halted
+run2 : code 1  durée 0 s
+
+########## 03_run.R : pipeline principale e test ##########
+--- Configurazione ------------------------------------------------------
+PIL/cap 2025->2050: x1.3553 (+1.22%/anno) | 2025->2100: x2.9914 (+1.47%/anno)
+Popolazione: 2050 0.974448 | 2100 0.809427
+Scarsita': TRUE | Smearing: FALSE | CPI 1.751 x PPP 0.610275 = 1.068592
+-------------------------------------------------------------------------
+Error in file(filename, "r", encoding = encoding) : 
+  cannot open the connection
+Calls: source -> withVisible -> eval -> eval -> source -> file
+In addition: Warning message:
+In file(filename, "r", encoding = encoding) :
+  cannot open file 'tests/test_coerenza.R': No such file or directory
+Execution halted
+FIN 2026-12-23T20:02:21Z
+# ----
+# code de sortie : 0
+# durée (s)      : 8

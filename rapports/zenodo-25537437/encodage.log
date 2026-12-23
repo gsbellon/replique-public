@@ -1,0 +1,15 @@
+# commande : ssh sd-92569 cd ~/work/z25537437 && file -i pkg/Replication_package_WEM/reference_outputs/T1_siti_completa.csv corr1/outputs/T1_siti_completa.csv pkg/Replication_package_WEM/data/sites_master.csv && grep -n -E "readLines|read.csv|fileEncoding|encoding|Encoding|enc2" pkg/Replication_package_WEM/R/02_engine.R pkg/Replication_package_WEM/R/01_config.R pkg/Replication_package_WEM/R/03_run.R && podman run --rm --network none --cap-drop all --read-only docker.io/rocker/r-ver@sha256:8b25859fbf21a7075bbc2285ebfe06bb8a14dd83e4576df11ff46f14a8620636 Rscript -e "print(Sys.getlocale())"
+# début    : 2026-12-23T20:04:00Z
+# ----
+pkg/Replication_package_WEM/reference_outputs/T1_siti_completa.csv: text/csv; charset=us-ascii
+corr1/outputs/T1_siti_completa.csv:                                 text/csv; charset=utf-8
+pkg/Replication_package_WEM/data/sites_master.csv:                  text/csv; charset=utf-8
+pkg/Replication_package_WEM/R/02_engine.R:22:  s <- enc2utf8(as.character(s))
+pkg/Replication_package_WEM/R/02_engine.R:28:  D <- read.csv(cfg$file_siti, stringsAsFactors = FALSE, check.names = FALSE,
+pkg/Replication_package_WEM/R/02_engine.R:29:                encoding = "UTF-8", fileEncoding = "UTF-8")
+pkg/Replication_package_WEM/R/02_engine.R:30:  C <- read.csv(cfg$file_coefficienti, stringsAsFactors = FALSE, check.names = FALSE,
+pkg/Replication_package_WEM/R/02_engine.R:31:                encoding = "UTF-8", fileEncoding = "UTF-8")
+[1] "LC_CTYPE=en_US.UTF-8;LC_NUMERIC=C;LC_TIME=en_US.UTF-8;LC_COLLATE=en_US.UTF-8;LC_MONETARY=en_US.UTF-8;LC_MESSAGES=en_US.UTF-8;LC_PAPER=en_US.UTF-8;LC_NAME=C;LC_ADDRESS=C;LC_TELEPHONE=C;LC_MEASUREMENT=en_US.UTF-8;LC_IDENTIFICATION=C"
+# ----
+# code de sortie : 0
+# durée (s)      : 1

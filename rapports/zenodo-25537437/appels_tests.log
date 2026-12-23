@@ -1,0 +1,25 @@
+# commande : ssh sd-92569 cd ~/work/z25537437/pkg/Replication_package_WEM && grep -n -o -E "[A-Za-z_.]*test_[a-z_A-Z0-9]*[^;]{0,30}" R/*.R
+# début    : 2026-12-23T20:02:41Z
+# ----
+R/03_run.R:8:test_coerenza.R")
+R/03_run.R:12:test_integrita(D)
+R/03_run.R:12:test_nYP(D)
+R/03_run.R:12:test_plausibilita_gdp()
+R/03_run.R:23:test_identita_elasticita(u[["2025"]], u[[y]], as.integ
+R/03_run.R:24:test_omogeneita_entro_classe(u[["2025"]], u[[y]], D$is_coa
+R/03_run.R:26:test_effetto_area(u[["2050"]], u[["2100"]], D, 
+R/03_run.R:27:test_magnitudine(u[[y]])
+R/03_run.R:27:test_identita_VuA(V[[y]], u[[y]], A[[y]]) }
+R/03_run.R:37:test_ancore(s$V, V[["2025"]][i], V[["2050
+R/03_run.R:40:test_continuita(V_nat)
+R/03_run.R:42:test_riconciliazione(sum(V[[k]]), V_nat[c(1, 26, 7
+R/03_run.R:47:test_riferimenti(DF)
+R/03_run.R:51:test_sconto(DF, NCA[["costante"]], NCA[["
+R/03_run.R:52:test_moltiplicatore(nca$costante, V[["2025"]], D$
+R/03_run.R:64:test_decomposizione(drv$V_total[i-1], drv$V_total
+R/03_run.R:68:test_lmdi(l1)
+R/03_run.R:68:test_lmdi(l2)
+R/04_uncertainty.R:9:test_coerenza.R")
+# ----
+# code de sortie : 0
+# durée (s)      : 0

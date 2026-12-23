@@ -1,0 +1,83 @@
+# commande : ssh sd-92569 cd ~/work/z25537437/pkg/Replication_package_WEM && sed -n 1,20p R/03_run.R; echo ----; sed -n 205,235p R/03_run.R; echo ---- ; grep -n -E "TEST|test" R/03_run.R R/04_uncertainty.R
+# début    : 2026-12-23T20:02:28Z
+# ----
+## =============================================================================
+##  03_run.R -- esegue la pipeline principale, i sedici test e scrive gli output.
+##  Uso:  Rscript R/03_run.R   dalla radice del progetto.
+## =============================================================================
+
+source("R/01_config.R")
+source("R/02_engine.R")
+source("tests/test_coerenza.R")
+dir.create("outputs", showWarnings = FALSE)
+
+dat <- carica_dati(); D <- dat$D; b <- dat$b
+test_integrita(D); test_nYP(D); test_plausibilita_gdp()
+cat("[test 1-4] integrita', nYP, plausibilita' PIL: OK\n")
+
+## --- 1. Superfici, valori unitari, valori totali -------------------------------
+anni <- c(2025L, 2050L, 2100L)
+A <- lapply(anni, function(y) area_proj(D$area_2025, y, D$is_coastal))
+u <- lapply(anni, function(y) unit_value(D, b, y))
+names(A) <- names(u) <- as.character(anni)
+V <- Map(`*`, u, A)
+----
+  u_min_2025 = min(u[["2025"]]), u_max_2025 = max(u[["2025"]]),
+  nca_costante = NCA[["costante"]], nca_ddr = NCA[["ddr"]], nca_iperbolico = NCA[["iperbolico"]],
+  premio_ddr_pct = 100 * (NCA[["ddr"]] / NCA[["costante"]] - 1),
+  premio_iperbolico_pct = 100 * (NCA[["iperbolico"]] / NCA[["costante"]] - 1),
+  quota_sito_massimo_flusso_pct = 100 * max(loo$share_flow),
+  quota_sito_massimo_asset_pct = 100 * max(loo$share_pv),
+  quota_top10_asset_pct = 100 * sum(sort(loo$share_pv, decreasing = TRUE)[1:10]),
+  quota_costieri_valore_pct = 100 * CSTt$V_2025[CSTt$class == "Coastal"] / sum(V[["2025"]]),
+  gini_valori_totali = GI$gini[1], gini_valori_unitari = GI$gini[2],
+  gdp_ln_2025 = CFG$gdp_ln[["2025"]], ppp_italia = CFG$ppp_italia,
+  mercato_su_ppp = CFG$mercato_su_ppp, smearing_applicato = CFG$smearing != 1)
+writeLines(paste0("{\n", paste(sprintf('  "%s": %s', names(NUM),
+  vapply(NUM, function(x) if (is.logical(x)) tolower(x) else format(x, digits = 15), character(1))),
+  collapse = ",\n"), "\n}"), "outputs/numbers_for_paper.json")
+
+cat("\n=== RISULTATI ===========================================================\n")
+print(drv, digits = 8, row.names = FALSE)
+cat("\nLMDI (EUR):\n"); print(rbind(`2025-2050` = l1, `2050-2100` = l2), digits = 6)
+cat(sprintf("\nPresent value: costante %.3f | DDR %.3f (%+.2f%%) | iperbolico %.3f (%+.2f%%) mld\n",
+  NCA[["costante"]]/1e9, NCA[["ddr"]]/1e9, NUM$premio_ddr_pct,
+  NCA[["iperbolico"]]/1e9, NUM$premio_iperbolico_pct))
+cat(sprintf("A prezzi di mercato: %.3f mld (x%.4f)\n",
+  NCA[["costante"]]/1e9 * CFG$mercato_su_ppp, CFG$mercato_su_ppp))
+cat(sprintf("Concentrazione: max %.2f%% | top10 %.2f%% | costieri %.2f%%\n",
+  NUM$quota_sito_massimo_flusso_pct, NUM$quota_top10_asset_pct, NUM$quota_costieri_valore_pct))
+cat(sprintf("Gini: totali %.4f | unitari %.4f\n", GI$gini[1], GI$gini[2]))
+cat(sprintf("Bounded extrapolation: %.3f vs %.3f mld (%+.3f%%)\n",
+  BE$pv[2], BE$pv[1], 100 * (BE$pv[2]/BE$pv[1] - 1)))
+cat("\nTUTTI I SEDICI TEST SUPERATI. Output in outputs/\n")
+
+## oggetti resi disponibili a 04_uncertainty.R e 05_figures.R
+----
+R/03_run.R:2:##  03_run.R -- esegue la pipeline principale, i sedici test e scrive gli output.
+R/03_run.R:8:source("tests/test_coerenza.R")
+R/03_run.R:12:test_integrita(D); test_nYP(D); test_plausibilita_gdp()
+R/03_run.R:13:cat("[test 1-4] integrita', nYP, plausibilita' PIL: OK\n")
+R/03_run.R:23:  test_identita_elasticita(u[["2025"]], u[[y]], as.integer(y), D, b)
+R/03_run.R:24:  test_omogeneita_entro_classe(u[["2025"]], u[[y]], D$is_coastal)
+R/03_run.R:26:test_effetto_area(u[["2050"]], u[["2100"]], D, b)
+R/03_run.R:27:for (y in names(u)) { test_magnitudine(u[[y]]); test_identita_VuA(V[[y]], u[[y]], A[[y]]) }
+R/03_run.R:28:cat("[test 5-8] identita' delle elasticita', omogeneita', effetto area, V=u*A: OK\n")
+R/03_run.R:37:  test_ancore(s$V, V[["2025"]][i], V[["2050"]][i], V[["2100"]][i])
+R/03_run.R:40:test_continuita(V_nat)
+R/03_run.R:42:  test_riconciliazione(sum(V[[k]]), V_nat[c(1, 26, 76)[k]], paste("aggregato", anni[k]))
+R/03_run.R:43:cat("[test 9-11] ancore, continuita', riconciliazione: OK\n")
+R/03_run.R:47:test_riferimenti(DF)
+R/03_run.R:51:test_sconto(DF, NCA[["costante"]], NCA[["ddr"]], NCA[["iperbolico"]])
+R/03_run.R:52:test_moltiplicatore(nca$costante, V[["2025"]], D$is_coastal)
+R/03_run.R:53:cat("[test 12, 15-16] moltiplicatore, sconto, riferimenti: OK\n")
+R/03_run.R:64:  test_decomposizione(drv$V_total[i-1], drv$V_total[i], drv$u_weighted[i-1],
+R/03_run.R:68:test_lmdi(l1); test_lmdi(l2)
+R/03_run.R:69:cat("[test 13-14] decomposizione logaritmica e LMDI: OK\n")
+R/03_run.R:233:cat("\nTUTTI I SEDICI TEST SUPERATI. Output in outputs/\n")
+R/04_uncertainty.R:9:source("tests/test_coerenza.R")
+R/04_uncertainty.R:46:cat(sprintf("[test MC] valori centrali = baseline aggregato; scarto vs per-sito %+.4f%%\n",
+R/04_uncertainty.R:102:## tutti i test tranne quelli che il parametro rende inapplicabili.
+# ----
+# code de sortie : 0
+# durée (s)      : 0

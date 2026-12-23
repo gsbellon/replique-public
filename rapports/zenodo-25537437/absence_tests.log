@@ -1,0 +1,8 @@
+# commande : ssh sd-92569 cd ~/work/z25537437 && unzip -l dl/pkg.zip | grep -i -E "test|coer" ; find pkg -iname "*coer*" -o -iname "tests" ; grep -rn "tests/" pkg/Replication_package_WEM --include=*.R --include=*.md --include=*.csv --include=*.do --include=*.py --include=*.txt
+# début    : 2026-12-23T20:02:27Z
+# ----
+pkg/Replication_package_WEM/R/04_uncertainty.R:9:source("tests/test_coerenza.R")
+pkg/Replication_package_WEM/R/03_run.R:8:source("tests/test_coerenza.R")
+# ----
+# code de sortie : 0
+# durée (s)      : 1

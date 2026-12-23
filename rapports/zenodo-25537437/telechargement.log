@@ -1,0 +1,276 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-23T20:01:21Z
+# ----
+6e447c6a6737a91452635a481523e72b  pkg.zip
+code extraction : 0
+CITATION.cff
+data
+data_dictionary.csv
+GIS_methods.md
+LICENSE_CODE.txt
+LICENSE_DATA.txt
+LICENSE.txt
+python
+R
+README.md
+reference_outputs
+stata
+table_figure_crosswalk.csv
+THIRD_PARTY_DATA.md
+Zenodo_metadata.txt
+######## README.md
+# Replication package — "Value of Italy's Ramsar wetlands to 2100: estimate, decomposition and sensitivity"
+
+Authors: Laura Giuffrida and Giovanni Signorello (University of Catania, Di3A).
+Journal: Wetlands Ecology and Management. Base currency: 2025 purchasing-power-parity euro.
+
+This package reproduces the computational results of the manuscript and the Supplementary
+Materials (present-value estimates, sensitivity scenarios, Monte Carlo summaries and site
+rankings, including Tables S25–S33). Two independent implementations (R and Stata) are provided
+as a mutual cross-check, plus lightweight Python scripts: verify.py re-derives selected aggregate
+results and sensitivity calculations from the precomputed site-level baseline values, and
+reproduce_S19_S25.py independently reconstructs the baseline, the coding sensitivity (S19) and the
+Massaciuccoli area sensitivity (S25) from the site covariates and the meta-regression coefficients.
+Items derived from external documentary sources (the per-cell coding decisions, the regulatory
+verification) and the GIS boundary checks are documented rather than recomputed from
+redistributed raw data; see table_figure_crosswalk.csv, data_dictionary.csv and GIS_methods.md.
+
+## Contents
+```
+data/   sites_master.csv      63 sites: attributes, areas, covariates, 11 service indicators
+        coefficienti.csv      Ghermandi et al. (2010) Model B coefficients
+        sites_values.csv      site-level 2025 flow, unit value, and constant-rate present value
+        coding_sources.csv    service-by-site coding provenance (RIS / ECO / REG / ASS)
+        esvd_summary.csv       ESVD European-wetland unit-value statistics, 2025 PPP euro (Table S27)
+R/      01_config.R ... 08_attention.R, run_all.R   full R pipeline
+stata/  ramsar_analisi.do     full Stata pipeline (baseline, Monte Carlo, decompositions)
+        reruns_WEM.do         deterministic re-runs (coding, area, ESVD, discounting; Tables S19/S25/S26)
+python/ verify.py             independent cross-check of baseline, S26, S27, S29, S33
+        reproduce_S19_S25.py  reconstructs baseline, S19 (coding) and S25 (Massaciuccoli) from covariates
+reference_outputs/             outputs of the definitive R run (tables, figures, mc_draws,
+                               numbers_for_paper.json) for cell-by-cell comparison
+```
+
+## How to reproduce
+
+### R (one command)
+From the package root:
+```
+Rscript R/run_all.R
+```
+This runs 03_run.R (baseline, writes sites_values and the aggregate tables),
+04_uncertainty.R (Monte Carlo and deterministic sensitivities), and the figure/map
+scripts. Base R only; no external packages required. The baseline national present
+value must print as ~68.36 billion euro.
+
+### Stata
+```
+do stata/ramsar_analisi.do      // baseline + Monte Carlo (Tables incl. S28)
+do stata/reruns_WEM.do          // coding, area and valuation-base re-runs (Tables S19, S25, S26)
+```
+The baseline (sum of nca_costante) must print ~68.36 billion euro.
+
+### Independent Python check (optional, fast)
+```
+python3 python/verify.py        // needs scipy only for the rank correlations
+```
+verify.py re-derives, from data/ alone, the baseline aggregates and Tables S26, S27, S29 and S33.
+reproduce_S19_S25.py additionally reconstructs the baseline, S19 (coding) and S25 (Massaciuccoli)
+from the covariates. The full Monte Carlo interval (S28) comes from the R/Stata pipeline
+(summary statistics in reference_outputs/T14_monte_carlo.csv).
+
+## Coding provenance (coding_sources.csv)
+For each of the 63 sites × 11 ecosystem-service combinations the file records the binary
+coding decision. Only the 291 cells coded as present carry a provenance category (the 402
+absent cells have an empty source field); the categories are:
+- **RIS** — documented in section 4.5.1 of the site's Ramsar Information Sheet.
+- **ECO** — regulating/supporting service inferred by the stated ecological criterion
+  (28 sites; verified against the Information Sheet for Busatello, no. 2315, and applied
+  by analogy to the others).
+- **REG** — consumptive activity coded only where documented AND permitted under the
+  site's protection regime (verified against management regulations and administrative
+  case law, including Italian regional administrative courts (TAR) and the Council of State).
+- **ASS** — non-consumptive recreation and amenity, assumed present at all 63 sites in the
+  reference specification.
+For the 28 sites whose Information Sheets do not itemise services in section 4.5.1, consumptive
+use-related activities (codes D–H) were coded on the REG basis above, from the applicable
+protection regime rather than from the service list.
+Counts of coded (=1) cells: RIS 37, ECO 50, REG 78, ASS 126.
+
+## Monte Carlo
+200,000 draws over four independent parameters: discount rate (triangular 1.5/3/4.5%),
+2025–2050 change multiplier (triangular 0.615/1.000/1.346), post-2050 loss-severity
+multiplier (triangular 0.50/1.00/1.75), and a lognormal benefit-transfer level multiplier
+(geometric SD 1.28; median 1). Fixed seed 20260806 (R: CFG$seed; Stata: mc_seed). The
+reported 43.2–110.1 billion euro is a conditional 90% simulation interval under the assumed
+parameter distributions, not a confidence interval for the true value.
+
+## Expected headline figures (2025 PPP euro)
+Baseline 68.4 bn; annual flow 2.37 bn; area-weighted mean unit value 32,975/ha/yr;
+Monte Carlo 43.2–110.1 bn; constant area 80.6 bn; losses halved 74.7 bn; restoration 85.4 bn;
+published wetland-type benchmark 76.7 bn; ESVD arithmetic 27.6 bn; habitat all/none 125.8/40.1 bn;
+Massaciuccoli 700/2000/11135 ha 60.7/68.4/106.1 bn; recreation+amenity off 20.6 bn;
+top-10 share 68.4%; coastal share of present value 73.5% (coastal share of the 2025 annual flow 73.9%);
+network wetland area 71,956 ha.
+
+## Data note
+ESVD values (Brander et al., 2024) are not redistributed; esvd_summary.csv contains only
+the derived European-wetland summary statistics used in Table S27, obtained from the ESVD
+(database version SEP2025 v1.0, extracted 1 November 2025) under its own terms of use.
+
+## Documentation and licensing
+- data_dictionary.csv - variable-by-variable description of every data file.
+- table_figure_crosswalk.csv - maps each published table/figure to the script, output and
+  generation method (automatic / derived / documentary).
+- GIS_methods.md - sources, CRS and spatial operations behind the spatial covariates (raw
+  GIS layers not redistributed).
+- THIRD_PARTY_DATA.md - terms for the Ghermandi et al. (2010) coefficients and the ESVD-derived
+  statistics (not redistributed in raw form).
+- LICENSE_CODE.txt (MIT, code), LICENSE_DATA.txt (CC BY 4.0, author-compiled data), LICENSE.txt
+  (overview), CITATION.cff - how to cite the package and the article.
+######## Zenodo_metadata.txt
+Title: Replication package for "Value of Italy's Ramsar wetlands to 2100: estimate, decomposition and sensitivity"
+
+Creators:
+  Giuffrida, Laura (University of Catania, Di3A) [ORCID: 0009-0000-8496-8358]
+  Signorello, Giovanni (University of Catania, Di3A) [ORCID: 0000-0002-5140-4975]
+
+Upload type: Software / Dataset
+
+Description:
+  This package reproduces the computational results of Giuffrida, L. and Signorello, G.,
+  "Value of Italy's Ramsar wetlands to 2100: estimate, decomposition and sensitivity"
+  (submitted to Wetlands Ecology and Management; not yet published).
+
+  It provides the data, meta-regression coefficients, configuration and scripts needed to
+  reproduce the present-value estimates, the sensitivity and decomposition analyses, the Monte
+  Carlo summaries and the site-level rankings reported in the manuscript and its Supplementary
+  Materials (including Tables S19 and S25-S33). Two independent implementations (R and Stata)
+  are provided as a mutual cross-check, together with Python scripts that re-derive the headline
+  results from the site covariates and coefficients (verify.py, reproduce_S19_S25.py) and a
+  reconciliation script that links every quantitative claim in the manuscript, response and cover
+  letter to the script output that produces it (reconcile_docs.py).
+
+  The reference specification yields a national present value of about EUR 68.4 billion in 2025
+  purchasing-power-parity euros over 2025-2100 under constant 3% discounting, with a conditional
+  90% Monte Carlo interval of EUR 43.2-110.1 billion. The estimates are conditional on the
+  benefit-transfer function, the ecosystem-service coding, the wetland-area definitions and the
+  stipulated area and socio-economic trajectories, and should not be interpreted as climate
+  projections, structural marginal shadow prices or measures of welfare change.
+
+  Ecosystem Services Valuation Database (ESVD) values are not redistributed; the version, selection
+  and summary statistics used are documented in THIRD_PARTY_DATA.md and data/esvd_summary.csv. Code
+  is released under the MIT License; author-compiled data under CC BY 4.0.
+
+Keywords: ecosystem services; benefit transfer; wetland valuation; Ramsar; Italy;
+  sensitivity analysis; natural capital accounting
+
+License:
+  Code: MIT (LICENSE_CODE.txt)
+  Author-compiled data: CC BY 4.0 (LICENSE_DATA.txt)
+  ESVD-derived summary statistics: provided under the ESVD terms of use (THIRD_PARTY_DATA.md)
+
+Related identifier: (to be linked to the journal article DOI upon acceptance)
+
+Version: 1.0
+######## THIRD_PARTY_DATA.md
+# Third-party data
+
+This package relies on two external sources that are **not redistributed** here in raw
+form. Only the derived quantities needed to reproduce the published analyses are included,
+under the terms of the respective sources.
+
+## 1. Ghermandi et al. (2010) meta-regression coefficients
+- File: `data/coefficienti.csv`
+- Content: the 27 coefficients (and standard errors) of Model B, Table 8, of
+  Ghermandi, A., van den Bergh, J.C.J.M., Brander, L.M., de Groot, H.L.F., Nunes, P.A.L.D.
+  (2010). Values of natural and human-made wetlands: A meta-analysis. *Water Resources
+  Research*, 46, W12516.
+- Status: transcribed from the published article for transfer; cite the original article.
+
+## 2. Ecosystem Services Valuation Database (ESVD)
+- File: `data/esvd_summary.csv`
+- Content: per-hectare summary statistics (geometric mean, median, 10% trimmed mean,
+  arithmetic mean, and a published wetland-type benchmark) for coastal systems and for
+  inland wetlands + rivers and lakes, used only in the alternative valuation-base
+  sensitivity (Table S27).
+- Source: Ecosystem Services Valuation Database (ESVD), Brander et al. (2024),
+  https://www.esvd.net/
+- Version / extraction: ESVD database version SEP2025 v1.0, extracted 1 November 2025.
+- Status: the raw ESVD records are **not** redistributed. The values in `esvd_summary.csv`
+  are aggregate statistics computed by the authors from an ESVD extract, retained under the
+  ESVD terms of use. Users wishing to reproduce the extract must obtain the data from ESVD
+  directly, under its own licence.
+  - ESVD extract: wetland value observations; selection by wetland biome (coastal; inland
+    wetlands; rivers and lakes); value unit int$/ha/yr; see Supplementary Material S27 for
+    the selection and aggregation procedure and record/study/country counts.
+
+## 3. Geospatial sources (for the spatial covariates; not redistributed)
+Used to build the spatial covariates in `data/sites_master.csv`; see `GIS_methods.md`.
+- Protected-area boundaries: World Database on Protected Areas / WD-OECM, public release
+  December 2026 (WDPA_WDOECM_Dec2026), https://www.protectedplanet.net/
+- Population: CIESIN/NASA Gridded Population of the World, version 4 (GPWv4), population-density
+  grid, 2020. https://sedac.ciesin.columbia.edu/
+- Surrounding wetland stock: HydroATLAS (BasinATLAS / RiverATLAS). Linke, S., Lehner, B.,
+  Ouellet Dallaire, C., Ariwi, J., Grill, G., Anand, M., Beames, P., Burchard-Levine, V.,
+  Maxwell, S., Moidu, H., Tan, F., Thieme, M. (2019). Global hydro-environmental sub-basin and
+  river reach characteristics at high spatial resolution. Scientific Data 6: 283.
+  doi:10.1038/s41597-019-0300-6
+- Working CRS: source layers WGS84 (EPSG:4326); metric operations in WGS 1984 / UTM zone 32N
+  (EPSG:32632).
+######## reference_outputs/README.md
+# reference_outputs
+
+Reference outputs of the **definitive R run** of the pipeline (17 December 2026). They are
+provided so that a fresh execution of the package can be compared cell-by-cell against the
+values used in the manuscript and Supplementary Materials. Re-running `run_all.R` from a clean
+directory should reproduce these files within numerical tolerance.
+
+Contents:
+- `numbers_for_paper.json` : all headline figures (baseline PV, discount premia, Monte Carlo
+  median and 5th/95th percentiles, shares, Gini). Baseline national PV = 68.355 billion euro.
+- `T1_siti_completa.csv` : site-level results (values, unit values, present values).
+- `T2_*.csv ... T28_*.csv` : the aggregate, decomposition, sensitivity, discounting, Monte
+  Carlo, Lorenz/Gini, typology and benchmark tables (see table_figure_crosswalk.csv).
+- `mc_draws.csv` : a random subsample of 20,000 simulated present values drawn from the full set
+  of 200,000 Monte Carlo simulations (seed 20260806), retained for the density plots. The reported
+  Monte Carlo summary statistics are computed from the full 200,000-draw sample and are given in
+  `T14_monte_carlo.csv`; this subsample is for plotting and does not reproduce those summaries exactly.
+  (Obtaining identical R and Stata Monte Carlo results would require supplying both implementations
+  with the same parameter draws, not this file of simulated present values.)
+- `fig01..fig09`, `figS2..figS5` (PNG and PDF) : the manuscript and Supplementary figures.
+
+These are reference copies; the scripts regenerate them into `outputs/` and `figures/` at run time.
+######## R/run_all.R
+## =============================================================================
+##  run_all.R -- riproduce l'intera analisi.
+##  Uso:  Rscript run_all.R    dalla radice del progetto.
+##
+##  L'ordine e' vincolante: 03 scrive i risultati e il JSON, 04 aggiunge le
+##  tabelle di incertezza e i campi Monte Carlo al JSON, 05 legge e disegna.
+##  Nessuno dei sedici test di accettazione puo' fallire senza fermare il run.
+## =============================================================================
+
+t0 <- Sys.time()
+cat("\n########## 03_run.R : pipeline principale e test ##########\n")
+source("R/03_run.R")
+cat("\n########## 04_uncertainty.R : Monte Carlo, tornado, sensibilita' ##########\n")
+source("R/04_uncertainty.R")
+cat("\n########## 05_figures.R : figure ##########\n")
+source("R/05_figures.R")
+cat("\n########## 06_maps.R : mappe a bolle ##########\n")
+source("R/06_maps.R")
+cat("\n########## 07_framework.R : schema metodologico ##########\n")
+source("R/07_framework.R")
+cat("\n########## 08_attention.R : figura concettuale finale ##########\n")
+source("R/08_attention.R")
+
+cat(sprintf("\n########## COMPLETATO in %.1f minuti ##########\n",
+            as.numeric(difftime(Sys.time(), t0, units = "mins"))))
+cat("Output: outputs/ (22 tabelle, i draw del Monte Carlo e numbers_for_paper.json), figures/ (13 figure)\n")
+cat(sprintf("R %s | piattaforma %s\n", getRversion(), R.version$platform))
+######## library/require dans R/
+R/06_maps.R:55:  maps::map("italy", add = TRUE, fill = TRUE, col = LAND, border = BORD, lwd = 0.4)
+# ----
+# code de sortie : 0
+# durée (s)      : 15
