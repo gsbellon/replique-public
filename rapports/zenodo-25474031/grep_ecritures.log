@@ -1,0 +1,31 @@
+# commande : ssh sd-92569 cd work/z25474031/pkg/replication_package/code && grep -nE "to_csv|savefig|\.save\(|json.dump|H *=|R *=|ROOT|xlsx|Club_Atlas" 01_prepare.py 02_analyse.py 03_figures.py logt.py
+# début    : 2026-12-22T20:02:24Z
+# ----
+01_prepare.py:6:ROOT = pathlib.Path(__file__).resolve().parents[1]; RAW = ROOT/"data"/"raw"/"bps"; OUT = ROOT/"data"/"processed"; OUT.mkdir(parents=True, exist_ok=True)
+01_prepare.py:24:R = pd.DataFrame({"code": sorted(names)}); R["name"] = R.code.map(names)
+01_prepare.py:41:R = R[~R.code.isin(link)].reset_index(drop=True)
+01_prepare.py:43:P.to_csv(OUT/"panel.csv", index=False); R.to_csv(OUT/"regions.csv", index=False)
+02_analyse.py:10:ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT/"code"))
+02_analyse.py:12:H = ROOT/"results"; H.mkdir(exist_ok=True)
+02_analyse.py:13:P = pd.read_csv(ROOT/"data"/"processed"/"panel.csv"); R = pd.read_csv(ROOT/"data"/"processed"/"regions.csv").set_index("code")
+02_analyse.py:56:D = pd.DataFrame(desc); D.to_csv(H/"descriptives.csv", index=False)
+02_analyse.py:68:S = pd.DataFrame(sig); S.to_csv(H/"sigma.csv", index=False)
+02_analyse.py:159:ORDER = ["Consolidated upper", "Partial upper", "Schooling-ahead", "Welfare-ahead", "Middle path", "Multiple lag"]
+02_analyse.py:232:atlas.join(ALL514.rename("club_hdi_2014_2024_all")).join(tier(ALL514, WALL).rename("tier_hdi_2014_2024_all")).to_csv(H/"club_atlas.csv")
+02_analyse.py:233:ALL514.to_frame("club_hdi_2014_2024").join(R[["name", "province", "city"]]).to_csv(H/"club_hdi_2014_2024_all514.csv")
+02_analyse.py:234:pd.DataFrame([{"specification": k, **{kk: (str(vv) if isinstance(vv, list) else vv) for kk, vv in v.items()}} for k, v in ROB.items()]).to_csv(H/"robustness.csv", index=False)
+02_analyse.py:235:json.dump(OUT, open(H/"results.json", "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+03_figures.py:9:ROOT = pathlib.Path(__file__).resolve().parents[1]; H = ROOT/"results"; G = H/"figures"; G.mkdir(parents=True, exist_ok=True)
+03_figures.py:10:R = json.loads((H/"results.json").read_text())
+03_figures.py:13:                     "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": .5, "axes.axisbelow": True, "legend.frameon": False, "savefig.facecolor": "white"})
+03_figures.py:15:TIER = {"Upper": "#1757ac", "Middle": "#338ced", "Lower": "#84b9f3"}
+03_figures.py:35:        fig.savefig(G/f"{name}.png", dpi=300, bbox_inches="tight", pad_inches=.04)
+03_figures.py:36:        fig.savefig(G/f"{name}.tif", dpi=600, bbox_inches="tight", pad_inches=.04, pil_kwargs={"compression": "tiff_lzw"})
+03_figures.py:38:        fig.savefig(G/f"{name}_id.png", dpi=300, bbox_inches="tight", pad_inches=.04)
+03_figures.py:126:    P = pd.read_csv(ROOT/"data"/"processed"/"panel.csv"); A = pd.read_csv(H/"club_atlas.csv").dropna(subset=["club_hdi"])
+03_figures.py:179:        fig.savefig(G/"Graphical_Abstract.png", dpi=300); fig.savefig(G/"Graphical_Abstract.tif", dpi=600, pil_kwargs={"compression": "tiff_lzw"})
+03_figures.py:181:        fig.savefig(G/"Graphical_Abstract_id.png", dpi=300)
+logt.py:34:    H = ((h - 1) ** 2).mean(axis=0)
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,48 @@
+# commande : ssh sd-92569 cd ~/work/z24586480/pkg/Delayed_Retirement_Spain_Replication_v1.0.0 && ls && cat requirements.txt && ls python validation reference && python3 --version
+# début    : 2026-12-24T20:34:03Z
+# ----
+CHECK_ENVIRONMENT.R
+CITATION.cff
+data
+docs
+environment
+install_dependencies.R
+LICENSE.md
+outputs
+PACKAGE_MANIFEST.csv
+python
+R
+README.md
+reference
+REPRODUCE.py
+requirements.txt
+RUN_ALL.R
+validation
+numpy==2.3.5
+pandas==2.2.3
+openpyxl==3.1.5
+python:
+compare_workbooks.py
+prepare_ine.py
+RUN_VALIDATION.py
+terminal_age_sensitivity.py
+verify_integrity.py
+
+reference:
+Supplementary_Workbook.xlsx
+Technical_Validation_Workbook.xlsx
+
+validation:
+cashflow_equivalence.csv
+distribution_audit.json
+execution.log
+ine_input_validation.json
+manuscript_precision_checks.json
+run_environment.json
+technical_comparison.json
+validation_summary.csv
+workbook_comparison.json
+Python 3.13.5
+# ----
+# code de sortie : 0
+# durée (s)      : 0

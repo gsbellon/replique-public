@@ -1,0 +1,25 @@
+# commande : ssh sd-92569 cd ~/work/z25566875 && tail -n 8 logs/run1.log logs/run2.log
+# début    : 2026-12-24T20:02:43Z
+# ----
+==> logs/run1.log <==
+descriptives.csv: 248 values, 0 different
+panel.csv: 104724 values, 0 different
+regions.csv: 3605 values, 0 different
+results.json: 2904 values, 0 different
+robustness.csv: 150 values, 0 different
+sigma.csv: 112 values, 0 different
+VERIFIED (relative tolerance 1e-06, absolute 1e-09)
+# code 0
+
+==> logs/run2.log <==
+descriptives.csv: 248 values, 0 different
+panel.csv: 104724 values, 0 different
+regions.csv: 3605 values, 0 different
+results.json: 2904 values, 0 different
+robustness.csv: 150 values, 0 different
+sigma.csv: 112 values, 0 different
+VERIFIED (relative tolerance 1e-06, absolute 1e-09)
+# code 0
+# ----
+# code de sortie : 0
+# durée (s)      : 0

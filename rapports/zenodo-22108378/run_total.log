@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 cat ~/work/z22108378/run_total.log
+# début    : 2026-12-21T20:46:16Z
+# ----
+DEBUT 2026-12-21T20:31:07Z
+run1 : code 0 durée 358 s
+run2 : code 0 durée 348 s
+FIN 2026-12-21T20:42:53Z
+# ----
+# code de sortie : 0
+# durée (s)      : 1

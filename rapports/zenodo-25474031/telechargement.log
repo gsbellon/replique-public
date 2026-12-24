@@ -1,0 +1,68 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-22T20:01:16Z
+# ----
+dc571943ff9c306c70f26ef9ad30386e  pkg.zip
+code extraction : 0
+# Replication package
+
+Manuscript: Narrowing but not merging: Human capital and human development convergence clubs in Indonesian cities and regencies, 2010–2024
+
+## How to run
+
+1. Install Python 3.12.16 and the packages in `requirements.txt`.
+2. Run `python code/run_all.py`. No internet connection is needed, because the raw BPS files are included.
+
+No random numbers are drawn, so the results are deterministic. The run writes `data/processed/` and `results/` and reproduces every estimate, table and figure in the manuscript and the online supplement.
+
+## Contents
+
+| Path | Content |
+|---|---|
+| `analysis_plan.md` | Analysis plan written before the first estimate, followed by the list of deviations from it |
+| `Club_Atlas.xlsx` | Convergence club, tier and Human Capital Club Profile of every regency and city |
+| `code/00_download.py` | Downloads the source series again from the BPS Web API (optional). It needs a free BPS key in the environment variable `BPS_KEY`; newer vintages may differ |
+| `code/01_prepare.py` | Builds the regency/city-year panel from the raw files |
+| `code/02_analyse.py` | All estimates; writes `results/results.json` and csv tables |
+| `code/03_figures.py` | Draws Figures 1–6 and the graphical abstract (PNG 300 dpi and TIFF 600 dpi) |
+| `code/logt.py` | Phillips–Sul log t test and club clustering with von Lyncker–Thoennessen merging |
+| `data/raw/bps/` | BPS Web API responses as downloaded (`var<ID>_<year>.json`); addresses (key removed), dates and SHA-256 checksums are in `download_log.json` |
+
+## Variables (BPS table identifiers)
+
+| Name | Meaning | BPS ID |
+|---|---|---|
+| `hdi` | Human development index (2014 method; 2010–2013 back-calculated by BPS) | 413 |
+| `life_exp` | Life expectancy at birth, years | 414 |
+| `mys` | Mean years of schooling, population aged 25 and over, years | 415 |
+| `eys` | Expected years of schooling at age 7, years | 417 |
+| `expenditure` | Adjusted per capita expenditure, thousand rupiah per year (2012 prices) | 416 |
+| `hdi_sp2020` | HDI on the 2020 population census base, 2020–2026 (extension) | 2205 |
+| `unemployment` | Open unemployment rate, per cent of the labour force | 2824 |
+
+`regions.csv` holds one row per unit: BPS code, name, province (2012–2022 map, used for clustering), province in 2024, city dummy (code digits 71–79) and island group.
+
+## Sample
+
+484 regencies and cities with a complete HDI series for 2010–2024 (main analysis); 514 units for the 2014–2024 check.
+
+## Source and licence of the data
+
+Badan Pusat Statistik (Statistics Indonesia), Web API https://webapi.bps.go.id, accessed 20 December 2026. The data are public; BPS terms of use apply. The code is released under the MIT licence.
+---- requirements.txt
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+pillow==13.0.0
+openpyxl==3.1.5
+requests==2.34.2
+---- run_all.py
+"""Run the whole analysis from the included raw files: panel, estimates, figures."""
+import pathlib, subprocess, sys
+C = pathlib.Path(__file__).resolve().parent
+for s in ("01_prepare.py", "02_analyse.py", "03_figures.py"):
+    print("running", s, flush=True); subprocess.run([sys.executable, str(C/s)], check=True)
+# ----
+# code de sortie : 0
+# durée (s)      : 2

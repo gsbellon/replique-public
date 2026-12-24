@@ -1,0 +1,72 @@
+# commande : ssh sd-92569 cd ~/work/z22108378 && sh recompare.sh
+# début    : 2026-12-24T22:48:45Z
+# ----
+######## run1
+== table10_altruism_largest_v.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table1a_risk_menus.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table1b_altruism_menus.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table6_altruism_ad_test.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table6_risk_ad_test.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table7_risk_mass_at0.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table8_risk_largest_r.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table9_altruism_mass_at0.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+######## run2
+== table10_altruism_largest_v.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table1a_risk_menus.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table1b_altruism_menus.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table6_altruism_ad_test.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table6_risk_ad_test.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table7_risk_mass_at0.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table8_risk_largest_r.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== table9_altruism_mass_at0.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+# ----
+# code de sortie : 0
+# durée (s)      : 1

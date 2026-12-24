@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 cd ~/work/z25474031 && sh lance_run.sh
+# début    : 2026-12-22T20:02:52Z
+# ----
+DEBUT 2026-12-22T20:02:53Z
+run1 : code 0 durée 42 s
+run2 : code 0 durée 44 s
+FIN 2026-12-22T20:04:19Z
+# ----
+# code de sortie : 0
+# durée (s)      : 87

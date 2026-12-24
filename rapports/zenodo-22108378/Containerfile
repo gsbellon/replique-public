@@ -1,0 +1,7 @@
+FROM docker.io/rocker/r-ver@sha256:8b25859fbf21a7075bbc2285ebfe06bb8a14dd83e4576df11ff46f14a8620636
+# Image de base : rocker/r-ver:4.3.2 (empreinte du manifeste relevée pour zenodo-23883156, image_base.log ; R 4.3.2 comme le renv.lock du paquet).
+# Dépendances : renv.lock livré par le paquet (versions exactes), restauré dans la bibliothèque système par renv::restore.
+# Réseau nécessaire à la construction seulement (apt, CRAN) ; les exécutions restent --network none.
+RUN apt-get update && apt-get install -y --no-install-recommends libxml2-dev libcurl4-openssl-dev libssl-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libtiff5-dev libjpeg-dev libglpk-dev libgmp-dev cmake && rm -rf /var/lib/apt/lists/*
+COPY renv.lock /opt/renv.lock
+RUN Rscript -e 'options(Ncpus = 2); install.packages("renv", repos = "https://cran.rstudio.com"); renv::restore(lockfile = "/opt/renv.lock", library = .libPaths()[1], prompt = FALSE)' && Rscript -e 'ip <- as.data.frame(installed.packages(), stringsAsFactors = FALSE); lk <- renv::lockfile_read("/opt/renv.lock")$Packages; bad <- character(); for (p in names(lk)) { v <- ip$Version[ip$Package == p]; if (!length(v) || v[1] != lk[[p]]$Version) bad <- c(bad, p) }; if (length(bad)) stop(paste("écart au lockfile :", paste(bad, collapse = " ")))'

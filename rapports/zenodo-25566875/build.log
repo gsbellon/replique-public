@@ -1,0 +1,57 @@
+# commande : ssh sd-92569 cd ~/work/z25566875 && sh lance_build.sh
+# début    : 2026-12-24T20:01:03Z
+# ----
+STEP 1/3: FROM docker.io/library/python@sha256:139b4d7d7a59d354cc889099e972f4b3e1652b71ee03209024e74c76660d8ac7
+STEP 2/3: COPY requirements.txt /opt/requirements.txt
+--> Using cache 227a4e78eeccb5dd6922fb3b766adc65554102e7d6a3071fd08b6c8229eb2c22
+--> 227a4e78eecc
+STEP 3/3: RUN pip install --no-cache-dir -r /opt/requirements.txt && pip freeze > /opt/freeze.txt
+--> Using cache c7fd09f875df1457614229775c2832e3675e5462105aab1a23ae6afa508b4350
+COMMIT replab-25566875
+--> c7fd09f875df
+Successfully tagged localhost/replab-25566875:latest
+Successfully tagged localhost/replab-25474031:latest
+c7fd09f875df1457614229775c2832e3675e5462105aab1a23ae6afa508b4350
+code de sortie build : 0
+Python 3.12.16
+certifi==2026.11.20
+charset-normalizer==3.5.3
+contourpy==1.4.0
+cycler==0.12.1
+et_xmlfile==2.0.0
+fonttools==4.69.1
+formulaic==1.2.2
+idna==3.22
+interface_meta==2.0.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+narwhals==2.31.0
+numpy==2.5.5
+openpyxl==3.1.5
+packaging==26.4
+pandas==3.1.2
+patsy==1.0.3
+pillow==13.0.0
+pyparsing==3.3.4
+python-dateutil==4.0.0
+requests==2.34.2
+scipy==1.18.1
+statsmodels==0.15.0
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.1
+wrapt==2.5.2
+Copying blob sha256:ec942b7e34ffedd8bc90eaa194d0b91defc1448e9ba4e797e025c7fcb0bbc7c2
+Copying blob sha256:8ca34f78e3ad2524d3ee99d3b3e2de845d8121471bed663e34e824d5034a6822
+Copying blob sha256:7f994399561c73214bff221ee3589890af6e0759b9849c7d1851957f2d2e3bf3
+Copying blob sha256:5aaee08f4c362a8feac4765509abfb2a794241a9116ae2ad893d8e87c8f113f6
+Copying blob sha256:1bd7c15b5f2736b947988e99af6a92e35e06a113f30c334abab224b4513a9a0c
+Copying blob sha256:71aa2f7d027f3ab0eca13b17d37eb19017d1a25b31f94676862f08dfc2790ee8
+Copying config sha256:c7fd09f875df1457614229775c2832e3675e5462105aab1a23ae6afa508b4350
+Writing manifest to image destination
+code de sortie save : 0
+9acf9ea9b57d700f84bb7be1eae59d68253b0ccfc3c43965b8c18755193bdcf8  /home/replab/images/zenodo-25566875.tar
+c7fd09f875df1457614229775c2832e3675e5462105aab1a23ae6afa508b4350
+# ----
+# code de sortie : 0
+# durée (s)      : 9

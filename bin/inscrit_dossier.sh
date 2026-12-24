@@ -9,7 +9,7 @@ D=${1%/}
 bin/registre.sh ajoute rapport "$D/RAPPORT.md" > /dev/null
 for f in $(find "$D" -type f -printf '%P\n' | sort); do
   case "$f" in
-    RAPPORT.md) continue ;;
+    RAPPORT.md|*.brouillon.md) continue ;;   # un brouillon sera renommé : il ne s'inscrit pas
     *.sh|*.R|Containerfile) t=script ;;
     *) t=log ;;
   esac

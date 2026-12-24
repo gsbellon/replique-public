@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 cd ~/work/z25474031/pkg && grep -rIioE '[a-z0-9._-]+@[a-z0-9.-]+' . --exclude-dir=raw
+# début    : 2026-12-22T20:04:52Z
+# ----
+# ----
+# code de sortie : 1
+# durée (s)      : 0

@@ -1,0 +1,240 @@
+# commande : ssh sd-92569 cd ~/work/z25474031 && sh compare.sh
+# début    : 2026-12-22T20:04:22Z
+# ----
+################ run1 contre le livré
+--- data/processed/panel.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data/processed/regions.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/descriptives.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/sigma.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/club_atlas.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/club_hdi_2014_2024_all514.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/robustness.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/results.json
+$.ologit_dec_lin.se[6]: 0.800472 -> 0.800473
+$.ologit_dec_lin.se[7]: 1.021867 -> 1.02187
+$.ologit_dec_lin.se[8]: 1.097861 -> 1.097867
+$.ologit_dec_lin.se[9]: 1.199005 -> 1.199012
+$.ologit_dec_lin.se[10]: 1.459733 -> 1.459743
+$.ologit_dec_lin.se[11]: 1.577101 -> 1.577113
+$.ologit_dec_lin.se[12]: 1.737873 -> 1.737888
+$.ologit_dec_lin.se[13]: 2.061841 -> 2.061862
+$.ologit_dec_lin.se[14]: 2.423099 -> 2.423124
+$.ologit_dec_lin.se[15]: 8.98794 -> 8.98806
+$.ologit_dec_lin.p[0]: 0.310132 -> 0.310133
+$.ologit_dec_lin.p[3]: 0.658877 -> 0.658876
+$.ologit_dec_lin.p[11]: 0.001719 -> 0.00172
+$.ologit_dec_lin.p[14]: 0.001051 -> 0.001052
+$.ologit_dec_lin.or_city: 1.7901227390770205 -> 1.7901197094471915
+$.ologit_dec_lin.or_city_hi: 5.511054632172232 -> 5.511035942539446
+$.ologit_dec_lin.cuts[0]: 319.66831864067717 -> 319.6677005448278
+$.ologit_dec_lin.cuts[1]: 324.87949078229957 -> 324.87883250519866
+$.ologit_dec_lin.cuts[2]: 327.4680672071705 -> 327.46739484166426
+$.ologit_dec_lin.cuts[3]: 328.71120258027037 -> 328.7105296314131
+$.ologit_dec_lin.cuts[4]: 331.6546957924924 -> 331.6540277942201
+$.ologit_dec_lin.cuts[5]: 334.93164694070254 -> 334.93097742572945
+$.ologit_dec_lin.cuts[6]: 337.9300609848231 -> 337.92938868502324
+$.ologit_dec_lin.cuts[7]: 340.4717303959621 -> 340.4710573642935
+$.ologit_dec_lin.cuts[8]: 342.8520540671142 -> 342.85137710224785
+$.ologit_dec_lin.cuts[9]: 346.817496128223 -> 346.81681373428194
+$.ologit_dec_lin.cuts[10]: 348.24089072801445 -> 348.24020720191885
+$.no_papua_pos.ologit_dec.b[0]: 0.930454 -> 0.930455
+$.no_papua_pos.ologit_dec.b[2]: -1.636311 -> -1.636307
+$.no_papua_pos.ologit_dec.b[3]: -0.790254 -> -0.790255
+$.no_papua_pos.ologit_dec.b[4]: -0.905984 -> -0.90599
+$.no_papua_pos.ologit_dec.b[5]: -1.57183 -> -1.571835
+$.no_papua_pos.ologit_dec.b[6]: 1.040193 -> 1.040187
+$.no_papua_pos.ologit_dec.se[2]: 0.767794 -> 0.767793
+$.no_papua_pos.ologit_dec.se[5]: 0.615898 -> 0.615897
+$.no_papua_pos.ologit_dec.se[6]: 0.494251 -> 0.494252
+$.no_papua_pos.ologit_dec.se[7]: 0.608351 -> 0.608352
+$.no_papua_pos.ologit_dec.se[10]: 0.705957 -> 0.705958
+$.no_papua_pos.ologit_dec.p[0]: 0.07481 -> 0.074809
+$.no_papua_pos.ologit_dec.p[3]: 0.54424 -> 0.544239
+$.no_papua_pos.ologit_dec.p[4]: 0.160984 -> 0.160981
+$.no_papua_pos.ologit_dec.p[5]: 0.010708 -> 0.010707
+$.no_papua_pos.ologit_dec.p[6]: 0.035327 -> 0.035329
+$.no_papua_pos.ologit_dec.or_city: 2.535660194618241 -> 2.5356634988227342
+$.no_papua_pos.ologit_dec.or_city_hi: 7.057294043362453 -> 7.057306118333997
+$.no_papua_pos.ologit_dec.cuts[1]: -1.1343226058905702 -> -1.1343280797161976
+$.no_papua_pos.ologit_dec.cuts[2]: 0.07574400745087906 -> 0.07573901582508635
+$.no_papua_pos.ologit_dec.cuts[3]: 2.9648663616886424 -> 2.9648621932790693
+$.no_jakarta.ologit_dec.se[0]: 0.500751 -> 0.500752
+$.no_jakarta.ologit_dec.se[1]: 0.746006 -> 0.74601
+$.no_jakarta.ologit_dec.se[2]: 0.986088 -> 0.98609
+$.no_jakarta.ologit_dec.se[3]: 1.161228 -> 1.161233
+$.no_jakarta.ologit_dec.se[4]: 0.659778 -> 0.659781
+$.no_jakarta.ologit_dec.se[5]: 0.632376 -> 0.632378
+$.no_jakarta.ologit_dec.se[6]: 0.541856 -> 0.541857
+$.no_jakarta.ologit_dec.se[14]: 0.985533 -> 0.985532
+$.no_jakarta.ologit_dec.p[1]: 0.035318 -> 0.035319
+$.no_jakarta.ologit_dec.p[3]: 0.62623 -> 0.626231
+$.no_jakarta.ologit_dec.p[4]: 0.186065 -> 0.186067
+RESULTAT: differe (96)
+=== Figures (sha256sum, information ; hors verdict)
+70d45785134e52af73e4991e9b53929440724a66e67a5375d7698d181332e574  pkg/replication_package/results/figures/Fig1_framework.png
+770896bdefa852b0318c001b2efde26fe22ce95f369167ab04b769e7f2c1591b  run1/results/figures/Fig1_framework.png
+395f857dbb9d8a1125f6cb94ef54746d48e1764a7c736c9b42d4a8fb73e76313  pkg/replication_package/results/figures/Fig1_framework.tif
+51e03446510030aa314b1c97317f8fce65b7755df4695eaff8a366d3a79eb4ea  run1/results/figures/Fig1_framework.tif
+14927b94a661e019fdf6056da5eb35d11d26344965d98cbc2d9e5a3d502d3eeb  pkg/replication_package/results/figures/Fig2_sigma.png
+7bb994cd0d624efa40b1630be3f45a627f7b59d899affc98f756545931ebd168  run1/results/figures/Fig2_sigma.png
+5e602a2b5ea9cfa354b603feba45b690dd7e93d4938e3e1cc827a8531b0779fd  pkg/replication_package/results/figures/Fig2_sigma.tif
+e831dd595a9d704e4a3cef591ac876ff30cd3790a1dd810c65875e3c4c5e0b3e  run1/results/figures/Fig2_sigma.tif
+e2f2d0e5e317829a880830e4f5eae921859f4452eddf51d1bce7513c13179899  pkg/replication_package/results/figures/Fig3_transition_paths.png
+580cbf5180315ed7bcecd63488e9593b0b722d639489bda9e384cef8bb447600  run1/results/figures/Fig3_transition_paths.png
+f8e855d85aaa540e13fb6d5b54ebed54b90102329d56e4933519d8f552ec0636  pkg/replication_package/results/figures/Fig3_transition_paths.tif
+c0567b4bc6d0b2c0a87eed36c38e07441c7758e1af23a1b88a36c9503b59ce7a  run1/results/figures/Fig3_transition_paths.tif
+b204e28287ede2c0e90eae7270ab1d5672eb7e2382c74cabb25ae327728d12b3  pkg/replication_package/results/figures/Fig4_tiers.png
+edc193ca726a712ec1746311420d0fb20467f6f5bb7d38f497467852c9529bd7  run1/results/figures/Fig4_tiers.png
+dc290680bc066a37b654ac6e9dae63739cb49dd86681093c0ea404b5b9f6ed77  pkg/replication_package/results/figures/Fig4_tiers.tif
+4915c97b9c279c25ac99a87f9294aa0a095c0b1dba4bd1fbf32b2138cec092e5  run1/results/figures/Fig4_tiers.tif
+46fc7d640f92af13ad88970108ffa1d709af04fd505ca84d45ae0de47446d409  pkg/replication_package/results/figures/Fig5_profiles.png
+c549d742ab25d222affb35e0ae1130105a6685914cb7b031c1ffc90db3809980  run1/results/figures/Fig5_profiles.png
+5e413335dc197c994a62d24dc5becf0969b1e66a315e5054cb3151fb9c4cb34d  pkg/replication_package/results/figures/Fig5_profiles.tif
+6d1f569c136d18fb13dfea6c46e96ee571e182914af147f352634fc793385320  run1/results/figures/Fig5_profiles.tif
+f134f9f9ef5325620fdc3b30c72fb48a3a492fa27812d7efbe7c9b2ab0ead7b8  pkg/replication_package/results/figures/Fig6_unemployment.png
+43e1981dd1708395c821f92b7e8adb88d17ba7af050ebc96785afefa8cc6cdeb  run1/results/figures/Fig6_unemployment.png
+ba40173eca8a7e6d39b9d9bc2ba2d8cb2ba32c7ed1335b8389dad4fbe9ab4069  pkg/replication_package/results/figures/Fig6_unemployment.tif
+50872637f9bbc6a73eb1673b99fd6a37226111f696edb3f4fda345cf3e8f1611  run1/results/figures/Fig6_unemployment.tif
+4a092abdcdf6286bef702a556cbc8d0ce5411fedf618d1cb543471a646976e66  pkg/replication_package/results/figures/Graphical_Abstract.png
+58a9eaccfde84f800789ba857ae88115deaa4e0a1dcc6b67078a6998d9f45334  run1/results/figures/Graphical_Abstract.png
+a8b3dcb8ec994b813445694318594f618fd4c67704701022b79626fcc8d1efc7  pkg/replication_package/results/figures/Graphical_Abstract.tif
+029f0a2aec82e638f6b3a1c97437cd1c2f485d9284f72c4c3406f01a760d0f45  run1/results/figures/Graphical_Abstract.tif
+=== Fichiers livrés absents ou ajoutés après exécution (hors données brutes)
+7a8
+> ./code/__pycache__/logt.cpython-312.pyc
+code diff listes : 1
+################ run2 contre le livré
+--- data/processed/panel.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data/processed/regions.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/descriptives.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/sigma.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/club_atlas.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/club_hdi_2014_2024_all514.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/robustness.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- results/results.json
+$.ologit_dec_lin.se[6]: 0.800472 -> 0.800473
+$.ologit_dec_lin.se[7]: 1.021867 -> 1.02187
+$.ologit_dec_lin.se[8]: 1.097861 -> 1.097867
+$.ologit_dec_lin.se[9]: 1.199005 -> 1.199012
+$.ologit_dec_lin.se[10]: 1.459733 -> 1.459743
+$.ologit_dec_lin.se[11]: 1.577101 -> 1.577113
+$.ologit_dec_lin.se[12]: 1.737873 -> 1.737888
+$.ologit_dec_lin.se[13]: 2.061841 -> 2.061862
+$.ologit_dec_lin.se[14]: 2.423099 -> 2.423124
+$.ologit_dec_lin.se[15]: 8.98794 -> 8.98806
+$.ologit_dec_lin.p[0]: 0.310132 -> 0.310133
+$.ologit_dec_lin.p[3]: 0.658877 -> 0.658876
+$.ologit_dec_lin.p[11]: 0.001719 -> 0.00172
+$.ologit_dec_lin.p[14]: 0.001051 -> 0.001052
+$.ologit_dec_lin.or_city: 1.7901227390770205 -> 1.7901197094471915
+$.ologit_dec_lin.or_city_hi: 5.511054632172232 -> 5.511035942539446
+$.ologit_dec_lin.cuts[0]: 319.66831864067717 -> 319.6677005448278
+$.ologit_dec_lin.cuts[1]: 324.87949078229957 -> 324.87883250519866
+$.ologit_dec_lin.cuts[2]: 327.4680672071705 -> 327.46739484166426
+$.ologit_dec_lin.cuts[3]: 328.71120258027037 -> 328.7105296314131
+$.ologit_dec_lin.cuts[4]: 331.6546957924924 -> 331.6540277942201
+$.ologit_dec_lin.cuts[5]: 334.93164694070254 -> 334.93097742572945
+$.ologit_dec_lin.cuts[6]: 337.9300609848231 -> 337.92938868502324
+$.ologit_dec_lin.cuts[7]: 340.4717303959621 -> 340.4710573642935
+$.ologit_dec_lin.cuts[8]: 342.8520540671142 -> 342.85137710224785
+$.ologit_dec_lin.cuts[9]: 346.817496128223 -> 346.81681373428194
+$.ologit_dec_lin.cuts[10]: 348.24089072801445 -> 348.24020720191885
+$.no_papua_pos.ologit_dec.b[0]: 0.930454 -> 0.930455
+$.no_papua_pos.ologit_dec.b[2]: -1.636311 -> -1.636307
+$.no_papua_pos.ologit_dec.b[3]: -0.790254 -> -0.790255
+$.no_papua_pos.ologit_dec.b[4]: -0.905984 -> -0.90599
+$.no_papua_pos.ologit_dec.b[5]: -1.57183 -> -1.571835
+$.no_papua_pos.ologit_dec.b[6]: 1.040193 -> 1.040187
+$.no_papua_pos.ologit_dec.se[2]: 0.767794 -> 0.767793
+$.no_papua_pos.ologit_dec.se[5]: 0.615898 -> 0.615897
+$.no_papua_pos.ologit_dec.se[6]: 0.494251 -> 0.494252
+$.no_papua_pos.ologit_dec.se[7]: 0.608351 -> 0.608352
+$.no_papua_pos.ologit_dec.se[10]: 0.705957 -> 0.705958
+$.no_papua_pos.ologit_dec.p[0]: 0.07481 -> 0.074809
+$.no_papua_pos.ologit_dec.p[3]: 0.54424 -> 0.544239
+$.no_papua_pos.ologit_dec.p[4]: 0.160984 -> 0.160981
+$.no_papua_pos.ologit_dec.p[5]: 0.010708 -> 0.010707
+$.no_papua_pos.ologit_dec.p[6]: 0.035327 -> 0.035329
+$.no_papua_pos.ologit_dec.or_city: 2.535660194618241 -> 2.5356634988227342
+$.no_papua_pos.ologit_dec.or_city_hi: 7.057294043362453 -> 7.057306118333997
+$.no_papua_pos.ologit_dec.cuts[1]: -1.1343226058905702 -> -1.1343280797161976
+$.no_papua_pos.ologit_dec.cuts[2]: 0.07574400745087906 -> 0.07573901582508635
+$.no_papua_pos.ologit_dec.cuts[3]: 2.9648663616886424 -> 2.9648621932790693
+$.no_jakarta.ologit_dec.se[0]: 0.500751 -> 0.500752
+$.no_jakarta.ologit_dec.se[1]: 0.746006 -> 0.74601
+$.no_jakarta.ologit_dec.se[2]: 0.986088 -> 0.98609
+$.no_jakarta.ologit_dec.se[3]: 1.161228 -> 1.161233
+$.no_jakarta.ologit_dec.se[4]: 0.659778 -> 0.659781
+$.no_jakarta.ologit_dec.se[5]: 0.632376 -> 0.632378
+$.no_jakarta.ologit_dec.se[6]: 0.541856 -> 0.541857
+$.no_jakarta.ologit_dec.se[14]: 0.985533 -> 0.985532
+$.no_jakarta.ologit_dec.p[1]: 0.035318 -> 0.035319
+$.no_jakarta.ologit_dec.p[3]: 0.62623 -> 0.626231
+$.no_jakarta.ologit_dec.p[4]: 0.186065 -> 0.186067
+RESULTAT: differe (96)
+=== Figures (sha256sum, information ; hors verdict)
+70d45785134e52af73e4991e9b53929440724a66e67a5375d7698d181332e574  pkg/replication_package/results/figures/Fig1_framework.png
+770896bdefa852b0318c001b2efde26fe22ce95f369167ab04b769e7f2c1591b  run2/results/figures/Fig1_framework.png
+395f857dbb9d8a1125f6cb94ef54746d48e1764a7c736c9b42d4a8fb73e76313  pkg/replication_package/results/figures/Fig1_framework.tif
+51e03446510030aa314b1c97317f8fce65b7755df4695eaff8a366d3a79eb4ea  run2/results/figures/Fig1_framework.tif
+14927b94a661e019fdf6056da5eb35d11d26344965d98cbc2d9e5a3d502d3eeb  pkg/replication_package/results/figures/Fig2_sigma.png
+7bb994cd0d624efa40b1630be3f45a627f7b59d899affc98f756545931ebd168  run2/results/figures/Fig2_sigma.png
+5e602a2b5ea9cfa354b603feba45b690dd7e93d4938e3e1cc827a8531b0779fd  pkg/replication_package/results/figures/Fig2_sigma.tif
+e831dd595a9d704e4a3cef591ac876ff30cd3790a1dd810c65875e3c4c5e0b3e  run2/results/figures/Fig2_sigma.tif
+e2f2d0e5e317829a880830e4f5eae921859f4452eddf51d1bce7513c13179899  pkg/replication_package/results/figures/Fig3_transition_paths.png
+580cbf5180315ed7bcecd63488e9593b0b722d639489bda9e384cef8bb447600  run2/results/figures/Fig3_transition_paths.png
+f8e855d85aaa540e13fb6d5b54ebed54b90102329d56e4933519d8f552ec0636  pkg/replication_package/results/figures/Fig3_transition_paths.tif
+c0567b4bc6d0b2c0a87eed36c38e07441c7758e1af23a1b88a36c9503b59ce7a  run2/results/figures/Fig3_transition_paths.tif
+b204e28287ede2c0e90eae7270ab1d5672eb7e2382c74cabb25ae327728d12b3  pkg/replication_package/results/figures/Fig4_tiers.png
+edc193ca726a712ec1746311420d0fb20467f6f5bb7d38f497467852c9529bd7  run2/results/figures/Fig4_tiers.png
+dc290680bc066a37b654ac6e9dae63739cb49dd86681093c0ea404b5b9f6ed77  pkg/replication_package/results/figures/Fig4_tiers.tif
+4915c97b9c279c25ac99a87f9294aa0a095c0b1dba4bd1fbf32b2138cec092e5  run2/results/figures/Fig4_tiers.tif
+46fc7d640f92af13ad88970108ffa1d709af04fd505ca84d45ae0de47446d409  pkg/replication_package/results/figures/Fig5_profiles.png
+c549d742ab25d222affb35e0ae1130105a6685914cb7b031c1ffc90db3809980  run2/results/figures/Fig5_profiles.png
+5e413335dc197c994a62d24dc5becf0969b1e66a315e5054cb3151fb9c4cb34d  pkg/replication_package/results/figures/Fig5_profiles.tif
+6d1f569c136d18fb13dfea6c46e96ee571e182914af147f352634fc793385320  run2/results/figures/Fig5_profiles.tif
+f134f9f9ef5325620fdc3b30c72fb48a3a492fa27812d7efbe7c9b2ab0ead7b8  pkg/replication_package/results/figures/Fig6_unemployment.png
+43e1981dd1708395c821f92b7e8adb88d17ba7af050ebc96785afefa8cc6cdeb  run2/results/figures/Fig6_unemployment.png
+ba40173eca8a7e6d39b9d9bc2ba2d8cb2ba32c7ed1335b8389dad4fbe9ab4069  pkg/replication_package/results/figures/Fig6_unemployment.tif
+50872637f9bbc6a73eb1673b99fd6a37226111f696edb3f4fda345cf3e8f1611  run2/results/figures/Fig6_unemployment.tif
+4a092abdcdf6286bef702a556cbc8d0ce5411fedf618d1cb543471a646976e66  pkg/replication_package/results/figures/Graphical_Abstract.png
+58a9eaccfde84f800789ba857ae88115deaa4e0a1dcc6b67078a6998d9f45334  run2/results/figures/Graphical_Abstract.png
+a8b3dcb8ec994b813445694318594f618fd4c67704701022b79626fcc8d1efc7  pkg/replication_package/results/figures/Graphical_Abstract.tif
+029f0a2aec82e638f6b3a1c97437cd1c2f485d9284f72c4c3406f01a760d0f45  run2/results/figures/Graphical_Abstract.tif
+=== Fichiers livrés absents ou ajoutés après exécution (hors données brutes)
+7a8
+> ./code/__pycache__/logt.cpython-312.pyc
+code diff listes : 1
+################ run1 contre run2 (tolérance nulle)
+--- data/processed/panel.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data/processed/regions.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- results/descriptives.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- results/sigma.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- results/club_atlas.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- results/club_hdi_2014_2024_all514.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- results/robustness.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+RESULTAT: identique (atol=0.0, rtol=0.0)
+# ----
+# code de sortie : 0
+# durée (s)      : 1

@@ -1,0 +1,1044 @@
+# commande : ssh sd-92569 cat ~/work/z22108378/build_total.log
+# début    : 2026-12-21T20:31:04Z
+# ----
+DEBUT 2026-12-21T20:25:32Z
+STEP 1/4: FROM docker.io/rocker/r-ver@sha256:8b25859fbf21a7075bbc2285ebfe06bb8a14dd83e4576df11ff46f14a8620636
+STEP 2/4: RUN apt-get update && apt-get install -y --no-install-recommends libxml2-dev libcurl4-openssl-dev libssl-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libtiff5-dev libjpeg-dev libglpk-dev libgmp-dev cmake && rm -rf /var/lib/apt/lists/*
+Get:1 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Get:2 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:3 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:4 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:5 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+Get:6 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+Get:7 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1,792 kB]
+Get:8 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+Get:9 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8,613 kB]
+Get:10 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+Get:11 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4,979 kB]
+Get:12 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1,679 kB]
+Get:13 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [39.1 kB]
+Get:14 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [113 kB]
+Get:15 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8,311 kB]
+Get:16 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1,382 kB]
+Get:17 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4,664 kB]
+Get:18 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+Fetched 50.3 MB in 3s (20.0 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  cmake-data dh-elpa-helper emacsen-common gir1.2-glib-2.0 gir1.2-harfbuzz-0.0
+  icu-devtools libamd2 libarchive13 libblkid-dev libblkid1 libbrotli-dev
+  libbrotli1 libbtf1 libcamd2 libccolamd2 libcholmod3 libcolamd2 libcurl4
+  libcxsparse3 libdeflate-dev libdpkg-perl libexpat1 libexpat1-dev libffi-dev
+  libfontconfig-dev libfreetype-dev libfreetype6 libgdbm-compat4 libgdbm6
+  libgirepository-1.0-1 libglib2.0-0 libglib2.0-bin libglib2.0-dev
+  libglib2.0-dev-bin libglpk40 libgmpxx4ldbl libgraphite2-3 libgraphite2-dev
+  libharfbuzz-gobject0 libharfbuzz-icu0 libharfbuzz0b libicu-dev libicu70
+  libjbig-dev libjpeg8-dev libjsoncpp25 libklu1 libldl2 libltdl7 liblzma-dev
+  liblzma5 libmetis5 libmongoose2 libmount-dev libmount1 libmpdec3 libpcre16-3
+  libpcre2-16-0 libpcre2-32-0 libpcre2-8-0 libpcre2-dev libpcre2-posix3
+  libpcre3-dev libpcre32-3 libpcrecpp0v5 libperl5.34 libpng16-16
+  libpython3-stdlib libpython3.10-minimal libpython3.10-stdlib librbio2
+  librhash0 libselinux1-dev libsepol-dev libsliplu1 libspqr2 libsqlite3-0
+  libssl3 libsuitesparse-dev libsuitesparseconfig5 libtiff-dev libtiff5
+  libtiffxx5 libumfpack5 libuuid1 libuv1 libxml2 media-types perl perl-base
+  perl-modules-5.34 pkg-config python3 python3-distutils python3-lib2to3
+  python3-minimal python3.10 python3.10-minimal uuid-dev zlib1g-dev
+Suggested packages:
+  cmake-doc ninja-build cmake-format lrzip libcurl4-doc libidn11-dev
+  libkrb5-dev libldap2-dev librtmp-dev libssh2-1-dev debian-keyring gnupg
+  patch git bzr freetype2-doc gdbm-l10n libgirepository1.0-dev libglib2.0-doc
+  libgdk-pixbuf2.0-bin | libgdk-pixbuf2.0-dev libxml2-utils libiodbc2-dev
+  default-libmysqlclient-dev gmp-doc libgmp10-doc libmpfr-dev
+  libgraphite2-utils icu-doc cryptsetup-bin libssl-doc perl-doc
+  libterm-readline-gnu-perl | libterm-readline-perl-perl
+  libtap-harness-archive-perl dpkg-dev python3-doc python3-tk python3-venv
+  python3.10-venv python3.10-doc binfmt-support
+Recommended packages:
+  libfile-fcntllock-perl liblocale-gettext-perl bzip2 xz-utils
+  shared-mime-info xdg-user-dirs libpng-tools libgraphblas-dev uuid-runtime
+  netbase
+The following NEW packages will be installed:
+  cmake cmake-data dh-elpa-helper emacsen-common gir1.2-glib-2.0
+  gir1.2-harfbuzz-0.0 icu-devtools libamd2 libarchive13 libblkid-dev
+  libbrotli-dev libbtf1 libcamd2 libccolamd2 libcholmod3 libcolamd2
+  libcurl4-openssl-dev libcxsparse3 libdeflate-dev libdpkg-perl libexpat1-dev
+  libffi-dev libfontconfig-dev libfontconfig1-dev libfreetype-dev
+  libfreetype6-dev libfribidi-dev libgdbm-compat4 libgdbm6
+  libgirepository-1.0-1 libglib2.0-bin libglib2.0-dev libglib2.0-dev-bin
+  libglpk-dev libglpk40 libgmp-dev libgmpxx4ldbl libgraphite2-dev
+  libharfbuzz-dev libharfbuzz-gobject0 libharfbuzz-icu0 libicu-dev libjbig-dev
+  libjpeg-dev libjpeg8-dev libjsoncpp25 libklu1 libldl2 libltdl7 liblzma-dev
+  libmetis5 libmongoose2 libmount-dev libmpdec3 libpcre16-3 libpcre2-dev
+  libpcre3-dev libpcre32-3 libpcrecpp0v5 libperl5.34 libpng-dev
+  libpython3-stdlib libpython3.10-minimal libpython3.10-stdlib librbio2
+  librhash0 libselinux1-dev libsepol-dev libsliplu1 libspqr2 libsqlite3-0
+  libssl-dev libsuitesparse-dev libsuitesparseconfig5 libtiff-dev libtiff5-dev
+  libumfpack5 libuv1 libxml2-dev media-types perl perl-modules-5.34 pkg-config
+  python3 python3-distutils python3-lib2to3 python3-minimal python3.10
+  python3.10-minimal uuid-dev zlib1g-dev
+The following packages will be upgraded:
+  libblkid1 libbrotli1 libcurl4 libexpat1 libfreetype6 libglib2.0-0
+  libgraphite2-3 libharfbuzz0b libicu70 liblzma5 libmount1 libpcre2-16-0
+  libpcre2-32-0 libpcre2-8-0 libpcre2-posix3 libpng16-16 libssl3 libtiff5
+  libtiffxx5 libuuid1 libxml2 perl-base
+22 upgraded, 91 newly installed, 0 to remove and 106 not upgraded.
+Need to get 68.1 MB of archives.
+After this operation, 221 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 perl-base amd64 5.34.0-3ubuntu1.13 [1,765 kB]
+Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libssl3 amd64 3.0.2-0ubuntu1.31 [1,908 kB]
+Get:3 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpython3.10-minimal amd64 3.10.12-1~22.04.19 [817 kB]
+Get:4 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libexpat1 amd64 2.4.7-1ubuntu0.13 [104 kB]
+Get:5 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3.10-minimal amd64 3.10.12-1~22.04.19 [2,270 kB]
+Get:6 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3-minimal amd64 3.10.6-1~22.04.1 [24.3 kB]
+Get:7 http://archive.ubuntu.com/ubuntu jammy/main amd64 media-types all 7.0.0 [25.5 kB]
+Get:8 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 liblzma5 amd64 5.2.5-2ubuntu1.2 [99.8 kB]
+Get:9 http://archive.ubuntu.com/ubuntu jammy/main amd64 libmpdec3 amd64 2.5.1-2build2 [86.8 kB]
+Get:10 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libsqlite3-0 amd64 3.37.2-2ubuntu0.10 [645 kB]
+Get:11 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libuuid1 amd64 2.37.2-4ubuntu3.6 [24.0 kB]
+Get:12 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpython3.10-stdlib amd64 3.10.12-1~22.04.19 [1,851 kB]
+Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3.10 amd64 3.10.12-1~22.04.19 [508 kB]
+Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpython3-stdlib amd64 3.10.6-1~22.04.1 [6,812 B]
+Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3 amd64 3.10.6-1~22.04.1 [22.8 kB]
+Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 perl-modules-5.34 all 5.34.0-3ubuntu1.13 [2,978 kB]
+Get:17 http://archive.ubuntu.com/ubuntu jammy/main amd64 libgdbm6 amd64 1.23-1 [33.9 kB]
+Get:18 http://archive.ubuntu.com/ubuntu jammy/main amd64 libgdbm-compat4 amd64 1.23-1 [6,606 B]
+Get:19 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libperl5.34 amd64 5.34.0-3ubuntu1.13 [4,797 kB]
+Get:20 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 perl amd64 5.34.0-3ubuntu1.13 [232 kB]
+Get:21 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libblkid1 amd64 2.37.2-4ubuntu3.6 [103 kB]
+Get:22 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libmount1 amd64 2.37.2-4ubuntu3.6 [122 kB]
+Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcre2-8-0 amd64 10.39-3ubuntu0.2 [222 kB]
+Get:24 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libglib2.0-0 amd64 2.72.4-0ubuntu2.11 [1,469 kB]
+Get:25 http://archive.ubuntu.com/ubuntu jammy/main amd64 libgirepository-1.0-1 amd64 1.72.0-1 [55.6 kB]
+Get:26 http://archive.ubuntu.com/ubuntu jammy/main amd64 gir1.2-glib-2.0 amd64 1.72.0-1 [164 kB]
+Get:27 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libicu70 amd64 70.1-2ubuntu1.2 [10.6 MB]
+Get:28 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libxml2 amd64 2.9.13+dfsg-1ubuntu0.14 [765 kB]
+Get:29 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpng16-16 amd64 1.6.37-3ubuntu0.7 [192 kB]
+Get:30 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libuv1 amd64 1.43.0-1ubuntu0.1 [92.7 kB]
+Get:31 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libarchive13 amd64 3.6.0-1ubuntu1.10 [371 kB]
+Get:32 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libbrotli1 amd64 1.0.9-2ubuntu0.1 [315 kB]
+Get:33 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcurl4 amd64 7.81.0-1ubuntu1.32 [293 kB]
+Get:34 http://archive.ubuntu.com/ubuntu jammy/main amd64 libjsoncpp25 amd64 1.9.5-3 [80.0 kB]
+Get:35 http://archive.ubuntu.com/ubuntu jammy/main amd64 librhash0 amd64 1.4.2-1ubuntu1 [125 kB]
+Get:36 http://archive.ubuntu.com/ubuntu jammy/main amd64 dh-elpa-helper all 2.0.9ubuntu1 [7,610 B]
+Get:37 http://archive.ubuntu.com/ubuntu jammy/main amd64 emacsen-common all 3.0.4 [14.9 kB]
+Get:38 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 cmake-data all 3.22.1-1ubuntu1.22.04.2 [1,913 kB]
+Get:39 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 cmake amd64 3.22.1-1ubuntu1.22.04.2 [5,010 kB]
+Get:40 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libfreetype6 amd64 2.11.1+dfsg-1ubuntu0.4 [388 kB]
+Get:41 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgraphite2-3 amd64 1.3.14-1ubuntu0.1 [71.6 kB]
+Get:42 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libharfbuzz0b amd64 2.7.4-1ubuntu3.2 [353 kB]
+Get:43 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 gir1.2-harfbuzz-0.0 amd64 2.7.4-1ubuntu3.2 [31.6 kB]
+Get:44 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 icu-devtools amd64 70.1-2ubuntu1.2 [197 kB]
+Get:45 http://archive.ubuntu.com/ubuntu jammy/main amd64 libsuitesparseconfig5 amd64 1:5.10.1+dfsg-4build1 [10.4 kB]
+Get:46 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libamd2 amd64 1:5.10.1+dfsg-4build1 [21.6 kB]
+Get:47 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libbrotli-dev amd64 1.0.9-2ubuntu0.1 [337 kB]
+Get:48 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libbtf1 amd64 1:5.10.1+dfsg-4build1 [12.1 kB]
+Get:49 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libcamd2 amd64 1:5.10.1+dfsg-4build1 [23.3 kB]
+Get:50 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libccolamd2 amd64 1:5.10.1+dfsg-4build1 [25.2 kB]
+Get:51 http://archive.ubuntu.com/ubuntu jammy/main amd64 libcolamd2 amd64 1:5.10.1+dfsg-4build1 [18.0 kB]
+Get:52 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libmetis5 amd64 5.1.0.dfsg-7build2 [181 kB]
+Get:53 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libcholmod3 amd64 1:5.10.1+dfsg-4build1 [346 kB]
+Get:54 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcurl4-openssl-dev amd64 7.81.0-1ubuntu1.32 [387 kB]
+Get:55 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libcxsparse3 amd64 1:5.10.1+dfsg-4build1 [70.8 kB]
+Get:56 http://archive.ubuntu.com/ubuntu jammy/main amd64 libdeflate-dev amd64 1.10-2 [59.2 kB]
+Get:57 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdpkg-perl all 1.21.1ubuntu2.7 [237 kB]
+Get:58 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libexpat1-dev amd64 2.4.7-1ubuntu0.13 [157 kB]
+Get:59 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 zlib1g-dev amd64 1:1.2.11.dfsg-2ubuntu9.2 [164 kB]
+Get:60 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpng-dev amd64 1.6.37-3ubuntu0.7 [193 kB]
+Get:61 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libfreetype-dev amd64 2.11.1+dfsg-1ubuntu0.4 [555 kB]
+Get:62 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libfreetype6-dev amd64 2.11.1+dfsg-1ubuntu0.4 [8,306 B]
+Get:63 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 uuid-dev amd64 2.37.2-4ubuntu3.6 [33.1 kB]
+Get:64 http://archive.ubuntu.com/ubuntu jammy/main amd64 pkg-config amd64 0.29.2-1ubuntu3 [48.2 kB]
+Get:65 http://archive.ubuntu.com/ubuntu jammy/main amd64 libfontconfig-dev amd64 2.13.1-4.2ubuntu5 [151 kB]
+Get:66 http://archive.ubuntu.com/ubuntu jammy/main amd64 libfontconfig1-dev amd64 2.13.1-4.2ubuntu5 [1,836 B]
+Get:67 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libfribidi-dev amd64 1.0.8-2ubuntu3.1 [64.8 kB]
+Get:68 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libglib2.0-bin amd64 2.72.4-0ubuntu2.11 [80.8 kB]
+Get:69 http://archive.ubuntu.com/ubuntu jammy/main amd64 libffi-dev amd64 3.4.2-4 [63.7 kB]
+Get:70 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3-lib2to3 all 3.10.8-1~22.04 [77.6 kB]
+Get:71 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3-distutils all 3.10.8-1~22.04 [139 kB]
+Get:72 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libglib2.0-dev-bin amd64 2.72.4-0ubuntu2.11 [117 kB]
+Get:73 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libblkid-dev amd64 2.37.2-4ubuntu3.6 [186 kB]
+Get:74 http://archive.ubuntu.com/ubuntu jammy/main amd64 libsepol-dev amd64 3.3-1build1 [378 kB]
+Get:75 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcre2-16-0 amd64 10.39-3ubuntu0.2 [205 kB]
+Get:76 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcre2-32-0 amd64 10.39-3ubuntu0.2 [195 kB]
+Get:77 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcre2-posix3 amd64 10.39-3ubuntu0.2 [6,134 B]
+Get:78 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcre2-dev amd64 10.39-3ubuntu0.2 [731 kB]
+Get:79 http://archive.ubuntu.com/ubuntu jammy/main amd64 libselinux1-dev amd64 3.3-1build2 [158 kB]
+Get:80 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libmount-dev amd64 2.37.2-4ubuntu3.6 [14.6 kB]
+Get:81 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcre16-3 amd64 2:8.39-13ubuntu0.22.04.1 [164 kB]
+Get:82 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcre32-3 amd64 2:8.39-13ubuntu0.22.04.1 [155 kB]
+Get:83 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcrecpp0v5 amd64 2:8.39-13ubuntu0.22.04.1 [16.5 kB]
+Get:84 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcre3-dev amd64 2:8.39-13ubuntu0.22.04.1 [579 kB]
+Get:85 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libglib2.0-dev amd64 2.72.4-0ubuntu2.11 [1,745 kB]
+Get:86 http://archive.ubuntu.com/ubuntu jammy/main amd64 libltdl7 amd64 2.4.6-15build2 [39.6 kB]
+Get:87 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libglpk40 amd64 5.0-1 [361 kB]
+Get:88 http://archive.ubuntu.com/ubuntu jammy/main amd64 libgmpxx4ldbl amd64 2:6.2.1+dfsg-3ubuntu1 [9,580 B]
+Get:89 http://archive.ubuntu.com/ubuntu jammy/main amd64 libgmp-dev amd64 2:6.2.1+dfsg-3ubuntu1 [337 kB]
+Get:90 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libklu1 amd64 1:5.10.1+dfsg-4build1 [77.6 kB]
+Get:91 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libldl2 amd64 1:5.10.1+dfsg-4build1 [11.7 kB]
+Get:92 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libmongoose2 amd64 1:5.10.1+dfsg-4build1 [33.5 kB]
+Get:93 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libumfpack5 amd64 1:5.10.1+dfsg-4build1 [250 kB]
+Get:94 http://archive.ubuntu.com/ubuntu jammy/universe amd64 librbio2 amd64 1:5.10.1+dfsg-4build1 [26.6 kB]
+Get:95 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libspqr2 amd64 1:5.10.1+dfsg-4build1 [71.6 kB]
+Get:96 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libsliplu1 amd64 1:5.10.1+dfsg-4build1 [37.1 kB]
+Get:97 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libsuitesparse-dev amd64 1:5.10.1+dfsg-4build1 [1,058 kB]
+Get:98 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libglpk-dev amd64 5.0-1 [430 kB]
+Get:99 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgraphite2-dev amd64 1.3.14-1ubuntu0.1 [14.7 kB]
+Get:100 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libharfbuzz-icu0 amd64 2.7.4-1ubuntu3.2 [5,890 B]
+Get:101 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libharfbuzz-gobject0 amd64 2.7.4-1ubuntu3.2 [26.0 kB]
+Get:102 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libicu-dev amd64 70.1-2ubuntu1.2 [11.6 MB]
+Get:103 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libharfbuzz-dev amd64 2.7.4-1ubuntu3.2 [554 kB]
+Get:104 http://archive.ubuntu.com/ubuntu jammy/main amd64 libjpeg8-dev amd64 8c-2ubuntu10 [1,476 B]
+Get:105 http://archive.ubuntu.com/ubuntu jammy/main amd64 libjpeg-dev amd64 8c-2ubuntu10 [1,472 B]
+Get:106 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libssl-dev amd64 3.0.2-0ubuntu1.31 [2,378 kB]
+Get:107 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libjbig-dev amd64 2.1-3.1ubuntu0.22.04.1 [27.4 kB]
+Get:108 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 liblzma-dev amd64 5.2.5-2ubuntu1.2 [159 kB]
+Get:109 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtiff5 amd64 4.3.0-6ubuntu0.15 [186 kB]
+Get:110 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtiffxx5 amd64 4.3.0-6ubuntu0.15 [5,732 B]
+Get:111 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtiff-dev amd64 4.3.0-6ubuntu0.15 [317 kB]
+Get:112 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtiff5-dev amd64 4.3.0-6ubuntu0.15 [2,100 B]
+Get:113 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libxml2-dev amd64 2.9.13+dfsg-1ubuntu0.14 [805 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 68.1 MB in 4s (19.0 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 13504 files and directories currently installed.)
+Preparing to unpack .../perl-base_5.34.0-3ubuntu1.13_amd64.deb ...
+Unpacking perl-base (5.34.0-3ubuntu1.13) over (5.34.0-3ubuntu1.3) ...
+Setting up perl-base (5.34.0-3ubuntu1.13) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 13504 files and directories currently installed.)
+Preparing to unpack .../libssl3_3.0.2-0ubuntu1.31_amd64.deb ...
+Unpacking libssl3:amd64 (3.0.2-0ubuntu1.31) over (3.0.2-0ubuntu1.15) ...
+Setting up libssl3:amd64 (3.0.2-0ubuntu1.31) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.34.0 /usr/local/share/perl/5.34.0 /usr/lib/x86_64-linux-gnu/perl5/5.34 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.34 /usr/share/perl/5.34 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+debconf: falling back to frontend: Teletype
+Selecting previously unselected package libpython3.10-minimal:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 13504 files and directories currently installed.)
+Preparing to unpack .../libpython3.10-minimal_3.10.12-1~22.04.19_amd64.deb ...
+Unpacking libpython3.10-minimal:amd64 (3.10.12-1~22.04.19) ...
+Preparing to unpack .../libexpat1_2.4.7-1ubuntu0.13_amd64.deb ...
+Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.13) over (2.4.7-1ubuntu0.3) ...
+Selecting previously unselected package python3.10-minimal.
+Preparing to unpack .../python3.10-minimal_3.10.12-1~22.04.19_amd64.deb ...
+Unpacking python3.10-minimal (3.10.12-1~22.04.19) ...
+Setting up libpython3.10-minimal:amd64 (3.10.12-1~22.04.19) ...
+Setting up libexpat1:amd64 (2.4.7-1ubuntu0.13) ...
+Setting up python3.10-minimal (3.10.12-1~22.04.19) ...
+Selecting previously unselected package python3-minimal.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 13798 files and directories currently installed.)
+Preparing to unpack .../python3-minimal_3.10.6-1~22.04.1_amd64.deb ...
+Unpacking python3-minimal (3.10.6-1~22.04.1) ...
+Selecting previously unselected package media-types.
+Preparing to unpack .../media-types_7.0.0_all.deb ...
+Unpacking media-types (7.0.0) ...
+Preparing to unpack .../liblzma5_5.2.5-2ubuntu1.2_amd64.deb ...
+Unpacking liblzma5:amd64 (5.2.5-2ubuntu1.2) over (5.2.5-2ubuntu1) ...
+Setting up liblzma5:amd64 (5.2.5-2ubuntu1.2) ...
+Selecting previously unselected package libmpdec3:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 13824 files and directories currently installed.)
+Preparing to unpack .../libmpdec3_2.5.1-2build2_amd64.deb ...
+Unpacking libmpdec3:amd64 (2.5.1-2build2) ...
+Selecting previously unselected package libsqlite3-0:amd64.
+Preparing to unpack .../libsqlite3-0_3.37.2-2ubuntu0.10_amd64.deb ...
+Unpacking libsqlite3-0:amd64 (3.37.2-2ubuntu0.10) ...
+Preparing to unpack .../libuuid1_2.37.2-4ubuntu3.6_amd64.deb ...
+Unpacking libuuid1:amd64 (2.37.2-4ubuntu3.6) over (2.37.2-4ubuntu3.4) ...
+Setting up libuuid1:amd64 (2.37.2-4ubuntu3.6) ...
+Selecting previously unselected package libpython3.10-stdlib:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 13837 files and directories currently installed.)
+Preparing to unpack .../libpython3.10-stdlib_3.10.12-1~22.04.19_amd64.deb ...
+Unpacking libpython3.10-stdlib:amd64 (3.10.12-1~22.04.19) ...
+Selecting previously unselected package python3.10.
+Preparing to unpack .../python3.10_3.10.12-1~22.04.19_amd64.deb ...
+Unpacking python3.10 (3.10.12-1~22.04.19) ...
+Selecting previously unselected package libpython3-stdlib:amd64.
+Preparing to unpack .../libpython3-stdlib_3.10.6-1~22.04.1_amd64.deb ...
+Unpacking libpython3-stdlib:amd64 (3.10.6-1~22.04.1) ...
+Setting up python3-minimal (3.10.6-1~22.04.1) ...
+Selecting previously unselected package python3.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 14205 files and directories currently installed.)
+Preparing to unpack .../0-python3_3.10.6-1~22.04.1_amd64.deb ...
+Unpacking python3 (3.10.6-1~22.04.1) ...
+Selecting previously unselected package perl-modules-5.34.
+Preparing to unpack .../1-perl-modules-5.34_5.34.0-3ubuntu1.13_all.deb ...
+Unpacking perl-modules-5.34 (5.34.0-3ubuntu1.13) ...
+Selecting previously unselected package libgdbm6:amd64.
+Preparing to unpack .../2-libgdbm6_1.23-1_amd64.deb ...
+Unpacking libgdbm6:amd64 (1.23-1) ...
+Selecting previously unselected package libgdbm-compat4:amd64.
+Preparing to unpack .../3-libgdbm-compat4_1.23-1_amd64.deb ...
+Unpacking libgdbm-compat4:amd64 (1.23-1) ...
+Selecting previously unselected package libperl5.34:amd64.
+Preparing to unpack .../4-libperl5.34_5.34.0-3ubuntu1.13_amd64.deb ...
+Unpacking libperl5.34:amd64 (5.34.0-3ubuntu1.13) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../5-perl_5.34.0-3ubuntu1.13_amd64.deb ...
+Unpacking perl (5.34.0-3ubuntu1.13) ...
+Preparing to unpack .../6-libblkid1_2.37.2-4ubuntu3.6_amd64.deb ...
+Unpacking libblkid1:amd64 (2.37.2-4ubuntu3.6) over (2.37.2-4ubuntu3.4) ...
+Setting up libblkid1:amd64 (2.37.2-4ubuntu3.6) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16213 files and directories currently installed.)
+Preparing to unpack .../libmount1_2.37.2-4ubuntu3.6_amd64.deb ...
+Unpacking libmount1:amd64 (2.37.2-4ubuntu3.6) over (2.37.2-4ubuntu3.4) ...
+Setting up libmount1:amd64 (2.37.2-4ubuntu3.6) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16213 files and directories currently installed.)
+Preparing to unpack .../libpcre2-8-0_10.39-3ubuntu0.2_amd64.deb ...
+Unpacking libpcre2-8-0:amd64 (10.39-3ubuntu0.2) over (10.39-3ubuntu0.1) ...
+Setting up libpcre2-8-0:amd64 (10.39-3ubuntu0.2) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 16213 files and directories currently installed.)
+Preparing to unpack .../00-libglib2.0-0_2.72.4-0ubuntu2.11_amd64.deb ...
+Unpacking libglib2.0-0:amd64 (2.72.4-0ubuntu2.11) over (2.72.4-0ubuntu2.2) ...
+Selecting previously unselected package libgirepository-1.0-1:amd64.
+Preparing to unpack .../01-libgirepository-1.0-1_1.72.0-1_amd64.deb ...
+Unpacking libgirepository-1.0-1:amd64 (1.72.0-1) ...
+Selecting previously unselected package gir1.2-glib-2.0:amd64.
+Preparing to unpack .../02-gir1.2-glib-2.0_1.72.0-1_amd64.deb ...
+Unpacking gir1.2-glib-2.0:amd64 (1.72.0-1) ...
+Preparing to unpack .../03-libicu70_70.1-2ubuntu1.2_amd64.deb ...
+Unpacking libicu70:amd64 (70.1-2ubuntu1.2) over (70.1-2) ...
+Preparing to unpack .../04-libxml2_2.9.13+dfsg-1ubuntu0.14_amd64.deb ...
+Unpacking libxml2:amd64 (2.9.13+dfsg-1ubuntu0.14) over (2.9.13+dfsg-1ubuntu0.4) ...
+Preparing to unpack .../05-libpng16-16_1.6.37-3ubuntu0.7_amd64.deb ...
+Unpacking libpng16-16:amd64 (1.6.37-3ubuntu0.7) over (1.6.37-3build5) ...
+Selecting previously unselected package libuv1:amd64.
+Preparing to unpack .../06-libuv1_1.43.0-1ubuntu0.1_amd64.deb ...
+Unpacking libuv1:amd64 (1.43.0-1ubuntu0.1) ...
+Selecting previously unselected package libarchive13:amd64.
+Preparing to unpack .../07-libarchive13_3.6.0-1ubuntu1.10_amd64.deb ...
+Unpacking libarchive13:amd64 (3.6.0-1ubuntu1.10) ...
+Preparing to unpack .../08-libbrotli1_1.0.9-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.0.9-2ubuntu0.1) over (1.0.9-2build6) ...
+Preparing to unpack .../09-libcurl4_7.81.0-1ubuntu1.32_amd64.deb ...
+Unpacking libcurl4:amd64 (7.81.0-1ubuntu1.32) over (7.81.0-1ubuntu1.16) ...
+Selecting previously unselected package libjsoncpp25:amd64.
+Preparing to unpack .../10-libjsoncpp25_1.9.5-3_amd64.deb ...
+Unpacking libjsoncpp25:amd64 (1.9.5-3) ...
+Selecting previously unselected package librhash0:amd64.
+Preparing to unpack .../11-librhash0_1.4.2-1ubuntu1_amd64.deb ...
+Unpacking librhash0:amd64 (1.4.2-1ubuntu1) ...
+Selecting previously unselected package dh-elpa-helper.
+Preparing to unpack .../12-dh-elpa-helper_2.0.9ubuntu1_all.deb ...
+Unpacking dh-elpa-helper (2.0.9ubuntu1) ...
+Selecting previously unselected package emacsen-common.
+Preparing to unpack .../13-emacsen-common_3.0.4_all.deb ...
+Unpacking emacsen-common (3.0.4) ...
+Selecting previously unselected package cmake-data.
+Preparing to unpack .../14-cmake-data_3.22.1-1ubuntu1.22.04.2_all.deb ...
+Unpacking cmake-data (3.22.1-1ubuntu1.22.04.2) ...
+Selecting previously unselected package cmake.
+Preparing to unpack .../15-cmake_3.22.1-1ubuntu1.22.04.2_amd64.deb ...
+Unpacking cmake (3.22.1-1ubuntu1.22.04.2) ...
+Preparing to unpack .../16-libfreetype6_2.11.1+dfsg-1ubuntu0.4_amd64.deb ...
+Unpacking libfreetype6:amd64 (2.11.1+dfsg-1ubuntu0.4) over (2.11.1+dfsg-1ubuntu0.2) ...
+Preparing to unpack .../17-libgraphite2-3_1.3.14-1ubuntu0.1_amd64.deb ...
+Unpacking libgraphite2-3:amd64 (1.3.14-1ubuntu0.1) over (1.3.14-1build2) ...
+Preparing to unpack .../18-libharfbuzz0b_2.7.4-1ubuntu3.2_amd64.deb ...
+Unpacking libharfbuzz0b:amd64 (2.7.4-1ubuntu3.2) over (2.7.4-1ubuntu3.1) ...
+Selecting previously unselected package gir1.2-harfbuzz-0.0:amd64.
+Preparing to unpack .../19-gir1.2-harfbuzz-0.0_2.7.4-1ubuntu3.2_amd64.deb ...
+Unpacking gir1.2-harfbuzz-0.0:amd64 (2.7.4-1ubuntu3.2) ...
+Selecting previously unselected package icu-devtools.
+Preparing to unpack .../20-icu-devtools_70.1-2ubuntu1.2_amd64.deb ...
+Unpacking icu-devtools (70.1-2ubuntu1.2) ...
+Selecting previously unselected package libsuitesparseconfig5:amd64.
+Preparing to unpack .../21-libsuitesparseconfig5_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libsuitesparseconfig5:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libamd2:amd64.
+Preparing to unpack .../22-libamd2_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libamd2:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libbrotli-dev:amd64.
+Preparing to unpack .../23-libbrotli-dev_1.0.9-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli-dev:amd64 (1.0.9-2ubuntu0.1) ...
+Selecting previously unselected package libbtf1:amd64.
+Preparing to unpack .../24-libbtf1_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libbtf1:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libcamd2:amd64.
+Preparing to unpack .../25-libcamd2_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libcamd2:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libccolamd2:amd64.
+Preparing to unpack .../26-libccolamd2_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libccolamd2:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libcolamd2:amd64.
+Preparing to unpack .../27-libcolamd2_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libcolamd2:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libmetis5:amd64.
+Preparing to unpack .../28-libmetis5_5.1.0.dfsg-7build2_amd64.deb ...
+Unpacking libmetis5:amd64 (5.1.0.dfsg-7build2) ...
+Selecting previously unselected package libcholmod3:amd64.
+Preparing to unpack .../29-libcholmod3_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libcholmod3:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libcurl4-openssl-dev:amd64.
+Preparing to unpack .../30-libcurl4-openssl-dev_7.81.0-1ubuntu1.32_amd64.deb ...
+Unpacking libcurl4-openssl-dev:amd64 (7.81.0-1ubuntu1.32) ...
+Selecting previously unselected package libcxsparse3:amd64.
+Preparing to unpack .../31-libcxsparse3_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libcxsparse3:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libdeflate-dev:amd64.
+Preparing to unpack .../32-libdeflate-dev_1.10-2_amd64.deb ...
+Unpacking libdeflate-dev:amd64 (1.10-2) ...
+Selecting previously unselected package libdpkg-perl.
+Preparing to unpack .../33-libdpkg-perl_1.21.1ubuntu2.7_all.deb ...
+Unpacking libdpkg-perl (1.21.1ubuntu2.7) ...
+Selecting previously unselected package libexpat1-dev:amd64.
+Preparing to unpack .../34-libexpat1-dev_2.4.7-1ubuntu0.13_amd64.deb ...
+Unpacking libexpat1-dev:amd64 (2.4.7-1ubuntu0.13) ...
+Selecting previously unselected package zlib1g-dev:amd64.
+Preparing to unpack .../35-zlib1g-dev_1%3a1.2.11.dfsg-2ubuntu9.2_amd64.deb ...
+Unpacking zlib1g-dev:amd64 (1:1.2.11.dfsg-2ubuntu9.2) ...
+Selecting previously unselected package libpng-dev:amd64.
+Preparing to unpack .../36-libpng-dev_1.6.37-3ubuntu0.7_amd64.deb ...
+Unpacking libpng-dev:amd64 (1.6.37-3ubuntu0.7) ...
+Selecting previously unselected package libfreetype-dev:amd64.
+Preparing to unpack .../37-libfreetype-dev_2.11.1+dfsg-1ubuntu0.4_amd64.deb ...
+Unpacking libfreetype-dev:amd64 (2.11.1+dfsg-1ubuntu0.4) ...
+Selecting previously unselected package libfreetype6-dev:amd64.
+Preparing to unpack .../38-libfreetype6-dev_2.11.1+dfsg-1ubuntu0.4_amd64.deb ...
+Unpacking libfreetype6-dev:amd64 (2.11.1+dfsg-1ubuntu0.4) ...
+Selecting previously unselected package uuid-dev:amd64.
+Preparing to unpack .../39-uuid-dev_2.37.2-4ubuntu3.6_amd64.deb ...
+Unpacking uuid-dev:amd64 (2.37.2-4ubuntu3.6) ...
+Selecting previously unselected package pkg-config.
+Preparing to unpack .../40-pkg-config_0.29.2-1ubuntu3_amd64.deb ...
+Unpacking pkg-config (0.29.2-1ubuntu3) ...
+Selecting previously unselected package libfontconfig-dev:amd64.
+Preparing to unpack .../41-libfontconfig-dev_2.13.1-4.2ubuntu5_amd64.deb ...
+Unpacking libfontconfig-dev:amd64 (2.13.1-4.2ubuntu5) ...
+Selecting previously unselected package libfontconfig1-dev:amd64.
+Preparing to unpack .../42-libfontconfig1-dev_2.13.1-4.2ubuntu5_amd64.deb ...
+Unpacking libfontconfig1-dev:amd64 (2.13.1-4.2ubuntu5) ...
+Selecting previously unselected package libfribidi-dev:amd64.
+Preparing to unpack .../43-libfribidi-dev_1.0.8-2ubuntu3.1_amd64.deb ...
+Unpacking libfribidi-dev:amd64 (1.0.8-2ubuntu3.1) ...
+Selecting previously unselected package libglib2.0-bin.
+Preparing to unpack .../44-libglib2.0-bin_2.72.4-0ubuntu2.11_amd64.deb ...
+Unpacking libglib2.0-bin (2.72.4-0ubuntu2.11) ...
+Selecting previously unselected package libffi-dev:amd64.
+Preparing to unpack .../45-libffi-dev_3.4.2-4_amd64.deb ...
+Unpacking libffi-dev:amd64 (3.4.2-4) ...
+Selecting previously unselected package python3-lib2to3.
+Preparing to unpack .../46-python3-lib2to3_3.10.8-1~22.04_all.deb ...
+Unpacking python3-lib2to3 (3.10.8-1~22.04) ...
+Selecting previously unselected package python3-distutils.
+Preparing to unpack .../47-python3-distutils_3.10.8-1~22.04_all.deb ...
+Unpacking python3-distutils (3.10.8-1~22.04) ...
+Selecting previously unselected package libglib2.0-dev-bin.
+Preparing to unpack .../48-libglib2.0-dev-bin_2.72.4-0ubuntu2.11_amd64.deb ...
+Unpacking libglib2.0-dev-bin (2.72.4-0ubuntu2.11) ...
+Selecting previously unselected package libblkid-dev:amd64.
+Preparing to unpack .../49-libblkid-dev_2.37.2-4ubuntu3.6_amd64.deb ...
+Unpacking libblkid-dev:amd64 (2.37.2-4ubuntu3.6) ...
+Selecting previously unselected package libsepol-dev:amd64.
+Preparing to unpack .../50-libsepol-dev_3.3-1build1_amd64.deb ...
+Unpacking libsepol-dev:amd64 (3.3-1build1) ...
+Preparing to unpack .../51-libpcre2-16-0_10.39-3ubuntu0.2_amd64.deb ...
+Unpacking libpcre2-16-0:amd64 (10.39-3ubuntu0.2) over (10.39-3ubuntu0.1) ...
+Preparing to unpack .../52-libpcre2-32-0_10.39-3ubuntu0.2_amd64.deb ...
+Unpacking libpcre2-32-0:amd64 (10.39-3ubuntu0.2) over (10.39-3ubuntu0.1) ...
+Preparing to unpack .../53-libpcre2-posix3_10.39-3ubuntu0.2_amd64.deb ...
+Unpacking libpcre2-posix3:amd64 (10.39-3ubuntu0.2) over (10.39-3ubuntu0.1) ...
+Selecting previously unselected package libpcre2-dev:amd64.
+Preparing to unpack .../54-libpcre2-dev_10.39-3ubuntu0.2_amd64.deb ...
+Unpacking libpcre2-dev:amd64 (10.39-3ubuntu0.2) ...
+Selecting previously unselected package libselinux1-dev:amd64.
+Preparing to unpack .../55-libselinux1-dev_3.3-1build2_amd64.deb ...
+Unpacking libselinux1-dev:amd64 (3.3-1build2) ...
+Selecting previously unselected package libmount-dev:amd64.
+Preparing to unpack .../56-libmount-dev_2.37.2-4ubuntu3.6_amd64.deb ...
+Unpacking libmount-dev:amd64 (2.37.2-4ubuntu3.6) ...
+Selecting previously unselected package libpcre16-3:amd64.
+Preparing to unpack .../57-libpcre16-3_2%3a8.39-13ubuntu0.22.04.1_amd64.deb ...
+Unpacking libpcre16-3:amd64 (2:8.39-13ubuntu0.22.04.1) ...
+Selecting previously unselected package libpcre32-3:amd64.
+Preparing to unpack .../58-libpcre32-3_2%3a8.39-13ubuntu0.22.04.1_amd64.deb ...
+Unpacking libpcre32-3:amd64 (2:8.39-13ubuntu0.22.04.1) ...
+Selecting previously unselected package libpcrecpp0v5:amd64.
+Preparing to unpack .../59-libpcrecpp0v5_2%3a8.39-13ubuntu0.22.04.1_amd64.deb ...
+Unpacking libpcrecpp0v5:amd64 (2:8.39-13ubuntu0.22.04.1) ...
+Selecting previously unselected package libpcre3-dev:amd64.
+Preparing to unpack .../60-libpcre3-dev_2%3a8.39-13ubuntu0.22.04.1_amd64.deb ...
+Unpacking libpcre3-dev:amd64 (2:8.39-13ubuntu0.22.04.1) ...
+Selecting previously unselected package libglib2.0-dev:amd64.
+Preparing to unpack .../61-libglib2.0-dev_2.72.4-0ubuntu2.11_amd64.deb ...
+Unpacking libglib2.0-dev:amd64 (2.72.4-0ubuntu2.11) ...
+Selecting previously unselected package libltdl7:amd64.
+Preparing to unpack .../62-libltdl7_2.4.6-15build2_amd64.deb ...
+Unpacking libltdl7:amd64 (2.4.6-15build2) ...
+Selecting previously unselected package libglpk40:amd64.
+Preparing to unpack .../63-libglpk40_5.0-1_amd64.deb ...
+Unpacking libglpk40:amd64 (5.0-1) ...
+Selecting previously unselected package libgmpxx4ldbl:amd64.
+Preparing to unpack .../64-libgmpxx4ldbl_2%3a6.2.1+dfsg-3ubuntu1_amd64.deb ...
+Unpacking libgmpxx4ldbl:amd64 (2:6.2.1+dfsg-3ubuntu1) ...
+Selecting previously unselected package libgmp-dev:amd64.
+Preparing to unpack .../65-libgmp-dev_2%3a6.2.1+dfsg-3ubuntu1_amd64.deb ...
+Unpacking libgmp-dev:amd64 (2:6.2.1+dfsg-3ubuntu1) ...
+Selecting previously unselected package libklu1:amd64.
+Preparing to unpack .../66-libklu1_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libklu1:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libldl2:amd64.
+Preparing to unpack .../67-libldl2_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libldl2:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libmongoose2:amd64.
+Preparing to unpack .../68-libmongoose2_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libmongoose2:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libumfpack5:amd64.
+Preparing to unpack .../69-libumfpack5_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libumfpack5:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package librbio2:amd64.
+Preparing to unpack .../70-librbio2_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking librbio2:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libspqr2:amd64.
+Preparing to unpack .../71-libspqr2_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libspqr2:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libsliplu1:amd64.
+Preparing to unpack .../72-libsliplu1_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libsliplu1:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libsuitesparse-dev:amd64.
+Preparing to unpack .../73-libsuitesparse-dev_1%3a5.10.1+dfsg-4build1_amd64.deb ...
+Unpacking libsuitesparse-dev:amd64 (1:5.10.1+dfsg-4build1) ...
+Selecting previously unselected package libglpk-dev:amd64.
+Preparing to unpack .../74-libglpk-dev_5.0-1_amd64.deb ...
+Unpacking libglpk-dev:amd64 (5.0-1) ...
+Selecting previously unselected package libgraphite2-dev:amd64.
+Preparing to unpack .../75-libgraphite2-dev_1.3.14-1ubuntu0.1_amd64.deb ...
+Unpacking libgraphite2-dev:amd64 (1.3.14-1ubuntu0.1) ...
+Selecting previously unselected package libharfbuzz-icu0:amd64.
+Preparing to unpack .../76-libharfbuzz-icu0_2.7.4-1ubuntu3.2_amd64.deb ...
+Unpacking libharfbuzz-icu0:amd64 (2.7.4-1ubuntu3.2) ...
+Selecting previously unselected package libharfbuzz-gobject0:amd64.
+Preparing to unpack .../77-libharfbuzz-gobject0_2.7.4-1ubuntu3.2_amd64.deb ...
+Unpacking libharfbuzz-gobject0:amd64 (2.7.4-1ubuntu3.2) ...
+Selecting previously unselected package libicu-dev:amd64.
+Preparing to unpack .../78-libicu-dev_70.1-2ubuntu1.2_amd64.deb ...
+Unpacking libicu-dev:amd64 (70.1-2ubuntu1.2) ...
+Selecting previously unselected package libharfbuzz-dev:amd64.
+Preparing to unpack .../79-libharfbuzz-dev_2.7.4-1ubuntu3.2_amd64.deb ...
+Unpacking libharfbuzz-dev:amd64 (2.7.4-1ubuntu3.2) ...
+Selecting previously unselected package libjpeg8-dev:amd64.
+Preparing to unpack .../80-libjpeg8-dev_8c-2ubuntu10_amd64.deb ...
+Unpacking libjpeg8-dev:amd64 (8c-2ubuntu10) ...
+Selecting previously unselected package libjpeg-dev:amd64.
+Preparing to unpack .../81-libjpeg-dev_8c-2ubuntu10_amd64.deb ...
+Unpacking libjpeg-dev:amd64 (8c-2ubuntu10) ...
+Selecting previously unselected package libssl-dev:amd64.
+Preparing to unpack .../82-libssl-dev_3.0.2-0ubuntu1.31_amd64.deb ...
+Unpacking libssl-dev:amd64 (3.0.2-0ubuntu1.31) ...
+Selecting previously unselected package libjbig-dev:amd64.
+Preparing to unpack .../83-libjbig-dev_2.1-3.1ubuntu0.22.04.1_amd64.deb ...
+Unpacking libjbig-dev:amd64 (2.1-3.1ubuntu0.22.04.1) ...
+Selecting previously unselected package liblzma-dev:amd64.
+Preparing to unpack .../84-liblzma-dev_5.2.5-2ubuntu1.2_amd64.deb ...
+Unpacking liblzma-dev:amd64 (5.2.5-2ubuntu1.2) ...
+Preparing to unpack .../85-libtiff5_4.3.0-6ubuntu0.15_amd64.deb ...
+Unpacking libtiff5:amd64 (4.3.0-6ubuntu0.15) over (4.3.0-6ubuntu0.8) ...
+Preparing to unpack .../86-libtiffxx5_4.3.0-6ubuntu0.15_amd64.deb ...
+Unpacking libtiffxx5:amd64 (4.3.0-6ubuntu0.15) over (4.3.0-6ubuntu0.8) ...
+Selecting previously unselected package libtiff-dev:amd64.
+Preparing to unpack .../87-libtiff-dev_4.3.0-6ubuntu0.15_amd64.deb ...
+Unpacking libtiff-dev:amd64 (4.3.0-6ubuntu0.15) ...
+Selecting previously unselected package libtiff5-dev:amd64.
+Preparing to unpack .../88-libtiff5-dev_4.3.0-6ubuntu0.15_amd64.deb ...
+Unpacking libtiff5-dev:amd64 (4.3.0-6ubuntu0.15) ...
+Selecting previously unselected package libxml2-dev:amd64.
+Preparing to unpack .../89-libxml2-dev_2.9.13+dfsg-1ubuntu0.14_amd64.deb ...
+Unpacking libxml2-dev:amd64 (2.9.13+dfsg-1ubuntu0.14) ...
+Setting up media-types (7.0.0) ...
+Setting up libpcrecpp0v5:amd64 (2:8.39-13ubuntu0.22.04.1) ...
+Setting up libgraphite2-3:amd64 (1.3.14-1ubuntu0.1) ...
+Setting up libpcre16-3:amd64 (2:8.39-13ubuntu0.22.04.1) ...
+Setting up libglib2.0-0:amd64 (2.72.4-0ubuntu2.11) ...
+No schema files found: doing nothing.
+Setting up libfribidi-dev:amd64 (1.0.8-2ubuntu3.1) ...
+Setting up libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Setting up libsqlite3-0:amd64 (3.37.2-2ubuntu0.10) ...
+Setting up libldl2:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libjbig-dev:amd64 (2.1-3.1ubuntu0.22.04.1) ...
+Setting up libglib2.0-bin (2.72.4-0ubuntu2.11) ...
+Setting up libmetis5:amd64 (5.1.0.dfsg-7build2) ...
+Setting up perl-modules-5.34 (5.34.0-3ubuntu1.13) ...
+Setting up libffi-dev:amd64 (3.4.2-4) ...
+Setting up libpcre2-16-0:amd64 (10.39-3ubuntu0.2) ...
+Setting up libbtf1:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libgraphite2-dev:amd64 (1.3.14-1ubuntu0.1) ...
+Setting up libpcre2-32-0:amd64 (10.39-3ubuntu0.2) ...
+Setting up libgmpxx4ldbl:amd64 (2:6.2.1+dfsg-3ubuntu1) ...
+Setting up libuv1:amd64 (1.43.0-1ubuntu0.1) ...
+Setting up libexpat1-dev:amd64 (2.4.7-1ubuntu0.13) ...
+Setting up emacsen-common (3.0.4) ...
+Setting up dh-elpa-helper (2.0.9ubuntu1) ...
+Setting up uuid-dev:amd64 (2.37.2-4ubuntu3.6) ...
+Setting up libssl-dev:amd64 (3.0.2-0ubuntu1.31) ...
+Setting up libpng16-16:amd64 (1.6.37-3ubuntu0.7) ...
+Setting up libpcre32-3:amd64 (2:8.39-13ubuntu0.22.04.1) ...
+Setting up libjsoncpp25:amd64 (1.9.5-3) ...
+Setting up libsepol-dev:amd64 (3.3-1build1) ...
+Setting up libltdl7:amd64 (2.4.6-15build2) ...
+Setting up liblzma-dev:amd64 (5.2.5-2ubuntu1.2) ...
+Setting up zlib1g-dev:amd64 (1:1.2.11.dfsg-2ubuntu9.2) ...
+Setting up libpcre2-posix3:amd64 (10.39-3ubuntu0.2) ...
+Setting up librhash0:amd64 (1.4.2-1ubuntu1) ...
+Setting up libmpdec3:amd64 (2.5.1-2build2) ...
+Setting up libcurl4:amd64 (7.81.0-1ubuntu1.32) ...
+Setting up libgirepository-1.0-1:amd64 (1.72.0-1) ...
+Setting up libcxsparse3:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up cmake-data (3.22.1-1ubuntu1.22.04.2) ...
+Setting up libtiff5:amd64 (4.3.0-6ubuntu0.15) ...
+Setting up libjpeg8-dev:amd64 (8c-2ubuntu10) ...
+Setting up libdeflate-dev:amd64 (1.10-2) ...
+Setting up libsuitesparseconfig5:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libbrotli-dev:amd64 (1.0.9-2ubuntu0.1) ...
+Setting up librbio2:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libtiffxx5:amd64 (4.3.0-6ubuntu0.15) ...
+Setting up libgdbm6:amd64 (1.23-1) ...
+Setting up libicu70:amd64 (70.1-2ubuntu1.2) ...
+Setting up libblkid-dev:amd64 (2.37.2-4ubuntu3.6) ...
+Setting up libamd2:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libgmp-dev:amd64 (2:6.2.1+dfsg-3ubuntu1) ...
+Setting up libcolamd2:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libpcre2-dev:amd64 (10.39-3ubuntu0.2) ...
+Setting up libselinux1-dev:amd64 (3.3-1build2) ...
+Setting up libpcre3-dev:amd64 (2:8.39-13ubuntu0.22.04.1) ...
+Setting up libpng-dev:amd64 (1.6.37-3ubuntu0.7) ...
+Setting up libjpeg-dev:amd64 (8c-2ubuntu10) ...
+Setting up libsliplu1:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libpython3.10-stdlib:amd64 (3.10.12-1~22.04.19) ...
+Setting up libcamd2:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libmongoose2:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libfreetype6:amd64 (2.11.1+dfsg-1ubuntu0.4) ...
+Setting up libtiff-dev:amd64 (4.3.0-6ubuntu0.15) ...
+Setting up libglpk40:amd64 (5.0-1) ...
+Setting up libcurl4-openssl-dev:amd64 (7.81.0-1ubuntu1.32) ...
+Setting up icu-devtools (70.1-2ubuntu1.2) ...
+Setting up libgdbm-compat4:amd64 (1.23-1) ...
+Setting up gir1.2-glib-2.0:amd64 (1.72.0-1) ...
+Setting up libklu1:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libccolamd2:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libharfbuzz0b:amd64 (2.7.4-1ubuntu3.2) ...
+Setting up libicu-dev:amd64 (70.1-2ubuntu1.2) ...
+Setting up libxml2:amd64 (2.9.13+dfsg-1ubuntu0.14) ...
+Setting up libmount-dev:amd64 (2.37.2-4ubuntu3.6) ...
+Setting up libcholmod3:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libpython3-stdlib:amd64 (3.10.6-1~22.04.1) ...
+Setting up libspqr2:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libperl5.34:amd64 (5.34.0-3ubuntu1.13) ...
+Setting up libharfbuzz-icu0:amd64 (2.7.4-1ubuntu3.2) ...
+Setting up python3.10 (3.10.12-1~22.04.19) ...
+Setting up libarchive13:amd64 (3.6.0-1ubuntu1.10) ...
+Setting up libtiff5-dev:amd64 (4.3.0-6ubuntu0.15) ...
+Setting up python3 (3.10.6-1~22.04.1) ...
+running python rtupdate hooks for python3.10...
+running python post-rtupdate hooks for python3.10...
+Setting up libharfbuzz-gobject0:amd64 (2.7.4-1ubuntu3.2) ...
+Setting up gir1.2-harfbuzz-0.0:amd64 (2.7.4-1ubuntu3.2) ...
+Setting up libfreetype-dev:amd64 (2.11.1+dfsg-1ubuntu0.4) ...
+Setting up perl (5.34.0-3ubuntu1.13) ...
+Setting up libxml2-dev:amd64 (2.9.13+dfsg-1ubuntu0.14) ...
+Setting up libumfpack5:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libdpkg-perl (1.21.1ubuntu2.7) ...
+Setting up cmake (3.22.1-1ubuntu1.22.04.2) ...
+Setting up python3-lib2to3 (3.10.8-1~22.04) ...
+Setting up python3-distutils (3.10.8-1~22.04) ...
+Setting up libglib2.0-dev-bin (2.72.4-0ubuntu2.11) ...
+Setting up libsuitesparse-dev:amd64 (1:5.10.1+dfsg-4build1) ...
+Setting up libfreetype6-dev:amd64 (2.11.1+dfsg-1ubuntu0.4) ...
+Setting up libglpk-dev:amd64 (5.0-1) ...
+Setting up pkg-config (0.29.2-1ubuntu3) ...
+Setting up libfontconfig-dev:amd64 (2.13.1-4.2ubuntu5) ...
+Setting up libglib2.0-dev:amd64 (2.72.4-0ubuntu2.11) ...
+Setting up libharfbuzz-dev:amd64 (2.7.4-1ubuntu3.2) ...
+Setting up libfontconfig1-dev:amd64 (2.13.1-4.2ubuntu5) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
+--> 23e6b6101f24
+STEP 3/4: COPY renv.lock /opt/renv.lock
+--> f356fe84011a
+STEP 4/4: RUN Rscript -e 'options(Ncpus = 2); install.packages("renv", repos = "https://cran.rstudio.com"); renv::restore(lockfile = "/opt/renv.lock", library = .libPaths()[1], prompt = FALSE)' && Rscript -e 'ip <- as.data.frame(installed.packages(), stringsAsFactors = FALSE); lk <- renv::lockfile_read("/opt/renv.lock")$Packages; bad <- character(); for (p in names(lk)) { v <- ip$Version[ip$Package == p]; if (!length(v) || v[1] != lk[[p]]$Version) bad <- c(bad, p) }; if (length(bad)) stop(paste("écart au lockfile :", paste(bad, collapse = " ")))'
+Installing package into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+trying URL 'https://cran.rstudio.com/src/contrib/renv_1.3.1.tar.gz'
+Content type 'application/x-gzip' length 1571942 bytes (1.5 MB)
+==================================================
+downloaded 1.5 MB
+
+* installing *source* package ‘renv’ ...
+** package ‘renv’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** libs
+using C compiler: ‘gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0’
+gcc -I"/usr/local/lib/R/include" -DNDEBUG   -I/usr/local/include    -fpic  -g -O2 -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -g  -c renv.c -o renv.o
+gcc -shared -L/usr/local/lib/R/lib -L/usr/local/lib -o renv.so renv.o -L/usr/local/lib/R/lib -lR
+** help
+*** installing help indices
+*** copying figures
+** building package indices
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** checking absolute paths in shared objects and dynamic libraries
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (renv)
+
+The downloaded source packages are in
+	‘/tmp/RtmpZSIPC9/downloaded_packages’
+The following required system packages are not installed:
+- pandoc  [required by knitr, rmarkdown]
+The R packages depending on these system packages may fail to install.
+
+An administrator can install these packages with:
+- sudo apt install pandoc
+
+The following package(s) will be updated:
+
+# CRAN -----------------------------------------------------------------------
+- base64enc      [* -> 0.1-3]
+- bslib          [* -> 0.5.1]
+- cachem         [* -> 1.0.8]
+- cli            [* -> 3.6.1]
+- colorspace     [* -> 2.1-0]
+- cpp11          [* -> 0.4.7]
+- data.table     [* -> 1.15.4]
+- digest         [* -> 0.6.33]
+- dplyr          [* -> 1.1.2]
+- ellipsis       [* -> 0.3.2]
+- evaluate       [* -> 0.21]
+- fansi          [* -> 1.0.4]
+- farver         [* -> 2.1.1]
+- fastmap        [* -> 1.1.1]
+- fontawesome    [* -> 0.5.1]
+- fs             [* -> 1.6.2]
+- future         [* -> 1.33.0]
+- future.apply   [* -> 1.11.0]
+- generics       [* -> 0.1.3]
+- ggplot2        [* -> 3.5.1]
+- globals        [* -> 0.16.2]
+- glue           [* -> 1.6.2]
+- gtable         [* -> 0.3.6]
+- highr          [* -> 0.10]
+- htmltools      [* -> 0.5.5]
+- igraph         [* -> 2.0.3]
+- isoband        [* -> 0.2.7]
+- jquerylib      [* -> 0.1.4]
+- jsonlite       [* -> 1.8.7]
+- kableExtra     [* -> 1.4.0]
+- knitr          [* -> 1.43]
+- kSamples       [* -> 1.2-10]
+- labeling       [* -> 0.4.2]
+- latex2exp      [* -> 0.9.6]
+- lifecycle      [* -> 1.0.4]
+- listenv        [* -> 0.9.0]
+- magrittr       [* -> 2.0.3]
+- memoise        [* -> 2.0.1]
+- mime           [* -> 0.12]
+- munsell        [* -> 0.5.0]
+- parallelly     [* -> 1.36.0]
+- pillar         [* -> 1.9.0]
+- pkgconfig      [* -> 2.0.3]
+- purrr          [* -> 1.0.1]
+- R6             [* -> 2.5.1]
+- rappdirs       [* -> 0.3.3]
+- RColorBrewer   [* -> 1.1-3]
+- rlang          [* -> 1.1.1]
+- rmarkdown      [* -> 2.23]
+- rstudioapi     [* -> 0.15.0]
+- sass           [* -> 0.4.7]
+- scales         [* -> 1.3.0]
+- slam           [* -> 0.1-53]
+- stringi        [* -> 1.7.12]
+- stringr        [* -> 1.5.0]
+- SuppDists      [* -> 1.1-9.9]
+- svglite        [* -> 2.1.3]
+- systemfonts    [* -> 1.0.4]
+- textshape      [* -> 1.7.5]
+- tibble         [* -> 3.2.1]
+- tidyr          [* -> 1.3.0]
+- tidyselect     [* -> 1.2.0]
+- tinytex        [* -> 0.46]
+- utf8           [* -> 1.2.3]
+- vctrs          [* -> 0.6.3]
+- viridisLite    [* -> 0.4.2]
+- withr          [* -> 2.5.0]
+- xfun           [* -> 0.39]
+- xml2           [* -> 1.3.5]
+- yaml           [* -> 2.3.7]
+
+- Querying repositories for available source packages ... Done!
+# Downloading packages -------------------------------------------------------
+[?25l  (0/70) Downloading: rappdirs, sass, utf8, future, ...                                                                                                         [32m✔[0m base64enc 0.1-3                         
+[32m✔[0m bslib 0.5.1                             
+[32m✔[0m cachem 1.0.8                            
+[32m✔[0m cli 3.6.1                               
+[32m✔[0m colorspace 2.1-0                        
+[32m✔[0m cpp11 0.4.7                             
+[32m✔[0m data.table 1.15.4                       
+[32m✔[0m digest 0.6.33                           
+[32m✔[0m dplyr 1.1.2                             
+[32m✔[0m ellipsis 0.3.2                          
+[32m✔[0m evaluate 0.21                           
+[32m✔[0m fansi 1.0.4                             
+[32m✔[0m farver 2.1.1                            
+[32m✔[0m fastmap 1.1.1                           
+[32m✔[0m fontawesome 0.5.1                       
+[32m✔[0m fs 1.6.2                                
+[32m✔[0m future 1.33.0                           
+[32m✔[0m future.apply 1.11.0                     
+[32m✔[0m generics 0.1.3                          
+[32m✔[0m ggplot2 3.5.1                           
+[32m✔[0m globals 0.16.2                          
+[32m✔[0m glue 1.6.2                              
+[32m✔[0m gtable 0.3.6                            
+[32m✔[0m highr 0.10                              
+[32m✔[0m htmltools 0.5.5                         
+[32m✔[0m igraph 2.0.3                            
+[32m✔[0m isoband 0.2.7                           
+[32m✔[0m jquerylib 0.1.4                         
+[32m✔[0m jsonlite 1.8.7                          
+[32m✔[0m kableExtra 1.4.0                        
+[32m✔[0m knitr 1.43                              
+[32m✔[0m kSamples 1.2-10                         
+[32m✔[0m labeling 0.4.2                          
+[32m✔[0m latex2exp 0.9.6                         
+[32m✔[0m lifecycle 1.0.4                         
+[32m✔[0m listenv 0.9.0                           
+[32m✔[0m magrittr 2.0.3                          
+[32m✔[0m memoise 2.0.1                           
+[32m✔[0m mime 0.12                               
+[32m✔[0m munsell 0.5.0                           
+[32m✔[0m parallelly 1.36.0                       
+[32m✔[0m pillar 1.9.0                            
+[32m✔[0m pkgconfig 2.0.3                         
+[32m✔[0m purrr 1.0.1                             
+[32m✔[0m R6 2.5.1                                
+[32m✔[0m rappdirs 0.3.3                          
+[32m✔[0m RColorBrewer 1.1-3                      
+[32m✔[0m rlang 1.1.1                             
+[32m✔[0m rmarkdown 2.23                          
+[32m✔[0m rstudioapi 0.15.0                       
+[32m✔[0m sass 0.4.7                              
+[32m✔[0m scales 1.3.0                            
+[32m✔[0m slam 0.1-53                             
+[32m✔[0m stringi 1.7.12                          
+[32m✔[0m stringr 1.5.0                           
+[32m✔[0m SuppDists 1.1-9.9                       
+[32m✔[0m svglite 2.1.3                           
+[32m✔[0m systemfonts 1.0.4                       
+[32m✔[0m textshape 1.7.5                         
+[32m✔[0m tibble 3.2.1                            
+[32m✔[0m tidyr 1.3.0                             
+[32m✔[0m tidyselect 1.2.0                        
+[32m✔[0m tinytex 0.46                            
+[32m✔[0m utf8 1.2.3                              
+[32m✔[0m vctrs 0.6.3                             
+[32m✔[0m viridisLite 0.4.2                       
+[32m✔[0m withr 2.5.0                             
+[32m✔[0m xfun 0.39                               
+[32m✔[0m xml2 1.3.5                              
+[32m✔[0m yaml 2.3.7                              
+Successfully downloaded 70 packages in 26 seconds.
+
+# Installing packages --------------------------------------------------------
+  (0/70) Installing: base64enc, cli, colorspace, cpp11                            (0/70) Installing: base64enc, cli, colorspace, cpp11                            (0/70) Installing: base64enc, cli, colorspace, cpp11                            (0/70) Installing: base64enc, cli, colorspace, cpp11                            (0/70) Installing: base64enc, cli, colorspace, cpp11                                                                                                          [32m✔[0m base64enc 0.1-3                          [built from source in 2.0s]
+  (1/70) Installing: cli, colorspace, cpp11                                       (1/70) Installing: cli, colorspace, cpp11, data.table                                                                                                         [32m✔[0m cpp11 0.4.7                              [built from source in 2.0s]
+  (2/70) Installing: cli, colorspace, data.table                                  (2/70) Installing: cli, colorspace, data.table, digest                          (2/70) Installing: cli, colorspace, data.table, digest                          (2/70) Installing: cli, colorspace, data.table, digest                                                                                                        [32m✔[0m colorspace 2.1-0                         [built from source in 6.9s]
+  (3/70) Installing: cli, data.table, digest                                      (3/70) Installing: cli, data.table, digest, evaluate                            (3/70) Installing: cli, data.table, digest, evaluate                                                                                                          [32m✔[0m digest 0.6.33                            [built from source in 5.8s]
+  (4/70) Installing: cli, data.table, evaluate                                    (4/70) Installing: cli, data.table, evaluate, fansi                             (4/70) Installing: cli, data.table, evaluate, fansi                                                                                                           [32m✔[0m evaluate 0.21                            [built from source in 2.0s]
+  (5/70) Installing: cli, data.table, fansi                                       (5/70) Installing: cli, data.table, fansi, farver                               (5/70) Installing: cli, data.table, fansi, farver                                                                                                             [32m✔[0m cli 3.6.1                                [built from source in 11s]
+  (6/70) Installing: data.table, fansi, farver                                    (6/70) Installing: data.table, fansi, farver, fastmap                           (6/70) Installing: data.table, fansi, farver, fastmap                                                                                                         [32m✔[0m fansi 1.0.4                              [built from source in 4.7s]
+  (7/70) Installing: data.table, farver, fastmap                                  (7/70) Installing: data.table, farver, fastmap, fs                              (7/70) Installing: data.table, farver, fastmap, fs                                                                                                            [32m✔[0m fastmap 1.1.1                            [built from source in 3.6s]
+  (8/70) Installing: data.table, farver, fs                                       (8/70) Installing: data.table, farver, fs, generics                             (8/70) Installing: data.table, farver, fs, generics                                                                                                           [32m✔[0m generics 0.1.3                           [built from source in 1.7s]
+  (9/70) Installing: data.table, farver, fs                                       (9/70) Installing: data.table, farver, fs, globals                              (9/70) Installing: data.table, farver, fs, globals                                                                                                            [32m✔[0m globals 0.16.2                           [built from source in 2.3s]
+  (10/70) Installing: data.table, farver, fs                                      (10/70) Installing: data.table, farver, fs, glue                                (10/70) Installing: data.table, farver, fs, glue                                                                                                              [32m✔[0m glue 1.6.2                               [built from source in 2.2s]
+  (11/70) Installing: data.table, farver, fs                                      (11/70) Installing: data.table, farver, fs, isoband                             (11/70) Installing: data.table, farver, fs, isoband                                                                                                           [32m✔[0m data.table 1.15.4                        [built from source in 24s]
+  (12/70) Installing: farver, fs, isoband                                         (12/70) Installing: farver, fs, isoband, jsonlite                                                                                                             [32m✔[0m isoband 0.2.7                            [built from source in 5.3s]
+  (13/70) Installing: farver, fs, jsonlite                                        (13/70) Installing: farver, fs, jsonlite, labeling                              (13/70) Installing: farver, fs, jsonlite, labeling                              (13/70) Installing: farver, fs, jsonlite, labeling                                                                                                            [32m✔[0m labeling 0.4.2                           [built from source in 1.8s]
+  (14/70) Installing: farver, fs, jsonlite                                        (14/70) Installing: farver, fs, jsonlite, listenv                               (14/70) Installing: farver, fs, jsonlite, listenv                                                                                                             [32m✔[0m listenv 0.9.0                            [built from source in 2.3s]
+  (15/70) Installing: farver, fs, jsonlite                                        (15/70) Installing: farver, fs, jsonlite, magrittr                              (15/70) Installing: farver, fs, jsonlite, magrittr                                                                                                            [32m✔[0m farver 2.1.1                             [built from source in 22s]
+  (16/70) Installing: fs, jsonlite, magrittr                                      (16/70) Installing: fs, jsonlite, magrittr, mime                                (16/70) Installing: fs, jsonlite, magrittr, mime                                                                                                              [32m✔[0m jsonlite 1.8.7                           [built from source in 5.2s]
+  (17/70) Installing: fs, magrittr, mime                                          (17/70) Installing: fs, magrittr, mime, parallelly                              (17/70) Installing: fs, magrittr, mime, parallelly                                                                                                            [32m✔[0m magrittr 2.0.3                           [built from source in 2.1s]
+  (18/70) Installing: fs, mime, parallelly                                        (18/70) Installing: fs, mime, parallelly, pkgconfig                             (18/70) Installing: fs, mime, parallelly, pkgconfig                                                                                                           [32m✔[0m mime 0.12                                [built from source in 1.9s]
+  (19/70) Installing: fs, parallelly, pkgconfig                                   (19/70) Installing: fs, parallelly, pkgconfig, R6                               (19/70) Installing: fs, parallelly, pkgconfig, R6                                                                                                             [32m✔[0m pkgconfig 2.0.3                          [built from source in 1.6s]
+  (20/70) Installing: fs, parallelly, R6                                          (20/70) Installing: fs, parallelly, R6, rappdirs                                (20/70) Installing: fs, parallelly, R6, rappdirs                                                                                                              [32m✔[0m R6 2.5.1                                 [built from source in 1.8s]
+  (21/70) Installing: fs, parallelly, rappdirs                                    (21/70) Installing: fs, parallelly, rappdirs, RColorBrewer                      (21/70) Installing: fs, parallelly, rappdirs, RColorBrewer                                                                                                    [32m✔[0m parallelly 1.36.0                        [built from source in 4.5s]
+  (22/70) Installing: fs, rappdirs, RColorBrewer                                  (22/70) Installing: fs, rappdirs, RColorBrewer, rlang                           (22/70) Installing: fs, rappdirs, RColorBrewer, rlang                                                                                                         [32m✔[0m rappdirs 0.3.3                           [built from source in 2.0s]
+  (23/70) Installing: fs, RColorBrewer, rlang                                     (23/70) Installing: fs, RColorBrewer, rlang, rstudioapi                         (23/70) Installing: fs, RColorBrewer, rlang, rstudioapi                                                                                                       [32m✔[0m RColorBrewer 1.1-3                       [built from source in 2.3s]
+  (24/70) Installing: fs, rlang, rstudioapi                                       (24/70) Installing: fs, rlang, rstudioapi, slam                                 (24/70) Installing: fs, rlang, rstudioapi, slam                                                                                                               [32m✔[0m rstudioapi 0.15.0                        [built from source in 2.3s]
+  (25/70) Installing: fs, rlang, slam                                             (25/70) Installing: fs, rlang, slam, stringi                                    (25/70) Installing: fs, rlang, slam, stringi                                                                                                                  [32m✔[0m fs 1.6.2                                 [built from source in 27s]
+  (26/70) Installing: rlang, slam, stringi                                        (26/70) Installing: rlang, slam, stringi, SuppDists                             (26/70) Installing: rlang, slam, stringi, SuppDists                                                                                                           [32m✔[0m slam 0.1-53                              [built from source in 4.2s]
+  (27/70) Installing: rlang, stringi, SuppDists                                   (27/70) Installing: rlang, stringi, SuppDists, utf8                             (27/70) Installing: rlang, stringi, SuppDists, utf8                                                                                                           [32m✔[0m SuppDists 1.1-9.9                        [built from source in 4.2s]
+  (28/70) Installing: rlang, stringi, utf8                                        (28/70) Installing: rlang, stringi, utf8, viridisLite                           (28/70) Installing: rlang, stringi, utf8, viridisLite                                                                                                         [32m✔[0m utf8 1.2.3                               [built from source in 4.3s]
+  (29/70) Installing: rlang, stringi, viridisLite                                 (29/70) Installing: rlang, stringi, viridisLite, withr                                                                                                        [32m✔[0m viridisLite 0.4.2                        [built from source in 1.7s]
+  (30/70) Installing: rlang, stringi, withr                                       (30/70) Installing: rlang, stringi, withr, xfun                                 (30/70) Installing: rlang, stringi, withr, xfun                                 (30/70) Installing: rlang, stringi, withr, xfun                                                                                                               [32m✔[0m withr 2.5.0                              [built from source in 2.2s]
+  (31/70) Installing: rlang, stringi, xfun                                        (31/70) Installing: rlang, stringi, xfun, xml2                                  (31/70) Installing: rlang, stringi, xfun, xml2                                                                                                                [32m✔[0m xfun 0.39                                [built from source in 4.0s]
+  (32/70) Installing: rlang, stringi, xml2                                        (32/70) Installing: rlang, stringi, xml2, yaml                                  (32/70) Installing: rlang, stringi, xml2, yaml                                                                                                                [32m✔[0m rlang 1.1.1                              [built from source in 15s]
+  (33/70) Installing: stringi, xml2, yaml                                         (33/70) Installing: stringi, xml2, yaml, systemfonts                            (33/70) Installing: stringi, xml2, yaml, systemfonts                                                                                                          [32m✔[0m yaml 2.3.7                               [built from source in 5.2s]
+  (34/70) Installing: stringi, xml2, systemfonts                                  (34/70) Installing: stringi, xml2, systemfonts, munsell                         (34/70) Installing: stringi, xml2, systemfonts, munsell                                                                                                       [32m✔[0m xml2 1.3.5                               [built from source in 7.9s]
+  (35/70) Installing: stringi, systemfonts, munsell                               (35/70) Installing: stringi, systemfonts, munsell, future                       (35/70) Installing: stringi, systemfonts, munsell, future                                                                                                     [32m✔[0m munsell 0.5.0                            [built from source in 2.1s]
+  (36/70) Installing: stringi, systemfonts, future                                (36/70) Installing: stringi, systemfonts, future, kSamples                      (36/70) Installing: stringi, systemfonts, future, kSamples                                                                                                    [32m✔[0m kSamples 1.2-10                          [built from source in 3.7s]
+  (37/70) Installing: stringi, systemfonts, future                                (37/70) Installing: stringi, systemfonts, future, highr                         (37/70) Installing: stringi, systemfonts, future, highr                                                                                                       [32m✔[0m future 1.33.0                            [built from source in 5.5s]
+  (38/70) Installing: stringi, systemfonts, highr                                 (38/70) Installing: stringi, systemfonts, highr, tinytex                        (38/70) Installing: stringi, systemfonts, highr, tinytex                                                                                                      [32m✔[0m highr 0.10                               [built from source in 1.7s]
+  (39/70) Installing: stringi, systemfonts, tinytex                               (39/70) Installing: stringi, systemfonts, tinytex, cachem                       (39/70) Installing: stringi, systemfonts, tinytex, cachem                                                                                                     [32m✔[0m tinytex 0.46                             [built from source in 2.3s]
+  (40/70) Installing: stringi, systemfonts, cachem                                (40/70) Installing: stringi, systemfonts, cachem, ellipsis                      (40/70) Installing: stringi, systemfonts, cachem, ellipsis                                                                                                    [32m✔[0m cachem 1.0.8                             [built from source in 2.5s]
+  (41/70) Installing: stringi, systemfonts, ellipsis                              (41/70) Installing: stringi, systemfonts, ellipsis, lifecycle                   (41/70) Installing: stringi, systemfonts, ellipsis, lifecycle                                                                                                 [32m✔[0m ellipsis 0.3.2                           [built from source in 2.2s]
+  (42/70) Installing: stringi, systemfonts, lifecycle                             (42/70) Installing: stringi, systemfonts, lifecycle, future.apply               (42/70) Installing: stringi, systemfonts, lifecycle, future.apply                                                                                             [32m✔[0m lifecycle 1.0.4                          [built from source in 2.4s]
+  (43/70) Installing: stringi, systemfonts, future.apply                          (43/70) Installing: stringi, systemfonts, future.apply, knitr                   (43/70) Installing: stringi, systemfonts, future.apply, knitr                                                                                                 [32m✔[0m future.apply 1.11.0                      [built from source in 2.7s]
+  (44/70) Installing: stringi, systemfonts, knitr                                 (44/70) Installing: stringi, systemfonts, knitr, memoise                        (44/70) Installing: stringi, systemfonts, knitr, memoise                                                                                                      [32m✔[0m memoise 2.0.1                            [built from source in 2.0s]
+  (45/70) Installing: stringi, systemfonts, knitr                                 (45/70) Installing: stringi, systemfonts, knitr, htmltools                      (45/70) Installing: stringi, systemfonts, knitr, htmltools                                                                                                    [32m✔[0m systemfonts 1.0.4                        [built from source in 22s]
+  (46/70) Installing: stringi, knitr, htmltools                                   (46/70) Installing: stringi, knitr, htmltools, gtable                           (46/70) Installing: stringi, knitr, htmltools, gtable                                                                                                         [32m✔[0m knitr 1.43                               [built from source in 7.4s]
+  (47/70) Installing: stringi, htmltools, gtable                                  (47/70) Installing: stringi, htmltools, gtable, scales                                                                                                        [32m✔[0m htmltools 0.5.5                          [built from source in 4.6s]
+  (48/70) Installing: stringi, gtable, scales                                     (48/70) Installing: stringi, gtable, scales, vctrs                              (48/70) Installing: stringi, gtable, scales, vctrs                              (48/70) Installing: stringi, gtable, scales, vctrs                                                                                                            [32m✔[0m gtable 0.3.6                             [built from source in 3.0s]
+  (49/70) Installing: stringi, scales, vctrs                                      (49/70) Installing: stringi, scales, vctrs, svglite                             (49/70) Installing: stringi, scales, vctrs, svglite                                                                                                           [32m✔[0m scales 1.3.0                             [built from source in 5.2s]
+  (50/70) Installing: stringi, vctrs, svglite                                     (50/70) Installing: stringi, vctrs, svglite, fontawesome                        (50/70) Installing: stringi, vctrs, svglite, fontawesome                                                                                                      [32m✔[0m svglite 2.1.3                            [built from source in 6.5s]
+  (51/70) Installing: stringi, vctrs, fontawesome                                 (51/70) Installing: stringi, vctrs, fontawesome, jquerylib                      (51/70) Installing: stringi, vctrs, fontawesome, jquerylib                                                                                                    [32m✔[0m fontawesome 0.5.1                        [built from source in 2.5s]
+  (52/70) Installing: stringi, vctrs, jquerylib                                   (52/70) Installing: stringi, vctrs, jquerylib, sass                             (52/70) Installing: stringi, vctrs, jquerylib, sass                                                                                                           [32m✔[0m jquerylib 0.1.4                          [built from source in 2.0s]
+  (53/70) Installing: stringi, vctrs, sass                                        (53/70) Installing: stringi, vctrs, sass                                        (53/70) Installing: stringi, vctrs, sass                                                                                                                      [32m✔[0m vctrs 0.6.3                              [built from source in 19s]
+  (54/70) Installing: stringi, sass                                               (54/70) Installing: stringi, sass, igraph, pillar                               (54/70) Installing: stringi, sass, igraph, pillar                               (54/70) Installing: stringi, sass, igraph, pillar                                                                                                             [32m✔[0m pillar 1.9.0                             [built from source in 4.4s]
+  (55/70) Installing: stringi, sass, igraph                                       (55/70) Installing: stringi, sass, igraph, purrr                                (55/70) Installing: stringi, sass, igraph, purrr                                                                                                              [32m✔[0m stringi 1.7.12                           [built from source in 1.1m]
+  (56/70) Installing: sass, igraph, purrr                                         (56/70) Installing: sass, igraph, purrr, tidyselect                             (56/70) Installing: sass, igraph, purrr, tidyselect                                                                                                           [32m✔[0m purrr 1.0.1                              [built from source in 5.1s]
+  (57/70) Installing: sass, igraph, tidyselect                                    (57/70) Installing: sass, igraph, tidyselect, tibble                            (57/70) Installing: sass, igraph, tidyselect, tibble                                                                                                          [32m✔[0m tidyselect 1.2.0                         [built from source in 3.0s]
+  (58/70) Installing: sass, igraph, tibble                                        (58/70) Installing: sass, igraph, tibble, stringr                               (58/70) Installing: sass, igraph, tibble, stringr                                                                                                             [32m✔[0m tibble 3.2.1                             [built from source in 4.7s]
+  (59/70) Installing: sass, igraph, stringr                                       (59/70) Installing: sass, igraph, stringr, textshape                                                                                                          [32m✔[0m stringr 1.5.0                            [built from source in 3.0s]
+  (60/70) Installing: sass, igraph, textshape                                     (60/70) Installing: sass, igraph, textshape, dplyr                              (60/70) Installing: sass, igraph, textshape, dplyr                              (60/70) Installing: sass, igraph, textshape, dplyr                                                                                                            [32m✔[0m textshape 1.7.5                          [built from source in 2.5s]
+  (61/70) Installing: sass, igraph, dplyr                                         (61/70) Installing: sass, igraph, dplyr, ggplot2                                (61/70) Installing: sass, igraph, dplyr, ggplot2                                (61/70) Installing: sass, igraph, dplyr, ggplot2                                                                                                              [32m✔[0m dplyr 1.1.2                              [built from source in 12s]
+  (62/70) Installing: sass, igraph, ggplot2                                       (62/70) Installing: sass, igraph, ggplot2, latex2exp                            (62/70) Installing: sass, igraph, ggplot2, latex2exp                                                                                                          [32m✔[0m latex2exp 0.9.6                          [built from source in 2.4s]
+  (63/70) Installing: sass, igraph, ggplot2                                       (63/70) Installing: sass, igraph, ggplot2, tidyr                                (63/70) Installing: sass, igraph, ggplot2, tidyr                                (63/70) Installing: sass, igraph, ggplot2, tidyr                                                                                                              [32m✔[0m ggplot2 3.5.1                            [built from source in 17s]
+  (64/70) Installing: sass, igraph, tidyr                                         (64/70) Installing: sass, igraph, tidyr                                                                                                                       [32m✔[0m tidyr 1.3.0                              [built from source in 8.6s]
+  (65/70) Installing: sass, igraph                                                (65/70) Installing: sass, igraph                                                (65/70) Installing: sass, igraph                                                (65/70) Installing: sass, igraph                                                (65/70) Installing: sass, igraph                                                (65/70) Installing: sass, igraph                                                (65/70) Installing: sass, igraph                                                (65/70) Installing: sass, igraph                                                (65/70) Installing: sass, igraph                                                                                                                              [32m✔[0m sass 0.4.7                               [built from source in 1.5m]
+  (66/70) Installing: igraph                                                      (66/70) Installing: igraph, bslib                                               (66/70) Installing: igraph, bslib                                                                                                                             [32m✔[0m bslib 0.5.1                              [built from source in 4.1s]
+  (67/70) Installing: igraph                                                      (67/70) Installing: igraph, rmarkdown                                           (67/70) Installing: igraph, rmarkdown                                           (67/70) Installing: igraph, rmarkdown                                                                                                                         [32m✔[0m rmarkdown 2.23                           [built from source in 5.3s]
+  (68/70) Installing: igraph                                                      (68/70) Installing: igraph, kableExtra                                          (68/70) Installing: igraph, kableExtra                                          (68/70) Installing: igraph, kableExtra                                                                                                                        [32m✔[0m kableExtra 1.4.0                         [built from source in 5.5s]
+  (69/70) Installing: igraph                                                      (69/70) Installing: igraph                                                      (69/70) Installing: igraph                                                      (69/70) Installing: igraph                                                      (69/70) Installing: igraph                                                                                                                                    [32m✔[0m igraph 2.0.3                             [built from source in 1.9m]
+Successfully installed 70 packages in 210 seconds.
+[?25hWarning message:
+curl does not appear to be installed; downloads will fail.
+See <https://rstudio.github.io/renv/articles/renv.html#downloads> for more information. 
+COMMIT replab-22108378
+--> 395b11a8a534
+Successfully tagged localhost/replab-22108378:latest
+395b11a8a534a847c9bcd0f62f097447b3d95d61d9c1f208ab36200e603f83d7
+code de sortie build : 0
+[1] "R version 4.3.2 (2023-10-31)"
+             Package      Version 
+base         base         4.3.2   
+base64enc    base64enc    0.1-3   
+boot         boot         1.3-28.1
+bslib        bslib        0.5.1   
+cachem       cachem       1.0.8   
+class        class        7.3-22  
+cli          cli          3.6.1   
+cluster      cluster      2.1.4   
+codetools    codetools    0.2-19  
+colorspace   colorspace   2.1-0   
+compiler     compiler     4.3.2   
+cpp11        cpp11        0.4.7   
+data.table   data.table   1.15.4  
+datasets     datasets     4.3.2   
+digest       digest       0.6.33  
+docopt       docopt       0.7.1   
+dplyr        dplyr        1.1.2   
+ellipsis     ellipsis     0.3.2   
+evaluate     evaluate     0.21    
+fansi        fansi        1.0.4   
+farver       farver       2.1.1   
+fastmap      fastmap      1.1.1   
+fontawesome  fontawesome  0.5.1   
+foreign      foreign      0.8-85  
+fs           fs           1.6.2   
+future       future       1.33.0  
+future.apply future.apply 1.11.0  
+generics     generics     0.1.3   
+ggplot2      ggplot2      3.5.1   
+globals      globals      0.16.2  
+glue         glue         1.6.2   
+graphics     graphics     4.3.2   
+grDevices    grDevices    4.3.2   
+grid         grid         4.3.2   
+gtable       gtable       0.3.6   
+highr        highr        0.10    
+htmltools    htmltools    0.5.5   
+igraph       igraph       2.0.3   
+isoband      isoband      0.2.7   
+jquerylib    jquerylib    0.1.4   
+jsonlite     jsonlite     1.8.7   
+kableExtra   kableExtra   1.4.0   
+KernSmooth   KernSmooth   2.23-22 
+knitr        knitr        1.43    
+kSamples     kSamples     1.2-10  
+labeling     labeling     0.4.2   
+latex2exp    latex2exp    0.9.6   
+lattice      lattice      0.21-9  
+lifecycle    lifecycle    1.0.4   
+listenv      listenv      0.9.0   
+littler      littler      0.3.19  
+magrittr     magrittr     2.0.3   
+MASS         MASS         7.3-60  
+Matrix       Matrix       1.6-1.1 
+memoise      memoise      2.0.1   
+methods      methods      4.3.2   
+mgcv         mgcv         1.9-0   
+mime         mime         0.12    
+munsell      munsell      0.5.0   
+nlme         nlme         3.1-163 
+nnet         nnet         7.3-19  
+parallel     parallel     4.3.2   
+parallelly   parallelly   1.36.0  
+pillar       pillar       1.9.0   
+pkgconfig    pkgconfig    2.0.3   
+purrr        purrr        1.0.1   
+R6           R6           2.5.1   
+rappdirs     rappdirs     0.3.3   
+RColorBrewer RColorBrewer 1.1-3   
+renv         renv         1.3.1   
+rlang        rlang        1.1.1   
+rmarkdown    rmarkdown    2.23    
+rpart        rpart        4.1.21  
+rstudioapi   rstudioapi   0.15.0  
+sass         sass         0.4.7   
+scales       scales       1.3.0   
+slam         slam         0.1-53  
+spatial      spatial      7.3-17  
+splines      splines      4.3.2   
+stats        stats        4.3.2   
+stats4       stats4       4.3.2   
+stringi      stringi      1.7.12  
+stringr      stringr      1.5.0   
+SuppDists    SuppDists    1.1-9.9 
+survival     survival     3.5-7   
+svglite      svglite      2.1.3   
+systemfonts  systemfonts  1.0.4   
+tcltk        tcltk        4.3.2   
+textshape    textshape    1.7.5   
+tibble       tibble       3.2.1   
+tidyr        tidyr        1.3.0   
+tidyselect   tidyselect   1.2.0   
+tinytex      tinytex      0.46    
+tools        tools        4.3.2   
+utf8         utf8         1.2.3   
+utils        utils        4.3.2   
+vctrs        vctrs        0.6.3   
+viridisLite  viridisLite  0.4.2   
+withr        withr        2.5.0   
+xfun         xfun         0.39    
+xml2         xml2         1.3.5   
+yaml         yaml         2.3.7   
+Copying blob sha256:e0a9f5911802534ba097660206feabeb0247a81e409029167b30e2e1f2803b57
+Copying blob sha256:d8b8da0199e294e878c0c8924cc35a421ce1570f3d7b9938beea18fbeea23e56
+Copying blob sha256:9942138c6a0177038d3a0ac796971a29e16d67da782e8aab9db9a6a383448987
+Copying blob sha256:9a443ff3ed0e82fe6810caac20a8b186a36e2a4be5110087d203107065f5be59
+Copying blob sha256:ff287bda26c734b4617d00adb87789af6780c5417d870154a472fd30c1dbd99d
+Copying blob sha256:23adce6a3b891924b2c6f19d9a5e80aaf6a879bdb81245a87d1c8c329246c596
+Copying blob sha256:467547c7c16f4b2ccf485bdb09b06bfcc1c5acb28f25db44718436fced1aa280
+Copying blob sha256:54089d12b6f7618515b342f6326861ca4eeab2ab629685e515473314ebcf16a1
+Copying config sha256:395b11a8a534a847c9bcd0f62f097447b3d95d61d9c1f208ab36200e603f83d7
+Writing manifest to image destination
+code de sortie save : 0
+536dfcdc0204c55f2f56a79cfc9b2436dd13269680bbc36cd298b3af3bfd0065  /home/replab/images/zenodo-22108378.tar
+395b11a8a534a847c9bcd0f62f097447b3d95d61d9c1f208ab36200e603f83d7
+FIN 2026-12-21T20:30:35Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

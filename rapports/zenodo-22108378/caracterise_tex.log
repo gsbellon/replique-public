@@ -1,0 +1,39 @@
+# commande : ssh sd-92569 cd ~/work/z22108378 && sh caracterise_tex.sh
+# début    : 2026-12-21T20:46:38Z
+# ----
+--- table10_altruism_largest_v.tex
+CR livré : 48 ; CR régénéré (run1) : 0 ; octets livré : 1245 ; régénéré : 1197
+cmp après suppression des CR : 0
+--- table1a_risk_menus.tex
+CR livré : 50 ; CR régénéré (run1) : 0 ; octets livré : 1551 ; régénéré : 1501
+cmp après suppression des CR : 0
+--- table1b_altruism_menus.tex
+CR livré : 50 ; CR régénéré (run1) : 0 ; octets livré : 1009 ; régénéré : 959
+cmp après suppression des CR : 0
+--- table6_altruism_ad_test.tex
+CR livré : 16 ; CR régénéré (run1) : 0 ; octets livré : 336 ; régénéré : 320
+cmp après suppression des CR : 0
+--- table6_risk_ad_test.tex
+CR livré : 16 ; CR régénéré (run1) : 0 ; octets livré : 336 ; régénéré : 320
+cmp après suppression des CR : 0
+--- table7_risk_mass_at0.tex
+CR livré : 48 ; CR régénéré (run1) : 0 ; octets livré : 1212 ; régénéré : 1164
+cmp après suppression des CR : 0
+--- table8_risk_largest_r.tex
+CR livré : 48 ; CR régénéré (run1) : 0 ; octets livré : 1247 ; régénéré : 1199
+cmp après suppression des CR : 0
+--- table9_altruism_mass_at0.tex
+CR livré : 48 ; CR régénéré (run1) : 0 ; octets livré : 1225 ; régénéré : 1177
+cmp après suppression des CR : 0
+--- premiers octets de table6_risk_ad_test.tex (livré puis régénéré)
+0000000   \   b   e   g   i   n   {   t   a   b   l   e   }  \r  \n   \
+0000020   c   e   n   t   e   r   i   n   g  \r  \n   \   b   e   g   i
+0000040   n   {   t   a   b   u   l   a
+0000050
+0000000   \   b   e   g   i   n   {   t   a   b   l   e   }  \n   \   c
+0000020   e   n   t   e   r   i   n   g  \n   \   b   e   g   i   n   {
+0000040   t   a   b   u   l   a   r   }
+0000050
+# ----
+# code de sortie : 0
+# durée (s)      : 0

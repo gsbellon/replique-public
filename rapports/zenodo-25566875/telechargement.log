@@ -1,0 +1,224 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-24T20:00:28Z
+# ----
+6a731bb654400505fca23b98a4411120  pkg.zip
+code extraction : 0
+./replication_package/analysis_plan.md
+./replication_package/CHANGELOG.md
+./replication_package/Club_Atlas.xlsx
+./replication_package/code/00_download.py
+./replication_package/code/01_prepare.py
+./replication_package/code/02_analyse.py
+./replication_package/code/03_figures.py
+./replication_package/code/logt.py
+./replication_package/code/ologit_exact.py
+./replication_package/code/run_all.py
+./replication_package/code/verify.py
+./replication_package/data/processed/panel.csv
+./replication_package/data/processed/regions.csv
+./replication_package/data/raw/bps/download_log.json
+./replication_package/data/raw/bps/var2205_2020.json
+./replication_package/data/raw/bps/var2205_2021.json
+./replication_package/data/raw/bps/var2205_2022.json
+./replication_package/data/raw/bps/var2205_2023.json
+./replication_package/data/raw/bps/var2205_2024.json
+./replication_package/data/raw/bps/var2205_2025.json
+./replication_package/data/raw/bps/var2205_2026.json
+./replication_package/data/raw/bps/var2824_2017.json
+./replication_package/data/raw/bps/var2824_2018.json
+./replication_package/data/raw/bps/var2824_2019.json
+./replication_package/data/raw/bps/var2824_2020.json
+./replication_package/data/raw/bps/var2824_2021.json
+./replication_package/data/raw/bps/var2824_2022.json
+./replication_package/data/raw/bps/var2824_2023.json
+./replication_package/data/raw/bps/var2824_2024.json
+./replication_package/data/raw/bps/var2824_2025.json
+./replication_package/data/raw/bps/var413_2010.json
+./replication_package/data/raw/bps/var413_2011.json
+./replication_package/data/raw/bps/var413_2012.json
+./replication_package/data/raw/bps/var413_2013.json
+./replication_package/data/raw/bps/var413_2014.json
+./replication_package/data/raw/bps/var413_2015.json
+./replication_package/data/raw/bps/var413_2016.json
+./replication_package/data/raw/bps/var413_2017.json
+./replication_package/data/raw/bps/var413_2018.json
+./replication_package/data/raw/bps/var413_2019.json
+./replication_package/data/raw/bps/var413_2020.json
+./replication_package/data/raw/bps/var413_2021.json
+./replication_package/data/raw/bps/var413_2022.json
+./replication_package/data/raw/bps/var413_2023.json
+./replication_package/data/raw/bps/var413_2024.json
+./replication_package/data/raw/bps/var414_2010.json
+./replication_package/data/raw/bps/var414_2011.json
+./replication_package/data/raw/bps/var414_2012.json
+./replication_package/data/raw/bps/var414_2013.json
+./replication_package/data/raw/bps/var414_2014.json
+./replication_package/data/raw/bps/var414_2015.json
+./replication_package/data/raw/bps/var414_2016.json
+./replication_package/data/raw/bps/var414_2017.json
+./replication_package/data/raw/bps/var414_2018.json
+./replication_package/data/raw/bps/var414_2019.json
+./replication_package/data/raw/bps/var414_2020.json
+./replication_package/data/raw/bps/var414_2021.json
+./replication_package/data/raw/bps/var414_2022.json
+./replication_package/data/raw/bps/var414_2023.json
+./replication_package/data/raw/bps/var414_2024.json
+./replication_package/data/raw/bps/var415_2010.json
+./replication_package/data/raw/bps/var415_2011.json
+./replication_package/data/raw/bps/var415_2012.json
+./replication_package/data/raw/bps/var415_2013.json
+./replication_package/data/raw/bps/var415_2014.json
+./replication_package/data/raw/bps/var415_2015.json
+./replication_package/data/raw/bps/var415_2016.json
+./replication_package/data/raw/bps/var415_2017.json
+./replication_package/data/raw/bps/var415_2018.json
+./replication_package/data/raw/bps/var415_2019.json
+./replication_package/data/raw/bps/var415_2020.json
+./replication_package/data/raw/bps/var415_2021.json
+./replication_package/data/raw/bps/var415_2022.json
+./replication_package/data/raw/bps/var415_2023.json
+./replication_package/data/raw/bps/var415_2024.json
+./replication_package/data/raw/bps/var415_2025.json
+./replication_package/data/raw/bps/var415_2026.json
+./replication_package/data/raw/bps/var416_2010.json
+./replication_package/data/raw/bps/var416_2011.json
+./replication_package/data/raw/bps/var416_2012.json
+./replication_package/data/raw/bps/var416_2013.json
+./replication_package/data/raw/bps/var416_2014.json
+./replication_package/data/raw/bps/var416_2015.json
+./replication_package/data/raw/bps/var416_2016.json
+./replication_package/data/raw/bps/var416_2017.json
+./replication_package/data/raw/bps/var416_2018.json
+./replication_package/data/raw/bps/var416_2019.json
+./replication_package/data/raw/bps/var416_2020.json
+./replication_package/data/raw/bps/var416_2021.json
+./replication_package/data/raw/bps/var416_2022.json
+./replication_package/data/raw/bps/var416_2023.json
+./replication_package/data/raw/bps/var416_2024.json
+./replication_package/data/raw/bps/var416_2025.json
+./replication_package/data/raw/bps/var416_2026.json
+./replication_package/data/raw/bps/var417_2010.json
+./replication_package/data/raw/bps/var417_2011.json
+./replication_package/data/raw/bps/var417_2012.json
+./replication_package/data/raw/bps/var417_2013.json
+./replication_package/data/raw/bps/var417_2014.json
+./replication_package/data/raw/bps/var417_2015.json
+./replication_package/data/raw/bps/var417_2016.json
+./replication_package/data/raw/bps/var417_2017.json
+./replication_package/data/raw/bps/var417_2018.json
+./replication_package/data/raw/bps/var417_2019.json
+./replication_package/data/raw/bps/var417_2020.json
+./replication_package/data/raw/bps/var417_2021.json
+./replication_package/data/raw/bps/var417_2022.json
+./replication_package/data/raw/bps/var417_2023.json
+./replication_package/data/raw/bps/var417_2024.json
+./replication_package/data/raw/bps/var417_2025.json
+./replication_package/data/raw/bps/var417_2026.json
+./replication_package/README.md
+./replication_package/reference/club_atlas.csv
+./replication_package/reference/club_hdi_2014_2024_all514.csv
+./replication_package/reference/descriptives.csv
+./replication_package/reference/panel.csv
+./replication_package/reference/regions.csv
+./replication_package/reference/results.json
+./replication_package/reference/robustness.csv
+./replication_package/reference/sigma.csv
+./replication_package/requirements.txt
+./replication_package/results/club_atlas.csv
+./replication_package/results/club_hdi_2014_2024_all514.csv
+./replication_package/results/descriptives.csv
+./replication_package/results/figures/Fig1_framework.png
+./replication_package/results/figures/Fig1_framework.tif
+./replication_package/results/figures/Fig2_sigma.png
+./replication_package/results/figures/Fig2_sigma.tif
+./replication_package/results/figures/Fig3_transition_paths.png
+./replication_package/results/figures/Fig3_transition_paths.tif
+./replication_package/results/figures/Fig4_tiers.png
+./replication_package/results/figures/Fig4_tiers.tif
+./replication_package/results/figures/Fig5_profiles.png
+./replication_package/results/figures/Fig5_profiles.tif
+./replication_package/results/figures/Fig6_unemployment.png
+./replication_package/results/figures/Fig6_unemployment.tif
+./replication_package/results/figures/Graphical_Abstract.png
+./replication_package/results/figures/Graphical_Abstract.tif
+./replication_package/results/results.json
+./replication_package/results/robustness.csv
+./replication_package/results/sigma.csv
+# Replication package
+
+Manuscript: Narrowing but not merging: Human capital and human development convergence clubs in Indonesian cities and regencies, 2010–2024
+
+## How to run
+
+1. Install Python 3.12.16 and the packages in `requirements.txt`.
+2. Run `python code/run_all.py`. No internet connection is needed, because the raw BPS files are included.
+
+The last step, `code/verify.py`, compares the regenerated numbers with the reference copies in `reference/` and prints `VERIFIED` when they agree.
+
+**Reproducibility.** No random numbers are drawn. Regenerated numbers agree with the reference within 1e-6 relative (1e-9 absolute near zero) on every environment listed in the table below; floating-point arithmetic is not bit-for-bit identical across processors. Figures are not part of the numerical check, because image files depend on the fonts and libraries of the system.
+
+| Environment (Python 3.12.16, versions in `requirements.txt`) | Processor |
+|---|---|
+| Windows 11 | Intel, x86-64 (reference run) |
+| Linux, image `python:3.12-slim-bookworm` | Intel Xeon and AMD EPYC, x86-64 |
+| Linux, image `python:3.12-slim-bookworm` | Arm Neoverse-N2, arm64 |
+
+The run writes `data/processed/` and `results/` and reproduces every estimate, table and figure in the manuscript and the online supplement.
+
+## Contents
+
+| Path | Content |
+|---|---|
+| `analysis_plan.md` | Analysis plan written before the first estimate, followed by the list of deviations from it |
+| `Club_Atlas.xlsx` | Convergence club, tier and Human Capital Club Profile of every regency and city |
+| `code/00_download.py` | Downloads the source series again from the BPS Web API (optional). It needs a free BPS key in the environment variable `BPS_KEY`; newer vintages may differ |
+| `code/01_prepare.py` | Builds the regency/city-year panel from the raw files |
+| `code/02_analyse.py` | All estimates; writes `results/results.json` and csv tables |
+| `code/03_figures.py` | Draws Figures 1–6 and the graphical abstract (PNG 300 dpi and TIFF 600 dpi) |
+| `code/ologit_exact.py` | Ordered logit solved to machine precision with analytic derivatives |
+| `code/verify.py` | Compares `results/` and `data/processed/` with `reference/` |
+| `code/logt.py` | Phillips–Sul log t test and club clustering with von Lyncker–Thoennessen merging |
+| `reference/` | Reference results used by `code/verify.py` |
+| `CHANGELOG.md` | Changes between versions |
+| `data/raw/bps/` | BPS Web API responses as downloaded (`var<ID>_<year>.json`); addresses (key removed), dates and SHA-256 checksums are in `download_log.json` |
+
+## Variables (BPS table identifiers)
+
+| Name | Meaning | BPS ID |
+|---|---|---|
+| `hdi` | Human development index (2014 method; 2010–2013 back-calculated by BPS) | 413 |
+| `life_exp` | Life expectancy at birth, years | 414 |
+| `mys` | Mean years of schooling, population aged 25 and over, years | 415 |
+| `eys` | Expected years of schooling at age 7, years | 417 |
+| `expenditure` | Adjusted per capita expenditure, thousand rupiah per year (2012 prices) | 416 |
+| `hdi_sp2020` | HDI on the 2020 population census base, 2020–2026 (extension) | 2205 |
+| `unemployment` | Open unemployment rate, per cent of the labour force | 2824 |
+
+`regions.csv` holds one row per unit: BPS code, name, province (2012–2022 map, used for clustering), province in 2024, city dummy (code digits 71–79) and island group.
+
+## Sample
+
+484 regencies and cities with a complete HDI series for 2010–2024 (main analysis); 514 units for the 2014–2024 check.
+
+## Source and licence of the data
+
+Badan Pusat Statistik (Statistics Indonesia), Web API https://webapi.bps.go.id, accessed 20 December 2026. The data are public; BPS terms of use apply. The code is released under the MIT licence.
+---- requirements.txt
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+pillow==13.0.0
+openpyxl==3.1.5
+requests==2.34.2
+---- run_all.py
+"""Run the whole analysis from the included raw files (panel, estimates, figures), then check it against reference/."""
+import pathlib, subprocess, sys
+C = pathlib.Path(__file__).resolve().parent
+for f in [*(C.parent/"results").glob("*.*"), *(C.parent/"data"/"processed").glob("*.csv")]: f.unlink()  # the check must never read old output
+for s in ("01_prepare.py", "02_analyse.py", "03_figures.py", "verify.py"):
+    print("running", s, flush=True); subprocess.run([sys.executable, str(C/s)], check=True)
+# ----
+# code de sortie : 0
+# durée (s)      : 2

@@ -1,0 +1,7 @@
+# commande : ssh sd-92569 podman image inspect --format "{{.Digest}} {{.Id}}" docker.io/rocker/r-ver:4.3.2
+# début    : 2026-12-21T20:46:55Z
+# ----
+sha256:8b25859fbf21a7075bbc2285ebfe06bb8a14dd83e4576df11ff46f14a8620636 f0b4e058dcfa5edab70ec64d2e0372e32eb8e5f37c490db5f3270f37639a2e7d
+# ----
+# code de sortie : 0
+# durée (s)      : 0

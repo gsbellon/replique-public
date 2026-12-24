@@ -1,0 +1,15 @@
+# commande : ssh sd-92569 cd ~/work/z21030557 && echo 'écrits après le début de la session (20:14:49Z) dans run1 :' && for d in results/estimation results/tables results/figures data replications simulations; do echo $d $(find run1/$d -type f -newermt '2026-12-24 20:14:49 UTC' -not -name '*.pyc' | wc -l) / $(find pkg/replication-package/$d -type f | wc -l); done; echo 'csv estimation écrits :'; find run1/results/estimation -name '*.csv' -newermt '2026-12-24 20:14:49 UTC' | wc -l
+# début    : 2026-12-24T20:24:22Z
+# ----
+écrits après le début de la session (20:14:49Z) dans run1 :
+results/estimation 481 / 61
+results/tables 3 / 3
+results/figures 38 / 38
+data 1 / 7
+replications 0 / 15
+simulations 0 / 88
+csv estimation écrits :
+61
+# ----
+# code de sortie : 0
+# durée (s)      : 1

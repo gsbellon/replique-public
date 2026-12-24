@@ -1,0 +1,5 @@
+Titre : Replication code for "Narrowing but not merging": Phillips–Sul club convergence of Indonesian regency and city human development (Python) (Zenodo 25566875, v1.1, publié le 2026-12-23, `fiche_zenodo.json`)
+Créateurs : Nuril, Muhammad Hayyu Hani — Universitas Dr. Soetomo — ORCID 0009-0006-3077-2580 (`fiche_zenodo.json`)
+Article lié : aucun lien dans la fiche (un préprint Zenodo, DOI 10.5281/zenodo.25474020, et un jeu de données Zenodo)
+Sujet : Le paquet construit un panel de 484 districts et villes indonésiens (514 pour un contrôle 2014–2024) à partir de séries de l'office statistique BPS, applique le test log t de Phillips–Sul avec regroupement en clubs, puis estime des modèles de position dans les clubs et des contrôles de robustesse. La question de recherche, d'après le titre : la convergence du développement humain indonésien se fait-elle par clubs plutôt que vers un seul niveau.
+Résultat : reproduit, portée paquet, couverture régénération : les sept CSV et le JSON livrés sont régénérés identiques au critère du paquet (1e-6 relatif, 1e-9 absolu), deux exécutions, code 0 ; les figures sont hors verdict (`RAPPORT.md`, `compare.log`).

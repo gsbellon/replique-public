@@ -1,0 +1,60 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-21T20:24:49Z
+# ----
+pkg.zip: OK
+code extraction : 0
+51
+-rw-rw-r-- 1 replab replab   20272 Dec 21 21:24 ./Replication package/code_final/00_main.R
+-rw-rw-r-- 1 replab replab   42785 Dec 21 21:24 ./Replication package/code_final/01_risk.R
+-rw-rw-r-- 1 replab replab   28144 Dec 21 21:24 ./Replication package/code_final/02_altruism.R
+-rw-rw-r-- 1 replab replab     267 Dec 21 21:24 ./Replication package/code_final/code_final.Rproj
+-rw-rw-r-- 1 replab replab  465374 Dec 21 21:24 ./Replication package/data_simulated/altruism_choice_data_n160.csv
+-rw-rw-r-- 1 replab replab   57218 Dec 21 21:24 ./Replication package/data_simulated/altruism_choice_data_n20.csv
+-rw-rw-r-- 1 replab replab 1409328 Dec 21 21:24 ./Replication package/data_simulated/altruism_choice_data_n480.csv
+-rw-rw-r-- 1 replab replab  230734 Dec 21 21:24 ./Replication package/data_simulated/altruism_choice_data_n80.csv
+-rw-rw-r-- 1 replab replab    1205 Dec 21 21:24 ./Replication package/data_simulated/altruism_menu_data.csv
+-rw-rw-r-- 1 replab replab  778614 Dec 21 21:24 ./Replication package/data_simulated/risk_choice_data_n160.csv
+-rw-rw-r-- 1 replab replab   95611 Dec 21 21:24 ./Replication package/data_simulated/risk_choice_data_n20.csv
+-rw-rw-r-- 1 replab replab 2348612 Dec 21 21:24 ./Replication package/data_simulated/risk_choice_data_n480.csv
+-rw-rw-r-- 1 replab replab  385982 Dec 21 21:24 ./Replication package/data_simulated/risk_choice_data_n80.csv
+-rw-rw-r-- 1 replab replab    3417 Dec 21 21:24 ./Replication package/data_simulated/risk_menu_data.csv
+-rw-rw-r-- 1 replab replab    1987 Dec 21 21:24 ./Replication package/LICENSE.txt
+-rw-rw-r-- 1 replab replab  431834 Dec 21 21:24 ./Replication package/output_final/figure1a_risk.png
+-rw-rw-r-- 1 replab replab  399097 Dec 21 21:24 ./Replication package/output_final/figure1b_altruism.png
+-rw-rw-r-- 1 replab replab   99461 Dec 21 21:24 ./Replication package/output_final/figure2_risk_n160.pdf
+-rw-rw-r-- 1 replab replab   99512 Dec 21 21:24 ./Replication package/output_final/figure2_risk_n20.pdf
+-rw-rw-r-- 1 replab replab   99428 Dec 21 21:24 ./Replication package/output_final/figure2_risk_n480.pdf
+-rw-rw-r-- 1 replab replab   99463 Dec 21 21:24 ./Replication package/output_final/figure2_risk_n80.pdf
+-rw-rw-r-- 1 replab replab  408017 Dec 21 21:24 ./Replication package/output_final/figure3a_risk.png
+-rw-rw-r-- 1 replab replab  349485 Dec 21 21:24 ./Replication package/output_final/figure3b_altruism.png
+-rw-rw-r-- 1 replab replab  169333 Dec 21 21:24 ./Replication package/output_final/figure4a_risk.png
+-rw-rw-r-- 1 replab replab  158533 Dec 21 21:24 ./Replication package/output_final/figure4b_altruism.png
+-rw-rw-r-- 1 replab replab     798 Dec 21 21:24 ./Replication package/output_final/run_log.txt
+-rw-rw-r-- 1 replab replab    1727 Dec 21 21:24 ./Replication package/output_final/session_info.txt
+-rw-rw-r-- 1 replab replab    1933 Dec 21 21:24 ./Replication package/output_final/table10_altruism_largest_v.csv
+-rw-rw-r-- 1 replab replab    1245 Dec 21 21:24 ./Replication package/output_final/table10_altruism_largest_v.tex
+-rw-rw-r-- 1 replab replab     164 Dec 21 21:24 ./Replication package/output_final/table11_altruism_bootstrap_ad_test.csv
+-rw-rw-r-- 1 replab replab     141 Dec 21 21:24 ./Replication package/output_final/table11_altruism_mle.csv
+-rw-rw-r-- 1 replab replab     164 Dec 21 21:24 ./Replication package/output_final/table11_risk_bootstrap_ad_test.csv
+-rw-rw-r-- 1 replab replab     144 Dec 21 21:24 ./Replication package/output_final/table11_risk_mle.csv
+-rw-rw-r-- 1 replab replab    2312 Dec 21 21:24 ./Replication package/output_final/table1a_risk_menus.csv
+-rw-rw-r-- 1 replab replab    1551 Dec 21 21:24 ./Replication package/output_final/table1a_risk_menus.tex
+-rw-rw-r-- 1 replab replab    1205 Dec 21 21:24 ./Replication package/output_final/table1b_altruism_menus.csv
+-rw-rw-r-- 1 replab replab    1009 Dec 21 21:24 ./Replication package/output_final/table1b_altruism_menus.tex
+-rw-rw-r-- 1 replab replab     307 Dec 21 21:24 ./Replication package/output_final/table3_risk_nonrationalizable_quantiles.csv
+-rw-rw-r-- 1 replab replab     153 Dec 21 21:24 ./Replication package/output_final/table4_altruism_warp_violations.csv
+-rw-rw-r-- 1 replab replab     107 Dec 21 21:24 ./Replication package/output_final/table5_altruism_median_alpha.csv
+-rw-rw-r-- 1 replab replab     336 Dec 21 21:24 ./Replication package/output_final/table6_altruism_ad_test.tex
+-rw-rw-r-- 1 replab replab     336 Dec 21 21:24 ./Replication package/output_final/table6_risk_ad_test.tex
+-rw-rw-r-- 1 replab replab     967 Dec 21 21:24 ./Replication package/output_final/table7_risk_mass_at0.csv
+-rw-rw-r-- 1 replab replab    1212 Dec 21 21:24 ./Replication package/output_final/table7_risk_mass_at0.tex
+-rw-rw-r-- 1 replab replab    1924 Dec 21 21:24 ./Replication package/output_final/table8_risk_largest_r.csv
+-rw-rw-r-- 1 replab replab    1247 Dec 21 21:24 ./Replication package/output_final/table8_risk_largest_r.tex
+-rw-rw-r-- 1 replab replab    1022 Dec 21 21:24 ./Replication package/output_final/table9_altruism_mass_at0.csv
+-rw-rw-r-- 1 replab replab    1225 Dec 21 21:24 ./Replication package/output_final/table9_altruism_mass_at0.tex
+-rw-rw-r-- 1 replab replab   14414 Dec 21 21:24 ./Replication package/README.md
+-rw-rw-r-- 1 replab replab  291562 Dec 21 21:24 ./Replication package/README.pdf
+-rw-rw-r-- 1 replab replab  164974 Dec 21 21:24 ./Replication package/renv.lock
+# ----
+# code de sortie : 0
+# durée (s)      : 1

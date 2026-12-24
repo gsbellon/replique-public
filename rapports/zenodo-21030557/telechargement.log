@@ -1,0 +1,586 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-24T20:13:02Z
+# ----
+998ec4f7e5362229536e8cbd88adb466  pkg.zip
+code extraction : 0
+DOUBLE MACHINE LEARNING FOR TIME SERIES — REPLICATION PACKAGE
+============================================
+
+REQUIREMENTS
+------------
+Python 3.12 with packages listed in requirements.txt.
+
+Set up and activate the environment:
+
+    python3.12 -m venv env
+    source env/bin/activate          # Windows: env\Scripts\activate
+    pip install -r requirements.txt
+
+
+REPLICATING ALL RESULTS
+-----------------------
+From the project root, run:
+
+    python RUN_ALL.py
+
+This will (1) run all Monte Carlo simulations, (2) produce all figures from
+the simulation results, and (3) run the empirical example.
+
+Simulations are slow. If you want to skip them and use the pre-computed
+results already in results/simulations/, open RUN_ALL.py and set:
+
+    RUN_SIMULATIONS = False
+
+Then run python RUN_ALL.py as above. Figures and empirical results will be
+reproduced from the existing simulation outputs.
+
+
+RUNNING PARTS SEPARATELY
+-------------------------
+Simulations only:
+    python simulations/experiments/000_run_all_simulations.py
+
+Figures from simulation results:
+    python simulations/figures/generate_figures.py
+
+Tables:
+    python simulations/tables/generate_tables.py
+
+Empirical example only:
+    python replications/00_run_all_empirical.py
+
+
+OUTPUTS
+-------
+results/simulations/   — Monte Carlo summary CSVs (one folder per experiment)
+results/figures/       — PDF figures
+results/estimation/    — Empirical estimation CSV outputs
+results/tables/        — LaTeX tables (table1.tex, table2.tex, tableS3.tex)
+
+See simulations/catalogue.md for a full mapping of experiment scripts to
+DGPs and figures.
+---- requirements.txt
+numpy==1.26.4
+pandas==2.3.0
+matplotlib==3.9.4
+scikit-learn==1.6.1
+statsmodels==0.14.4
+scipy==1.15.3
+joblib==1.5.2
+openpyxl==3.1.5
+ipykernel
+
+#find . -type d -name "__pycache__" -exec rm -rf {} +---- RUN_ALL.py
+"""
+Master Script - Run All Analysis Pipeline
+
+This script orchestrates the entire analysis pipeline:
+1. Simulations (optional - can be skipped)
+2. Visualizations/Plots
+3. Empirical Replications
+
+Author: ReverseCrossFitting
+Date: November 2025
+"""
+
+import subprocess
+import sys
+import os
+from pathlib import Path
+from datetime import datetime
+import time
+
+# ============================================================================
+# CONFIGURATION - Set this to False if you want to skip simulations
+# ============================================================================
+RUN_SIMULATIONS = True  # Change to False to skip simulations
+# ============================================================================
+
+def print_header(title):
+    """Print a formatted header."""
+    print(f"\n{'='*80}")
+    print(f"{title:^80}")
+    print(f"{'='*80}\n")
+
+def print_section(title):
+    """Print a formatted section header."""
+    print(f"\n{'-'*80}")
+    print(f"  {title}")
+    print(f"{'-'*80}\n")
+
+def run_script(script_path, description=""):
+    """
+    Run a Python script and return success status and elapsed time.
+    
+    Args:
+        script_path: Path to the script to run
+        description: Optional description of what the script does
+    
+    Returns:
+        tuple: (success: bool, elapsed_time: float)
+    """
+    if description:
+        print(f"\n>>> {description}")
+    
+    print(f"Running: {script_path.name}")
+    print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    
+    start_time = time.time()
+    
+    try:
+        result = subprocess.run(
+            [sys.executable, str(script_path)],
+            check=True,
+            capture_output=False,
+            text=True,
+            cwd=script_path.parent
+        )
+        
+        elapsed = time.time() - start_time
+        print(f"✓ Completed successfully in {elapsed:.2f} seconds")
+        return True, elapsed
+        
+    except subprocess.CalledProcessError as e:
+        elapsed = time.time() - start_time
+        print(f"✗ Failed with exit code {e.returncode} after {elapsed:.2f} seconds")
+        return False, elapsed
+        
+    except Exception as e:
+        elapsed = time.time() - start_time
+        print(f"✗ Error: {str(e)} (after {elapsed:.2f} seconds)")
+        return False, elapsed
+
+def run_simulations(root_dir):
+    """Run all simulation experiments."""
+    print_section("STEP 1: Running Simulations")
+    
+    simulations_script = root_dir / "simulations" / "experiments" / "000_run_all_simulations.py"
+    
+    if not simulations_script.exists():
+        print(f"✗ Simulations script not found: {simulations_script}")
+        return False, 0
+    
+    return run_script(
+        simulations_script,
+        "Running all simulation experiments (this may take a while...)"
+    )
+
+def run_plots(root_dir):
+    """Run all plotting/visualization scripts."""
+    print_section("STEP 2: Running Visualizations/Plots")
+    
+    plots_script = root_dir / "simulations" / "figures" / "generate_figures.py"
+    
+    if not plots_script.exists():
+        print(f"✗ Plots script not found: {plots_script}")
+        return False, 0
+    
+    return run_script(
+        plots_script,
+        "Running all simulation plotting scripts"
+    )
+
+def run_tables(root_dir):
+    """Run all table generation scripts."""
+    print_section("STEP 3: Generating Tables")
+    
+    tables_script = root_dir / "simulations" / "tables" / "generate_tables.py"
+    
+    if not tables_script.exists():
+        print(f"✗ Tables script not found: {tables_script}")
+        return False, 0
+    
+    return run_script(
+        tables_script,
+        "Running all table generation scripts"
+    )
+
+def run_replications(root_dir):
+    """Run all empirical replications."""
+    print_section("STEP 4: Running Empirical Replications")
+    
+    replications_script = root_dir / "replications" / "00_run_all_empirical.py"
+    
+    if not replications_script.exists():
+        print(f"✗ Replications script not found: {replications_script}")
+        return False, 0
+    
+    return run_script(
+        replications_script,
+        "Running all empirical replication scripts"
+    )
+
+def main():
+    """Main function to orchestrate the entire pipeline."""
+    # Get the root directory
+    root_dir = Path(__file__).parent
+    
+    # Print pipeline header
+    print_header("ReverseCrossFitting - Complete Analysis Pipeline")
+    print(f"Start Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"Root Directory: {root_dir}")
+    print(f"Python Executable: {sys.executable}")
+    
+    # Check if we're in a virtual environment
+    in_venv = hasattr(sys, 'real_prefix') or (hasattr(sys, 'base_prefix') and sys.base_prefix != sys.prefix)
+    if in_venv:
+        print(f"✓ Virtual Environment: ACTIVE ({sys.prefix})")
+    else:
+        print(f"⚠ WARNING: Not running in a virtual environment!")
+        print(f"  Please activate the virtual environment first:")
+        print(f"  source env/bin/activate")
+    
+    if RUN_SIMULATIONS:
+        print("\n✓ Simulations: ENABLED (to skip, set RUN_SIMULATIONS = False in the script)")
+    else:
+        print("\n⚠ Simulations: DISABLED (to run, set RUN_SIMULATIONS = True in the script)")
+    
+    print()
+    
+    # Track overall start time
+    pipeline_start = time.time()
+    
+    # Track results (success status and elapsed time)
+    results = {}
+    timings = {}
+    
+    # Step 1: Run simulations (optional)
+    if RUN_SIMULATIONS:
+        success, elapsed = run_simulations(root_dir)
+        results['simulations'] = success
+        timings['simulations'] = elapsed
+    else:
+        print_section("STEP 1: Simulations - SKIPPED")
+        results['simulations'] = None
+        timings['simulations'] = 0
+    
+    # Step 2: Run plots/visualizations
+    success, elapsed = run_plots(root_dir)
+    results['plots'] = success
+    timings['plots'] = elapsed
+    
+    # Step 3: Generate tables
+    success, elapsed = run_tables(root_dir)
+    results['tables'] = success
+    timings['tables'] = elapsed
+    
+    # Step 4: Run empirical replications
+    success, elapsed = run_replications(root_dir)
+    results['replications'] = success
+    timings['replications'] = elapsed
+    
+    # Calculate total time
+    pipeline_elapsed = time.time() - pipeline_start
+    
+    # Helper function to format time
+    def format_time(seconds):
+        """Format time based on duration."""
+        if seconds < 60:
+            return f"{seconds:.2f}s"
+        elif seconds < 3600:
+            mins = int(seconds // 60)
+            secs = seconds % 60
+            return f"{mins}m {secs:.0f}s"
+        else:
+            hours = int(seconds // 3600)
+            mins = int((seconds % 3600) // 60)
+            secs = seconds % 60
+            return f"{hours}h {mins}m {secs:.0f}s"
+    
+    # Print detailed summary
+    print_header("Pipeline Summary")
+    
+    print("Execution Times:")
+    print("-" * 80)
+    print(f"{'Step':<30} {'Status':<15} {'Time':<20}")
+    print("-" * 80)
+    
+    # Simulations
+    if results['simulations'] is not None:
+        status = "✓ Success" if results['simulations'] else "✗ Failed"
+        time_str = format_time(timings['simulations'])
+        print(f"{'1. Simulations':<30} {status:<15} {time_str:<20}")
+    else:
+        print(f"{'1. Simulations':<30} {'⊝ Skipped':<15} {'-':<20}")
+    
+    # Plots
+    status = "✓ Success" if results['plots'] else "✗ Failed"
+    time_str = format_time(timings['plots'])
+    print(f"{'2. Plots':<30} {status:<15} {time_str:<20}")
+    
+    # Tables
+    status = "✓ Success" if results['tables'] else "✗ Failed"
+    time_str = format_time(timings['tables'])
+    print(f"{'3. Tables':<30} {status:<15} {time_str:<20}")
+    
+    # Replications
+    status = "✓ Success" if results['replications'] else "✗ Failed"
+    time_str = format_time(timings['replications'])
+    print(f"{'4. Replications':<30} {status:<15} {time_str:<20}")
+    
+    print("-" * 80)
+    
+    # Total time
+    total_time_str = format_time(pipeline_elapsed)
+    print(f"{'TOTAL':<30} {'':<15} {total_time_str:<20}")
+    
+    print("-" * 80)
+    print()
+    
+    # Determine overall success
+    failed = [k for k, v in results.items() if v is False]
+    
+    if failed:
+        print(f"⚠ Pipeline completed with failures in: {', '.join(failed)}")
+        return 1
+    else:
+        print("✓ All steps completed successfully!")
+        return 0
+
+if __name__ == "__main__":
+    main()
+---- fichiers livrés (results/)
+replication-package/results/estimation/calibration_goldi/GDP_K2020/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_goldi/GDP_K2020/results/estimation_results.csv
+replication-package/results/estimation/calibration_goldi/GDP_K2020/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_goldi/PNFC_Lending_K2020/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_goldi/PNFC_Lending_K2020/results/estimation_results.csv
+replication-package/results/estimation/calibration_goldi/PNFC_Lending_K2020/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_goldi/PNFC_Spread/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_goldi/PNFC_Spread/results/estimation_results.csv
+replication-package/results/estimation/calibration_goldi/PNFC_Spread/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_goldi/Risk-weighted assets/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_goldi/Risk-weighted assets/results/estimation_results.csv
+replication-package/results/estimation/calibration_goldi/Risk-weighted assets/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_goldi_rob/GDP_K2020/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_goldi_rob/GDP_K2020/results/estimation_results.csv
+replication-package/results/estimation/calibration_goldi_rob/GDP_K2020/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/results/estimation_results.csv
+replication-package/results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_goldi_rob/PNFC_Spread/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_goldi_rob/PNFC_Spread/results/estimation_results.csv
+replication-package/results/estimation/calibration_goldi_rob/PNFC_Spread/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_goldi_rob/Risk-weighted assets/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_goldi_rob/Risk-weighted assets/results/estimation_results.csv
+replication-package/results/estimation/calibration_goldi_rob/Risk-weighted assets/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_goldi_rob/Tier 1 capital/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_goldi_rob/Tier 1 capital/results/estimation_results.csv
+replication-package/results/estimation/calibration_goldi_rob/Tier 1 capital/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_goldi/shock_comparison.csv
+replication-package/results/estimation/calibration_goldi/Tier 1 capital/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_goldi/Tier 1 capital/results/estimation_results.csv
+replication-package/results/estimation/calibration_goldi/Tier 1 capital/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_rmse/GDP_K2020/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_rmse/GDP_K2020/results/estimation_results.csv
+replication-package/results/estimation/calibration_rmse/GDP_K2020/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_rmse/PNFC_Lending_K2020/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_rmse/PNFC_Lending_K2020/results/estimation_results.csv
+replication-package/results/estimation/calibration_rmse/PNFC_Lending_K2020/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_rmse/PNFC_Spread/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_rmse/PNFC_Spread/results/estimation_results.csv
+replication-package/results/estimation/calibration_rmse/PNFC_Spread/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_rmse/Risk-weighted assets/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_rmse/Risk-weighted assets/results/estimation_results.csv
+replication-package/results/estimation/calibration_rmse/Risk-weighted assets/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_rmse_rob/GDP_K2020/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_rmse_rob/GDP_K2020/results/estimation_results.csv
+replication-package/results/estimation/calibration_rmse_rob/GDP_K2020/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/results/estimation_results.csv
+replication-package/results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_rmse_rob/PNFC_Spread/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_rmse_rob/PNFC_Spread/results/estimation_results.csv
+replication-package/results/estimation/calibration_rmse_rob/PNFC_Spread/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_rmse_rob/Risk-weighted assets/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_rmse_rob/Risk-weighted assets/results/estimation_results.csv
+replication-package/results/estimation/calibration_rmse_rob/Risk-weighted assets/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_rmse_rob/Tier 1 capital/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_rmse_rob/Tier 1 capital/results/estimation_results.csv
+replication-package/results/estimation/calibration_rmse_rob/Tier 1 capital/results/estimation_results_scaled.csv
+replication-package/results/estimation/calibration_rmse/Tier 1 capital/results/estimation_residuals.csv
+replication-package/results/estimation/calibration_rmse/Tier 1 capital/results/estimation_results.csv
+replication-package/results/estimation/calibration_rmse/Tier 1 capital/results/estimation_results_scaled.csv
+replication-package/results/figures/figure1.pdf
+replication-package/results/figures/figure2.pdf
+replication-package/results/figures/figureS10.pdf
+replication-package/results/figures/figureS11.pdf
+replication-package/results/figures/figureS12.pdf
+replication-package/results/figures/figureS13.pdf
+replication-package/results/figures/figureS14.pdf
+replication-package/results/figures/figureS15.pdf
+replication-package/results/figures/figureS16.pdf
+replication-package/results/figures/figureS17.pdf
+replication-package/results/figures/figureS18.pdf
+replication-package/results/figures/figureS19.pdf
+replication-package/results/figures/figureS1.pdf
+replication-package/results/figures/figureS20.pdf
+replication-package/results/figures/figureS21.pdf
+replication-package/results/figures/figureS22.pdf
+replication-package/results/figures/figureS23.pdf
+replication-package/results/figures/figureS24.pdf
+replication-package/results/figures/figureS25.pdf
+replication-package/results/figures/figureS26.pdf
+replication-package/results/figures/figureS27.pdf
+replication-package/results/figures/figureS28.pdf
+replication-package/results/figures/figureS29.pdf
+replication-package/results/figures/figureS2.pdf
+replication-package/results/figures/figureS30.pdf
+replication-package/results/figures/figureS31.pdf
+replication-package/results/figures/figureS32.pdf
+replication-package/results/figures/figureS33.pdf
+replication-package/results/figures/figureS34.pdf
+replication-package/results/figures/figureS35.pdf
+replication-package/results/figures/figureS36.pdf
+replication-package/results/figures/figureS3.pdf
+replication-package/results/figures/figureS4.pdf
+replication-package/results/figures/figureS5.pdf
+replication-package/results/figures/figureS6.pdf
+replication-package/results/figures/figureS7.pdf
+replication-package/results/figures/figureS8.pdf
+replication-package/results/figures/figureS9.pdf
+replication-package/results/simulations/101_properties_rcf_goldi_svar_specified/summary.csv
+replication-package/results/simulations/101_properties_rcf_goldi_svar_specified/summary.txt
+replication-package/results/simulations/102_properties_rcf_goldi_svar_mispecified/summary.csv
+replication-package/results/simulations/102_properties_rcf_goldi_svar_mispecified/summary.txt
+replication-package/results/simulations/103_properties_rcf_goldi_aprox/summary.csv
+replication-package/results/simulations/103_properties_rcf_goldi_aprox/summary.txt
+replication-package/results/simulations/104_properties_rcf_goldi_dfm/summary.csv
+replication-package/results/simulations/104_properties_rcf_goldi_dfm/summary.txt
+replication-package/results/simulations/105_properties_rcf_goldi_svar_mispecified_window3/summary.csv
+replication-package/results/simulations/105_properties_rcf_goldi_svar_mispecified_window3/summary.txt
+replication-package/results/simulations/105_properties_rcf_goldi_svar_mispecified_window4/summary.csv
+replication-package/results/simulations/105_properties_rcf_goldi_svar_mispecified_window4/summary.txt
+replication-package/results/simulations/105_properties_rcf_goldi_svar_mispecified_window5/summary.csv
+replication-package/results/simulations/105_properties_rcf_goldi_svar_mispecified_window5/summary.txt
+replication-package/results/simulations/106_properties_rcf_goldi_svar_garch_specified/summary.csv
+replication-package/results/simulations/106_properties_rcf_goldi_svar_garch_specified/summary.txt
+replication-package/results/simulations/107_properties_rcf_goldi_svar_garch_mispecified/summary.csv
+replication-package/results/simulations/107_properties_rcf_goldi_svar_garch_mispecified/summary.txt
+replication-package/results/simulations/108_properties_rcf_goldi_sd_lagged/summary.csv
+replication-package/results/simulations/108_properties_rcf_goldi_sd_lagged/summary.txt
+replication-package/results/simulations/109_properties_rcf_goldi_sd_contemp/summary.csv
+replication-package/results/simulations/109_properties_rcf_goldi_sd_contemp/summary.txt
+replication-package/results/simulations/110_properties_rcf_goldi_sd_exogenous/summary.csv
+replication-package/results/simulations/110_properties_rcf_goldi_sd_exogenous/summary.txt
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/bartlett_andrews/summary.csv
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/bartlett_andrews/summary.txt
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/bartlett_lls_nw_fb/summary.csv
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/bartlett_lls_nw_fb/summary.txt
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/bartlett_newey-west/summary.csv
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/bartlett_newey-west/summary.txt
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/bartlett_pow14/summary.csv
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/bartlett_pow14/summary.txt
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/bartlett_small/summary.csv
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/bartlett_small/summary.txt
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/ewc_lls_ewc_fb/summary.csv
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/ewc_lls_ewc_fb/summary.txt
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/qs_andrews/summary.csv
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/qs_andrews/summary.txt
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/qs_newey-west/summary.csv
+replication-package/results/simulations/111_properties_rcf_goldi_svar_hac/qs_newey-west/summary.txt
+replication-package/results/simulations/201_properties_rcf_rmse_svar_specified/summary.csv
+replication-package/results/simulations/201_properties_rcf_rmse_svar_specified/summary.txt
+replication-package/results/simulations/202_properties_rcf_rmse_svar_mispecified/summary.csv
+replication-package/results/simulations/202_properties_rcf_rmse_svar_mispecified/summary.txt
+replication-package/results/simulations/203_properties_rcf_rmse_aprox/summary.csv
+replication-package/results/simulations/203_properties_rcf_rmse_aprox/summary.txt
+replication-package/results/simulations/204_properties_rcf_rmse_dfm/summary.csv
+replication-package/results/simulations/204_properties_rcf_rmse_dfm/summary.txt
+replication-package/results/simulations/206_properties_rcf_rmse_svar_garch_specified/summary.csv
+replication-package/results/simulations/206_properties_rcf_rmse_svar_garch_specified/summary.txt
+replication-package/results/simulations/207_properties_rcf_rmse_svar_garch_mispecified/summary.csv
+replication-package/results/simulations/207_properties_rcf_rmse_svar_garch_mispecified/summary.txt
+replication-package/results/simulations/208_properties_rcf_rmse_sd_lagged/summary.csv
+replication-package/results/simulations/208_properties_rcf_rmse_sd_lagged/summary.txt
+replication-package/results/simulations/209_properties_rcf_rmse_sd_contemp/summary.csv
+replication-package/results/simulations/209_properties_rcf_rmse_sd_contemp/summary.txt
+replication-package/results/simulations/210_properties_rcf_rmse_sd_exogenous/summary.csv
+replication-package/results/simulations/210_properties_rcf_rmse_sd_exogenous/summary.txt
+replication-package/results/simulations/301_properties_nlo_rmse_svar_specified/summary.csv
+replication-package/results/simulations/301_properties_nlo_rmse_svar_specified/summary.txt
+replication-package/results/simulations/302_properties_nlo_rmse_svar_mispecified/summary.csv
+replication-package/results/simulations/302_properties_nlo_rmse_svar_mispecified/summary.txt
+replication-package/results/simulations/303_properties_nlo_rmse_aprox/summary.csv
+replication-package/results/simulations/303_properties_nlo_rmse_aprox/summary.txt
+replication-package/results/simulations/304_properties_nlo_rmse_dfm/summary.csv
+replication-package/results/simulations/304_properties_nlo_rmse_dfm/summary.txt
+replication-package/results/simulations/306_properties_nlo_rmse_svar_garch_specified/summary.csv
+replication-package/results/simulations/306_properties_nlo_rmse_svar_garch_specified/summary.txt
+replication-package/results/simulations/307_properties_nlo_rmse_svar_garch_mispecified/summary.csv
+replication-package/results/simulations/307_properties_nlo_rmse_svar_garch_mispecified/summary.txt
+replication-package/results/simulations/308_properties_nlo_rmse_sd_lagged/summary.csv
+replication-package/results/simulations/308_properties_nlo_rmse_sd_lagged/summary.txt
+replication-package/results/simulations/309_properties_nlo_rmse_sd_contemp/summary.csv
+replication-package/results/simulations/309_properties_nlo_rmse_sd_contemp/summary.txt
+replication-package/results/simulations/310_properties_nlo_rmse_sd_exogenous/summary.csv
+replication-package/results/simulations/310_properties_nlo_rmse_sd_exogenous/summary.txt
+replication-package/results/simulations/401_properties_nlo_goldi_svar_specified/summary.csv
+replication-package/results/simulations/401_properties_nlo_goldi_svar_specified/summary.txt
+replication-package/results/simulations/402_properties_nlo_goldi_svar_mispecified/summary.csv
+replication-package/results/simulations/402_properties_nlo_goldi_svar_mispecified/summary.txt
+replication-package/results/simulations/404_properties_nlo_goldi_dfm/summary.csv
+replication-package/results/simulations/404_properties_nlo_goldi_dfm/summary.txt
+replication-package/results/simulations/405_properties_nlo_goldi_svar_specified_window3/summary.csv
+replication-package/results/simulations/405_properties_nlo_goldi_svar_specified_window3/summary.txt
+replication-package/results/simulations/405_properties_nlo_goldi_svar_specified_window4/summary.csv
+replication-package/results/simulations/405_properties_nlo_goldi_svar_specified_window4/summary.txt
+replication-package/results/simulations/405_properties_nlo_goldi_svar_specified_window5/summary.csv
+replication-package/results/simulations/405_properties_nlo_goldi_svar_specified_window5/summary.txt
+replication-package/results/simulations/409_properties_nlo_goldi_sd_contemp/summary.csv
+replication-package/results/simulations/409_properties_nlo_goldi_sd_contemp/summary.txt
+replication-package/results/simulations/501_asymptotic_rcf_svar_specified/summary.csv
+replication-package/results/simulations/501_asymptotic_rcf_svar_specified/summary.txt
+replication-package/results/simulations/502_asymptotic_rcf_svar_mispecified/summary.csv
+replication-package/results/simulations/502_asymptotic_rcf_svar_mispecified/summary.txt
+replication-package/results/simulations/503_asymptotic_rcf_aprox/summary.csv
+replication-package/results/simulations/503_asymptotic_rcf_aprox/summary.txt
+replication-package/results/simulations/504_asymptotic_rcf_dfm/summary.csv
+replication-package/results/simulations/504_asymptotic_rcf_dfm/summary.txt
+replication-package/results/simulations/602_properties_lp_goldi_svar_mispecified/summary.csv
+replication-package/results/simulations/602_properties_lp_goldi_svar_mispecified/summary.txt
+replication-package/results/simulations/604_properties_lp_goldi_dfm/summary.csv
+replication-package/results/simulations/604_properties_lp_goldi_dfm/summary.txt
+replication-package/results/simulations/605_properties_lp_goldi_svar_mispecified_window3/summary.csv
+replication-package/results/simulations/605_properties_lp_goldi_svar_mispecified_window3/summary.txt
+replication-package/results/simulations/605_properties_lp_goldi_svar_mispecified_window4/summary.csv
+replication-package/results/simulations/605_properties_lp_goldi_svar_mispecified_window4/summary.txt
+replication-package/results/simulations/605_properties_lp_goldi_svar_mispecified_window5/summary.csv
+replication-package/results/simulations/605_properties_lp_goldi_svar_mispecified_window5/summary.txt
+replication-package/results/simulations/607_properties_rcf_goldi_svar_garch_mispecified/summary.csv
+replication-package/results/simulations/607_properties_rcf_goldi_svar_garch_mispecified/summary.txt
+replication-package/results/simulations/608_properties_lp_goldi_sd_lagged/summary.csv
+replication-package/results/simulations/608_properties_lp_goldi_sd_lagged/summary.txt
+replication-package/results/simulations/609_properties_lp_goldi_sd_contemp/summary.csv
+replication-package/results/simulations/609_properties_lp_goldi_sd_contemp/summary.txt
+replication-package/results/simulations/610_properties_lp_goldi_sd_exogenous/summary.csv
+replication-package/results/simulations/610_properties_lp_goldi_sd_exogenous/summary.txt
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/bartlett_andrews/summary.csv
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/bartlett_andrews/summary.txt
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/bartlett_lls_nw_fb/summary.csv
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/bartlett_lls_nw_fb/summary.txt
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/bartlett_newey-west/summary.csv
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/bartlett_newey-west/summary.txt
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/bartlett_pow14/summary.csv
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/bartlett_pow14/summary.txt
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/bartlett_small/summary.csv
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/bartlett_small/summary.txt
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/ewc_lls_ewc_fb/summary.csv
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/ewc_lls_ewc_fb/summary.txt
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/qs_andrews/summary.csv
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/qs_andrews/summary.txt
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/qs_newey-west/summary.csv
+replication-package/results/simulations/611_properties_lp_goldi_svar_hac/qs_newey-west/summary.txt
+replication-package/results/simulations/702_properties_lp_rmse_svar/summary.csv
+replication-package/results/simulations/702_properties_lp_rmse_svar/summary.txt
+replication-package/results/tables/table1.tex
+replication-package/results/tables/table2.tex
+replication-package/results/tables/tableS3.tex
+---- x13bin/linux-x86_64
+total 5832
+drwxrwxr-x 2 replab replab    4096 Dec 24 21:13 .
+drwxrwxr-x 6 replab replab    4096 Dec 24 21:13 ..
+-rw-rw-r-- 1 replab replab 5962480 Dec 24 21:13 x13ashtml
+# ----
+# code de sortie : 0
+# durée (s)      : 4

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Ligne d'appel (depuis le pilote, à la racine du dépôt) :
+#   scp rapports/zenodo-25566875/lance_run.sh sd-92569:work/z25566875/
+#   bin/capture.sh rapports/zenodo-25566875/run_total.log 'cd ~/work/z25566875 && sh lance_run.sh'
+# Exécute la commande documentée du README (voir CRITERE.md) dans le conteneur verrouillé : copie propre du paquet
+# (pkg/replication_package reste intact), sans réseau, sans capacité, racine en lecture seule, seule la copie montée en
+# écriture. Deux exécutions successives sur deux copies (run1, run2) ; la première est celle du verdict.
+cd ~/work/z25566875 || exit 1
+echo "DEBUT $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+rm -rf run1 run2 logs && mkdir run1 run2 logs
+for r in run1 run2; do
+  cp -a pkg/replication_package/. $r/
+  t0=$(date +%s)
+  podman run --rm --network none --cap-drop all --security-opt no-new-privileges --read-only --tmpfs /tmp \
+    -v "$HOME/work/z25566875/$r:/work:rw" -w /work -e HOME=/tmp -e MPLCONFIGDIR=/tmp \
+    localhost/replab-25566875 timeout 3600 python code/run_all.py > "logs/$r.log" 2>&1
+  rc=$?
+  echo "$r : code $rc durée $(( $(date +%s) - t0 )) s"
+  echo "# code $rc" >> "logs/$r.log"
+done
+echo "FIN $(date -u +%Y-%m-%dT%H:%M:%SZ)"

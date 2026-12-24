@@ -1,0 +1,16 @@
+FROM docker.io/rocker/r-ver@sha256:20ede1f846d2423b483b1019a499cc0f8c1d15192f47812c92d0900af4029039
+# Image de base : rocker/r-ver:4.3.3 (empreinte du manifeste relevée par image_base.log ; R 4.3.3 comme outputs/R_sessionInfo.txt du paquet).
+# Python : python 3.12 de l'image python@sha256:139b4d7d… (déjà utilisée par zenodo-25566875 et zenodo-21030557), copiée dans /opt/py ; le README exige 3.11 ou plus.
+# Dépendances R : install_dependencies.R du paquet (installe les dernières versions, première construction : build.log ; seconde, avec les versions testées : build_v2.log), puis chaque paquet non
+# de base de environment/R_packages_tested.csv (versions testées par les auteurs) est ramené à sa version exacte (première tentative, build_v2.log : arrêt sur tibble, erreur masquée ; seconde, build_v3.log : pin_versions.R, erreurs visibles).
+# Dépendances Python : requirements.txt du paquet (versions exactes). Versions résolues dans /opt/freeze.txt et /opt/r_packages.txt.
+# Réseau nécessaire à la construction seulement ; les exécutions restent --network none.
+COPY --from=docker.io/library/python@sha256:139b4d7d7a59d354cc889099e972f4b3e1652b71ee03209024e74c76660d8ac7 /usr/local /opt/py
+ENV PATH=/opt/py/bin:$PATH
+COPY install_dependencies.R requirements.txt R_packages_tested.csv /opt/
+# pin_versions.R (rapport) : épinglage deux passes, écarts restants dans /opt/ecarts_versions.txt, sans arrêt de la construction.
+RUN Rscript /opt/install_dependencies.R
+COPY pin_versions.R /opt/pin_versions.R
+RUN Rscript /opt/pin_versions.R
+RUN python3 -m pip install --no-cache-dir -r /opt/requirements.txt && python3 -m pip freeze > /opt/freeze.txt
+RUN Rscript -e 'ip <- installed.packages(); write.csv(ip[order(ip[, "Package"]), c("Package", "Version", "Priority", "Built")], "/opt/r_packages.txt", row.names = FALSE)'

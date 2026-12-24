@@ -1,0 +1,353 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-24T20:33:42Z
+# ----
+4c2cf1e6fcfe89b54940b770eec03cc9  pkg.zip
+code extraction : 0
+---- README.md
+# Replication package: Delayed-Retirement Incentives in Spain
+
+**Manuscript:** *Delayed-Retirement Incentives in Spain: Lump-Sum Commutation and Actuarial Neutrality*  
+**Authors:** Ahmed Ación López and Carlos Vidal-Meliá  
+**Package version:** 1.0.0, prepared 16 September 2026  
+**Version DOI:** https://doi.org/10.5281/zenodo.22798797  
+**Scope:** computational release associated with the manuscript dated 16 September 2026, independent of its journal review process.
+
+This package recalculates the actuarial model, the alternative discounting, fiscal and policy-risk exercises, the MCVL-weighted summaries, the terminal-age sensitivities, and the figures from the frozen inputs used in the manuscript. The code is based on the authors' executed C04 computational script. Archived submission outputs are supplied separately as numerical references.
+
+## Quick start
+
+Install R and Python 3.11 or later. The verified package versions and execution results are recorded in `validation/` and `outputs/R_sessionInfo.txt`. See `docs/VERIFICATION_REPORT.md` for the completed full-run report.
+
+From the extracted package directory, install dependencies once:
+
+```sh
+Rscript install_dependencies.R
+python -m pip install -r requirements.txt
+```
+
+Run the complete pipeline:
+
+```sh
+python REPRODUCE.py
+```
+
+To recheck the bundled outputs without recalculating the R model, use `python REPRODUCE.py --validate-only`. This mode is labelled explicitly in its environment report.
+
+`python3` may be required instead of `python` on macOS/Linux. On Windows, if Rscript is not on PATH, set the environment variable `RSCRIPT` to the full path of `Rscript.exe`. The pipeline locates all inputs relative to its own directory and also works when invoked by an absolute path from another working directory. An internet connection is needed to install dependencies, but no data downloads are required for reproduction.
+
+To work directly in RStudio, open and **Source** `RUN_ALL.R`. This recalculates the main workbook, manuscript tables and figures. Then run `python python/RUN_VALIDATION.py` for the separate Python audit and technical workbook. Figure appearance can be adjusted at the top of `R/figure_1.R` and `R/figure_s1.R`; their numerical input comes from the regenerated model results.
+
+## Files and outputs
+
+| Location | Contents |
+|---|---|
+| `R/model.R` | Portable version of the complete computational engine |
+| `R/vectorized_cashflows.R` | Equivalent vector evaluation and cached cumulative payments for practical execution times |
+| `R/manuscript_tables.R` | Table extraction, MCVL summaries and narrative diagnostics |
+| `R/figure_1.R` | Figure 1, with vertically stacked mortality panels |
+| `R/figure_s1.R` | Supplementary Figure S1, comparing mechanisms |
+| `python/prepare_ine.py` | Parses both original INE downloads and verifies all distributed mortality inputs |
+| `python/terminal_age_sensitivity.py` | Independent survival, statutory cash-flow and terminal-age calculations |
+| `python/compare_workbooks.py` | Comparison of regenerated results with the archived 51-sheet workbook |
+| `python/RUN_VALIDATION.py` | Technical workbook, manuscript precision checks and verification reports |
+| `data/` | Frozen mortality inputs, original INE downloads and aggregate MCVL cells |
+| `reference/` | Unmodified submission workbooks, with the names used in the manuscript |
+| `outputs/` | Recreated workbooks, table CSVs, figures and R session information |
+| `validation/` | Actual execution logs, environment details and numerical comparison reports |
+| `docs/` | Data dictionary, manuscript-output map, source information and verification documentation |
+
+The named deliverables are `Supplementary_Workbook.xlsx` (51 worksheets), `Technical_Validation_Workbook.xlsx` (six worksheets), and `Supplementary_Data_File_S1.csv` (125 aggregate cells). The CSV is the frozen MCVL input in `data/mcvl/`; the two workbooks are regenerated in `outputs/`. Their archived counterparts are in `reference/`.
+
+## Reproduction scope
+
+The public computational starting points are the supplied age-specific mortality vectors and the 125 MCVL cells. The latter represent 866 sample observations. Their population-share percentages sum to 99.999989 because of rounding; weighted statistics normalise by the sum of the available weights, as in the manuscript.
+
+**Individual MCVL records and the original extraction program are not included.** Consequently, the package reproduces the model calculations and published cell-weighted statistics from the supplied aggregates, but does not reconstruct these aggregates from administrative microdata. The 7.96% delayed-retirement incidence quoted in the manuscript uses a denominator outside this 125-cell file and is not recalculated here. The observed cell take-up percentages are supplied inputs, not outputs of the actuarial model.
+
+Likewise, the pensioner mortality workbook contains the exact supplied qx vectors. The original estimation of G1, A and G4 from individual mortality records is outside this package; the intermediate G2 and G3 curves are reconstructed and checked against the stored curves during execution. See `docs/DATA_SOURCES.md`.
+
+Tables 2 and 3 organise published evidence and analytical assumptions; they are not simulated results. All numerical model tables, the model-based narrative diagnostics and the two figures have explicit output mappings in `docs/MANUSCRIPT_OUTPUT_MAP.md`.
+
+## Computational conventions
+
+The institutional grid contains five pension levels, two sexes, two contribution regimes, ordinary retirement ages 65 and 67, and delays of one to seven completed years: 280 profiles per mortality environment. The five environments comprise segmented and general-population static/dynamic mortality and the official INE cohort projection. The code evaluates 1,400 mortality-profile combinations and 4,200 exponential valuations at real annual rates of 0%, 1% and 2%.
+
+Payments follow the original monthly convention: the first payment occurs at month zero, with extra payments in zero-based months 5 and 11. The official projection follows the cohort diagonal; its open group at age 100 is closed using the official e100. All fiscal and behavioural scenarios retain the original parameter grids and their illustrative interpretation. MCVL-weighted exceedance shares are simulated conditions, not estimated individual choices.
+
+The stochastic lognormal exercise retains seed 12345 and 20,000 draws per profile/calibration. `outputs/R_sessionInfo.txt` identifies the R and package versions used. Numerical equivalence is checked with both absolute and relative tolerances; equality of binary Excel files is not expected because workbook metadata, formatting and file paths can differ.
+
+## Validation and execution modes
+
+The complete pipeline must finish successfully before regenerated outputs are treated as verified. It stops if an input, workbook comparison, independent calculation or manuscript precision check fails. Inspect `validation/validation_summary.csv`, `validation/workbook_comparison.json`, `validation/technical_comparison.json`, and `validation/manuscript_precision_checks.json`.
+
+The default uses vectorised monthly sums and cached cumulative cash flows. This preserves payment rules, root-search brackets and iteration counts, mortality assumptions, scenario grids and random draws. Scalar and vector functions are compared directly, and the complete regenerated workbook is checked against the archived results. To run the slower scalar implementation, set `REPLICATION_VECTORIZE=0` before execution. Historical development scripts are excluded from this distribution; the portable computational engine is `R/model.R`.
+
+The independent Python audit derives the pension supplement and lump sum directly from their statutory formulas. It does not recover the supplement by dividing the reference APV by an annuity factor. Its actual reconciliation error is recorded in `outputs/technical/independent_reconciliation.json`.
+
+## Citation and versioning
+
+Cite this exact package version using `CITATION.cff` and its version DOI. The package is an independent research output. Changes to code, data or scientific results will be distributed as new Zenodo versions, preserving the files underlying this release. Bibliographic information for the associated article can be added to the repository record when available.
+
+Licensing is scoped by component in `LICENSE.md`: MIT for original code and CC BY 4.0 for author-created documentation and results. These licences do not replace the terms of the source providers for supplied inputs.
+
+Correspondence: Carlos Vidal-Meliá, carlos.vidal@uv.es.
+
+## Integrity and adaptations
+
+Before editing or rerunning, `python python/verify_integrity.py` checks the extracted files against `PACKAGE_MANIFEST.csv`. Execution logs and regenerated workbook metadata will change on a new run; such changes are expected after reproduction. The separate numerical validation compares scientific results rather than binary file hashes.
+
+For an extension of the analysis, make a separate copy, edit the clearly labelled parameters near the beginning of `R/model.R`, and retain the frozen reference files. Changes to assumptions can legitimately fail the manuscript-target checks; they should be reported as a new analysis rather than a reproduction of the submitted results.
+
+## Distribution contents
+
+This distribution excludes historical development scripts, internal editorial notes, deposit-form drafts and generated R caches. `docs/DISTRIBUTION_CONTENTS.md` classifies every distributed file. Intermediate RDS files and long-format INE tables are generated automatically by the full pipeline; they are not required before a full run. Run `RUN_ALL.R` before running the individual figure scripts, since they read its regenerated caches. The `--validate-only` mode uses the bundled final outputs and recreates the INE reshapes automatically.
+
+The two workbooks in `reference/` are the fixed submission targets. The two in `outputs/` are the results of the recorded execution. Both pairs are intentional and necessary for the numerical comparison; neither pair is an obsolete intermediate workbook.
+---- RUN_ALL.R
+# Run from any working directory: Rscript /path/to/package/RUN_ALL.R
+# RStudio: open this file and use Source.
+args <- commandArgs(trailingOnly=FALSE)
+script <- sub("^--file=", "", args[grepl("^--file=", args)])
+if (length(script)) {
+  PROJECT_ROOT <- dirname(normalizePath(script[1], mustWork=TRUE))
+} else {
+  ofiles <- unlist(lapply(sys.frames(), function(x) x$ofile))
+  if (!length(ofiles)) stop("Source RUN_ALL.R, or invoke it with Rscript.")
+  PROJECT_ROOT <- dirname(normalizePath(tail(ofiles,1), mustWork=TRUE))
+}
+OUTPUT_DIR <- file.path(PROJECT_ROOT, "outputs")
+dir.create(OUTPUT_DIR, recursive=TRUE, showWarnings=FALSE)
+options(stringsAsFactors=FALSE, warn=1)
+start <- Sys.time()
+source(file.path(PROJECT_ROOT, "R", "model.R"), local=TRUE, encoding="UTF-8")
+source(file.path(PROJECT_ROOT, "R", "manuscript_tables.R"), local=TRUE, encoding="UTF-8")
+source(file.path(PROJECT_ROOT, "R", "figure_1.R"), local=TRUE, encoding="UTF-8")
+source(file.path(PROJECT_ROOT, "R", "figure_s1.R"), local=TRUE, encoding="UTF-8")
+cat("R calculations and figures completed in", as.numeric(difftime(Sys.time(),start,units="mins")), "minutes.\n")
+cat("Run python/RUN_VALIDATION.py to regenerate the independent technical checks.\n")
+---- install_dependencies.R
+# Explicit one-off installation; the computational model never installs packages.
+packages <- c("readxl", "openxlsx", "dplyr", "zip")
+missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly=TRUE)]
+if (length(missing)) install.packages(missing, repos="https://cloud.r-project.org")
+print(sapply(packages, function(p) as.character(packageVersion(p))))
+---- CHECK_ENVIRONMENT.R
+# Optional version comparison. Run from the package root.
+expected<-read.csv('environment/R_packages_tested.csv',stringsAsFactors=FALSE)
+expected<-expected[is.na(expected$Priority),]
+for(i in seq_len(nrow(expected))) {
+ p<-expected$Package[i]; wanted<-expected$Version[i]
+ found<-if(requireNamespace(p,quietly=TRUE))as.character(packageVersion(p)) else 'missing'
+ cat(sprintf('%-16s expected %-10s installed %-10s %s\n',p,wanted,found,if(found==wanted)'MATCH' else 'DIFFERENT'))
+}
+---- REPRODUCE.py
+#!/usr/bin/env python3
+"""Run the complete replication from any working directory."""
+from pathlib import Path
+import subprocess, sys, os, shutil, time, json, platform, argparse
+ROOT=Path(__file__).resolve().parent
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--validate-only',action='store_true',help='Recheck existing outputs without rerunning the R model.')
+args=parser.parse_args()
+rscript=os.environ.get('RSCRIPT') or shutil.which('Rscript')
+if not rscript and not args.validate_only:raise SystemExit('Rscript not found. Install R or set RSCRIPT to its full executable path.')
+for name in ('numpy','pandas','openpyxl'):
+ try:__import__(name)
+ except ImportError:raise SystemExit(f'Missing {name}; run: {sys.executable} -m pip install -r requirements.txt')
+(ROOT/'validation').mkdir(exist_ok=True)
+steps=[('INE input verification',[sys.executable,str(ROOT/'python/prepare_ine.py')]),('Full R model, tables and figures',[rscript,str(ROOT/'RUN_ALL.R')]),('Independent validation',[sys.executable,str(ROOT/'python/RUN_VALIDATION.py')])]
+if args.validate_only:steps=[x for x in steps if x[0]!='Full R model, tables and figures']
+start=time.time();events=[]
+with (ROOT/'validation/execution.log').open('w',encoding='utf-8') as log:
+ for title,cmd in steps:
+  print(title,flush=True);log.write('\n'+title+'\n');log.flush();t=time.time()
+  p=subprocess.Popen(cmd,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace')
+  for line in p.stdout:
+   log.write(line);log.flush()
+   if 'Scenario' in line or 'PASS' in line or 'Error' in line:print(line.strip(),flush=True)
+  code=p.wait();events.append({'step':title,'seconds':time.time()-t,'exit_code':code})
+  if code:raise SystemExit(f'{title} failed. See validation/execution.log; exit code {code}.')
+import numpy,pandas,openpyxl
+report={'mode':'validation_only' if args.validate_only else 'full_replication','status':'PASS','seconds':time.time()-start,'steps':events,'Python':sys.version,'platform':platform.platform(),'packages':{m.__name__:m.__version__ for m in (numpy,pandas,openpyxl)}}
+(ROOT/'validation/run_environment.json').write_text(json.dumps(report,indent=2)+'\n')
+print('Validation completed.' if args.validate_only else 'Replication completed. Outputs: outputs/; verification: validation/.')
+---- environment/R_packages_tested.csv
+"Package","Version","Priority","Built"
+"cellranger","1.1.0",NA,"4.0.1"
+"cli","3.6.2",NA,"4.3.2"
+"cpp11","0.4.7",NA,"4.3.2"
+"crayon","1.5.2",NA,"4.2.2"
+"dplyr","1.1.4",NA,"4.3.2"
+"fansi","1.0.5",NA,"4.3.2"
+"generics","0.1.3",NA,"4.2.1"
+"glue","1.7.0",NA,"4.3.2"
+"hms","1.1.3",NA,"4.3.1"
+"lifecycle","1.0.4",NA,"4.3.2"
+"littler","0.3.19",NA,"4.3.2"
+"magrittr","2.0.3",NA,"4.1.2"
+"openxlsx","4.2.5.2",NA,"4.2.2"
+"pillar","1.9.0",NA,"4.3.0"
+"pkgconfig","2.0.3",NA,"4.0.1"
+"pkgKitten","0.2.3",NA,"4.2.2"
+"prettyunits","1.2.0",NA,"4.3.1"
+"progress","1.2.3",NA,"4.3.2"
+"R6","2.5.1",NA,"4.1.1"
+"Rcpp","1.0.12",NA,"4.3.2"
+"readxl","1.4.3",NA,"4.3.1"
+"rematch","2.0.0",NA,"4.3.1"
+"rlang","1.1.3",NA,"4.3.2"
+"stringi","1.8.3",NA,"4.3.2"
+"tibble","3.2.1",NA,"4.3.1"
+"tidyselect","1.2.0",NA,"4.2.2"
+"utf8","1.2.4",NA,"4.3.1"
+"vctrs","0.6.5",NA,"4.3.2"
+"withr","2.5.0",NA,"4.1.2"
+"zip","2.3.1",NA,"4.3.2"
+"base","4.3.3","base","4.3.3"
+"compiler","4.3.3","base","4.3.3"
+"datasets","4.3.3","base","4.3.3"
+"graphics","4.3.3","base","4.3.3"
+"grDevices","4.3.3","base","4.3.3"
+"grid","4.3.3","base","4.3.3"
+"methods","4.3.3","base","4.3.3"
+"parallel","4.3.3","base","4.3.3"
+"splines","4.3.3","base","4.3.3"
+"stats","4.3.3","base","4.3.3"
+"stats4","4.3.3","base","4.3.3"
+"tcltk","4.3.3","base","4.3.3"
+"tools","4.3.3","base","4.3.3"
+"utils","4.3.3","base","4.3.3"
+---- outputs/R_sessionInfo.txt
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.3 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Europe/Berlin
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] zip_2.3.1        dplyr_1.1.4      openxlsx_4.2.5.2 readxl_1.4.3    
+
+loaded via a namespace (and not attached):
+ [1] utf8_1.2.4       R6_2.5.1         tidyselect_1.2.0 cellranger_1.1.0
+ [5] magrittr_2.0.3   glue_1.7.0       tibble_3.2.1     pkgconfig_2.0.3 
+ [9] generics_0.1.3   lifecycle_1.0.4  cli_3.6.2        fansi_1.0.5     
+[13] vctrs_0.6.5      withr_2.5.0      compiler_4.3.3   tools_4.3.3     
+[17] pillar_1.9.0     Rcpp_1.0.12      rlang_1.1.3      stringi_1.8.3   
+---- docs/MANUSCRIPT_OUTPUT_MAP.md
+# Manuscript-to-output map
+
+References use section, table and figure numbers in the 16 September 2026 manuscript rather than page numbers.
+
+| Manuscript item | Recreated file or workbook sheet | Selection / interpretation |
+|---|---|---|
+| Table 1 | `outputs/tables/Table_1.csv`; `data/mcvl/Supplementary_Data_File_S1.csv` | Aggregate counts, composition and supplied take-up by sex, career, pension and delay |
+| Tables 2–3 | Literature and assumption summaries in the manuscript | Non-numerical classifications; maintained numerical inputs also appear in `Assumption_Register_R2` |
+| Table 4 | `outputs/tables/Table_4.csv`; `Mortality_APV_CR_Full` | Ordinary age 67, three-year delay, long career, P1/P3/P5, both sexes, dynamic and official mortality |
+| Table 5 | `outputs/tables/Table_5.csv`; `Integrated_Mech_Summary_R2` | Exponential gross valuation; four reported mortality environments |
+| Table 6, panel A | `outputs/tables/Table_6A.csv`; `Umbrales_rStar_Exp` | Dynamic segmented mortality; unweighted and MCVL-weighted real annual threshold rates |
+| Table 6, panel B | `outputs/tables/Table_6B.csv`; `MCVL_qBE_*_2024` | Mean profile-specific actuarial breakeven and death/survival probabilities; not survival evaluated at the mean horizon |
+| Table 7 | `outputs/tables/Table_7.csv`; technical workbook | Independent alternative terminal-age closures |
+| Table 8 | `outputs/tables/Table_8.csv`; `Integrated_Mech_Summary_R2` | Nine retained cases, MCVL-weighted CR, changes and exceedance shares |
+| Figure 1 | `outputs/figures/Figure_1_CR_Heterogeneity_VERTICAL*`; `Figure_1_data.csv` | 560 observations: 280 in each of two vertically stacked panels |
+| Supplementary Figure S1 | `outputs/figures/Supplementary_Figure_S1*` | Eight non-baseline rows of Table 8; data are read from the regenerated table |
+| Section 4.3, 0%–2% sensitivity | `Ratios_Exp`, `APV_Actuarial_Exp` | Rate-specific CR and present values, with mortality labels retained |
+| Section 4.4, age comparison | `Comparacion_65_67_APV_CR` | Paired ordinary-age configurations |
+| Section 5.1, quasi/hyperbolic grids | `APV_Actuarial_BetaDelta`, `Ratios_BetaDelta`, `APV_Actuarial_Hiperbolico`, `Ratios_Hiperbolico` | Full parameter grids; representative rows also in Table 8 |
+| Section 5.1, lognormal exceedance | `outputs/tables/Section_5_1_Lognormal_Exceedance.csv`; `Table4B_Behavioral` | 20 dynamic segmented profiles at age 70; conditional tail probabilities |
+| Section 5.1, lognormal distributions | `outputs/tables/Section_5_1_Lognormal_Distributions.csv`; `Table2B_Behavioral` | Same profiles, three calibrations, 20,000 draws each |
+| Section 5.1, subjective survival | `outputs/tables/Section_5_1_Subjective_Survival.csv`; `Mortality_Pessimism_PsiStar` | 280 dynamic segmented thresholds |
+| Section 5.2 | `outputs/tables/Section_5_2_Tax.csv`; `Fiscal_NetOfTax_Exp`, `Fiscal_MCVL_Summary_R2` | Bounded P1 treatment and the alternative schedule scenarios |
+| Section 5.3 | `outputs/tables/Section_5_3_Policy_Risk.csv`; `MCVL_PolicyRisk_summary_2024` | Low, moderate and severe stress cases |
+| Appendix technical checks | `G2G3_Reconstruction_Check`, `Mortality_Monthly_Validation`, `Computational_Grid_Audit`, `Integrated_Grid_Audit_R2`; `validation/` | Reconstruction, monthly conversion, grid completeness and replication checks |
+
+The historical sheet names `Table4B_Behavioral` and `Table2B_Behavioral` are stable identifiers inherited from the computational archive. They do not designate Tables 4 and 2 of the current manuscript.
+
+The main workbook also preserves deterministic-horizon financial comparisons, dispersion measures and the broader scenario grids used during the analysis. All numerical worksheets are compared against the archived submission workbook, including outputs not selected for the main tables. The technical workbook's provenance and validation-summary sheets describe this new execution; their text is intentionally not a copy of the earlier audit.
+---- docs/VERIFICATION_REPORT.md
+# Replication verification report
+
+The complete pipeline was executed successfully from a separate copy of the package, invoked from `/tmp` using an absolute path. All input and output locations were resolved within that package copy.
+
+| Check | Result |
+|---|---|
+| Complete pipeline | PASS; 12.13 minutes in the recorded environment |
+| INE raw-to-input conversion | 20,200 observations and 100 open-age closures verified |
+| Institutional scenarios | 840 completed |
+| Mortality-profile combinations | 1,400 |
+| Exponential actuarial valuations | 4,200 |
+| Regenerated main workbook | 51 worksheets; 1,972,281 numerical cells compared |
+| Numerical comparison tolerance | Relative 1e-10; absolute 1e-7 |
+| Independent APV calculation vs archived workbook | Maximum absolute error EUR 8.440111e-10 |
+| Independent APV calculation vs regenerated workbook | Maximum absolute error EUR 5.238689e-10 |
+| Technical sensitivity tables | 4,480 profile-level rows, 11 sensitivity summaries and 16 weighted summaries reconciled |
+| Printed manuscript values | 85 check groups passed |
+| Figures | Figure 1 and Supplementary Figure S1 regenerated as PDF, PNG and TIFF; visually inspected |
+
+The comparison checks scientific values and identifiers. It does not require byte-identical workbook containers. The reference inputs and workbooks have separate SHA-256 records.
+
+## Numerical reconciliation
+
+The complete independent calculation reproduces the archived present values with a maximum absolute error below EUR 10^-8. Differences are below the precision reported in the manuscript.
+
+## Distribution revision
+
+The cleaned distribution removes historical scripts, generated caches and internal preparation notes. Every executable R/Python source and every scientific input is byte-identical to the previously tested package. The recorded full execution therefore applies to the unchanged computational engine. A separate post-cleanup check verifies the retained outputs and the independent Python audit; it does not represent another full R execution.
+
+## Scope of replication
+
+The package starts from frozen mortality vectors and the supplied 125-cell MCVL aggregate file. It does not reconstruct the underlying individual administrative data or the original mortality estimation. The manuscript's 7.96% delayed-retirement incidence requires a denominator outside the aggregate input. This boundary is documented in the README and data dictionary.
+
+Version 1.0.0 updates citation, versioning and licensing documentation for the independent computational release. Its version DOI is 10.5281/zenodo.22798797. Scientific code, inputs, reference workbooks and recorded results are unchanged by these documentation edits.
+
+The post-cleanup audit (`validation/distribution_audit.json`) passed after extracting the distribution ZIP into a separate directory and invoking `REPRODUCE.py --validate-only` from `/tmp`. It compared 1,972,281 numeric cells, repeated the independent 1,400-profile reconciliation and passed all 85 manuscript check groups. Generated R caches were absent throughout this audit.
+---- fichiers livrés (outputs/)
+outputs/figures/Figure_1_CR_Heterogeneity_VERTICAL_600dpi.png
+outputs/figures/Figure_1_CR_Heterogeneity_VERTICAL_600dpi.tiff
+outputs/figures/Figure_1_CR_Heterogeneity_VERTICAL.pdf
+outputs/figures/Figure_1_data.csv
+outputs/figures/Supplementary_Figure_S1_600dpi.png
+outputs/figures/Supplementary_Figure_S1_600dpi.tiff
+outputs/figures/Supplementary_Figure_S1.pdf
+outputs/R_sessionInfo.txt
+outputs/Supplementary_Workbook.xlsx
+outputs/tables/Section_5_1_Lognormal_Distributions.csv
+outputs/tables/Section_5_1_Lognormal_Exceedance.csv
+outputs/tables/Section_5_1_Subjective_Survival.csv
+outputs/tables/Section_5_2_Tax.csv
+outputs/tables/Section_5_3_Policy_Risk.csv
+outputs/tables/Table_1.csv
+outputs/tables/Table_4.csv
+outputs/tables/Table_5.csv
+outputs/tables/Table_6A.csv
+outputs/tables/Table_6B.csv
+outputs/tables/Table_7.csv
+outputs/tables/Table_8.csv
+outputs/technical/independent_reconciliation.json
+outputs/technical/reference_reconciliation.json
+outputs/technical/Terminal_Age_Sensitivity_Full.csv
+outputs/technical/Terminal_Age_Sensitivity_MCVL.csv
+outputs/technical/Terminal_Age_Sensitivity_Summary.csv
+outputs/Technical_Validation_Workbook.xlsx
+---- LICENSE
+# Licences and component scope
+
+Copyright (c) 2026 Ahmed Ación López and Carlos Vidal-Meliá for their original contributions.
+
+## Original software: MIT
+# ----
+# code de sortie : 0
+# durée (s)      : 9

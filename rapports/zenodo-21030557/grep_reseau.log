@@ -1,0 +1,46 @@
+# commande : ssh sd-92569 cd ~/work/z21030557/pkg/replication-package && grep -rnEi 'urllib|requests|socket|http|ftp|wget|curl|datetime.now|time\.time' --include=*.py . | head -40
+# début    : 2026-12-24T20:16:36Z
+# ----
+./RUN_ALL.py:53:    print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+./RUN_ALL.py:55:    start_time = time.time()
+./RUN_ALL.py:66:        elapsed = time.time() - start_time
+./RUN_ALL.py:71:        elapsed = time.time() - start_time
+./RUN_ALL.py:76:        elapsed = time.time() - start_time
+./RUN_ALL.py:147:    print(f"Start Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+./RUN_ALL.py:168:    pipeline_start = time.time()
+./RUN_ALL.py:200:    pipeline_elapsed = time.time() - pipeline_start
+./replications/01c_empirical_example.py:96:    start_time = time.time()
+./replications/01c_empirical_example.py:117:    calibration_time = time.time() - start_time
+./replications/01c_empirical_example.py:138:    start_time = time.time()
+./replications/01c_empirical_example.py:140:    lp_time = time.time() - start_time
+./replications/01b_empirical_example.py:96:    start_time = time.time()
+./replications/01b_empirical_example.py:117:    calibration_time = time.time() - start_time
+./replications/01b_empirical_example.py:138:    start_time = time.time()
+./replications/01b_empirical_example.py:140:    lp_time = time.time() - start_time
+./replications/01_empirical_example.py:88:    start_time = time.time()
+./replications/01_empirical_example.py:109:    calibration_time = time.time() - start_time
+./replications/01_empirical_example.py:130:    start_time = time.time()
+./replications/01_empirical_example.py:132:    lp_time = time.time() - start_time
+./replications/01a_empirical_example.py:88:    start_time = time.time()
+./replications/01a_empirical_example.py:108:    calibration_time = time.time() - start_time
+./replications/01a_empirical_example.py:129:    start_time = time.time()
+./replications/01a_empirical_example.py:131:    lp_time = time.time() - start_time
+./simulations/montecarlo/monte_carlo.py:567:        start_time = time.time()
+./simulations/montecarlo/monte_carlo.py:619:        total_time = time.time() - start_time
+./simulations/dgp/sd_dgp.py:341:    t0 = time.time()
+./simulations/dgp/sd_dgp.py:347:    print(f"simulate: {time.time() - t0:.3f}s  df.shape={df.shape}")
+./simulations/dgp/calibrate_sd_dgp.py:367:    t0 = time.time()
+./simulations/dgp/calibrate_sd_dgp.py:370:    print(f"  calibration time: {time.time() - t0:.2f}s")
+./simulations/dgp/calibrate_sd_dgp.py:376:    t0 = time.time()
+./simulations/dgp/calibrate_sd_dgp.py:379:    print(f"  time: {time.time() - t0:.2f}s")
+./simulations/experiments/000_run_all_simulations.py:81:    print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+./simulations/experiments/000_run_all_simulations.py:84:    start_time = time.time()
+./simulations/experiments/000_run_all_simulations.py:96:        elapsed_time = time.time() - start_time
+./simulations/experiments/000_run_all_simulations.py:106:        elapsed_time = time.time() - start_time
+./simulations/experiments/000_run_all_simulations.py:117:        elapsed_time = time.time() - start_time
+./simulations/experiments/000_run_all_simulations.py:132:    print(f"Start time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+./simulations/experiments/000_run_all_simulations.py:137:    total_start_time = time.time()
+./simulations/experiments/000_run_all_simulations.py:160:    total_time = time.time() - total_start_time
+# ----
+# code de sortie : 0
+# durée (s)      : 1

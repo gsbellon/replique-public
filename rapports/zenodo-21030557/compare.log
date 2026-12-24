@@ -1,0 +1,1050 @@
+# commande : ssh sd-92569 cd ~/work/z21030557 && sh compare.sh
+# début    : 2026-12-24T20:24:03Z
+# ----
+################ run1 contre le livré
+=== CSV results/estimation
+CSV comparés : 61 ; différents : 0
+=== TEX results/tables
+--- results/tables/table1.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp table1.tex : code 0
+--- results/tables/table2.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp table2.tex : code 0
+--- results/tables/tableS3.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp tableS3.tex : code 0
+=== results/simulations (entrées des figures et tableaux, non régénérées : doivent être intactes)
+diff -r simulations : code 0
+=== figures PDF (hors verdict, information) : cmp
+pdf différent à l'octet : results/figures/figure1.pdf
+pdf différent à l'octet : results/figures/figure2.pdf
+pdf différent à l'octet : results/figures/figureS10.pdf
+pdf différent à l'octet : results/figures/figureS11.pdf
+pdf différent à l'octet : results/figures/figureS12.pdf
+pdf différent à l'octet : results/figures/figureS13.pdf
+pdf différent à l'octet : results/figures/figureS14.pdf
+pdf différent à l'octet : results/figures/figureS15.pdf
+pdf différent à l'octet : results/figures/figureS16.pdf
+pdf différent à l'octet : results/figures/figureS17.pdf
+pdf différent à l'octet : results/figures/figureS18.pdf
+pdf différent à l'octet : results/figures/figureS19.pdf
+pdf différent à l'octet : results/figures/figureS1.pdf
+pdf différent à l'octet : results/figures/figureS20.pdf
+pdf différent à l'octet : results/figures/figureS21.pdf
+pdf différent à l'octet : results/figures/figureS22.pdf
+pdf différent à l'octet : results/figures/figureS23.pdf
+pdf différent à l'octet : results/figures/figureS24.pdf
+pdf différent à l'octet : results/figures/figureS25.pdf
+pdf différent à l'octet : results/figures/figureS26.pdf
+pdf différent à l'octet : results/figures/figureS27.pdf
+pdf différent à l'octet : results/figures/figureS28.pdf
+pdf différent à l'octet : results/figures/figureS29.pdf
+pdf différent à l'octet : results/figures/figureS2.pdf
+pdf différent à l'octet : results/figures/figureS30.pdf
+pdf différent à l'octet : results/figures/figureS31.pdf
+pdf différent à l'octet : results/figures/figureS32.pdf
+pdf différent à l'octet : results/figures/figureS33.pdf
+pdf différent à l'octet : results/figures/figureS34.pdf
+pdf différent à l'octet : results/figures/figureS35.pdf
+pdf différent à l'octet : results/figures/figureS36.pdf
+pdf différent à l'octet : results/figures/figureS3.pdf
+pdf différent à l'octet : results/figures/figureS4.pdf
+pdf différent à l'octet : results/figures/figureS5.pdf
+pdf différent à l'octet : results/figures/figureS6.pdf
+pdf différent à l'octet : results/figures/figureS7.pdf
+pdf différent à l'octet : results/figures/figureS8.pdf
+pdf différent à l'octet : results/figures/figureS9.pdf
+PDF comparés : 38 ; différents à l'octet : 38
+=== data/ (entrées ; fichiers modifiés ou ajoutés par l'exécution)
+diff data : code 0
+=== Fichiers livrés absents ou ajoutés après exécution (hors __pycache__)
+35a36,56
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/local_projections.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h08.png
+38a60,80
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/local_projections.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h08.png
+41a84,104
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_00.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_01.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_02.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_03.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_04.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_05.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_06.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_07.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_08.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/local_projections.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h08.png
+44a108,128
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_00.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_01.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_02.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_03.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_04.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_05.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_06.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_07.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_08.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/local_projections.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h08.png
+47a132,152
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/local_projections.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h08.png
+50a156,176
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/local_projections.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h08.png
+53a180,200
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_00.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_01.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_02.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_03.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_04.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_05.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_06.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_07.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_08.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/local_projections.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h08.png
+56a204,224
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_00.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_01.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_02.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_03.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_04.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_05.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_06.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_07.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_08.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/local_projections.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h08.png
+59a228,248
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_00.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_01.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_02.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_03.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_04.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_05.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_06.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_07.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_08.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/local_projections.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h08.png
+63a253,273
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_00.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_01.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_02.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_03.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_04.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_05.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_06.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_07.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_08.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/local_projections.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h08.png
+66a277,297
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/local_projections.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h08.png
+69a301,321
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/local_projections.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h08.png
+72a325,345
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_00.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_01.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_02.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_03.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_04.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_05.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_06.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_07.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_08.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/local_projections.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h08.png
+75a349,369
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_00.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_01.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_02.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_03.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_04.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_05.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_06.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_07.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_08.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/local_projections.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h08.png
+78a373,393
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/local_projections.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h08.png
+81a397,417
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/local_projections.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h08.png
+84a421,441
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_00.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_01.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_02.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_03.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_04.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_05.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_06.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_07.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_08.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/local_projections.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h08.png
+87a445,465
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_00.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_01.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_02.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_03.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_04.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_05.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_06.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_07.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_08.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/local_projections.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h08.png
+90a469,489
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_00.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_01.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_02.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_03.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_04.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_05.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_06.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_07.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_08.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/local_projections.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h08.png
+93a493,513
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_00.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_01.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_02.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_03.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_04.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_05.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_06.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_07.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_08.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/local_projections.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h08.png
+code diff listes : 1
+################ run2 contre le livré
+=== CSV results/estimation
+CSV comparés : 61 ; différents : 0
+=== TEX results/tables
+--- results/tables/table1.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp table1.tex : code 0
+--- results/tables/table2.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp table2.tex : code 0
+--- results/tables/tableS3.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp tableS3.tex : code 0
+=== results/simulations (entrées des figures et tableaux, non régénérées : doivent être intactes)
+diff -r simulations : code 0
+=== figures PDF (hors verdict, information) : cmp
+pdf différent à l'octet : results/figures/figure1.pdf
+pdf différent à l'octet : results/figures/figure2.pdf
+pdf différent à l'octet : results/figures/figureS10.pdf
+pdf différent à l'octet : results/figures/figureS11.pdf
+pdf différent à l'octet : results/figures/figureS12.pdf
+pdf différent à l'octet : results/figures/figureS13.pdf
+pdf différent à l'octet : results/figures/figureS14.pdf
+pdf différent à l'octet : results/figures/figureS15.pdf
+pdf différent à l'octet : results/figures/figureS16.pdf
+pdf différent à l'octet : results/figures/figureS17.pdf
+pdf différent à l'octet : results/figures/figureS18.pdf
+pdf différent à l'octet : results/figures/figureS19.pdf
+pdf différent à l'octet : results/figures/figureS1.pdf
+pdf différent à l'octet : results/figures/figureS20.pdf
+pdf différent à l'octet : results/figures/figureS21.pdf
+pdf différent à l'octet : results/figures/figureS22.pdf
+pdf différent à l'octet : results/figures/figureS23.pdf
+pdf différent à l'octet : results/figures/figureS24.pdf
+pdf différent à l'octet : results/figures/figureS25.pdf
+pdf différent à l'octet : results/figures/figureS26.pdf
+pdf différent à l'octet : results/figures/figureS27.pdf
+pdf différent à l'octet : results/figures/figureS28.pdf
+pdf différent à l'octet : results/figures/figureS29.pdf
+pdf différent à l'octet : results/figures/figureS2.pdf
+pdf différent à l'octet : results/figures/figureS30.pdf
+pdf différent à l'octet : results/figures/figureS31.pdf
+pdf différent à l'octet : results/figures/figureS32.pdf
+pdf différent à l'octet : results/figures/figureS33.pdf
+pdf différent à l'octet : results/figures/figureS34.pdf
+pdf différent à l'octet : results/figures/figureS35.pdf
+pdf différent à l'octet : results/figures/figureS36.pdf
+pdf différent à l'octet : results/figures/figureS3.pdf
+pdf différent à l'octet : results/figures/figureS4.pdf
+pdf différent à l'octet : results/figures/figureS5.pdf
+pdf différent à l'octet : results/figures/figureS6.pdf
+pdf différent à l'octet : results/figures/figureS7.pdf
+pdf différent à l'octet : results/figures/figureS8.pdf
+pdf différent à l'octet : results/figures/figureS9.pdf
+PDF comparés : 38 ; différents à l'octet : 38
+=== data/ (entrées ; fichiers modifiés ou ajoutés par l'exécution)
+diff data : code 0
+=== Fichiers livrés absents ou ajoutés après exécution (hors __pycache__)
+35a36,56
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_goldi/GDP_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/local_projections.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi/GDP_K2020/plots/residuals/outcome_residuals_h08.png
+38a60,80
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/local_projections.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h08.png
+41a84,104
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_00.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_01.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_02.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_03.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_04.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_05.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_06.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_07.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/logs/horizon_08.log
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/local_projections.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi/PNFC_Spread/plots/residuals/outcome_residuals_h08.png
+44a108,128
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_00.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_01.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_02.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_03.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_04.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_05.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_06.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_07.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/logs/horizon_08.log
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/local_projections.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi/Risk-weighted assets/plots/residuals/outcome_residuals_h08.png
+47a132,152
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/local_projections.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi_rob/GDP_K2020/plots/residuals/outcome_residuals_h08.png
+50a156,176
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/local_projections.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h08.png
+53a180,200
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_00.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_01.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_02.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_03.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_04.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_05.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_06.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_07.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/logs/horizon_08.log
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/local_projections.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi_rob/PNFC_Spread/plots/residuals/outcome_residuals_h08.png
+56a204,224
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_00.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_01.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_02.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_03.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_04.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_05.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_06.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_07.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/logs/horizon_08.log
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/local_projections.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h08.png
+59a228,248
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_00.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_01.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_02.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_03.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_04.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_05.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_06.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_07.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/logs/horizon_08.log
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/local_projections.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi_rob/Tier 1 capital/plots/residuals/outcome_residuals_h08.png
+63a253,273
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_00.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_01.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_02.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_03.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_04.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_05.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_06.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_07.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/logs/horizon_08.log
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/local_projections.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_goldi/Tier 1 capital/plots/residuals/outcome_residuals_h08.png
+66a277,297
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_rmse/GDP_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/local_projections.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse/GDP_K2020/plots/residuals/outcome_residuals_h08.png
+69a301,321
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/local_projections.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h08.png
+72a325,345
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_00.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_01.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_02.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_03.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_04.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_05.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_06.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_07.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/logs/horizon_08.log
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/local_projections.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse/PNFC_Spread/plots/residuals/outcome_residuals_h08.png
+75a349,369
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_00.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_01.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_02.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_03.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_04.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_05.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_06.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_07.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/logs/horizon_08.log
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/local_projections.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse/Risk-weighted assets/plots/residuals/outcome_residuals_h08.png
+78a373,393
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/local_projections.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse_rob/GDP_K2020/plots/residuals/outcome_residuals_h08.png
+81a397,417
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_00.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_01.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_02.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_03.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_04.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_05.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_06.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_07.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/logs/horizon_08.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/local_projections.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Lending_K2020/plots/residuals/outcome_residuals_h08.png
+84a421,441
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_00.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_01.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_02.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_03.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_04.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_05.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_06.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_07.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/logs/horizon_08.log
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/local_projections.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse_rob/PNFC_Spread/plots/residuals/outcome_residuals_h08.png
+87a445,465
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_00.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_01.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_02.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_03.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_04.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_05.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_06.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_07.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/logs/horizon_08.log
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/local_projections.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse_rob/Risk-weighted assets/plots/residuals/outcome_residuals_h08.png
+90a469,489
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_00.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_01.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_02.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_03.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_04.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_05.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_06.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_07.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/logs/horizon_08.log
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/local_projections.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse_rob/Tier 1 capital/plots/residuals/outcome_residuals_h08.png
+93a493,513
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_00.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_01.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_02.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_03.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_04.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_05.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_06.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_07.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/logs/horizon_08.log
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/local_projections.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/h0_residuals_outcome.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/h0_residuals_treatment.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h00.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h01.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h02.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h03.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h04.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h05.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h06.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h07.png
+> ./results/estimation/calibration_rmse/Tier 1 capital/plots/residuals/outcome_residuals_h08.png
+code diff listes : 1
+################ run1 contre run2 (tolérance nulle)
+Binary files run1/results/figures/figure1.pdf and run2/results/figures/figure1.pdf differ
+Binary files run1/results/figures/figure2.pdf and run2/results/figures/figure2.pdf differ
+Binary files run1/results/figures/figureS10.pdf and run2/results/figures/figureS10.pdf differ
+Binary files run1/results/figures/figureS11.pdf and run2/results/figures/figureS11.pdf differ
+Binary files run1/results/figures/figureS12.pdf and run2/results/figures/figureS12.pdf differ
+Binary files run1/results/figures/figureS13.pdf and run2/results/figures/figureS13.pdf differ
+Binary files run1/results/figures/figureS14.pdf and run2/results/figures/figureS14.pdf differ
+Binary files run1/results/figures/figureS15.pdf and run2/results/figures/figureS15.pdf differ
+Binary files run1/results/figures/figureS16.pdf and run2/results/figures/figureS16.pdf differ
+Binary files run1/results/figures/figureS17.pdf and run2/results/figures/figureS17.pdf differ
+Binary files run1/results/figures/figureS18.pdf and run2/results/figures/figureS18.pdf differ
+Binary files run1/results/figures/figureS19.pdf and run2/results/figures/figureS19.pdf differ
+Binary files run1/results/figures/figureS1.pdf and run2/results/figures/figureS1.pdf differ
+Binary files run1/results/figures/figureS20.pdf and run2/results/figures/figureS20.pdf differ
+Binary files run1/results/figures/figureS21.pdf and run2/results/figures/figureS21.pdf differ
+Binary files run1/results/figures/figureS22.pdf and run2/results/figures/figureS22.pdf differ
+Binary files run1/results/figures/figureS23.pdf and run2/results/figures/figureS23.pdf differ
+Binary files run1/results/figures/figureS24.pdf and run2/results/figures/figureS24.pdf differ
+Binary files run1/results/figures/figureS25.pdf and run2/results/figures/figureS25.pdf differ
+Binary files run1/results/figures/figureS26.pdf and run2/results/figures/figureS26.pdf differ
+Binary files run1/results/figures/figureS27.pdf and run2/results/figures/figureS27.pdf differ
+Binary files run1/results/figures/figureS28.pdf and run2/results/figures/figureS28.pdf differ
+Binary files run1/results/figures/figureS29.pdf and run2/results/figures/figureS29.pdf differ
+Binary files run1/results/figures/figureS2.pdf and run2/results/figures/figureS2.pdf differ
+Binary files run1/results/figures/figureS30.pdf and run2/results/figures/figureS30.pdf differ
+Binary files run1/results/figures/figureS31.pdf and run2/results/figures/figureS31.pdf differ
+Binary files run1/results/figures/figureS32.pdf and run2/results/figures/figureS32.pdf differ
+Binary files run1/results/figures/figureS33.pdf and run2/results/figures/figureS33.pdf differ
+Binary files run1/results/figures/figureS34.pdf and run2/results/figures/figureS34.pdf differ
+Binary files run1/results/figures/figureS35.pdf and run2/results/figures/figureS35.pdf differ
+Binary files run1/results/figures/figureS36.pdf and run2/results/figures/figureS36.pdf differ
+Binary files run1/results/figures/figureS3.pdf and run2/results/figures/figureS3.pdf differ
+Binary files run1/results/figures/figureS4.pdf and run2/results/figures/figureS4.pdf differ
+Binary files run1/results/figures/figureS5.pdf and run2/results/figures/figureS5.pdf differ
+Binary files run1/results/figures/figureS6.pdf and run2/results/figures/figureS6.pdf differ
+Binary files run1/results/figures/figureS7.pdf and run2/results/figures/figureS7.pdf differ
+Binary files run1/results/figures/figureS8.pdf and run2/results/figures/figureS8.pdf differ
+Binary files run1/results/figures/figureS9.pdf and run2/results/figures/figureS9.pdf differ
+diff -r run1/results run2/results : code 1
+# ----
+# code de sortie : 0
+# durée (s)      : 4

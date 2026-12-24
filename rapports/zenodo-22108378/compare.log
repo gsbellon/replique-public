@@ -1,0 +1,765 @@
+# commande : ssh sd-92569 cd ~/work/z22108378 && sh compare.sh
+# début    : 2026-12-21T20:46:17Z
+# ----
+################ run1 contre le livré
+=== 1. CSV de output_final/ et data_simulated/ (compare_csv.py --rtol 1e-6 --atol 1e-9)
+--- output_final/table10_altruism_largest_v.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table11_altruism_bootstrap_ad_test.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table11_altruism_mle.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table11_risk_bootstrap_ad_test.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table11_risk_mle.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table1a_risk_menus.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table1b_altruism_menus.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table3_risk_nonrationalizable_quantiles.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table4_altruism_warp_violations.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table5_altruism_median_alpha.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table7_risk_mass_at0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table8_risk_largest_r.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table9_altruism_mass_at0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/altruism_choice_data_n160.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/altruism_choice_data_n20.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/altruism_choice_data_n480.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/altruism_choice_data_n80.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/altruism_menu_data.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/risk_choice_data_n160.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/risk_choice_data_n20.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/risk_choice_data_n480.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/risk_choice_data_n80.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/risk_menu_data.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== 2. .tex (cmp, puis diff)
+--- cmp output_final/table10_altruism_largest_v.tex
+pkg/Replication package/output_final/table10_altruism_largest_v.tex run1/output_final/table10_altruism_largest_v.tex differ: byte 14, line 1
+code cmp : 1
+1,48c1,48
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c|c|c}
+< \hline
+< Menu & \textbackslash{}pi\_j & 20 obs & 80 obs & 160 obs & 480 obs\\
+< \hline
+< 1 & 7.064 & 0.045 & 0.045 & 0.045 & 0.058\\
+< \hline
+< 2 & 6.208 & 0.037 & 0.056 & 0.072 & 0.077\\
+< \hline
+< 3 & 2.512 & 0.154 & 0.254 & 0.255 & 0.421\\
+< \hline
+< 4 & 1.977 & 0.294 & 0.394 & 0.415 & 0.499\\
+< \hline
+< 5 & 1.963 & 0.168 & 0.359 & 0.310 & 0.566\\
+< \hline
+< 6 & 1.856 & 0.310 & 0.294 & 0.330 & 0.585\\
+< \hline
+< 7 & 1.805 & 0.213 & 0.464 & 0.613 & 0.629\\
+--- cmp output_final/table1a_risk_menus.tex
+pkg/Replication package/output_final/table1a_risk_menus.tex run1/output_final/table1a_risk_menus.tex differ: byte 14, line 1
+code cmp : 1
+1,50c1,50
+< \begin{table}
+< \centering
+< \caption{Risk: Menus indexed by \phi_j (Table 1A Appendix D)}
+< \centering
+< \begin{tabular}[t]{c|c|c|c|c|c|c}
+< \hline
+< Menu & \textbackslash{}phi\_j & \textbackslash{}pi\_1 & \textbackslash{}pi\_2 & q\_1 & \textbackslash{}phi\_1 & \textbackslash{}phi\_2\\
+< \hline
+< 1 & 1.019 & 0.024 & 0.011 & 0.696 & 0.034 & 0.035\\
+< \hline
+< 2 & 1.168 & 0.025 & 0.045 & 0.393 & 0.064 & 0.074\\
+< \hline
+< 3 & 1.216 & 0.043 & 0.052 & 0.500 & 0.085 & 0.103\\
+< \hline
+< 4 & 1.360 & 0.068 & 0.051 & 0.644 & 0.106 & 0.144\\
+< \hline
+< 5 & 1.364 & 0.054 & 0.099 & 0.425 & 0.126 & 0.172\\
+< \hline
+< 6 & 1.374 & 0.075 & 0.051 & 0.669 & 0.112 & 0.154\\
+--- cmp output_final/table1b_altruism_menus.tex
+pkg/Replication package/output_final/table1b_altruism_menus.tex run1/output_final/table1b_altruism_menus.tex differ: byte 14, line 1
+code cmp : 1
+1,50c1,50
+< \begin{table}
+< \centering
+< \caption{Altruism: Menus indexed by \pi_j (Table 1B Appendix D)}
+< \centering
+< \begin{tabular}[t]{c|c|c|c}
+< \hline
+< Menu & \textbackslash{}pi\_j & \textbackslash{}pi\_1 & \textbackslash{}pi\_2\\
+< \hline
+< 1 & 7.064 & 0.010 & 0.071\\
+< \hline
+< 2 & 6.208 & 0.013 & 0.081\\
+< \hline
+< 3 & 2.512 & 0.026 & 0.066\\
+< \hline
+< 4 & 1.977 & 0.046 & 0.091\\
+< \hline
+< 5 & 1.963 & 0.045 & 0.088\\
+< \hline
+< 6 & 1.856 & 0.039 & 0.073\\
+--- cmp output_final/table6_altruism_ad_test.tex
+pkg/Replication package/output_final/table6_altruism_ad_test.tex run1/output_final/table6_altruism_ad_test.tex differ: byte 14, line 1
+code cmp : 1
+1,16c1,16
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c}
+< \hline
+< N obs & AD Statistic & Stand. AD Stat. & Asymp p-value\\
+< \hline
+< 20 obs & 17.216 & -0.553 & 0.690\\
+< \hline
+< 80 obs & 15.053 & -1.197 & 0.899\\
+< \hline
+< 160 obs & 16.039 & -0.895 & 0.815\\
+< \hline
+< 480 obs & 15.604 & -1.024 & 0.854\\
+< \hline
+< \end{tabular}
+< \end{table}
+---
+> \begin{table}
+> \centering
+--- cmp output_final/table6_risk_ad_test.tex
+pkg/Replication package/output_final/table6_risk_ad_test.tex run1/output_final/table6_risk_ad_test.tex differ: byte 14, line 1
+code cmp : 1
+1,16c1,16
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c}
+< \hline
+< N obs & AD Statistic & Stand. AD Stat. & Asymp p-value\\
+< \hline
+< 20 obs & 17.499 & -0.465 & 0.655\\
+< \hline
+< 80 obs & 17.858 & -0.346 & 0.606\\
+< \hline
+< 160 obs & 18.695 & -0.092 & 0.501\\
+< \hline
+< 480 obs & 15.213 & -1.142 & 0.886\\
+< \hline
+< \end{tabular}
+< \end{table}
+---
+> \begin{table}
+> \centering
+--- cmp output_final/table7_risk_mass_at0.tex
+pkg/Replication package/output_final/table7_risk_mass_at0.tex run1/output_final/table7_risk_mass_at0.tex differ: byte 14, line 1
+code cmp : 1
+1,48c1,48
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c|c|c}
+< \hline
+< Menu & \textbackslash{}Phi\_j & 20 obs & 80 obs & 160 obs & 480 obs\\
+< \hline
+< 1 & 1.019 & 5 & 8.75 & 9.375 & 13.958\\
+< \hline
+< 2 & 1.168 & 5 & 10.00 & 15.000 & 12.292\\
+< \hline
+< 3 & 1.216 & 15 & 13.75 & 17.500 & 11.875\\
+< \hline
+< 4 & 1.360 & 10 & 16.25 & 12.500 & 10.625\\
+< \hline
+< 5 & 1.364 & 15 & 21.25 & 8.750 & 10.833\\
+< \hline
+< 6 & 1.374 & 10 & 13.75 & 15.625 & 11.667\\
+< \hline
+< 7 & 1.532 & 10 & 10.00 & 10.000 & 12.500\\
+--- cmp output_final/table8_risk_largest_r.tex
+pkg/Replication package/output_final/table8_risk_largest_r.tex run1/output_final/table8_risk_largest_r.tex differ: byte 14, line 1
+code cmp : 1
+1,48c1,48
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c|c|c}
+< \hline
+< Menu & \textbackslash{}Phi\_j & 20 obs & 80 obs & 160 obs & 480 obs\\
+< \hline
+< 1 & 1.019 & 0.989 & 0.990 & 0.990 & 0.992\\
+< \hline
+< 2 & 1.168 & 0.906 & 0.917 & 0.925 & 0.946\\
+< \hline
+< 3 & 1.216 & 0.905 & 0.895 & 0.924 & 0.925\\
+< \hline
+< 4 & 1.360 & 0.777 & 0.857 & 0.883 & 0.888\\
+< \hline
+< 5 & 1.364 & 0.835 & 0.880 & 0.894 & 0.880\\
+< \hline
+< 6 & 1.374 & 0.836 & 0.879 & 0.837 & 0.891\\
+< \hline
+< 7 & 1.532 & 0.784 & 0.842 & 0.843 & 0.832\\
+--- cmp output_final/table9_altruism_mass_at0.tex
+pkg/Replication package/output_final/table9_altruism_mass_at0.tex run1/output_final/table9_altruism_mass_at0.tex differ: byte 14, line 1
+code cmp : 1
+1,48c1,48
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c|c|c}
+< \hline
+< Menu & \textbackslash{}pi\_j & 20 obs & 80 obs & 160 obs & 480 obs\\
+< \hline
+< 1 & 7.064 & 25 & 26.25 & 23.750 & 24.375\\
+< \hline
+< 2 & 6.208 & 20 & 21.25 & 25.000 & 26.042\\
+< \hline
+< 3 & 2.512 & 35 & 21.25 & 24.375 & 25.417\\
+< \hline
+< 4 & 1.977 & 25 & 28.75 & 27.500 & 23.750\\
+< \hline
+< 5 & 1.963 & 30 & 20.00 & 22.500 & 28.542\\
+< \hline
+< 6 & 1.856 & 15 & 28.75 & 28.125 & 30.000\\
+< \hline
+< 7 & 1.805 & 25 & 21.25 & 24.375 & 27.917\\
+=== 3. Figures (sha256sum, information ; hors verdict)
+b54ce602ea759f2943cdbc3767cb90ae33a9639db5ede214a6e0e2492a1528bf  pkg/Replication package/output_final/figure1a_risk.png
+b9982caa89bbda2ed7e0e9db89ed0057dbb88a268d2b49c85ed6bd9f7499bb58  run1/output_final/figure1a_risk.png
+707f2a44ea599472e63d232c60129b2deb770f392eedfd779fc782cb64ff87c4  pkg/Replication package/output_final/figure1b_altruism.png
+75961cb80b9b773ec8f82e837763fcd551dd33a42bff366da438fc009dd47b2e  run1/output_final/figure1b_altruism.png
+be673c38d71c99d1bb176e63e050a1e7dc316a1bf2e03d3a4e8a810f02ef019c  pkg/Replication package/output_final/figure3a_risk.png
+8e776ce57a55f4cd92d74820b158bb1d125cdd3e1b6868da1f39399a16b113c8  run1/output_final/figure3a_risk.png
+be30cb94fd3118af55d2f896fd711f78d5a0020205d2ba0394392403fda3aad2  pkg/Replication package/output_final/figure3b_altruism.png
+0d51eec9cc369121744f8474a7217bf3080add4b5adba5621338df3b7410b999  run1/output_final/figure3b_altruism.png
+8d742acdbf799aa8195d82ff20b7916ac849b946913bfd4dd7d64e5c8d42be41  pkg/Replication package/output_final/figure4a_risk.png
+050e70ad71aa1f4ad8e7b5fbcce5522478c33151e118a5e666b8190b39e2e2c2  run1/output_final/figure4a_risk.png
+cb814d4913b579c04051287f0521967424b05b9db90e5a3f09cb85b29a31d671  pkg/Replication package/output_final/figure4b_altruism.png
+ec386be5c1930210e1676027d20f195281deba6b656cd31dd752b8e77ee848e7  run1/output_final/figure4b_altruism.png
+657be78ff29363d9fad0cd4dfdb93caa6de904332b6c66013e67118734451f96  pkg/Replication package/output_final/figure2_risk_n160.pdf
+04539b3041075683f9ec34616ae3bd850d295cf75022eada3342075564d055a9  run1/output_final/figure2_risk_n160.pdf
+9ddebc24572d63ad7e00b4a02ea04d317b072b78e03e0af429fc63886be6abcc  pkg/Replication package/output_final/figure2_risk_n20.pdf
+88c7c28fdeb40f40cd22b7ec0f4a95d5afb28adf2c67201cd11de80094931580  run1/output_final/figure2_risk_n20.pdf
+b9e1971cd6282341f00f357e1425ec1230d5755d7bb13e85677a63d36a3962a3  pkg/Replication package/output_final/figure2_risk_n480.pdf
+60a026b785743558da17e955db2baa858392cebb258378f58272777ce5135fc0  run1/output_final/figure2_risk_n480.pdf
+e9e5850dc4055a65882898c5d4ba6aa3f50c07969d603c259fd7b4da7b40c49e  pkg/Replication package/output_final/figure2_risk_n80.pdf
+974736ba530a905a57f2767f521f519e16f0cbba0a2f1af2899e9f1099f64339  run1/output_final/figure2_risk_n80.pdf
+=== 4. Hors verdict : session_info.txt et run_log.txt
+1,37c1,40
+< R version 4.3.2 (2023-10-31 ucrt)
+< Platform: x86_64-w64-mingw32/x64 (64-bit)
+< Running under: Windows 11 x64 (build 26200)
+< 
+< Matrix products: default
+< 
+< 
+< locale:
+< [1] LC_COLLATE=Spanish_Spain.utf8  LC_CTYPE=Spanish_Spain.utf8   
+< [3] LC_MONETARY=Spanish_Spain.utf8 LC_NUMERIC=C                  
+< [5] LC_TIME=Spanish_Spain.utf8    
+< 
+< time zone: Europe/Madrid
+< tzcode source: internal
+< 
+< attached base packages:
+< [1] stats     graphics  grDevices utils     datasets  methods   base     
+< 
+< other attached packages:
+<  [1] kSamples_1.2-10     SuppDists_1.1-9.9   textshape_1.7.5    
+<  [4] latex2exp_0.9.6     kableExtra_1.4.0    future.apply_1.11.0
+<  [7] future_1.33.0       igraph_2.0.3        tidyr_1.3.0        
+< [10] stringr_1.5.0       ggplot2_3.5.1       dplyr_1.1.2        
+< 
+< loaded via a namespace (and not attached):
+<  [1] utf8_1.2.3        generics_0.1.3    xml2_1.3.5        stringi_1.7.12   
+<  [5] listenv_0.9.0     digest_0.6.33     magrittr_2.0.3    evaluate_0.21    
+<  [9] grid_4.3.2        fastmap_1.1.1     purrr_1.0.1       fansi_1.0.4      
+< [13] viridisLite_0.4.2 scales_1.3.0      textshaping_0.3.6 codetools_0.2-19 
+< [17] cli_3.6.1         rlang_1.1.1       parallelly_1.36.0 munsell_0.5.0    
+< [21] withr_2.5.0       tools_4.3.2       parallel_4.3.2    colorspace_2.1-0 
+< [25] globals_0.16.2    vctrs_0.6.3       R6_2.5.1          lifecycle_1.0.4  
+< [29] ragg_1.2.5        pkgconfig_2.0.3   pillar_1.9.0      gtable_0.3.6     
+< [33] glue_1.6.2        data.table_1.15.4 systemfonts_1.0.4 xfun_0.39        
+< [37] tibble_3.2.1      tidyselect_1.2.0  rstudioapi_0.15.0 knitr_1.43       
+< [41] farver_2.1.1      htmltools_0.5.5   labeling_0.4.2    rmarkdown_2.23   
+< [45] svglite_2.1.3     compiler_4.3.2   
+---
+> R version 4.3.2 (2023-10-31)
+> Platform: x86_64-pc-linux-gnu (64-bit)
+> Running under: Ubuntu 22.04.4 LTS
+> 
+> Matrix products: default
+> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.20.so;  LAPACK version 3.10.0
+> 
+> locale:
+>  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+>  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+>  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+>  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+>  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+> [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+> 
+> time zone: Etc/UTC
+> tzcode source: system (glibc)
+> 
+> attached base packages:
+> [1] stats     graphics  grDevices utils     datasets  methods   base     
+> 
+> other attached packages:
+>  [1] kSamples_1.2-10     SuppDists_1.1-9.9   textshape_1.7.5    
+>  [4] latex2exp_0.9.6     kableExtra_1.4.0    future.apply_1.11.0
+>  [7] future_1.33.0       igraph_2.0.3        tidyr_1.3.0        
+> [10] stringr_1.5.0       ggplot2_3.5.1       dplyr_1.1.2        
+> 
+> loaded via a namespace (and not attached):
+>  [1] utf8_1.2.3        generics_0.1.3    xml2_1.3.5        stringi_1.7.12   
+>  [5] listenv_0.9.0     digest_0.6.33     magrittr_2.0.3    evaluate_0.21    
+>  [9] grid_4.3.2        fastmap_1.1.1     purrr_1.0.1       fansi_1.0.4      
+> [13] viridisLite_0.4.2 scales_1.3.0      codetools_0.2-19  cli_3.6.1        
+> [17] rlang_1.1.1       parallelly_1.36.0 munsell_0.5.0     withr_2.5.0      
+> [21] tools_4.3.2       parallel_4.3.2    colorspace_2.1-0  globals_0.16.2   
+> [25] vctrs_0.6.3       R6_2.5.1          lifecycle_1.0.4   pkgconfig_2.0.3  
+> [29] pillar_1.9.0      gtable_0.3.6      glue_1.6.2        data.table_1.15.4
+> [33] systemfonts_1.0.4 xfun_0.39         tibble_3.2.1      tidyselect_1.2.0 
+> [37] rstudioapi_0.15.0 knitr_1.43        farver_2.1.1      htmltools_0.5.5  
+> [41] labeling_0.4.2    rmarkdown_2.23    svglite_2.1.3     compiler_4.3.2   
+2026-12-21 20:31:09  Run started 
+2026-12-21 20:31:10  Risk data simulated 
+2026-12-21 20:31:12  Risk Bellman-Ford routine started 
+2026-12-21 20:31:39  Risk Bellman-Ford routine completed 
+2026-12-21 20:31:41  Risk semi-parametric analysis completed 
+2026-12-21 20:31:43  Risk parametric bootstrap started 
+2026-12-21 20:32:27  Risk parametric bootstrap completed 
+2026-12-21 20:32:27  Altruism data simulated 
+2026-12-21 20:32:28  Altruism nonparametric analysis completed 
+2026-12-21 20:35:56  Altruism alpha recovery completed 
+2026-12-21 20:35:57  Altruism semi-parametric analysis completed 
+2026-12-21 20:36:00  Altruism parametric bootstrap started 
+2026-12-21 20:37:05  Altruism parametric bootstrap completed 
+2026-12-21 20:37:05  Run completed. Total elapsed: 5.9 minutes 
+=== 5. Fichiers livrés absents après exécution
+51a52
+> ./Rplots.pdf
+code diff listes : 1
+################ run2 contre le livré
+=== 1. CSV de output_final/ et data_simulated/ (compare_csv.py --rtol 1e-6 --atol 1e-9)
+--- output_final/table10_altruism_largest_v.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table11_altruism_bootstrap_ad_test.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table11_altruism_mle.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table11_risk_bootstrap_ad_test.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table11_risk_mle.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table1a_risk_menus.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table1b_altruism_menus.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table3_risk_nonrationalizable_quantiles.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table4_altruism_warp_violations.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table5_altruism_median_alpha.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table7_risk_mass_at0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table8_risk_largest_r.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- output_final/table9_altruism_mass_at0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/altruism_choice_data_n160.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/altruism_choice_data_n20.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/altruism_choice_data_n480.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/altruism_choice_data_n80.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/altruism_menu_data.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/risk_choice_data_n160.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/risk_choice_data_n20.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/risk_choice_data_n480.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/risk_choice_data_n80.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- data_simulated/risk_menu_data.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== 2. .tex (cmp, puis diff)
+--- cmp output_final/table10_altruism_largest_v.tex
+pkg/Replication package/output_final/table10_altruism_largest_v.tex run2/output_final/table10_altruism_largest_v.tex differ: byte 14, line 1
+code cmp : 1
+1,48c1,48
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c|c|c}
+< \hline
+< Menu & \textbackslash{}pi\_j & 20 obs & 80 obs & 160 obs & 480 obs\\
+< \hline
+< 1 & 7.064 & 0.045 & 0.045 & 0.045 & 0.058\\
+< \hline
+< 2 & 6.208 & 0.037 & 0.056 & 0.072 & 0.077\\
+< \hline
+< 3 & 2.512 & 0.154 & 0.254 & 0.255 & 0.421\\
+< \hline
+< 4 & 1.977 & 0.294 & 0.394 & 0.415 & 0.499\\
+< \hline
+< 5 & 1.963 & 0.168 & 0.359 & 0.310 & 0.566\\
+< \hline
+< 6 & 1.856 & 0.310 & 0.294 & 0.330 & 0.585\\
+< \hline
+< 7 & 1.805 & 0.213 & 0.464 & 0.613 & 0.629\\
+--- cmp output_final/table1a_risk_menus.tex
+pkg/Replication package/output_final/table1a_risk_menus.tex run2/output_final/table1a_risk_menus.tex differ: byte 14, line 1
+code cmp : 1
+1,50c1,50
+< \begin{table}
+< \centering
+< \caption{Risk: Menus indexed by \phi_j (Table 1A Appendix D)}
+< \centering
+< \begin{tabular}[t]{c|c|c|c|c|c|c}
+< \hline
+< Menu & \textbackslash{}phi\_j & \textbackslash{}pi\_1 & \textbackslash{}pi\_2 & q\_1 & \textbackslash{}phi\_1 & \textbackslash{}phi\_2\\
+< \hline
+< 1 & 1.019 & 0.024 & 0.011 & 0.696 & 0.034 & 0.035\\
+< \hline
+< 2 & 1.168 & 0.025 & 0.045 & 0.393 & 0.064 & 0.074\\
+< \hline
+< 3 & 1.216 & 0.043 & 0.052 & 0.500 & 0.085 & 0.103\\
+< \hline
+< 4 & 1.360 & 0.068 & 0.051 & 0.644 & 0.106 & 0.144\\
+< \hline
+< 5 & 1.364 & 0.054 & 0.099 & 0.425 & 0.126 & 0.172\\
+< \hline
+< 6 & 1.374 & 0.075 & 0.051 & 0.669 & 0.112 & 0.154\\
+--- cmp output_final/table1b_altruism_menus.tex
+pkg/Replication package/output_final/table1b_altruism_menus.tex run2/output_final/table1b_altruism_menus.tex differ: byte 14, line 1
+code cmp : 1
+1,50c1,50
+< \begin{table}
+< \centering
+< \caption{Altruism: Menus indexed by \pi_j (Table 1B Appendix D)}
+< \centering
+< \begin{tabular}[t]{c|c|c|c}
+< \hline
+< Menu & \textbackslash{}pi\_j & \textbackslash{}pi\_1 & \textbackslash{}pi\_2\\
+< \hline
+< 1 & 7.064 & 0.010 & 0.071\\
+< \hline
+< 2 & 6.208 & 0.013 & 0.081\\
+< \hline
+< 3 & 2.512 & 0.026 & 0.066\\
+< \hline
+< 4 & 1.977 & 0.046 & 0.091\\
+< \hline
+< 5 & 1.963 & 0.045 & 0.088\\
+< \hline
+< 6 & 1.856 & 0.039 & 0.073\\
+--- cmp output_final/table6_altruism_ad_test.tex
+pkg/Replication package/output_final/table6_altruism_ad_test.tex run2/output_final/table6_altruism_ad_test.tex differ: byte 14, line 1
+code cmp : 1
+1,16c1,16
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c}
+< \hline
+< N obs & AD Statistic & Stand. AD Stat. & Asymp p-value\\
+< \hline
+< 20 obs & 17.216 & -0.553 & 0.690\\
+< \hline
+< 80 obs & 15.053 & -1.197 & 0.899\\
+< \hline
+< 160 obs & 16.039 & -0.895 & 0.815\\
+< \hline
+< 480 obs & 15.604 & -1.024 & 0.854\\
+< \hline
+< \end{tabular}
+< \end{table}
+---
+> \begin{table}
+> \centering
+--- cmp output_final/table6_risk_ad_test.tex
+pkg/Replication package/output_final/table6_risk_ad_test.tex run2/output_final/table6_risk_ad_test.tex differ: byte 14, line 1
+code cmp : 1
+1,16c1,16
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c}
+< \hline
+< N obs & AD Statistic & Stand. AD Stat. & Asymp p-value\\
+< \hline
+< 20 obs & 17.499 & -0.465 & 0.655\\
+< \hline
+< 80 obs & 17.858 & -0.346 & 0.606\\
+< \hline
+< 160 obs & 18.695 & -0.092 & 0.501\\
+< \hline
+< 480 obs & 15.213 & -1.142 & 0.886\\
+< \hline
+< \end{tabular}
+< \end{table}
+---
+> \begin{table}
+> \centering
+--- cmp output_final/table7_risk_mass_at0.tex
+pkg/Replication package/output_final/table7_risk_mass_at0.tex run2/output_final/table7_risk_mass_at0.tex differ: byte 14, line 1
+code cmp : 1
+1,48c1,48
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c|c|c}
+< \hline
+< Menu & \textbackslash{}Phi\_j & 20 obs & 80 obs & 160 obs & 480 obs\\
+< \hline
+< 1 & 1.019 & 5 & 8.75 & 9.375 & 13.958\\
+< \hline
+< 2 & 1.168 & 5 & 10.00 & 15.000 & 12.292\\
+< \hline
+< 3 & 1.216 & 15 & 13.75 & 17.500 & 11.875\\
+< \hline
+< 4 & 1.360 & 10 & 16.25 & 12.500 & 10.625\\
+< \hline
+< 5 & 1.364 & 15 & 21.25 & 8.750 & 10.833\\
+< \hline
+< 6 & 1.374 & 10 & 13.75 & 15.625 & 11.667\\
+< \hline
+< 7 & 1.532 & 10 & 10.00 & 10.000 & 12.500\\
+--- cmp output_final/table8_risk_largest_r.tex
+pkg/Replication package/output_final/table8_risk_largest_r.tex run2/output_final/table8_risk_largest_r.tex differ: byte 14, line 1
+code cmp : 1
+1,48c1,48
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c|c|c}
+< \hline
+< Menu & \textbackslash{}Phi\_j & 20 obs & 80 obs & 160 obs & 480 obs\\
+< \hline
+< 1 & 1.019 & 0.989 & 0.990 & 0.990 & 0.992\\
+< \hline
+< 2 & 1.168 & 0.906 & 0.917 & 0.925 & 0.946\\
+< \hline
+< 3 & 1.216 & 0.905 & 0.895 & 0.924 & 0.925\\
+< \hline
+< 4 & 1.360 & 0.777 & 0.857 & 0.883 & 0.888\\
+< \hline
+< 5 & 1.364 & 0.835 & 0.880 & 0.894 & 0.880\\
+< \hline
+< 6 & 1.374 & 0.836 & 0.879 & 0.837 & 0.891\\
+< \hline
+< 7 & 1.532 & 0.784 & 0.842 & 0.843 & 0.832\\
+--- cmp output_final/table9_altruism_mass_at0.tex
+pkg/Replication package/output_final/table9_altruism_mass_at0.tex run2/output_final/table9_altruism_mass_at0.tex differ: byte 14, line 1
+code cmp : 1
+1,48c1,48
+< \begin{table}
+< \centering
+< \begin{tabular}[t]{c|c|c|c|c|c}
+< \hline
+< Menu & \textbackslash{}pi\_j & 20 obs & 80 obs & 160 obs & 480 obs\\
+< \hline
+< 1 & 7.064 & 25 & 26.25 & 23.750 & 24.375\\
+< \hline
+< 2 & 6.208 & 20 & 21.25 & 25.000 & 26.042\\
+< \hline
+< 3 & 2.512 & 35 & 21.25 & 24.375 & 25.417\\
+< \hline
+< 4 & 1.977 & 25 & 28.75 & 27.500 & 23.750\\
+< \hline
+< 5 & 1.963 & 30 & 20.00 & 22.500 & 28.542\\
+< \hline
+< 6 & 1.856 & 15 & 28.75 & 28.125 & 30.000\\
+< \hline
+< 7 & 1.805 & 25 & 21.25 & 24.375 & 27.917\\
+=== 3. Figures (sha256sum, information ; hors verdict)
+b54ce602ea759f2943cdbc3767cb90ae33a9639db5ede214a6e0e2492a1528bf  pkg/Replication package/output_final/figure1a_risk.png
+b9982caa89bbda2ed7e0e9db89ed0057dbb88a268d2b49c85ed6bd9f7499bb58  run2/output_final/figure1a_risk.png
+707f2a44ea599472e63d232c60129b2deb770f392eedfd779fc782cb64ff87c4  pkg/Replication package/output_final/figure1b_altruism.png
+75961cb80b9b773ec8f82e837763fcd551dd33a42bff366da438fc009dd47b2e  run2/output_final/figure1b_altruism.png
+be673c38d71c99d1bb176e63e050a1e7dc316a1bf2e03d3a4e8a810f02ef019c  pkg/Replication package/output_final/figure3a_risk.png
+8e776ce57a55f4cd92d74820b158bb1d125cdd3e1b6868da1f39399a16b113c8  run2/output_final/figure3a_risk.png
+be30cb94fd3118af55d2f896fd711f78d5a0020205d2ba0394392403fda3aad2  pkg/Replication package/output_final/figure3b_altruism.png
+0d51eec9cc369121744f8474a7217bf3080add4b5adba5621338df3b7410b999  run2/output_final/figure3b_altruism.png
+8d742acdbf799aa8195d82ff20b7916ac849b946913bfd4dd7d64e5c8d42be41  pkg/Replication package/output_final/figure4a_risk.png
+050e70ad71aa1f4ad8e7b5fbcce5522478c33151e118a5e666b8190b39e2e2c2  run2/output_final/figure4a_risk.png
+cb814d4913b579c04051287f0521967424b05b9db90e5a3f09cb85b29a31d671  pkg/Replication package/output_final/figure4b_altruism.png
+ec386be5c1930210e1676027d20f195281deba6b656cd31dd752b8e77ee848e7  run2/output_final/figure4b_altruism.png
+657be78ff29363d9fad0cd4dfdb93caa6de904332b6c66013e67118734451f96  pkg/Replication package/output_final/figure2_risk_n160.pdf
+f1ceadc93a739c9e3a6163cc4595de1ba50d7d331ac277cec787ee7f2872febe  run2/output_final/figure2_risk_n160.pdf
+9ddebc24572d63ad7e00b4a02ea04d317b072b78e03e0af429fc63886be6abcc  pkg/Replication package/output_final/figure2_risk_n20.pdf
+8aacda38c81c5d965d42fba6fc891e7b81804bfc986179a3f493719addc7f34d  run2/output_final/figure2_risk_n20.pdf
+b9e1971cd6282341f00f357e1425ec1230d5755d7bb13e85677a63d36a3962a3  pkg/Replication package/output_final/figure2_risk_n480.pdf
+7474e91cfc3c8d4b3d05b5f5a6cf98bf8f6c029fda7da9ce0196d4e2e83c8707  run2/output_final/figure2_risk_n480.pdf
+e9e5850dc4055a65882898c5d4ba6aa3f50c07969d603c259fd7b4da7b40c49e  pkg/Replication package/output_final/figure2_risk_n80.pdf
+fe27f58e9f9ed99ab1c2eb3b249a75aa3edc72073436511b7db29959016ceb28  run2/output_final/figure2_risk_n80.pdf
+=== 4. Hors verdict : session_info.txt et run_log.txt
+1,37c1,40
+< R version 4.3.2 (2023-10-31 ucrt)
+< Platform: x86_64-w64-mingw32/x64 (64-bit)
+< Running under: Windows 11 x64 (build 26200)
+< 
+< Matrix products: default
+< 
+< 
+< locale:
+< [1] LC_COLLATE=Spanish_Spain.utf8  LC_CTYPE=Spanish_Spain.utf8   
+< [3] LC_MONETARY=Spanish_Spain.utf8 LC_NUMERIC=C                  
+< [5] LC_TIME=Spanish_Spain.utf8    
+< 
+< time zone: Europe/Madrid
+< tzcode source: internal
+< 
+< attached base packages:
+< [1] stats     graphics  grDevices utils     datasets  methods   base     
+< 
+< other attached packages:
+<  [1] kSamples_1.2-10     SuppDists_1.1-9.9   textshape_1.7.5    
+<  [4] latex2exp_0.9.6     kableExtra_1.4.0    future.apply_1.11.0
+<  [7] future_1.33.0       igraph_2.0.3        tidyr_1.3.0        
+< [10] stringr_1.5.0       ggplot2_3.5.1       dplyr_1.1.2        
+< 
+< loaded via a namespace (and not attached):
+<  [1] utf8_1.2.3        generics_0.1.3    xml2_1.3.5        stringi_1.7.12   
+<  [5] listenv_0.9.0     digest_0.6.33     magrittr_2.0.3    evaluate_0.21    
+<  [9] grid_4.3.2        fastmap_1.1.1     purrr_1.0.1       fansi_1.0.4      
+< [13] viridisLite_0.4.2 scales_1.3.0      textshaping_0.3.6 codetools_0.2-19 
+< [17] cli_3.6.1         rlang_1.1.1       parallelly_1.36.0 munsell_0.5.0    
+< [21] withr_2.5.0       tools_4.3.2       parallel_4.3.2    colorspace_2.1-0 
+< [25] globals_0.16.2    vctrs_0.6.3       R6_2.5.1          lifecycle_1.0.4  
+< [29] ragg_1.2.5        pkgconfig_2.0.3   pillar_1.9.0      gtable_0.3.6     
+< [33] glue_1.6.2        data.table_1.15.4 systemfonts_1.0.4 xfun_0.39        
+< [37] tibble_3.2.1      tidyselect_1.2.0  rstudioapi_0.15.0 knitr_1.43       
+< [41] farver_2.1.1      htmltools_0.5.5   labeling_0.4.2    rmarkdown_2.23   
+< [45] svglite_2.1.3     compiler_4.3.2   
+---
+> R version 4.3.2 (2023-10-31)
+> Platform: x86_64-pc-linux-gnu (64-bit)
+> Running under: Ubuntu 22.04.4 LTS
+> 
+> Matrix products: default
+> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.20.so;  LAPACK version 3.10.0
+> 
+> locale:
+>  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+>  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+>  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+>  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+>  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+> [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+> 
+> time zone: Etc/UTC
+> tzcode source: system (glibc)
+> 
+> attached base packages:
+> [1] stats     graphics  grDevices utils     datasets  methods   base     
+> 
+> other attached packages:
+>  [1] kSamples_1.2-10     SuppDists_1.1-9.9   textshape_1.7.5    
+>  [4] latex2exp_0.9.6     kableExtra_1.4.0    future.apply_1.11.0
+>  [7] future_1.33.0       igraph_2.0.3        tidyr_1.3.0        
+> [10] stringr_1.5.0       ggplot2_3.5.1       dplyr_1.1.2        
+> 
+> loaded via a namespace (and not attached):
+>  [1] utf8_1.2.3        generics_0.1.3    xml2_1.3.5        stringi_1.7.12   
+>  [5] listenv_0.9.0     digest_0.6.33     magrittr_2.0.3    evaluate_0.21    
+>  [9] grid_4.3.2        fastmap_1.1.1     purrr_1.0.1       fansi_1.0.4      
+> [13] viridisLite_0.4.2 scales_1.3.0      codetools_0.2-19  cli_3.6.1        
+> [17] rlang_1.1.1       parallelly_1.36.0 munsell_0.5.0     withr_2.5.0      
+> [21] tools_4.3.2       parallel_4.3.2    colorspace_2.1-0  globals_0.16.2   
+> [25] vctrs_0.6.3       R6_2.5.1          lifecycle_1.0.4   pkgconfig_2.0.3  
+> [29] pillar_1.9.0      gtable_0.3.6      glue_1.6.2        data.table_1.15.4
+> [33] systemfonts_1.0.4 xfun_0.39         tibble_3.2.1      tidyselect_1.2.0 
+> [37] rstudioapi_0.15.0 knitr_1.43        farver_2.1.1      htmltools_0.5.5  
+> [41] labeling_0.4.2    rmarkdown_2.23    svglite_2.1.3     compiler_4.3.2   
+2026-12-21 20:37:06  Run started 
+2026-12-21 20:37:07  Risk data simulated 
+2026-12-21 20:37:09  Risk Bellman-Ford routine started 
+2026-12-21 20:37:39  Risk Bellman-Ford routine completed 
+2026-12-21 20:37:40  Risk semi-parametric analysis completed 
+2026-12-21 20:37:43  Risk parametric bootstrap started 
+2026-12-21 20:38:26  Risk parametric bootstrap completed 
+2026-12-21 20:38:27  Altruism data simulated 
+2026-12-21 20:38:28  Altruism nonparametric analysis completed 
+2026-12-21 20:41:48  Altruism alpha recovery completed 
+2026-12-21 20:41:50  Altruism semi-parametric analysis completed 
+2026-12-21 20:41:52  Altruism parametric bootstrap started 
+2026-12-21 20:42:53  Altruism parametric bootstrap completed 
+2026-12-21 20:42:53  Run completed. Total elapsed: 5.8 minutes 
+=== 5. Fichiers livrés absents après exécution
+51a52
+> ./Rplots.pdf
+code diff listes : 1
+################ run1 contre run2 (CSV, cmp .tex)
+--- output_final/table10_altruism_largest_v.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table11_altruism_bootstrap_ad_test.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table11_altruism_mle.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table11_risk_bootstrap_ad_test.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table11_risk_mle.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table1a_risk_menus.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table1b_altruism_menus.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table3_risk_nonrationalizable_quantiles.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table4_altruism_warp_violations.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table5_altruism_median_alpha.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table7_risk_mass_at0.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table8_risk_largest_r.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- output_final/table9_altruism_mass_at0.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data_simulated/altruism_choice_data_n160.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data_simulated/altruism_choice_data_n20.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data_simulated/altruism_choice_data_n480.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data_simulated/altruism_choice_data_n80.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data_simulated/altruism_menu_data.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data_simulated/risk_choice_data_n160.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data_simulated/risk_choice_data_n20.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data_simulated/risk_choice_data_n480.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data_simulated/risk_choice_data_n80.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+--- data_simulated/risk_menu_data.csv
+RESULTAT: identique (atol=0.0, rtol=0.0)
+cmp output_final/table10_altruism_largest_v.tex : 0
+cmp output_final/table1a_risk_menus.tex : 0
+cmp output_final/table1b_altruism_menus.tex : 0
+cmp output_final/table6_altruism_ad_test.tex : 0
+cmp output_final/table6_risk_ad_test.tex : 0
+cmp output_final/table7_risk_mass_at0.tex : 0
+cmp output_final/table8_risk_largest_r.tex : 0
+cmp output_final/table9_altruism_mass_at0.tex : 0
+# ----
+# code de sortie : 0
+# durée (s)      : 3

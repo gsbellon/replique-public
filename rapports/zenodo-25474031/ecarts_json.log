@@ -1,0 +1,108 @@
+# commande : ssh sd-92569 cd ~/work/z25474031 && python3 -I ecarts_json.py pkg/replication_package/results/results.json run1/results/results.json
+# début    : 2026-12-22T20:04:36Z
+# ----
+$.no_jakarta.ologit_dec.p[1] 0.035318 0.035319 abs=1e-06 rel=2.83e-05
+$.no_jakarta.ologit_dec.p[3] 0.62623 0.626231 abs=1e-06 rel=1.6e-06
+$.no_jakarta.ologit_dec.p[4] 0.186065 0.186067 abs=2e-06 rel=1.07e-05
+$.no_jakarta.ologit_dec.se[0] 0.500751 0.500752 abs=1e-06 rel=2e-06
+$.no_jakarta.ologit_dec.se[1] 0.746006 0.74601 abs=4e-06 rel=5.36e-06
+$.no_jakarta.ologit_dec.se[2] 0.986088 0.98609 abs=2e-06 rel=2.03e-06
+$.no_jakarta.ologit_dec.se[3] 1.161228 1.161233 abs=5e-06 rel=4.31e-06
+$.no_jakarta.ologit_dec.se[4] 0.659778 0.659781 abs=3e-06 rel=4.55e-06
+$.no_jakarta.ologit_dec.se[5] 0.632376 0.632378 abs=2e-06 rel=3.16e-06
+$.no_jakarta.ologit_dec.se[6] 0.541856 0.541857 abs=1e-06 rel=1.85e-06
+$.no_jakarta.ologit_dec.se[14] 0.985533 0.985532 abs=1e-06 rel=1.01e-06
+$.no_papua_pos.ologit_dec.b[0] 0.930454 0.930455 abs=1e-06 rel=1.07e-06
+$.no_papua_pos.ologit_dec.b[2] -1.636311 -1.636307 abs=4e-06 rel=2.44e-06
+$.no_papua_pos.ologit_dec.b[3] -0.790254 -0.790255 abs=1e-06 rel=1.27e-06
+$.no_papua_pos.ologit_dec.b[4] -0.905984 -0.90599 abs=6e-06 rel=6.62e-06
+$.no_papua_pos.ologit_dec.b[5] -1.57183 -1.571835 abs=5e-06 rel=3.18e-06
+$.no_papua_pos.ologit_dec.b[6] 1.040193 1.040187 abs=6e-06 rel=5.77e-06
+$.no_papua_pos.ologit_dec.cuts[1] -1.1343226058905702 -1.1343280797161976 abs=5.47e-06 rel=4.83e-06
+$.no_papua_pos.ologit_dec.cuts[2] 0.07574400745087906 0.07573901582508635 abs=4.99e-06 rel=6.59e-05
+$.no_papua_pos.ologit_dec.cuts[3] 2.9648663616886424 2.9648621932790693 abs=4.17e-06 rel=1.41e-06
+$.no_papua_pos.ologit_dec.or_city 2.535660194618241 2.5356634988227342 abs=3.3e-06 rel=1.3e-06
+$.no_papua_pos.ologit_dec.or_city_hi 7.057294043362453 7.057306118333997 abs=1.21e-05 rel=1.71e-06
+$.no_papua_pos.ologit_dec.p[0] 0.07481 0.074809 abs=1e-06 rel=1.34e-05
+$.no_papua_pos.ologit_dec.p[3] 0.54424 0.544239 abs=1e-06 rel=1.84e-06
+$.no_papua_pos.ologit_dec.p[4] 0.160984 0.160981 abs=3e-06 rel=1.86e-05
+$.no_papua_pos.ologit_dec.p[5] 0.010708 0.010707 abs=1e-06 rel=9.34e-05
+$.no_papua_pos.ologit_dec.p[6] 0.035327 0.035329 abs=2e-06 rel=5.66e-05
+$.no_papua_pos.ologit_dec.se[2] 0.767794 0.767793 abs=1e-06 rel=1.3e-06
+$.no_papua_pos.ologit_dec.se[5] 0.615898 0.615897 abs=1e-06 rel=1.62e-06
+$.no_papua_pos.ologit_dec.se[6] 0.494251 0.494252 abs=1e-06 rel=2.02e-06
+$.no_papua_pos.ologit_dec.se[7] 0.608351 0.608352 abs=1e-06 rel=1.64e-06
+$.no_papua_pos.ologit_dec.se[10] 0.705957 0.705958 abs=1e-06 rel=1.42e-06
+$.ologit.p[2] 0.031813 0.031811 abs=2e-06 rel=6.29e-05
+$.ologit.p[3] 0.136007 0.136005 abs=2e-06 rel=1.47e-05
+$.ologit.p[4] 0.892881 0.892878 abs=3e-06 rel=3.36e-06
+$.ologit.p[5] 0.107914 0.107911 abs=3e-06 rel=2.78e-05
+$.ologit.p[6] 0.019507 0.019506 abs=1e-06 rel=5.13e-05
+$.ologit.se[1] 3.757284 3.757279 abs=5e-06 rel=1.33e-06
+$.ologit.se[2] 0.709363 0.709358 abs=5e-06 rel=7.05e-06
+$.ologit.se[3] 0.942944 0.942939 abs=5e-06 rel=5.3e-06
+$.ologit.se[4] 1.185793 1.18576 abs=3.3e-05 rel=2.78e-05
+$.ologit.se[5] 0.616765 0.616759 abs=6e-06 rel=9.73e-06
+$.ologit.se[6] 0.594409 0.594405 abs=4e-06 rel=6.73e-06
+$.ologit_dec.p[3] 0.613297 0.613296 abs=1e-06 rel=1.63e-06
+$.ologit_dec.p[4] 0.161269 0.161268 abs=1e-06 rel=6.2e-06
+$.ologit_dec.se[0] 0.496278 0.496277 abs=1e-06 rel=2.01e-06
+$.ologit_dec.se[1] 0.721328 0.721327 abs=1e-06 rel=1.39e-06
+$.ologit_dec.se[2] 0.967463 0.967462 abs=1e-06 rel=1.03e-06
+$.ologit_dec.se[4] 0.636741 0.63674 abs=1e-06 rel=1.57e-06
+$.ologit_dec.se[5] 0.607839 0.607838 abs=1e-06 rel=1.65e-06
+$.ologit_dec.se[7] 0.589201 0.5892 abs=1e-06 rel=1.7e-06
+$.ologit_dec.se[10] 0.72668 0.726679 abs=1e-06 rel=1.38e-06
+$.ologit_dec_lin.b[0] 0.582284 0.582282 abs=2e-06 rel=3.43e-06
+$.ologit_dec_lin.b[1] -1.671821 -1.671823 abs=2e-06 rel=1.2e-06
+$.ologit_dec_lin.b[2] -1.794358 -1.794354 abs=4e-06 rel=2.23e-06
+$.ologit_dec_lin.b[3] -0.572561 -0.572565 abs=4e-06 rel=6.99e-06
+$.ologit_dec_lin.b[6] -3.256545 -3.25655 abs=5e-06 rel=1.54e-06
+$.ologit_dec_lin.b[7] -2.999112 -2.999107 abs=5e-06 rel=1.67e-06
+$.ologit_dec_lin.b[8] -4.304673 -4.304665 abs=8e-06 rel=1.86e-06
+$.ologit_dec_lin.b[9] -4.874142 -4.874129 abs=1.3e-05 rel=2.67e-06
+$.ologit_dec_lin.b[10] -5.347506 -5.347484 abs=2.2e-05 rel=4.11e-06
+$.ologit_dec_lin.b[11] -4.943967 -4.943952 abs=1.5e-05 rel=3.03e-06
+$.ologit_dec_lin.b[12] -6.497312 -6.497292 abs=2e-05 rel=3.08e-06
+$.ologit_dec_lin.b[13] -6.597314 -6.597287 abs=2.7e-05 rel=4.09e-06
+$.ologit_dec_lin.b[14] -7.939081 -7.93905 abs=3.1e-05 rel=3.9e-06
+$.ologit_dec_lin.b[15] 81.599624 81.599461 abs=0.000163 rel=2e-06
+$.ologit_dec_lin.cuts[0] 319.66831864067717 319.6677005448278 abs=0.000618 rel=1.93e-06
+$.ologit_dec_lin.cuts[1] 324.87949078229957 324.87883250519866 abs=0.000658 rel=2.03e-06
+$.ologit_dec_lin.cuts[2] 327.4680672071705 327.46739484166426 abs=0.000672 rel=2.05e-06
+$.ologit_dec_lin.cuts[3] 328.71120258027037 328.7105296314131 abs=0.000673 rel=2.05e-06
+$.ologit_dec_lin.cuts[4] 331.6546957924924 331.6540277942201 abs=0.000668 rel=2.01e-06
+$.ologit_dec_lin.cuts[5] 334.93164694070254 334.93097742572945 abs=0.00067 rel=2e-06
+$.ologit_dec_lin.cuts[6] 337.9300609848231 337.92938868502324 abs=0.000672 rel=1.99e-06
+$.ologit_dec_lin.cuts[7] 340.4717303959621 340.4710573642935 abs=0.000673 rel=1.98e-06
+$.ologit_dec_lin.cuts[8] 342.8520540671142 342.85137710224785 abs=0.000677 rel=1.97e-06
+$.ologit_dec_lin.cuts[9] 346.817496128223 346.81681373428194 abs=0.000682 rel=1.97e-06
+$.ologit_dec_lin.cuts[10] 348.24089072801445 348.24020720191885 abs=0.000684 rel=1.96e-06
+$.ologit_dec_lin.or_city 1.7901227390770205 1.7901197094471915 abs=3.03e-06 rel=1.69e-06
+$.ologit_dec_lin.or_city_hi 5.511054632172232 5.511035942539446 abs=1.87e-05 rel=3.39e-06
+$.ologit_dec_lin.p[0] 0.310132 0.310133 abs=1e-06 rel=3.22e-06
+$.ologit_dec_lin.p[3] 0.658877 0.658876 abs=1e-06 rel=1.52e-06
+$.ologit_dec_lin.p[11] 0.001719 0.00172 abs=1e-06 rel=0.000582
+$.ologit_dec_lin.p[14] 0.001051 0.001052 abs=1e-06 rel=0.000951
+$.ologit_dec_lin.se[0] 0.57371 0.573709 abs=1e-06 rel=1.74e-06
+$.ologit_dec_lin.se[3] 1.29696 1.296962 abs=2e-06 rel=1.54e-06
+$.ologit_dec_lin.se[5] 0.62511 0.625109 abs=1e-06 rel=1.6e-06
+$.ologit_dec_lin.se[6] 0.800472 0.800473 abs=1e-06 rel=1.25e-06
+$.ologit_dec_lin.se[7] 1.021867 1.02187 abs=3e-06 rel=2.94e-06
+$.ologit_dec_lin.se[8] 1.097861 1.097867 abs=6e-06 rel=5.47e-06
+$.ologit_dec_lin.se[9] 1.199005 1.199012 abs=7e-06 rel=5.84e-06
+$.ologit_dec_lin.se[10] 1.459733 1.459743 abs=1e-05 rel=6.85e-06
+$.ologit_dec_lin.se[11] 1.577101 1.577113 abs=1.2e-05 rel=7.61e-06
+$.ologit_dec_lin.se[12] 1.737873 1.737888 abs=1.5e-05 rel=8.63e-06
+$.ologit_dec_lin.se[13] 2.061841 2.061862 abs=2.1e-05 rel=1.02e-05
+$.ologit_dec_lin.se[14] 2.423099 2.423124 abs=2.5e-05 rel=1.03e-05
+$.ologit_dec_lin.se[15] 8.98794 8.98806 abs=0.00012 rel=1.34e-05
+TOTAL écarts au-delà du critère : 96
+ensemble no_jakarta : écarts 11 ; plus grand relatif 2.83e-05
+ensemble no_papua_pos : écarts 21 ; plus grand relatif 9.34e-05
+ensemble ologit : écarts 11 ; plus grand relatif 6.29e-05
+ensemble ologit_dec : écarts 9 ; plus grand relatif 6.2e-06
+ensemble ologit_dec_lin : écarts 44 ; plus grand relatif 0.000951
+# ----
+# code de sortie : 0
+# durée (s)      : 0

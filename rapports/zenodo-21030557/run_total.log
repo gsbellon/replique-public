@@ -1,0 +1,10 @@
+DEBUT 2026-12-24T20:14:49Z
+run1 étape 1 (generate_figures.py) : code 0  35 s
+run1 étape 2 (generate_tables.py) : code 0  36 s
+run1 étape 3 (00_run_all_empirical.py) : code 0  226 s
+run1 durée 226 s
+run2 étape 1 (generate_figures.py) : code 0  36 s
+run2 étape 2 (generate_tables.py) : code 0  37 s
+run2 étape 3 (00_run_all_empirical.py) : code 0  226 s
+run2 durée 226 s
+FIN 2026-12-24T20:22:21Z

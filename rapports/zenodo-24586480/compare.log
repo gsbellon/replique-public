@@ -1,0 +1,371 @@
+# commande : ssh sd-92569 cd ~/work/z24586480 && sh compare.sh
+# début    : 2026-12-24T22:43:03Z
+# ----
+=== conversion des classeurs (une feuille par CSV)
+48 'Mortality_Pessimism_PsiStar' : 1401 lignes
+49 'Table4B_Behavioral' : 101 lignes
+50 'Table2B_Behavioral' : 301 lignes
+03 'Terminal_Age_Sens_Full' : 4481 lignes
+04 'Terminal_Age_Sens_Summary' : 12 lignes
+05 'Terminal_Age_Sens_MCVL' : 17 lignes
+48 'Mortality_Pessimism_PsiStar' : 1401 lignes
+49 'Table4B_Behavioral' : 101 lignes
+50 'Table2B_Behavioral' : 301 lignes
+03 'Terminal_Age_Sens_Full' : 5000 lignes
+04 'Terminal_Age_Sens_Summary' : 100 lignes
+05 'Terminal_Age_Sens_MCVL' : 100 lignes
+48 'Mortality_Pessimism_PsiStar' : 1401 lignes
+49 'Table4B_Behavioral' : 101 lignes
+50 'Table2B_Behavioral' : 301 lignes
+03 'Terminal_Age_Sens_Full' : 4481 lignes
+04 'Terminal_Age_Sens_Summary' : 12 lignes
+05 'Terminal_Age_Sens_MCVL' : 17 lignes
+48 'Mortality_Pessimism_PsiStar' : 1401 lignes
+49 'Table4B_Behavioral' : 101 lignes
+50 'Table2B_Behavioral' : 301 lignes
+03 'Terminal_Age_Sens_Full' : 4481 lignes
+04 'Terminal_Age_Sens_Summary' : 12 lignes
+05 'Terminal_Age_Sens_MCVL' : 17 lignes
+feuilles : livré Supp 51, Tech 6 ; run1 Supp 51, Tech 6
+################################ tolérance VERDICT : rtol 1e-10 atol 1e-7
+################ run1 : CSV de outputs/ contre le livré
+[cmp_dir pkg/Delayed_Retirement_Spain_Replication_v1.0.0/outputs/tables run1/outputs/tables rtol=1e-10 atol=1e-7] fichiers 12, identiques 12, différents 0
+--- technical (CSV)
+[cmp_dir cs_ref cs_new rtol=1e-10 atol=1e-7] fichiers 3, identiques 3, différents 0
+--- Figure_1_data.csv
+RESULTAT: identique (atol=1e-07, rtol=1e-10)
+--- technical (JSON)
+independent_reconciliation.json
+RESULTAT: identique (atol=1e-07, rtol=1e-10)
+reference_reconciliation.json
+RESULTAT: identique (atol=1e-07, rtol=1e-10)
+--- classeur Supplementary_Workbook (livré outputs/) feuille par feuille
+[cmp_dir xl/livre_Supp xl/run1_Supp rtol=1e-10 atol=1e-7] fichiers 51, identiques 51, différents 0
+--- classeur Technical_Validation_Workbook (livré outputs/) feuille par feuille
+[cmp_dir xl/livre_Tech xl/run1_Tech rtol=1e-10 atol=1e-7] fichiers 6, identiques 6, différents 0
+--- INFORMATION : régénéré contre reference/ (cibles de la soumission)
+--- DIFFERE : 04_Mortality_Source_Register.csv
+colonne en trop dans le nouveau: 'bibliographic_reference'
+colonne en trop dans le nouveau: 'source_scope'
+nombre de colonnes: 9 -> 11
+RESULTAT: differe (3)
+[cmp_dir xl/ref_Supp xl/run1_Supp rtol=1e-10 atol=1e-7] fichiers 51, identiques 50, différents 1
+--- DIFFERE : 00_Validation_Summary.csv
+colonne manquante dans le nouveau: 'control_area'
+colonne manquante dans le nouveau: 'test'
+colonne manquante dans le nouveau: 'result'
+colonne manquante dans le nouveau: 'interpretation'
+colonne en trop dans le nouveau: 'check'
+colonne en trop dans le nouveau: 'detail'
+nombre de colonnes: 5 -> 3
+nombre de lignes: 15 -> 6
+RESULTAT: differe (8)
+--- DIFFERE : 01_Mortality_Source_Register_R2.csv
+colonne manquante dans le nouveau: 'archived_file'
+colonne manquante dans le nouveau: 'archived_sha256'
+colonne manquante dans le nouveau: 'source_scope'
+colonne manquante dans le nouveau: 'verification_status'
+colonne manquante dans le nouveau: 'note'
+colonne en trop dans le nouveau: 'source'
+colonne en trop dans le nouveau: 'table'
+colonne en trop dans le nouveau: 'URL'
+colonne en trop dans le nouveau: 'coverage'
+nombre de colonnes: 10 -> 4
+nombre de lignes: 7 -> 5
+RESULTAT: differe (16)
+--- DIFFERE : 02_Technical_File_Register.csv
+colonne manquante dans le nouveau: 'role'
+colonne manquante dans le nouveau: 'file_or_source'
+colonne manquante dans le nouveau: 'size_bytes'
+colonne manquante dans le nouveau: 'status'
+colonne manquante dans le nouveau: 'note'
+colonne en trop dans le nouveau: 'file'
+colonne en trop dans le nouveau: 'bytes'
+nombre de colonnes: 6 -> 3
+nombre de lignes: 8 -> 28
+RESULTAT: differe (9)
+--- DIFFERE : 03_Terminal_Age_Sens_Full.csv
+nombre de lignes: 5000 -> 4481
+RESULTAT: differe (1)
+--- DIFFERE : 04_Terminal_Age_Sens_Summary.csv
+nombre de lignes: 100 -> 12
+RESULTAT: differe (1)
+--- DIFFERE : 05_Terminal_Age_Sens_MCVL.csv
+nombre de lignes: 100 -> 17
+RESULTAT: differe (1)
+[cmp_dir xl/ref_Tech xl/run1_Tech rtol=1e-10 atol=1e-7] fichiers 6, identiques 0, différents 6
+################ run2 : CSV de outputs/ contre le livré
+[cmp_dir pkg/Delayed_Retirement_Spain_Replication_v1.0.0/outputs/tables run2/outputs/tables rtol=1e-10 atol=1e-7] fichiers 12, identiques 12, différents 0
+--- technical (CSV)
+[cmp_dir cs_ref cs_new rtol=1e-10 atol=1e-7] fichiers 3, identiques 3, différents 0
+--- Figure_1_data.csv
+RESULTAT: identique (atol=1e-07, rtol=1e-10)
+--- technical (JSON)
+independent_reconciliation.json
+RESULTAT: identique (atol=1e-07, rtol=1e-10)
+reference_reconciliation.json
+RESULTAT: identique (atol=1e-07, rtol=1e-10)
+--- classeur Supplementary_Workbook (livré outputs/) feuille par feuille
+[cmp_dir xl/livre_Supp xl/run2_Supp rtol=1e-10 atol=1e-7] fichiers 51, identiques 51, différents 0
+--- classeur Technical_Validation_Workbook (livré outputs/) feuille par feuille
+[cmp_dir xl/livre_Tech xl/run2_Tech rtol=1e-10 atol=1e-7] fichiers 6, identiques 6, différents 0
+--- INFORMATION : régénéré contre reference/ (cibles de la soumission)
+--- DIFFERE : 04_Mortality_Source_Register.csv
+colonne en trop dans le nouveau: 'bibliographic_reference'
+colonne en trop dans le nouveau: 'source_scope'
+nombre de colonnes: 9 -> 11
+RESULTAT: differe (3)
+[cmp_dir xl/ref_Supp xl/run2_Supp rtol=1e-10 atol=1e-7] fichiers 51, identiques 50, différents 1
+--- DIFFERE : 00_Validation_Summary.csv
+colonne manquante dans le nouveau: 'control_area'
+colonne manquante dans le nouveau: 'test'
+colonne manquante dans le nouveau: 'result'
+colonne manquante dans le nouveau: 'interpretation'
+colonne en trop dans le nouveau: 'check'
+colonne en trop dans le nouveau: 'detail'
+nombre de colonnes: 5 -> 3
+nombre de lignes: 15 -> 6
+RESULTAT: differe (8)
+--- DIFFERE : 01_Mortality_Source_Register_R2.csv
+colonne manquante dans le nouveau: 'archived_file'
+colonne manquante dans le nouveau: 'archived_sha256'
+colonne manquante dans le nouveau: 'source_scope'
+colonne manquante dans le nouveau: 'verification_status'
+colonne manquante dans le nouveau: 'note'
+colonne en trop dans le nouveau: 'source'
+colonne en trop dans le nouveau: 'table'
+colonne en trop dans le nouveau: 'URL'
+colonne en trop dans le nouveau: 'coverage'
+nombre de colonnes: 10 -> 4
+nombre de lignes: 7 -> 5
+RESULTAT: differe (16)
+--- DIFFERE : 02_Technical_File_Register.csv
+colonne manquante dans le nouveau: 'role'
+colonne manquante dans le nouveau: 'file_or_source'
+colonne manquante dans le nouveau: 'size_bytes'
+colonne manquante dans le nouveau: 'status'
+colonne manquante dans le nouveau: 'note'
+colonne en trop dans le nouveau: 'file'
+colonne en trop dans le nouveau: 'bytes'
+nombre de colonnes: 6 -> 3
+nombre de lignes: 8 -> 28
+RESULTAT: differe (9)
+--- DIFFERE : 03_Terminal_Age_Sens_Full.csv
+nombre de lignes: 5000 -> 4481
+RESULTAT: differe (1)
+--- DIFFERE : 04_Terminal_Age_Sens_Summary.csv
+nombre de lignes: 100 -> 12
+RESULTAT: differe (1)
+--- DIFFERE : 05_Terminal_Age_Sens_MCVL.csv
+nombre de lignes: 100 -> 17
+RESULTAT: differe (1)
+[cmp_dir xl/ref_Tech xl/run2_Tech rtol=1e-10 atol=1e-7] fichiers 6, identiques 0, différents 6
+################################ tolérance INFORMATION : rtol 1e-6 atol 1e-9
+################ run1 : CSV de outputs/ contre le livré
+[cmp_dir pkg/Delayed_Retirement_Spain_Replication_v1.0.0/outputs/tables run1/outputs/tables rtol=1e-6 atol=1e-9] fichiers 12, identiques 12, différents 0
+--- technical (CSV)
+[cmp_dir cs_ref cs_new rtol=1e-6 atol=1e-9] fichiers 3, identiques 3, différents 0
+--- Figure_1_data.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- technical (JSON)
+independent_reconciliation.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+reference_reconciliation.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- classeur Supplementary_Workbook (livré outputs/) feuille par feuille
+[cmp_dir xl/livre_Supp xl/run1_Supp rtol=1e-6 atol=1e-9] fichiers 51, identiques 51, différents 0
+--- classeur Technical_Validation_Workbook (livré outputs/) feuille par feuille
+[cmp_dir xl/livre_Tech xl/run1_Tech rtol=1e-6 atol=1e-9] fichiers 6, identiques 6, différents 0
+--- INFORMATION : régénéré contre reference/ (cibles de la soumission)
+--- DIFFERE : 04_Mortality_Source_Register.csv
+colonne en trop dans le nouveau: 'bibliographic_reference'
+colonne en trop dans le nouveau: 'source_scope'
+nombre de colonnes: 9 -> 11
+RESULTAT: differe (3)
+[cmp_dir xl/ref_Supp xl/run1_Supp rtol=1e-6 atol=1e-9] fichiers 51, identiques 50, différents 1
+--- DIFFERE : 00_Validation_Summary.csv
+colonne manquante dans le nouveau: 'control_area'
+colonne manquante dans le nouveau: 'test'
+colonne manquante dans le nouveau: 'result'
+colonne manquante dans le nouveau: 'interpretation'
+colonne en trop dans le nouveau: 'check'
+colonne en trop dans le nouveau: 'detail'
+nombre de colonnes: 5 -> 3
+nombre de lignes: 15 -> 6
+RESULTAT: differe (8)
+--- DIFFERE : 01_Mortality_Source_Register_R2.csv
+colonne manquante dans le nouveau: 'archived_file'
+colonne manquante dans le nouveau: 'archived_sha256'
+colonne manquante dans le nouveau: 'source_scope'
+colonne manquante dans le nouveau: 'verification_status'
+colonne manquante dans le nouveau: 'note'
+colonne en trop dans le nouveau: 'source'
+colonne en trop dans le nouveau: 'table'
+colonne en trop dans le nouveau: 'URL'
+colonne en trop dans le nouveau: 'coverage'
+nombre de colonnes: 10 -> 4
+nombre de lignes: 7 -> 5
+RESULTAT: differe (16)
+--- DIFFERE : 02_Technical_File_Register.csv
+colonne manquante dans le nouveau: 'role'
+colonne manquante dans le nouveau: 'file_or_source'
+colonne manquante dans le nouveau: 'size_bytes'
+colonne manquante dans le nouveau: 'status'
+colonne manquante dans le nouveau: 'note'
+colonne en trop dans le nouveau: 'file'
+colonne en trop dans le nouveau: 'bytes'
+nombre de colonnes: 6 -> 3
+nombre de lignes: 8 -> 28
+RESULTAT: differe (9)
+--- DIFFERE : 03_Terminal_Age_Sens_Full.csv
+nombre de lignes: 5000 -> 4481
+RESULTAT: differe (1)
+--- DIFFERE : 04_Terminal_Age_Sens_Summary.csv
+nombre de lignes: 100 -> 12
+RESULTAT: differe (1)
+--- DIFFERE : 05_Terminal_Age_Sens_MCVL.csv
+nombre de lignes: 100 -> 17
+RESULTAT: differe (1)
+[cmp_dir xl/ref_Tech xl/run1_Tech rtol=1e-6 atol=1e-9] fichiers 6, identiques 0, différents 6
+################ run2 : CSV de outputs/ contre le livré
+[cmp_dir pkg/Delayed_Retirement_Spain_Replication_v1.0.0/outputs/tables run2/outputs/tables rtol=1e-6 atol=1e-9] fichiers 12, identiques 12, différents 0
+--- technical (CSV)
+[cmp_dir cs_ref cs_new rtol=1e-6 atol=1e-9] fichiers 3, identiques 3, différents 0
+--- Figure_1_data.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- technical (JSON)
+independent_reconciliation.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+reference_reconciliation.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+--- classeur Supplementary_Workbook (livré outputs/) feuille par feuille
+[cmp_dir xl/livre_Supp xl/run2_Supp rtol=1e-6 atol=1e-9] fichiers 51, identiques 51, différents 0
+--- classeur Technical_Validation_Workbook (livré outputs/) feuille par feuille
+[cmp_dir xl/livre_Tech xl/run2_Tech rtol=1e-6 atol=1e-9] fichiers 6, identiques 6, différents 0
+--- INFORMATION : régénéré contre reference/ (cibles de la soumission)
+--- DIFFERE : 04_Mortality_Source_Register.csv
+colonne en trop dans le nouveau: 'bibliographic_reference'
+colonne en trop dans le nouveau: 'source_scope'
+nombre de colonnes: 9 -> 11
+RESULTAT: differe (3)
+[cmp_dir xl/ref_Supp xl/run2_Supp rtol=1e-6 atol=1e-9] fichiers 51, identiques 50, différents 1
+--- DIFFERE : 00_Validation_Summary.csv
+colonne manquante dans le nouveau: 'control_area'
+colonne manquante dans le nouveau: 'test'
+colonne manquante dans le nouveau: 'result'
+colonne manquante dans le nouveau: 'interpretation'
+colonne en trop dans le nouveau: 'check'
+colonne en trop dans le nouveau: 'detail'
+nombre de colonnes: 5 -> 3
+nombre de lignes: 15 -> 6
+RESULTAT: differe (8)
+--- DIFFERE : 01_Mortality_Source_Register_R2.csv
+colonne manquante dans le nouveau: 'archived_file'
+colonne manquante dans le nouveau: 'archived_sha256'
+colonne manquante dans le nouveau: 'source_scope'
+colonne manquante dans le nouveau: 'verification_status'
+colonne manquante dans le nouveau: 'note'
+colonne en trop dans le nouveau: 'source'
+colonne en trop dans le nouveau: 'table'
+colonne en trop dans le nouveau: 'URL'
+colonne en trop dans le nouveau: 'coverage'
+nombre de colonnes: 10 -> 4
+nombre de lignes: 7 -> 5
+RESULTAT: differe (16)
+--- DIFFERE : 02_Technical_File_Register.csv
+colonne manquante dans le nouveau: 'role'
+colonne manquante dans le nouveau: 'file_or_source'
+colonne manquante dans le nouveau: 'size_bytes'
+colonne manquante dans le nouveau: 'status'
+colonne manquante dans le nouveau: 'note'
+colonne en trop dans le nouveau: 'file'
+colonne en trop dans le nouveau: 'bytes'
+nombre de colonnes: 6 -> 3
+nombre de lignes: 8 -> 28
+RESULTAT: differe (9)
+--- DIFFERE : 03_Terminal_Age_Sens_Full.csv
+nombre de lignes: 5000 -> 4481
+RESULTAT: differe (1)
+--- DIFFERE : 04_Terminal_Age_Sens_Summary.csv
+nombre de lignes: 100 -> 12
+RESULTAT: differe (1)
+--- DIFFERE : 05_Terminal_Age_Sens_MCVL.csv
+nombre de lignes: 100 -> 17
+RESULTAT: differe (1)
+[cmp_dir xl/ref_Tech xl/run2_Tech rtol=1e-6 atol=1e-9] fichiers 6, identiques 0, différents 6
+################################ run1 contre run2 (tolérance nulle)
+[cmp_dir run1/outputs/tables run2/outputs/tables rtol=0 atol=0] fichiers 12, identiques 12, différents 0
+[cmp_dir xl/run1_Supp xl/run2_Supp rtol=0 atol=0] fichiers 51, identiques 51, différents 0
+[cmp_dir xl/run1_Tech xl/run2_Tech rtol=0 atol=0] fichiers 6, identiques 6, différents 0
+RESULTAT: identique (atol=0.0, rtol=0.0)
+RESULTAT: identique (atol=0.0, rtol=0.0)
+RESULTAT: identique (atol=0.0, rtol=0.0)
+RESULTAT: identique (atol=0.0, rtol=0.0)
+RESULTAT: identique (atol=0.0, rtol=0.0)
+RESULTAT: identique (atol=0.0, rtol=0.0)
+################################ fichiers de outputs/ : livré contre run1 (listes)
+=== dans le livré, absents de run1
+=== dans run1, absents du livré
+./all_tables.rds
+./ine/INE_esperanza_vida_2024_2073_tpx80094_LONG.csv
+./ine/INE_qx_proyectadas_2024_2073_tpx80093_LONG.csv
+./table8.rds
+################################ hors verdict, information : figures (sha256 des 16 premiers caractères, livré puis run1)
+Figure_1_CR_Heterogeneity_VERTICAL_600dpi.png : 5f3cf37d6e9153a6 50725157a60c62e2
+Figure_1_CR_Heterogeneity_VERTICAL_600dpi.tiff : b6b4878e14387996 effaa93f791559e0
+Figure_1_CR_Heterogeneity_VERTICAL.pdf : a9660849f6ead9b2 b5d23a46dc542e35
+Supplementary_Figure_S1_600dpi.png : 988ab14f9fd66688 29c4f44ac413d66e
+Supplementary_Figure_S1_600dpi.tiff : c72b3e48f6b23785 4fb447b2a40bba9f
+Supplementary_Figure_S1.pdf : e63c76f2c2c7f9bc 51c59398fc82ced3
+################################ hors verdict : R_sessionInfo.txt (diff livré run1)
+3c3
+< Running under: Ubuntu 24.04.3 LTS
+---
+> Running under: Ubuntu 22.04.5 LTS
+6,7c6,7
+< BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+< LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+---
+> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.20.so;  LAPACK version 3.10.0
+10,13c10,15
+<  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+<  [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+<  [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+< [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+---
+>  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+>  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+>  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+>  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+>  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+> [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+15c17
+< time zone: Europe/Berlin
+---
+> time zone: Etc/UTC
+################################ hors verdict : classeurs xlsx octet par octet (sha256, 16 caractères)
+Supplementary_Workbook.xlsx : livré 6e2589b5a5a90d3b run1 fce5f59136e1a1b1 run2 bdb2d0da5f52cba9
+Technical_Validation_Workbook.xlsx : livré 26714a826a8fb9ee run1 80c4cbf1bad215b0 run2 3750dd60b33c5ad5
+################################ rapport de validation du paquet (run1)
+check,status,detail
+Original INE sources and input conversion,PASS,"20,200 observations; 100 tail closures"
+Regenerated 51-sheet workbook,PASS,1972281 numeric cells compared
+Independent cash-flow and APV reconciliation,PASS,"1,400 profiles; max absolute error EUR 5.239e-10"
+Technical sensitivity tables,PASS,All three tables reconciled against archived outputs
+Manuscript printed precision,PASS,85 groups of numerical checks
+âœ… Scenario 833/840 | source=INE_official_projection | level=mid (INE_OFFICIAL) | sex=F | legal_age=67 | d=7 | jub_age=74 | sheet=INE_tpx80093_tpx80094 | P0=2197.60 | DELTA=615.33 | L=74797.62
+âœ… Scenario 834/840 | source=INE_official_projection | level=high1 (INE_OFFICIAL) | sex=F | legal_age=67 | d=7 | jub_age=74 | sheet=INE_tpx80093_tpx80094 | P0=2732.60 | DELTA=810.18 | L=85356.72
+âœ… Scenario 835/840 | source=INE_official_projection | level=high2 (INE_OFFICIAL) | sex=F | legal_age=67 | d=7 | jub_age=74 | sheet=INE_tpx80093_tpx80094 | P0=3267.60 | DELTA=914.93 | L=95126.18
+âœ… Scenario 836/840 | source=INE_official_projection | level=low1 (INE_OFFICIAL) | sex=M | legal_age=67 | d=7 | jub_age=74 | sheet=INE_tpx80093_tpx80094 | P0=1127.60 | DELTA=315.73 | L=49917.79
+âœ… Scenario 837/840 | source=INE_official_projection | level=low2 (INE_OFFICIAL) | sex=M | legal_age=67 | d=7 | jub_age=74 | sheet=INE_tpx80093_tpx80094 | P0=1662.60 | DELTA=465.53 | L=63162.16
+âœ… Scenario 838/840 | source=INE_official_projection | level=mid (INE_OFFICIAL) | sex=M | legal_age=67 | d=7 | jub_age=74 | sheet=INE_tpx80093_tpx80094 | P0=2197.60 | DELTA=615.33 | L=74797.62
+âœ… Scenario 839/840 | source=INE_official_projection | level=high1 (INE_OFFICIAL) | sex=M | legal_age=67 | d=7 | jub_age=74 | sheet=INE_tpx80093_tpx80094 | P0=2732.60 | DELTA=810.18 | L=85356.72
+âœ… Scenario 840/840 | source=INE_official_projection | level=high2 (INE_OFFICIAL) | sex=M | legal_age=67 | d=7 | jub_age=74 | sheet=INE_tpx80093_tpx80094 | P0=3267.60 | DELTA=914.93 | L=95126.18
+Independent validation
+PASS: independent technical validation and manuscript checks completed.
+Replication completed. Outputs: outputs/; verification: validation/.
+# code 0
+# ----
+# code de sortie : 0
+# durée (s)      : 282

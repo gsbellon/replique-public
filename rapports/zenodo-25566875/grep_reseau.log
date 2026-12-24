@@ -1,0 +1,20 @@
+# commande : ssh sd-92569 cd work/z25566875/pkg/replication_package/code && grep -nE "requests|urllib|socket|http|subprocess|os.system|open\(|datetime|time\.|now\(|to_csv|write|savefig|unlink|rmtree" 01_prepare.py 02_analyse.py 03_figures.py logt.py ologit_exact.py verify.py
+# début    : 2026-12-24T20:00:37Z
+# ----
+01_prepare.py:43:P.to_csv(OUT/"panel.csv", index=False); R.to_csv(OUT/"regions.csv", index=False)
+02_analyse.py:57:D = pd.DataFrame(desc); D.to_csv(H/"descriptives.csv", index=False)
+02_analyse.py:69:S = pd.DataFrame(sig); S.to_csv(H/"sigma.csv", index=False)
+02_analyse.py:236:atlas.join(ALL514.rename("club_hdi_2014_2024_all")).join(tier(ALL514, WALL).rename("tier_hdi_2014_2024_all")).to_csv(H/"club_atlas.csv")
+02_analyse.py:237:ALL514.to_frame("club_hdi_2014_2024").join(R[["name", "province", "city"]]).to_csv(H/"club_hdi_2014_2024_all514.csv")
+02_analyse.py:238:pd.DataFrame([{"specification": k, **{kk: (str(vv) if isinstance(vv, list) else vv) for kk, vv in v.items()}} for k, v in ROB.items()]).to_csv(H/"robustness.csv", index=False)
+02_analyse.py:239:json.dump(OUT, open(H/"results.json", "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+03_figures.py:13:                     "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": .5, "axes.axisbelow": True, "legend.frameon": False, "savefig.facecolor": "white"})
+03_figures.py:35:        fig.savefig(G/f"{name}.png", dpi=300, bbox_inches="tight", pad_inches=.04)
+03_figures.py:36:        fig.savefig(G/f"{name}.tif", dpi=600, bbox_inches="tight", pad_inches=.04, pil_kwargs={"compression": "tiff_lzw"})
+03_figures.py:38:        fig.savefig(G/f"{name}_id.png", dpi=300, bbox_inches="tight", pad_inches=.04)
+03_figures.py:179:        fig.savefig(G/"Graphical_Abstract.png", dpi=300); fig.savefig(G/"Graphical_Abstract.tif", dpi=600, pil_kwargs={"compression": "tiff_lzw"})
+03_figures.py:181:        fig.savefig(G/"Graphical_Abstract_id.png", dpi=300)
+verify.py:19:    return {(i, j): c for i, r in enumerate(csv.reader(f.open(encoding="utf-8", newline=""))) for j, c in enumerate(r)}
+# ----
+# code de sortie : 0
+# durée (s)      : 0

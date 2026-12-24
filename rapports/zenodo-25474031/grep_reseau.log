@@ -1,0 +1,7 @@
+# commande : ssh sd-92569 cd work/z25474031/pkg/replication_package/code && grep -nE "requests|urllib|socket|http|subprocess|os.system|open\(|datetime|time\.|now\(" 01_prepare.py 02_analyse.py 03_figures.py logt.py
+# début    : 2026-12-22T20:01:22Z
+# ----
+02_analyse.py:235:json.dump(OUT, open(H/"results.json", "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+# ----
+# code de sortie : 0
+# durée (s)      : 0
