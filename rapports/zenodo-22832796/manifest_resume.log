@@ -1,0 +1,11 @@
+# commande : ssh sd-92569 cd ~/work/z22832796/pkg/replication_package/code/model && grep -c "^\[\[deps\." Manifest.toml; grep -m1 julia_version Manifest.toml; wc -l ../../output/figures/model/summary_stats.txt ../../output/figures/model/output_by_M_exportdata.csv
+# début    : 2026-12-25T21:39:07Z
+# ----
+254
+julia_version = "1.12.6"
+  48 ../../output/figures/model/summary_stats.txt
+  65 ../../output/figures/model/output_by_M_exportdata.csv
+ 113 total
+# ----
+# code de sortie : 0
+# durée (s)      : 0

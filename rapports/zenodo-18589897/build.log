@@ -1,0 +1,72 @@
+# commande : ssh sd-92569 cd ~/work/z18589897 && sh lance_build.sh
+# début    : 2026-12-09T20:02:20Z
+# ----
+STEP 1/2: FROM docker.io/rocker/r-ver@sha256:ea752092695abe4f8895f22d2faae25c881b88efb688f49e3ff81e1d518f2c1c
+STEP 2/2: RUN Rscript -e 'pk <- c("data.table","evd","randtoolbox","xtable"); install.packages(pk); miss <- pk[!(pk %in% rownames(installed.packages()))]; if (length(miss)) stop(paste("manquants :", paste(miss, collapse=" ")))'
+Installing packages into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+also installing the dependency ‘rngWELL’
+
+trying URL 'https://p3m.dev/cran/__linux__/jammy/2023-06-15/src/contrib/rngWELL_0.10-9.tar.gz'
+Content type 'binary/octet-stream' length 35108 bytes (34 KB)
+==================================================
+downloaded 34 KB
+
+trying URL 'https://p3m.dev/cran/__linux__/jammy/2023-06-15/src/contrib/data.table_1.14.8.tar.gz'
+Content type 'binary/octet-stream' length 2126876 bytes (2.0 MB)
+==================================================
+downloaded 2.0 MB
+
+trying URL 'https://p3m.dev/cran/__linux__/jammy/2023-06-15/src/contrib/evd_2.3-6.1.tar.gz'
+Content type 'binary/octet-stream' length 1788351 bytes (1.7 MB)
+==================================================
+downloaded 1.7 MB
+
+trying URL 'https://p3m.dev/cran/__linux__/jammy/2023-06-15/src/contrib/randtoolbox_2.0.4.tar.gz'
+Content type 'binary/octet-stream' length 1728359 bytes (1.6 MB)
+==================================================
+downloaded 1.6 MB
+
+trying URL 'https://p3m.dev/cran/__linux__/jammy/2023-06-15/src/contrib/xtable_1.8-4.tar.gz'
+Content type 'binary/octet-stream' length 700850 bytes (684 KB)
+==================================================
+downloaded 684 KB
+
+* installing *binary* package ‘rngWELL’ ...
+* DONE (rngWELL)
+* installing *binary* package ‘data.table’ ...
+* DONE (data.table)
+* installing *binary* package ‘evd’ ...
+* DONE (evd)
+* installing *binary* package ‘xtable’ ...
+* DONE (xtable)
+* installing *binary* package ‘randtoolbox’ ...
+* DONE (randtoolbox)
+
+The downloaded source packages are in
+	‘/tmp/RtmpeeQRhf/downloaded_packages’
+COMMIT replab-ederer
+--> 4037806b45d6
+Successfully tagged localhost/replab-ederer:latest
+4037806b45d681b2f310a393b24c31302c04000ea0066a475f181c7dbd0066df
+code de sortie build : 0
+[1] "R version 4.3.0 (2023-04-21)"
+data.table 1.14.8 
+evd 2.3.6.1 
+parallel 4.3.0 
+randtoolbox 2.0.4 
+xtable 1.8.4 
+Copying blob sha256:e0a9f5911802534ba097660206feabeb0247a81e409029167b30e2e1f2803b57
+Copying blob sha256:ace0746c8531f5d1538d544701cce76d109e5d621982e8957d9413b8d8161cb7
+Copying blob sha256:89fe25f07b6a7f679e93bc133143c22aa1b7b5e040976e389377413a08c7c4f1
+Copying blob sha256:9a443ff3ed0e82fe6810caac20a8b186a36e2a4be5110087d203107065f5be59
+Copying blob sha256:5ca543b4b27b23ef5095f266f31cc659d77d3e13ab821c7be62ba74355fcc468
+Copying blob sha256:1b5498c26013295c265b96b0bfe0ae0a75d87cb05fb26ce0f0c14d9671b1bd36
+Copying config sha256:4037806b45d681b2f310a393b24c31302c04000ea0066a475f181c7dbd0066df
+Writing manifest to image destination
+code de sortie save : 0
+2c2c29b35fd781485344b299c4bcdec4cffc6c0b282854d27327f12e8ec67603  /home/replab/images/zenodo-18589897.tar
+4037806b45d681b2f310a393b24c31302c04000ea0066a475f181c7dbd0066df
+# ----
+# code de sortie : 0
+# durée (s)      : 19

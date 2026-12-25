@@ -1,0 +1,20 @@
+# commande : ssh sd-92569 tail -n 20 ~/work/z18589897/run_total.log; tail -n 5 ~/work/z18589897/run/stderr.log; ls -l ~/work/z18589897/run; uptime
+# début    : 2026-12-09T20:04:00Z
+# ----
+DEBUT 2026-12-09T20:03:37Z
+ok : 1 x 'setwd("path")'
+ok : 3 x 'makeCluster(24)'
+ok : 1 x 'sapply(c(20,50,100,200,500,1000,2000,5000),function(x)'
+ok : 1 x 'data_result<-data.table(n=c("20","50","100","200","500","1000","2000","5000","Limit"),'
+ok : 6 x 'lapply(c(100,200,500,1000,2000,5000),'
+ok : 6 x 'n=c("100","200","500","1000","2000","5000"),t(sapply(1:6,'
+Loading required package: rngWELL
+This is randtoolbox. For an overview, type 'help("randtoolbox")'.
+total 20
+-rw-rw-r-- 1 replab replab 11410 Dec  9 21:03 simulations_sous_ensemble.R
+-rw-rw-r-- 1 replab replab   100 Dec  9 21:03 stderr.log
+-rw-rw-r-- 1 replab replab  1944 Dec  9 21:03 stdout.log
+ 21:04:00 up 54 days,  9:19,  2 users,  load average: 7.17, 1.84, 0.67
+# ----
+# code de sortie : 0
+# durée (s)      : 0

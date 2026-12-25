@@ -1,0 +1,33 @@
+# commande : ssh sd-92569 cd ~/work/z18589897 && sh compare.sh
+# début    : 2026-12-10T20:00:23Z
+# ----
+=== table_1.tex (livré lignes 1-6,9, régénéré lignes 1-7)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== table_2a_mean.tex (livré lignes 1-3, régénéré lignes 1-3)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== table_2a_sd.tex (livré lignes 1-3, régénéré lignes 1-3)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== table_2b_mean.tex (livré lignes 1-3, régénéré lignes 1-3)
+ligne 3, colonne c2: '1.240' -> '1.242'
+ligne 4, colonne c4: '0.246' -> '0.245'
+RESULTAT: differe (2)
+=== table_2b_sd.tex (livré lignes 1-3, régénéré lignes 1-3)
+ligne 3, colonne c1: '3.079' -> '3.093'
+ligne 3, colonne c3: '0.477' -> '0.478'
+ligne 4, colonne c1: '1.514' -> '1.513'
+ligne 4, colonne c3: '0.480' -> '0.479'
+RESULTAT: differe (4)
+=== octets (sha256sum) des tables régénérées et livrées, pour mémoire
+a0d3073c6cc4703343b172d665ba3b4f0cee08058daf5a40cf88b42d1a113e6f  pkg/table_1.tex
+c70ac43e57ce31e30020a699d100fbcf4854b628547451f736e542202f754bef  pkg/table_2a_mean.tex
+66b9d99975ea29d777217ab97dd2d794b12a349f69aecbcefcde844adcb79c08  pkg/table_2a_sd.tex
+bb8f789ab5761f011e24fd12a3bc00d8dc1d2a8106c106420379a799a8cc0abd  pkg/table_2b_mean.tex
+fe2023f3640e1d8492f0602a5375023ae402a7bd84481442b6d01a68216d38de  pkg/table_2b_sd.tex
+f79c8460bac9f46f472c818b6d55a9491aa16e996c152a96b6cac8abcb4062d8  run/table_1.tex
+05073dc273225292a3a0b89578d3c18d8e862a2ba22b31b889c5a172f449a1d3  run/table_2a_mean.tex
+658135975e54463a105e82243ad33a6ab4102bebdce1f1e6ee2f5208aebb3832  run/table_2a_sd.tex
+ba7c38e16b6e0eab27c9c1e6749689089eafbc01901d517a476cd626dcf2725c  run/table_2b_mean.tex
+617c0ff34455648ffb2b5d11c11fc71d5a1413b8a0c08595c28514244a0e78c3  run/table_2b_sd.tex
+# ----
+# code de sortie : 0
+# durée (s)      : 0

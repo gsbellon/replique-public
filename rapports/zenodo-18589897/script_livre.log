@@ -1,0 +1,404 @@
+# commande : ssh sd-92569 cat work/z18589897/pkg/simulations_manytoone.R
+# début    : 2026-12-09T20:01:44Z
+# ----
+#### Replication code for "An Empirical Framework for Many-To-One Matching Markets"
+#### Author: Tim Ederer
+#### Last modified: January 16, 2026
+#### Contact: tederer@andrew.cmu.edu
+
+#### PATH ####
+
+setwd("path")
+
+#### SET-UP ####
+
+# Load required packages
+
+library(data.table)
+library(evd)
+library(parallel)
+library(randtoolbox)
+library(xtable)
+
+# Set parameters
+
+gamma_w<-log(1)
+gamma_m<-log(0.25)
+
+q<-5
+
+#### MONTE CARLO: INCLUSIVE VALUES AND MATCHING FREQUENCIES (TABLE 1) ####
+
+# Solve population fixed point problem for U = V = 0
+
+I_w<-1
+I_m<-1
+
+i=0
+while(i<30){
+  i<-i+1
+  I_w<-exp(gamma_m)*(1-(I_m/(1+I_m))^q)
+  I_m<-exp(gamma_w)*(1-(I_w/(1+I_w)))
+}
+
+# Function Monte Carlo iterations
+
+monte_carlo_freq<-function(x,n){
+  
+  n_w<-ceiling(n*exp(gamma_w))
+  n_m<-ceiling(n*exp(gamma_m))
+
+  df<-data.table(workerid=rep(1:n_w,each=n_m),firmid=rep(1:n_m,n_w),matchid=1:(n_m*n_w))
+
+  set.seed(x)
+  
+  df$eps<-rgumbel(n_w*n_m)
+  df$eta<-rgumbel(n_w*n_m)
+  df$eta_0<-rep(rgumbel(n_w),each=n_m)+log(sqrt(n))
+  df$eps_0<-rep(rgumbel(n_m),n_w)+log(sqrt(n))
+  
+  df[,u:=0+eta]
+  df[,v:=0+eps]
+  
+  df[,rank_firm:=rank(-u,ties.method = "first"),by="workerid"]
+  df[u<eta_0,"rank_firm"]<-NA
+  
+  df[,rank_worker:=rank(-v,ties.method = "first"),by="firmid"]
+  df[v<eps_0,"rank_worker"]<-NA
+  
+  # Worker-proposing DA (Hatfield & Milgrom, 2005)
+  
+  X<-1:(n_m*n_w)
+  
+  X_D<-X
+  X_H<-NULL
+  stop<-NULL
+  
+  time<-proc.time()
+  while(!identical(stop,X_D)){
+    stop<-X_D
+    X_H<-X[-X_D[!(X_D %in% df[X_D,matchid[which.min(rank_firm)],by="workerid"]$V1)]]
+    X_D<-X[-X_H[!(X_H %in% df[X_H,matchid[order(rank_worker,na.last=NA)[1:q]],by="firmid"]$V1)]]
+  }
+  proc.time()-time
+  
+  df$match<-X %in% X_H[X_H %in% X_D]
+  
+  # Construction opportunity sets
+
+  df[,matched_worker:=sum(match),by="workerid"]
+  df[,nbmatched:=sum(match),by="firmid"]
+  
+  u_star<-df[!duplicated(workerid)]$eta_0
+  u_star[df[match==1]$workerid]<-df[match==1]$u
+  
+  v_star<-rep(0,n_m)
+  v_star[df[match==1,min(v),by="firmid"]$firmid]<-df[match==1,min(v),by="firmid"]$V1
+  v_star[df[nbmatched<q & !duplicated(firmid)]$firmid]<-df[nbmatched<q & !duplicated(firmid)]$eps_0
+  
+  df$u_star<-rep(u_star,each=n_m)
+  df$v_star<-rep(v_star,n_w)
+  
+  df$feasible_firm<-df$v>=df$v_star
+  df$feasible_worker<-df$u>=df$u_star
+  
+  return(c(sum(df$matched_worker==0)/(n_w*n_m),sum(df$nbmatched==0)/(n_w*n_m),sum(df$nbmatched<=1)/(n_w*n_m),sum(df$nbmatched<=2)/(n_w*n_m),sum(df$feasible_firm)/(n_w*sqrt(n)),sum(df$feasible_worker)/(n_m*sqrt(n))))
+}
+
+# Set-up parallelization
+
+cl<-makeCluster(24) # nb of cores
+
+clusterExport(cl,list("monte_carlo_freq","gamma_w","gamma_m","q"))
+clusterEvalQ(cl,library(evd))
+clusterEvalQ(cl,library(data.table))
+
+# Loop Monte Carlo
+
+time<-proc.time()
+result<-sapply(c(20,50,100,200,500,1000,2000,5000),function(x) rowMeans(parSapplyLB(cl,1:200,monte_carlo_freq,n=x)))
+proc.time()-time
+
+stopCluster(cl)
+
+# Aggregate results
+
+data_result<-data.table(n=c("20","50","100","200","500","1000","2000","5000","Limit"),t(cbind(result,c(1/(1+I_w),1-(I_m/(1+I_m))^1,1-(I_m/(1+I_m))^2,1-(I_m/(1+I_m))^3,I_w,I_m))))
+
+# Print Table 1
+
+print(xtable(data_result,digits=4),type = "latex",file = "table_1.tex",include.rownames = FALSE,include.colnames = FALSE,floating = FALSE)
+
+#### MONTE CARLO: MLE ####
+
+# PANEL A: NO RANDOM COEFFICIENT
+
+monte_carlo_mle<-function(x,n,q){
+  
+  theta<-c(1,1,0.5)
+  n_w<-ceiling(n*exp(gamma_w))
+  n_m<-ceiling(n*exp(gamma_m))
+
+  df<-data.table(workerid=rep(1:n_w,each=n_m),firmid=rep(1:n_m,n_w),matchid=1:(n_m*n_w))
+  
+  set.seed(x)
+  
+  df$x<-rep(rnorm(n_w),each=n_m)
+  df$z<-rep(rnorm(n_m),n_w)
+  df[,xz:=x*z]
+  df$eps<-rgumbel(n_w*n_m)
+  df$eta<-rgumbel(n_w*n_m)
+  df$eta_0<-rep(rgumbel(n_w),each=n_m)+log(sqrt(n))
+  df$eps_0<-rep(rgumbel(n_m),n_w)+log(sqrt(n))
+  
+  df[,u:=theta[1]*z+eta]
+  df[,v:=theta[2]*x+theta[3]*xz+eps]
+  
+  df[,rank_firm:=rank(-u,ties.method = "first"),by="workerid"]
+  df[u<eta_0,"rank_firm"]<-NA
+  
+  df[,rank_worker:=rank(-v,ties.method = "first"),by="firmid"]
+  df[v<eps_0,"rank_worker"]<-NA
+  
+  # Worker-proposing DA (Hatfield & Milgrom, 2005)
+  
+  X<-1:(n_m*n_w)
+  
+  X_D<-X
+  X_H<-NULL
+  stop<-NULL
+  
+  time<-proc.time()
+  while(!identical(stop,X_D)){
+    stop<-X_D
+    X_H<-X[-X_D[!(X_D %in% df[X_D,matchid[which.min(rank_firm)],by="workerid"]$V1)]]
+    X_D<-X[-X_H[!(X_H %in% df[X_H,matchid[order(rank_worker,na.last=NA)[1:q]],by="firmid"]$V1)]]
+  }
+  proc.time()-time
+  
+  df$match<-X %in% X_H[X_H %in% X_D]
+  
+  df[,matched_worker:=max(match),by="workerid"]
+  df[,nbmatched:=sum(match),by="firmid"]
+  
+  # Set-up likelihood
+  
+  mat<-cbind(df$z,df$x,df$xz)
+  
+  match<-df$match==1
+  worker0<-df$matched_worker==0 & !duplicated(df$workerid)
+  firm0<-df$nbmatched==0 & !duplicated(df$firmid)
+  nbmatched<-df$nbmatched
+
+  # Log-likelihood
+  
+  likelihood<-function(theta){
+    
+    w<- mat %*% theta
+    
+    I_w<-rep(1,n_w*n_m)
+    I_m<-rep(1,n_w*n_m)
+
+    i=0
+    while(i<15){
+      i<-i+1
+      I_w<-rep(rowsum(exp(w)*(1-(I_m/(1+I_m))^q),rep(1:n_w,each=n_m))/n,each=n_m)
+      I_m<-rep(rowsum(exp(w)*(1-(I_w/(1+I_w))),rep(1:n_m,n_w))/n,n_w)
+    }
+    
+    lik_match_w<- (exp(w[match])/(1+I_w[match]))*(1-(I_m[match]/(1+I_m[match]))^q)
+    lik_match_m<- exp(rowsum(log(exp(w[match])/((1+I_w[match])*(1+I_m[match]))),rep(1:n_m,n_w)[match]))*rowsum(((1/(1+I_m[match]))^(nbmatched[match]<q))/nbmatched[match],rep(1:n_m,n_w)[match])
+    lik_worker0<- 1/(1+I_w[worker0])
+    lik_firm0<- 1/(1+I_m[firm0])
+    
+    
+    return(sum(-log(c(lik_firm0,lik_worker0,lik_match_m,lik_match_w))))
+    
+  }
+  
+
+  time<-proc.time()
+  result<-optim(rep(0,3),fn=likelihood,method="BFGS")
+  proc.time()-time
+  
+  return(result$par)
+  
+}
+
+# Set-up parallelization
+
+cl<-makeCluster(24) # nb of cores
+
+clusterExport(cl,list("monte_carlo_mle","gamma_w","gamma_m"))
+clusterEvalQ(cl,library(evd))
+clusterEvalQ(cl,library(data.table))
+
+# Loop Monte Carlo
+
+time<-proc.time()
+result_1<-lapply(c(100,200,500,1000,2000,5000),function(x) parSapplyLB(cl,1:100,monte_carlo_mle,n=x,q=1))
+proc.time()-time
+
+time<-proc.time()
+result_2<-lapply(c(100,200,500,1000,2000,5000),function(x) parSapplyLB(cl,1:100,monte_carlo_mle,n=x,q=2))
+proc.time()-time
+
+time<-proc.time()
+result_5<-lapply(c(100,200,500,1000,2000,5000),function(x) parSapplyLB(cl,1:100,monte_carlo_mle,n=x,q=5))
+proc.time()-time
+
+stopCluster(cl)
+
+# Aggregate results
+
+data_result_1<-data.table(n=c("100","200","500","1000","2000","5000"),t(sapply(1:6,function(x) c(rowMeans(result_1[[x]]),apply(result_1[[x]],1,sd)))))
+data_result_2<-data.table(n=c("100","200","500","1000","2000","5000"),t(sapply(1:6,function(x) c(rowMeans(result_2[[x]]),apply(result_2[[x]],1,sd)))))
+data_result_5<-data.table(n=c("100","200","500","1000","2000","5000"),t(sapply(1:6,function(x) c(rowMeans(result_5[[x]]),apply(result_5[[x]],1,sd)))))
+
+# Print Table 2A
+
+print(xtable(cbind(data_result_1[,1:4],data_result_2[,2:4],data_result_5[,2:4]),digits=3),type = "latex",file = "table_2a_mean.tex",include.rownames = FALSE,include.colnames = FALSE,floating = FALSE) # mean
+print(xtable(cbind(data_result_1[,5:7],data_result_2[,5:7],data_result_5[,5:7]),digits=3),type = "latex",file = "table_2a_sd.tex",include.rownames = FALSE,include.colnames = FALSE,floating = FALSE) # standard deviation
+
+# PANEL B: WITH RANDOM COEFFICIENT
+
+monte_carlo_mle_rc<-function(x,n,q){
+  
+  theta<-c(1,1,0.5)
+  n_w<-ceiling(n*exp(gamma_w))
+  n_m<-ceiling(n*exp(gamma_m))
+  
+  df<-data.table(workerid=rep(1:n_w,each=n_m),firmid=rep(1:n_m,n_w),matchid=1:(n_m*n_w))
+  
+  set.seed(x)
+  
+  df$x<-rep(rnorm(n_w),each=n_m)
+  df$z<-rep(rnorm(n_m),n_w)
+  df[,xz:=x*z]
+  df$eps<-rgumbel(n_w*n_m)
+  df$eta<-rgumbel(n_w*n_m)
+  df$eta_0<-rep(rgumbel(n_w),each=n_m)+log(sqrt(n))
+  df$eps_0<-rep(rgumbel(n_m),n_w)+log(sqrt(n))
+  
+  
+  df[,u:=theta[1]*z+eta]
+  df[,v:=theta[2]*x+theta[3]*xz+eps]
+  
+  
+  df[,rank_firm:=rank(-u,ties.method = "first"),by="workerid"]
+  df[u<eta_0,"rank_firm"]<-NA
+  
+  df[,rank_worker:=rank(-v,ties.method = "first"),by="firmid"]
+  df[v<eps_0,"rank_worker"]<-NA
+  
+  # Worker-proposing DA (Hatfield & Milgrom, 2005)
+  
+  X<-1:(n_m*n_w)
+  
+  X_D<-X
+  X_H<-NULL
+  stop<-NULL
+  
+  time<-proc.time()
+  while(!identical(stop,X_D)){
+    stop<-X_D
+    X_H<-X[-X_D[!(X_D %in% df[X_D,matchid[which.min(rank_firm)],by="workerid"]$V1)]]
+    X_D<-X[-X_H[!(X_H %in% df[X_H,matchid[order(rank_worker,na.last=NA)[1:q]],by="firmid"]$V1)]]
+  }
+  proc.time()-time
+  
+  df$match<-X %in% X_H[X_H %in% X_D]
+  
+  df[,matched_worker:=max(match),by="workerid"]
+  df[,nbmatched:=sum(match),by="firmid"]
+  
+  # Set-up likelihood
+  
+  mat<-df$x
+  
+  S<-20
+  
+  nodes<-qnorm(halton(S+20,dim=1)[21:(S+20)])
+  nodes<-(nodes-mean(nodes))/sd(nodes)
+  weights<-matrix(rep(1/S,S),ncol=1)
+  
+  match<-df$match==1
+  worker0<-df$matched_worker==0 & !duplicated(df$workerid)
+  firm0<-df$nbmatched==0 & !duplicated(df$firmid)
+  nbmatched<-df$nbmatched
+  
+  # Log-likelihood
+  
+  likelihood<-function(theta){
+    
+    w<- mat*theta[2] + (theta[1] + theta[3]*mat) %*% t(nodes)
+
+    
+    I_w<-rep(1,n_w*n_m)
+    I_m<-matrix(rep(1,n_w*n_m*S),ncol=S,nrow=n_w*n_m,byrow=T)
+    
+    i=0
+    while(i<15){
+      i<-i+1
+      I_w<-rep(rowsum((exp(w)*(1-(I_m/(1+I_m))^q))%*%weights,rep(1:n_w,each=n_m))/n,each=n_m)
+      I_m<-matrix(rep(c(t(rowsum(exp(w)*(1-(I_w/(1+I_w))),rep(1:n_m,n_w))/n)),n_w),ncol = S,nrow = n_w*n_m,byrow=T)
+    }
+    
+    lik_match_w<- ((exp(w[match,])/(1+I_w[match]))*(1-(I_m[match,]/(1+I_m[match,]))^q))%*%weights
+    lik_match_m<- (exp(rowsum(log(exp(w[match,])/((1+I_w[match])*(1+I_m[match,]))),rep(1:n_m,n_w)[match]))*rowsum(((1/(1+I_m[match,]))^(nbmatched[match]<q))/nbmatched[match],rep(1:n_m,n_w)[match]))%*%weights
+    lik_worker0<- 1/(1+I_w[worker0])
+    lik_firm0<- (1/(1+I_m[firm0,]))%*%weights
+    
+    
+    return(-sum(log(c(lik_firm0,lik_worker0,lik_match_w,lik_match_m))))
+    
+  }
+  
+  
+  time<-proc.time()
+  result<-optim(rep(0,3),fn=likelihood,method="BFGS")
+  proc.time()-time
+  
+  return(c(abs(result$par[1]),result$par[2],abs(result$par[3])))
+  
+}
+
+# Set-up parallelization
+
+cl<-makeCluster(24) # nb of cores
+
+clusterExport(cl,list("monte_carlo_mle_rc","gamma_w","gamma_m"))
+clusterEvalQ(cl,library(evd))
+clusterEvalQ(cl,library(data.table))
+clusterEvalQ(cl,library(randtoolbox))
+
+# Loop Monte Carlo
+
+time<-proc.time()
+result_1_rc<-lapply(c(100,200,500,1000,2000,5000),function(x) parSapplyLB(cl,1:50,monte_carlo_mle_rc,n=x,q=1))
+proc.time()-time
+
+time<-proc.time()
+result_2_rc<-lapply(c(100,200,500,1000,2000,5000),function(x) parSapplyLB(cl,1:50,monte_carlo_mle_rc,n=x,q=2))
+proc.time()-time
+
+time<-proc.time()
+result_5_rc<-lapply(c(100,200,500,1000,2000,5000),function(x) parSapplyLB(cl,1:50,monte_carlo_mle_rc,n=x,q=5))
+proc.time()-time
+
+stopCluster(cl)
+
+# Aggregate results
+
+data_result_1_rc<-data.table(n=c("100","200","500","1000","2000","5000"),t(sapply(1:6,function(x) c(rowMeans(result_1_rc[[x]]),apply(result_1_rc[[x]],1,sd)))))
+data_result_2_rc<-data.table(n=c("100","200","500","1000","2000","5000"),t(sapply(1:6,function(x) c(rowMeans(result_2_rc[[x]]),apply(result_2_rc[[x]],1,sd)))))
+data_result_5_rc<-data.table(n=c("100","200","500","1000","2000","5000"),t(sapply(1:6,function(x) c(rowMeans(result_5_rc[[x]]),apply(result_5_rc[[x]],1,sd)))))
+
+# Print Table 2B
+
+print(xtable(cbind(data_result_1_rc[,1:4],data_result_2_rc[,2:4],data_result_5_rc[,2:4]),digits=3),type = "latex",file = "table_2b_mean.tex",include.rownames = FALSE,include.colnames = FALSE,floating = FALSE) # mean
+print(xtable(cbind(data_result_1_rc[,5:7],data_result_2_rc[,5:7],data_result_5_rc[,5:7]),digits=3),type = "latex",file = "table_2b_sd.tex",include.rownames = FALSE,include.colnames = FALSE,floating = FALSE) # standard deviation
+
+# ----
+# code de sortie : 0
+# durée (s)      : 0

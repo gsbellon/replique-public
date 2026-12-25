@@ -1,0 +1,31 @@
+# commande : ssh sd-92569 cd ~/work/z21030557 && sh compare_sim102.sh
+# début    : 2026-12-25T20:00:28Z
+# ----
+=== summary.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_csv : 0
+=== summary.txt
+ligne 2: 459 -> 15898
+ligne 2: texte '.41s' -> '.85s'
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (2)
+code compare_txt : 1
+=== cmp
+pkg/replication-package/results/simulations/102_properties_rcf_goldi_svar_mispecified/summary.csv run3/results/simulations/102_properties_rcf_goldi_svar_mispecified/summary.csv differ: byte 256, line 2
+cmp summary.csv : code 1
+pkg/replication-package/results/simulations/102_properties_rcf_goldi_svar_mispecified/summary.txt run3/results/simulations/102_properties_rcf_goldi_svar_mispecified/summary.txt differ: byte 68, line 2
+cmp summary.txt : code 1
+=== results.csv (livré ?)
+pkg/replication-package/results/simulations/102_properties_rcf_goldi_svar_mispecified/:
+total 16
+-rw-rw-r-- 1 replab replab 6467 Dec 24 21:13 summary.csv
+-rw-rw-r-- 1 replab replab 7383 Dec 24 21:13 summary.txt
+
+run3/results/simulations/102_properties_rcf_goldi_svar_mispecified/:
+total 71560
+-rw-r--r-- 1 replab replab 73258896 Dec 25 01:49 results.csv
+-rw-rw-r-- 1 replab replab     6473 Dec 25 01:49 summary.csv
+-rw-rw-r-- 1 replab replab     7385 Dec 25 01:49 summary.txt
+# ----
+# code de sortie : 0
+# durée (s)      : 0

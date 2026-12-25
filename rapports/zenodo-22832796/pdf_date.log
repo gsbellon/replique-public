@@ -1,0 +1,7 @@
+# commande : ssh sd-92569 cd ~/work/z22832796 && sh pdf_date.sh
+# début    : 2026-12-25T21:39:02Z
+# ----
+PDF : 61 ; au plus 10 octets différents avant masque ; identiques après masque de CreationDate : 61 ; différents : 0
+# ----
+# code de sortie : 0
+# durée (s)      : 0

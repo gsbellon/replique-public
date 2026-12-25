@@ -1,0 +1,7 @@
+FROM docker.io/rocker/r-ver@sha256:ea752092695abe4f8895f22d2faae25c881b88efb688f49e3ff81e1d518f2c1c
+# Image de base : rocker/r-ver:4.3.0 (image_base.log : empreinte du manifeste ; R 4.3.0 comme le README du paquet).
+# r-ver installe les paquets CRAN depuis un instantané daté du gestionnaire de paquets Posit : les versions sont fixées
+# par l'image ; les versions résolues sont relevées par lance_build.sh (build.log) et comparées à celles du README
+# (data.table 1.14.8, evd 2.3-6.1, randtoolbox 2.0.4, xtable 1.8-4).
+# Réseau nécessaire à la construction seulement ; les exécutions restent --network none.
+RUN Rscript -e 'pk <- c("data.table","evd","randtoolbox","xtable"); install.packages(pk); miss <- pk[!(pk %in% rownames(installed.packages()))]; if (length(miss)) stop(paste("manquants :", paste(miss, collapse=" ")))'

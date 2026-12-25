@@ -1,0 +1,82 @@
+# commande : ssh sd-92569 cd ~/work/z22832796 && sh compare.sh
+# début    : 2026-12-25T21:38:46Z
+# ----
+=== 1. CSV (compare_csv.py --rtol 1e-6 --atol 1e-9)
+--- output_by_M_exportdata.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+=== 2. Texte (compare_txt.py --rtol 1e-6 --atol 1e-9, puis cmp)
+--- summary_stats.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code cmp : 0
+=== 3. Fichiers : présents côté livré et côté régénéré
+  63 liste_livre.txt
+  63 liste_regenere.txt
+ 126 total
+code diff listes : 0
+=== 4. PDF (cmp octet par octet, information, hors verdict)
+différent ou absent : additional_output_by_M_a100_b100.pdf
+différent ou absent : additional_output_by_M_a200_b700.pdf
+différent ou absent : additional_output_by_M_a500_b500.pdf
+différent ou absent : additional_output_by_M_a700_b200.pdf
+différent ou absent : additional_output_by_M_all_AB.pdf
+différent ou absent : derivativewagefunction_a100_b100.pdf
+différent ou absent : derivativewagefunction_a200_b700.pdf
+différent ou absent : derivativewagefunction_a500_b500.pdf
+différent ou absent : derivativewagefunction_a700_b200.pdf
+différent ou absent : Gender.pdf
+différent ou absent : Gender_var.pdf
+différent ou absent : LifeCycleAverage.pdf
+différent ou absent : LifeCycleBySkill.pdf
+différent ou absent : LifeCycleDistribution.pdf
+différent ou absent : LifeCyclePromotion.pdf
+différent ou absent : LifeCycleVariance.pdf
+différent ou absent : margprodjobs_a100_b100_eta1000.pdf
+différent ou absent : margprodjobs_a100_b100_eta200.pdf
+différent ou absent : margprodjobs_a100_b100_eta25.pdf
+différent ou absent : margprodjobs_a100_b100_eta400.pdf
+différent ou absent : margprodjobs_a100_b100_eta50.pdf
+différent ou absent : margprodjobs_a200_b700_eta1000.pdf
+différent ou absent : margprodjobs_a200_b700_eta200.pdf
+différent ou absent : margprodjobs_a200_b700_eta25.pdf
+différent ou absent : margprodjobs_a200_b700_eta400.pdf
+différent ou absent : margprodjobs_a200_b700_eta50.pdf
+différent ou absent : margprodjobs_a500_b500_eta1000.pdf
+différent ou absent : margprodjobs_a500_b500_eta200.pdf
+différent ou absent : margprodjobs_a500_b500_eta25.pdf
+différent ou absent : margprodjobs_a500_b500_eta400.pdf
+différent ou absent : margprodjobs_a500_b500_eta50.pdf
+différent ou absent : margprodjobs_a700_b200_eta1000.pdf
+différent ou absent : margprodjobs_a700_b200_eta200.pdf
+différent ou absent : margprodjobs_a700_b200_eta25.pdf
+différent ou absent : margprodjobs_a700_b200_eta400.pdf
+différent ou absent : margprodjobs_a700_b200_eta50.pdf
+différent ou absent : maxdeviation_a100_b100.pdf
+différent ou absent : maxdeviation_a200_b700.pdf
+différent ou absent : maxdeviation_a500_b500.pdf
+différent ou absent : maxdeviation_a700_b200.pdf
+différent ou absent : optimalcutoffs_a100_b100.pdf
+différent ou absent : optimalcutoffs_a200_b700.pdf
+différent ou absent : optimalcutoffs_a500_b500.pdf
+différent ou absent : optimalcutoffs_a700_b200.pdf
+différent ou absent : optimalgroupsize_a100_b100.pdf
+différent ou absent : optimalgroupsize_a200_b700.pdf
+différent ou absent : optimalgroupsize_a500_b500.pdf
+différent ou absent : optimalgroupsize_a700_b200.pdf
+différent ou absent : optimaltaskrange_a100_b100.pdf
+différent ou absent : optimaltaskrange_a200_b700.pdf
+différent ou absent : optimaltaskrange_a500_b500.pdf
+différent ou absent : optimaltaskrange_a700_b200.pdf
+différent ou absent : output_a100_b100.pdf
+différent ou absent : output_a200_b700.pdf
+différent ou absent : output_a500_b500.pdf
+différent ou absent : output_a700_b200.pdf
+différent ou absent : SteadyDistribution.pdf
+différent ou absent : taskperworker_a100_b100.pdf
+différent ou absent : taskperworker_a200_b700.pdf
+différent ou absent : taskperworker_a500_b500.pdf
+différent ou absent : taskperworker_a700_b200.pdf
+PDF livrés : 61 ; identiques à l'octet : 0 ; différents ou absents : 61
+# ----
+# code de sortie : 0
+# durée (s)      : 0

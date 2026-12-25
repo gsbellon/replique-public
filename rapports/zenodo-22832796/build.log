@@ -1,0 +1,1021 @@
+# commande : ssh sd-92569 cd ~/work/z22832796 && sh lance_build.sh
+# début    : 2026-12-25T20:22:14Z
+# ----
+STEP 1/7: FROM docker.io/library/julia:1.12.6@sha256:b11ce0cc9e3f7e341947116aa7d4e813e7014a93b5883164bd727a11d1e3add9
+STEP 2/7: RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libxt6 libxrender1 libxext6 libx11-6 libfontconfig1 libglib2.0-0 libxcb1 libxkbcommon0 && rm -rf /var/lib/apt/lists/*
+Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [322 kB]
+Fetched 10.2 MB in 1s (7615 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  fontconfig-config fonts-dejavu-core fonts-dejavu-mono libatomic1
+  libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm2 libedit2 libelf1t64
+  libexpat1 libfreetype6 libgbm1 libgl1-mesa-dri libglvnd0 libglx-mesa0
+  libglx0 libice6 libllvm19 libpciaccess0 libpng16-16t64 libsensors-config
+  libsensors5 libsm6 libvulkan1 libwayland-server0 libx11-data libx11-xcb1
+  libxau6 libxcb-dri3-0 libxcb-glx0 libxcb-present0 libxcb-randr0 libxcb-shm0
+  libxcb-sync1 libxcb-xfixes0 libxdmcp6 libxml2 libxshmfence1 libxxf86vm1
+  libz3-4 mesa-libgallium x11-common xkb-data
+Suggested packages:
+  low-memory-monitor pciutils lm-sensors
+Recommended packages:
+  libglib2.0-data shared-mime-info xdg-user-dirs mesa-vulkan-drivers
+  | vulkan-icd
+The following NEW packages will be installed:
+  fontconfig-config fonts-dejavu-core fonts-dejavu-mono libatomic1
+  libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm2 libedit2 libelf1t64
+  libexpat1 libfontconfig1 libfreetype6 libgbm1 libgl1 libgl1-mesa-dri
+  libglib2.0-0t64 libglvnd0 libglx-mesa0 libglx0 libice6 libllvm19
+  libpciaccess0 libpng16-16t64 libsensors-config libsensors5 libsm6 libvulkan1
+  libwayland-server0 libx11-6 libx11-data libx11-xcb1 libxau6 libxcb-dri3-0
+  libxcb-glx0 libxcb-present0 libxcb-randr0 libxcb-shm0 libxcb-sync1
+  libxcb-xfixes0 libxcb1 libxdmcp6 libxext6 libxkbcommon0 libxml2 libxrender1
+  libxshmfence1 libxt6t64 libxxf86vm1 libz3-4 mesa-libgallium x11-common
+  xkb-data
+0 upgraded, 53 newly installed, 0 to remove and 42 not upgraded.
+Need to get 54.3 MB of archives.
+After this operation, 233 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+Get:2 http://deb.debian.org/debian trixie/main amd64 fonts-dejavu-mono all 2.37-8 [489 kB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 fonts-dejavu-core all 2.37-8 [840 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 fontconfig-config amd64 2.15.0-2.3 [318 kB]
+Get:5 http://deb.debian.org/debian trixie/main amd64 libatomic1 amd64 14.2.0-19 [9308 B]
+Get:6 http://deb.debian.org/debian trixie/main amd64 libdrm-common all 2.4.124-2 [8288 B]
+Get:7 http://deb.debian.org/debian trixie/main amd64 libdrm2 amd64 2.4.124-2 [39.0 kB]
+Get:8 http://deb.debian.org/debian trixie/main amd64 libdrm-amdgpu1 amd64 2.4.124-2 [22.6 kB]
+Get:9 http://deb.debian.org/debian trixie/main amd64 libpciaccess0 amd64 0.17-3+b3 [51.9 kB]
+Get:10 http://deb.debian.org/debian trixie/main amd64 libdrm-intel1 amd64 2.4.124-2 [64.1 kB]
+Get:11 http://deb.debian.org/debian trixie/main amd64 libedit2 amd64 3.1-20250104-1 [93.8 kB]
+Get:12 http://deb.debian.org/debian trixie/main amd64 libelf1t64 amd64 0.192-4 [189 kB]
+Get:13 http://deb.debian.org/debian trixie/main amd64 libpng16-16t64 amd64 1.6.48-1+deb13u6 [283 kB]
+Get:14 http://deb.debian.org/debian trixie/main amd64 libfreetype6 amd64 2.13.3+dfsg-1+deb13u2 [452 kB]
+Get:15 http://deb.debian.org/debian trixie/main amd64 libfontconfig1 amd64 2.15.0-2.3 [392 kB]
+Get:16 http://deb.debian.org/debian trixie/main amd64 libwayland-server0 amd64 1.23.1-3 [34.4 kB]
+Get:17 http://deb.debian.org/debian trixie/main amd64 libxml2 amd64 2.12.7+dfsg+really2.9.14-2.1+deb13u3 [700 kB]
+Get:18 http://deb.debian.org/debian trixie/main amd64 libz3-4 amd64 4.13.3-1 [8560 kB]
+Get:19 http://deb.debian.org/debian trixie/main amd64 libllvm19 amd64 1:19.1.7-3+b1 [26.0 MB]
+Get:20 http://deb.debian.org/debian trixie/main amd64 libsensors-config all 1:3.6.2-2 [16.2 kB]
+Get:21 http://deb.debian.org/debian trixie/main amd64 libsensors5 amd64 1:3.6.2-2 [37.5 kB]
+Get:22 http://deb.debian.org/debian trixie/main amd64 libxau6 amd64 1:1.0.11-1 [20.4 kB]
+Get:23 http://deb.debian.org/debian trixie/main amd64 libxdmcp6 amd64 1:1.1.5-1 [27.8 kB]
+Get:24 http://deb.debian.org/debian trixie/main amd64 libxcb1 amd64 1.17.0-2+b1 [144 kB]
+Get:25 http://deb.debian.org/debian trixie/main amd64 libx11-data all 2:1.8.12-1 [343 kB]
+Get:26 http://deb.debian.org/debian trixie/main amd64 libx11-6 amd64 2:1.8.12-1 [815 kB]
+Get:27 http://deb.debian.org/debian trixie/main amd64 libx11-xcb1 amd64 2:1.8.12-1 [247 kB]
+Get:28 http://deb.debian.org/debian trixie/main amd64 libxcb-dri3-0 amd64 1.17.0-2+b1 [107 kB]
+Get:29 http://deb.debian.org/debian trixie/main amd64 libxcb-present0 amd64 1.17.0-2+b1 [106 kB]
+Get:30 http://deb.debian.org/debian trixie/main amd64 libxcb-randr0 amd64 1.17.0-2+b1 [117 kB]
+Get:31 http://deb.debian.org/debian trixie/main amd64 libxcb-sync1 amd64 1.17.0-2+b1 [109 kB]
+Get:32 http://deb.debian.org/debian trixie/main amd64 libxcb-xfixes0 amd64 1.17.0-2+b1 [109 kB]
+Get:33 http://deb.debian.org/debian trixie/main amd64 libxshmfence1 amd64 1.3.3-1 [10.9 kB]
+Get:34 http://deb.debian.org/debian trixie/main amd64 mesa-libgallium amd64 25.0.7-2+deb13u1 [9630 kB]
+Get:35 http://deb.debian.org/debian trixie/main amd64 libgbm1 amd64 25.0.7-2+deb13u1 [44.6 kB]
+Get:36 http://deb.debian.org/debian trixie/main amd64 libglvnd0 amd64 1.7.0-1+b2 [52.0 kB]
+Get:37 http://deb.debian.org/debian trixie/main amd64 libxcb-glx0 amd64 1.17.0-2+b1 [122 kB]
+Get:38 http://deb.debian.org/debian trixie/main amd64 libxcb-shm0 amd64 1.17.0-2+b1 [105 kB]
+Get:39 http://deb.debian.org/debian trixie/main amd64 libxext6 amd64 2:1.3.4-1+b3 [50.4 kB]
+Get:40 http://deb.debian.org/debian trixie/main amd64 libxxf86vm1 amd64 1:1.1.4-1+b4 [19.3 kB]
+Get:41 http://deb.debian.org/debian trixie/main amd64 libvulkan1 amd64 1.4.309.0-1 [130 kB]
+Get:42 http://deb.debian.org/debian trixie/main amd64 libgl1-mesa-dri amd64 25.0.7-2+deb13u1 [46.2 kB]
+Get:43 http://deb.debian.org/debian trixie/main amd64 libglx-mesa0 amd64 25.0.7-2+deb13u1 [143 kB]
+Get:44 http://deb.debian.org/debian trixie/main amd64 libglx0 amd64 1.7.0-1+b2 [34.9 kB]
+Get:45 http://deb.debian.org/debian trixie/main amd64 libgl1 amd64 1.7.0-1+b2 [89.5 kB]
+Get:46 http://deb.debian.org/debian trixie/main amd64 libglib2.0-0t64 amd64 2.84.4-3~deb13u5 [1521 kB]
+Get:47 http://deb.debian.org/debian trixie/main amd64 x11-common all 1:7.7+24+deb13u1 [217 kB]
+Get:48 http://deb.debian.org/debian trixie/main amd64 libice6 amd64 2:1.1.1-1 [65.4 kB]
+Get:49 http://deb.debian.org/debian trixie/main amd64 libsm6 amd64 2:1.2.6-1 [37.3 kB]
+Get:50 http://deb.debian.org/debian trixie/main amd64 xkb-data all 2.42-1 [790 kB]
+Get:51 http://deb.debian.org/debian trixie/main amd64 libxkbcommon0 amd64 1.7.0-2 [113 kB]
+Get:52 http://deb.debian.org/debian trixie/main amd64 libxrender1 amd64 1:0.9.12-1 [27.9 kB]
+Get:53 http://deb.debian.org/debian trixie/main amd64 libxt6t64 amd64 1:1.2.1-1.2+b2 [188 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 53.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Preconfiguring packages ...
+Fetched 54.3 MB in 1s (91.0 MB/s)
+Selecting previously unselected package libexpat1:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5812 files and directories currently installed.)
+Preparing to unpack .../00-libexpat1_2.9.0-1~deb13u1_amd64.deb ...
+Unpacking libexpat1:amd64 (2.9.0-1~deb13u1) ...
+Selecting previously unselected package fonts-dejavu-mono.
+Preparing to unpack .../01-fonts-dejavu-mono_2.37-8_all.deb ...
+Unpacking fonts-dejavu-mono (2.37-8) ...
+Selecting previously unselected package fonts-dejavu-core.
+Preparing to unpack .../02-fonts-dejavu-core_2.37-8_all.deb ...
+Unpacking fonts-dejavu-core (2.37-8) ...
+Selecting previously unselected package fontconfig-config.
+Preparing to unpack .../03-fontconfig-config_2.15.0-2.3_amd64.deb ...
+Unpacking fontconfig-config (2.15.0-2.3) ...
+Selecting previously unselected package libatomic1:amd64.
+Preparing to unpack .../04-libatomic1_14.2.0-19_amd64.deb ...
+Unpacking libatomic1:amd64 (14.2.0-19) ...
+Selecting previously unselected package libdrm-common.
+Preparing to unpack .../05-libdrm-common_2.4.124-2_all.deb ...
+Unpacking libdrm-common (2.4.124-2) ...
+Selecting previously unselected package libdrm2:amd64.
+Preparing to unpack .../06-libdrm2_2.4.124-2_amd64.deb ...
+Unpacking libdrm2:amd64 (2.4.124-2) ...
+Selecting previously unselected package libdrm-amdgpu1:amd64.
+Preparing to unpack .../07-libdrm-amdgpu1_2.4.124-2_amd64.deb ...
+Unpacking libdrm-amdgpu1:amd64 (2.4.124-2) ...
+Selecting previously unselected package libpciaccess0:amd64.
+Preparing to unpack .../08-libpciaccess0_0.17-3+b3_amd64.deb ...
+Unpacking libpciaccess0:amd64 (0.17-3+b3) ...
+Selecting previously unselected package libdrm-intel1:amd64.
+Preparing to unpack .../09-libdrm-intel1_2.4.124-2_amd64.deb ...
+Unpacking libdrm-intel1:amd64 (2.4.124-2) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../10-libedit2_3.1-20250104-1_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20250104-1) ...
+Selecting previously unselected package libelf1t64:amd64.
+Preparing to unpack .../11-libelf1t64_0.192-4_amd64.deb ...
+Unpacking libelf1t64:amd64 (0.192-4) ...
+Selecting previously unselected package libpng16-16t64:amd64.
+Preparing to unpack .../12-libpng16-16t64_1.6.48-1+deb13u6_amd64.deb ...
+Unpacking libpng16-16t64:amd64 (1.6.48-1+deb13u6) ...
+Selecting previously unselected package libfreetype6:amd64.
+Preparing to unpack .../13-libfreetype6_2.13.3+dfsg-1+deb13u2_amd64.deb ...
+Unpacking libfreetype6:amd64 (2.13.3+dfsg-1+deb13u2) ...
+Selecting previously unselected package libfontconfig1:amd64.
+Preparing to unpack .../14-libfontconfig1_2.15.0-2.3_amd64.deb ...
+Unpacking libfontconfig1:amd64 (2.15.0-2.3) ...
+Selecting previously unselected package libwayland-server0:amd64.
+Preparing to unpack .../15-libwayland-server0_1.23.1-3_amd64.deb ...
+Unpacking libwayland-server0:amd64 (1.23.1-3) ...
+Selecting previously unselected package libxml2:amd64.
+Preparing to unpack .../16-libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3_amd64.deb ...
+Unpacking libxml2:amd64 (2.12.7+dfsg+really2.9.14-2.1+deb13u3) ...
+Selecting previously unselected package libz3-4:amd64.
+Preparing to unpack .../17-libz3-4_4.13.3-1_amd64.deb ...
+Unpacking libz3-4:amd64 (4.13.3-1) ...
+Selecting previously unselected package libllvm19:amd64.
+Preparing to unpack .../18-libllvm19_1%3a19.1.7-3+b1_amd64.deb ...
+Unpacking libllvm19:amd64 (1:19.1.7-3+b1) ...
+Selecting previously unselected package libsensors-config.
+Preparing to unpack .../19-libsensors-config_1%3a3.6.2-2_all.deb ...
+Unpacking libsensors-config (1:3.6.2-2) ...
+Selecting previously unselected package libsensors5:amd64.
+Preparing to unpack .../20-libsensors5_1%3a3.6.2-2_amd64.deb ...
+Unpacking libsensors5:amd64 (1:3.6.2-2) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../21-libxau6_1%3a1.0.11-1_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.11-1) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../22-libxdmcp6_1%3a1.1.5-1_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.5-1) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../23-libxcb1_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb1:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../24-libx11-data_2%3a1.8.12-1_all.deb ...
+Unpacking libx11-data (2:1.8.12-1) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../25-libx11-6_2%3a1.8.12-1_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.8.12-1) ...
+Selecting previously unselected package libx11-xcb1:amd64.
+Preparing to unpack .../26-libx11-xcb1_2%3a1.8.12-1_amd64.deb ...
+Unpacking libx11-xcb1:amd64 (2:1.8.12-1) ...
+Selecting previously unselected package libxcb-dri3-0:amd64.
+Preparing to unpack .../27-libxcb-dri3-0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-dri3-0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxcb-present0:amd64.
+Preparing to unpack .../28-libxcb-present0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-present0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxcb-randr0:amd64.
+Preparing to unpack .../29-libxcb-randr0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-randr0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxcb-sync1:amd64.
+Preparing to unpack .../30-libxcb-sync1_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-sync1:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxcb-xfixes0:amd64.
+Preparing to unpack .../31-libxcb-xfixes0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-xfixes0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxshmfence1:amd64.
+Preparing to unpack .../32-libxshmfence1_1.3.3-1_amd64.deb ...
+Unpacking libxshmfence1:amd64 (1.3.3-1) ...
+Selecting previously unselected package mesa-libgallium:amd64.
+Preparing to unpack .../33-mesa-libgallium_25.0.7-2+deb13u1_amd64.deb ...
+Unpacking mesa-libgallium:amd64 (25.0.7-2+deb13u1) ...
+Selecting previously unselected package libgbm1:amd64.
+Preparing to unpack .../34-libgbm1_25.0.7-2+deb13u1_amd64.deb ...
+Unpacking libgbm1:amd64 (25.0.7-2+deb13u1) ...
+Selecting previously unselected package libglvnd0:amd64.
+Preparing to unpack .../35-libglvnd0_1.7.0-1+b2_amd64.deb ...
+Unpacking libglvnd0:amd64 (1.7.0-1+b2) ...
+Selecting previously unselected package libxcb-glx0:amd64.
+Preparing to unpack .../36-libxcb-glx0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-glx0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxcb-shm0:amd64.
+Preparing to unpack .../37-libxcb-shm0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-shm0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../38-libxext6_2%3a1.3.4-1+b3_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1+b3) ...
+Selecting previously unselected package libxxf86vm1:amd64.
+Preparing to unpack .../39-libxxf86vm1_1%3a1.1.4-1+b4_amd64.deb ...
+Unpacking libxxf86vm1:amd64 (1:1.1.4-1+b4) ...
+Selecting previously unselected package libvulkan1:amd64.
+Preparing to unpack .../40-libvulkan1_1.4.309.0-1_amd64.deb ...
+Unpacking libvulkan1:amd64 (1.4.309.0-1) ...
+Selecting previously unselected package libgl1-mesa-dri:amd64.
+Preparing to unpack .../41-libgl1-mesa-dri_25.0.7-2+deb13u1_amd64.deb ...
+Unpacking libgl1-mesa-dri:amd64 (25.0.7-2+deb13u1) ...
+Selecting previously unselected package libglx-mesa0:amd64.
+Preparing to unpack .../42-libglx-mesa0_25.0.7-2+deb13u1_amd64.deb ...
+Unpacking libglx-mesa0:amd64 (25.0.7-2+deb13u1) ...
+Selecting previously unselected package libglx0:amd64.
+Preparing to unpack .../43-libglx0_1.7.0-1+b2_amd64.deb ...
+Unpacking libglx0:amd64 (1.7.0-1+b2) ...
+Selecting previously unselected package libgl1:amd64.
+Preparing to unpack .../44-libgl1_1.7.0-1+b2_amd64.deb ...
+Unpacking libgl1:amd64 (1.7.0-1+b2) ...
+Selecting previously unselected package libglib2.0-0t64:amd64.
+Preparing to unpack .../45-libglib2.0-0t64_2.84.4-3~deb13u5_amd64.deb ...
+Unpacking libglib2.0-0t64:amd64 (2.84.4-3~deb13u5) ...
+Selecting previously unselected package x11-common.
+Preparing to unpack .../46-x11-common_1%3a7.7+24+deb13u1_all.deb ...
+Unpacking x11-common (1:7.7+24+deb13u1) ...
+Selecting previously unselected package libice6:amd64.
+Preparing to unpack .../47-libice6_2%3a1.1.1-1_amd64.deb ...
+Unpacking libice6:amd64 (2:1.1.1-1) ...
+Selecting previously unselected package libsm6:amd64.
+Preparing to unpack .../48-libsm6_2%3a1.2.6-1_amd64.deb ...
+Unpacking libsm6:amd64 (2:1.2.6-1) ...
+Selecting previously unselected package xkb-data.
+Preparing to unpack .../49-xkb-data_2.42-1_all.deb ...
+Unpacking xkb-data (2.42-1) ...
+Selecting previously unselected package libxkbcommon0:amd64.
+Preparing to unpack .../50-libxkbcommon0_1.7.0-2_amd64.deb ...
+Unpacking libxkbcommon0:amd64 (1.7.0-2) ...
+Selecting previously unselected package libxrender1:amd64.
+Preparing to unpack .../51-libxrender1_1%3a0.9.12-1_amd64.deb ...
+Unpacking libxrender1:amd64 (1:0.9.12-1) ...
+Selecting previously unselected package libxt6t64:amd64.
+Preparing to unpack .../52-libxt6t64_1%3a1.2.1-1.2+b2_amd64.deb ...
+Unpacking libxt6t64:amd64 (1:1.2.1-1.2+b2) ...
+Setting up libexpat1:amd64 (2.9.0-1~deb13u1) ...
+Setting up libwayland-server0:amd64 (1.23.1-3) ...
+Setting up libpciaccess0:amd64 (0.17-3+b3) ...
+Setting up libxau6:amd64 (1:1.0.11-1) ...
+Setting up libxdmcp6:amd64 (1:1.1.5-1) ...
+Setting up libxcb1:amd64 (1.17.0-2+b1) ...
+Setting up libxcb-xfixes0:amd64 (1.17.0-2+b1) ...
+Setting up libglvnd0:amd64 (1.7.0-1+b2) ...
+Setting up libxcb-glx0:amd64 (1.17.0-2+b1) ...
+Setting up libedit2:amd64 (3.1-20250104-1) ...
+Setting up x11-common (1:7.7+24+deb13u1) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+invoke-rc.d: could not determine current runlevel
+invoke-rc.d: policy-rc.d denied execution of start.
+Setting up libsensors-config (1:3.6.2-2) ...
+Setting up xkb-data (2.42-1) ...
+Setting up libxcb-shm0:amd64 (1.17.0-2+b1) ...
+Setting up libelf1t64:amd64 (0.192-4) ...
+Setting up libxcb-present0:amd64 (1.17.0-2+b1) ...
+Setting up libz3-4:amd64 (4.13.3-1) ...
+Setting up libx11-data (2:1.8.12-1) ...
+Setting up libxcb-sync1:amd64 (1.17.0-2+b1) ...
+Setting up fonts-dejavu-mono (2.37-8) ...
+Setting up libpng16-16t64:amd64 (1.6.48-1+deb13u6) ...
+Setting up libatomic1:amd64 (14.2.0-19) ...
+Setting up fonts-dejavu-core (2.37-8) ...
+Setting up libsensors5:amd64 (1:3.6.2-2) ...
+Setting up libvulkan1:amd64 (1.4.309.0-1) ...
+Setting up libxshmfence1:amd64 (1.3.3-1) ...
+Setting up libxcb-randr0:amd64 (1.17.0-2+b1) ...
+Setting up libx11-6:amd64 (2:1.8.12-1) ...
+Setting up libdrm-common (2.4.124-2) ...
+Setting up libxml2:amd64 (2.12.7+dfsg+really2.9.14-2.1+deb13u3) ...
+Setting up libxkbcommon0:amd64 (1.7.0-2) ...
+Setting up libxcb-dri3-0:amd64 (1.17.0-2+b1) ...
+Setting up libllvm19:amd64 (1:19.1.7-3+b1) ...
+Setting up libx11-xcb1:amd64 (2:1.8.12-1) ...
+Setting up libice6:amd64 (2:1.1.1-1) ...
+Setting up libxrender1:amd64 (1:0.9.12-1) ...
+Setting up fontconfig-config (2.15.0-2.3) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Setting up libxext6:amd64 (2:1.3.4-1+b3) ...
+Setting up libxxf86vm1:amd64 (1:1.1.4-1+b4) ...
+Setting up libglib2.0-0t64:amd64 (2.84.4-3~deb13u5) ...
+No schema files found: doing nothing.
+Setting up libfreetype6:amd64 (2.13.3+dfsg-1+deb13u2) ...
+Setting up libdrm2:amd64 (2.4.124-2) ...
+Setting up libfontconfig1:amd64 (2.15.0-2.3) ...
+Setting up libsm6:amd64 (2:1.2.6-1) ...
+Setting up libdrm-amdgpu1:amd64 (2.4.124-2) ...
+Setting up libdrm-intel1:amd64 (2.4.124-2) ...
+Setting up libxt6t64:amd64 (1:1.2.1-1.2+b2) ...
+Setting up mesa-libgallium:amd64 (25.0.7-2+deb13u1) ...
+Setting up libgbm1:amd64 (25.0.7-2+deb13u1) ...
+Setting up libgl1-mesa-dri:amd64 (25.0.7-2+deb13u1) ...
+Setting up libglx-mesa0:amd64 (25.0.7-2+deb13u1) ...
+Setting up libglx0:amd64 (1.7.0-1+b2) ...
+Setting up libgl1:amd64 (1.7.0-1+b2) ...
+Processing triggers for libc-bin (2.41-12+deb13u3) ...
+--> a4c572b3f87f
+STEP 3/7: COPY Project.toml Manifest.toml /opt/env/
+--> bfb78f4434b6
+STEP 4/7: ENV JULIA_DEPOT_PATH=/opt/depot
+--> 883137636825
+STEP 5/7: ENV GKSwstype=100
+--> 4192b4efc93f
+STEP 6/7: ENV LC_ALL=C.UTF-8
+--> 54d0c162071b
+STEP 7/7: RUN julia --project=/opt/env -e 'using Pkg; Pkg.instantiate(); Pkg.precompile(); using Plots, StatsPlots; p = plot(1:3); savefig(p, "/tmp/test.pdf"); println(filesize("/tmp/test.pdf"))'
+Precompiling packages...
+   1283.2 ms  ✓ nghttp2_jll
+   1375.7 ms  ✓ OpenSSL_jll
+   1379.9 ms  ✓ UUIDs
+   1413.1 ms  ✓ Logging
+   1395.9 ms  ✓ MozillaCACerts_jll
+   1463.3 ms  ✓ CompilerSupportLibraries_jll
+   1706.3 ms  ✓ NetworkOptions
+   1701.4 ms  ✓ Unicode
+    953.0 ms  ✓ LibSSH2_jll
+   1154.3 ms  ✓ Zlib_jll
+   1436.1 ms  ✓ Base64
+   1545.6 ms  ✓ p7zip_jll
+   1655.6 ms  ✓ Printf
+    967.4 ms  ✓ LibCURL_jll
+   1119.5 ms  ✓ LibGit2_jll
+   4859.9 ms  ✓ ArgTools
+   1449.3 ms  ✓ LibCURL
+   1158.5 ms  ✓ Tar
+   5668.2 ms  ✓ LibGit2
+   6223.1 ms  ✓ Dates
+   1237.1 ms  ✓ TOML
+   6291.6 ms  ✓ Downloads
+  17580.0 ms  ✓ StyledStrings
+   3570.9 ms  ✓ JuliaSyntaxHighlighting
+   7869.1 ms  ✓ Markdown
+  98264.4 ms  ✓ Pkg
+  26 dependencies successfully precompiled in 129 seconds
+  Installing known registries into `/opt/depot`
+       Added `General` registry to /opt/depot/registries
+   Installed x265_jll ───────────────────── v4.1.0+0
+   Installed libdecor_jll ───────────────── v0.2.2+0
+   Installed libfdk_aac_jll ─────────────── v2.0.4+0
+   Installed GR_jll ─────────────────────── v0.73.26+0
+   Installed Libmount_jll ───────────────── v2.42.0+0
+   Installed JpegTurbo_jll ──────────────── v3.2.0+0
+   Installed HypergeometricFunctions ────── v0.3.29
+   Installed OffsetArrays ───────────────── v1.17.0
+   Installed Xorg_xkbcomp_jll ───────────── v1.4.7+0
+   Installed LoggingExtras ──────────────── v1.2.0
+   Installed LERC_jll ───────────────────── v4.1.0+0
+   Installed Accessors ──────────────────── v0.1.45
+   Installed Opus_jll ───────────────────── v1.6.1+0
+   Installed Preferences ────────────────── v1.5.2
+   Installed StatsFuns ──────────────────── v2.2.0
+   Installed Measures ───────────────────── v0.3.3
+   Installed PDMats ─────────────────────── v0.11.40
+   Installed RelocatableFolders ─────────── v1.0.1
+   Installed ConcurrentUtilities ────────── v2.5.1
+   Installed GR ─────────────────────────── v0.73.26
+   Installed Contour ────────────────────── v0.6.3
+   Installed StaticArrays ───────────────── v1.9.18
+   Installed Grisu ──────────────────────── v1.0.2
+   Installed Xorg_xcb_util_wm_jll ───────── v0.4.2+0
+   Installed Xorg_xcb_util_image_jll ────── v0.4.1+0
+   Installed PlotUtils ──────────────────── v1.4.4
+   Installed Roots ──────────────────────── v3.0.3
+   Installed DelimitedFiles ─────────────── v1.9.1
+   Installed EnumX ──────────────────────── v1.0.7
+   Installed RecipesPipeline ────────────── v0.6.12
+   Installed Xorg_libSM_jll ─────────────── v1.2.6+0
+   Installed Cairo_jll ──────────────────── v1.18.7+0
+   Installed libva_jll ──────────────────── v2.23.0+0
+   Installed OpenSSL ────────────────────── v1.6.1
+   Installed NearestNeighbors ───────────── v0.4.28
+   Installed Xorg_xcb_util_jll ──────────── v0.4.1+0
+   Installed HTTP ───────────────────────── v1.11.0
+   Installed Statistics ─────────────────── v1.11.1
+   Installed Fontconfig_jll ─────────────── v2.17.1+0
+   Installed Gamma ──────────────────────── v1.1.0
+   Installed Xorg_libxkbfile_jll ────────── v1.2.0+0
+   Installed Xorg_libXinerama_jll ───────── v1.1.7+0
+   Installed EpollShim_jll ──────────────── v0.0.20230411+1
+   Installed Polynomials ────────────────── v4.1.1
+   Installed Distances ──────────────────── v0.10.12
+   Installed Xorg_libXau_jll ────────────── v1.0.13+0
+   Installed Missings ───────────────────── v1.2.0
+   Installed ColorSchemes ───────────────── v3.31.0
+   Installed FFMPEG ─────────────────────── v0.4.5
+   Installed IrrationalConstants ────────── v0.2.6
+   Installed Showoff ────────────────────── v1.0.3
+   Installed MuladdMacro ────────────────── v0.2.6
+   Installed FiniteDiff ─────────────────── v2.31.1
+   Installed Xorg_libpciaccess_jll ──────── v0.19.0+0
+   Installed JSON ───────────────────────── v1.6.1
+   Installed PtrArrays ──────────────────── v1.4.0
+   Installed Pango_jll ──────────────────── v1.57.1+0
+   Installed xkbcommon_jll ──────────────── v1.13.0+0
+   Installed Xorg_xcb_util_keysyms_jll ──── v0.4.1+0
+   Installed Bzip2_jll ──────────────────── v1.0.9+0
+   Installed NLsolve ────────────────────── v4.5.1
+   Installed SpecialFunctions ───────────── v2.8.0
+   Installed SimpleBufferStream ─────────── v1.2.0
+   Installed ADTypes ────────────────────── v1.22.2
+   Installed Clustering ─────────────────── v0.15.8
+   Installed SentinelArrays ─────────────── v1.4.10
+   Installed TranscodingStreams ─────────── v0.11.3
+   Installed HarfBuzz_jll ───────────────── v8.5.1+0
+   Installed NaNMath ────────────────────── v1.1.4
+   Installed PlotThemes ─────────────────── v3.3.0
+   Installed XZ_jll ─────────────────────── v5.8.3+0
+   Installed StaticArraysCore ───────────── v1.4.4
+   Installed fzf_jll ────────────────────── v0.61.1+0
+   Installed FriBidi_jll ────────────────── v1.0.17+0
+   Installed CommonSubexpressions ───────── v0.3.1
+   Installed UnicodeFun ─────────────────── v0.4.1
+   Installed NLSolversBase ──────────────── v7.10.0
+   Installed GLFW_jll ───────────────────── v3.4.1+1
+   Installed Rmath_jll ──────────────────── v0.5.1+0
+   Installed x264_jll ───────────────────── v10164.0.1+0
+   Installed Ratios ─────────────────────── v0.4.5
+   Installed MbedTLS ────────────────────── v1.1.10
+   Installed StatsAPI ───────────────────── v1.8.0
+   Installed Compat ─────────────────────── v4.18.1
+   Installed FreeType2_jll ──────────────── v2.14.3+1
+   Installed JLFzf ──────────────────────── v0.1.11
+   Installed CodecZlib ──────────────────── v0.7.8
+   Installed Qt6Svg_jll ─────────────────── v6.10.2+0
+   Installed DataStructures ─────────────── v0.19.5
+   Installed Xorg_libxcb_jll ────────────── v1.17.1+0
+   Installed Colors ─────────────────────── v0.13.1
+   Installed StatsBase ──────────────────── v0.34.12
+   Installed libpng_jll ─────────────────── v1.6.58+0
+   Installed libaom_jll ─────────────────── v3.13.3+0
+   Installed ExceptionUnwrapping ────────── v0.1.11
+   Installed Dbus_jll ───────────────────── v1.16.2+0
+   Installed Scratch ────────────────────── v1.3.0
+   Installed mtdev_jll ──────────────────── v1.1.7+0
+   Installed StatsPlots ─────────────────── v0.15.8
+   Installed ColorTypes ─────────────────── v0.12.1
+   Installed DiffRules ──────────────────── v1.16.0
+   Installed TableTraits ────────────────── v1.0.1
+   Installed eudev_jll ──────────────────── v3.2.14+0
+   Installed Xorg_libXext_jll ───────────── v1.3.8+0
+   Installed Zstd_jll ───────────────────── v1.5.7+1
+   Installed Expat_jll ──────────────────── v2.8.2+0
+   Installed Xorg_xcb_util_cursor_jll ───── v0.1.6+0
+   Installed TensorCore ─────────────────── v0.1.1
+   Installed Plots ──────────────────────── v1.41.6
+   Installed DiffResults ────────────────── v1.1.0
+   Installed PositiveFactorizations ─────── v0.2.4
+   Installed JLLWrappers ────────────────── v1.8.0
+   Installed AbstractFFTs ───────────────── v1.5.0
+   Installed Libtiff_jll ────────────────── v4.7.3+0
+   Installed Format ─────────────────────── v1.3.7
+   Installed Parsers ────────────────────── v2.8.6
+   Installed ConstructionBase ───────────── v1.6.0
+   Installed Setfield ───────────────────── v1.1.2
+   Installed DataValueInterfaces ────────── v1.0.0
+   Installed OrderedCollections ─────────── v1.8.2
+   Installed AbstractTrees ──────────────── v0.4.5
+   Installed ColorVectorSpace ───────────── v0.11.0
+   Installed Libffi_jll ─────────────────── v3.4.7+0
+   Installed Xorg_libXrender_jll ────────── v0.9.12+0
+   Installed libevdev_jll ───────────────── v1.13.4+0
+   Installed libinput_jll ───────────────── v1.28.1+0
+   Installed Ogg_jll ────────────────────── v1.3.6+0
+   Installed ChainRulesCore ─────────────── v1.26.1
+   Installed Xorg_libXi_jll ─────────────── v1.8.3+0
+   Installed KernelDensity ──────────────── v0.6.12
+   Installed Vulkan_Loader_jll ──────────── v1.3.243+0
+   Installed ArrayInterface ─────────────── v7.27.0
+   Installed Interpolations ─────────────── v0.16.3
+   Installed Reexport ───────────────────── v1.2.2
+   Installed AliasTables ────────────────── v1.1.3
+   Installed Qt6ShaderTools_jll ─────────── v6.10.2+1
+   Installed Qt6Declarative_jll ─────────── v6.10.2+2
+   Installed Ghostscript_jll ────────────── v9.55.1+0
+   Installed LineSearches ───────────────── v7.5.1
+   Installed MbedTLS_jll ────────────────── v2.28.1010+0
+   Installed LogExpFunctions ────────────── v1.0.1
+   Installed MacroTools ─────────────────── v0.5.16
+   Installed CompositionsBase ───────────── v0.1.2
+   Installed OpenSpecFun_jll ────────────── v0.5.6+0
+   Installed Xorg_libXcursor_jll ────────── v1.2.4+0
+   Installed Libuuid_jll ────────────────── v2.42.0+0
+   Installed InverseFunctions ───────────── v0.1.17
+   Installed Widgets ────────────────────── v0.6.7
+   Installed DocStringExtensions ────────── v0.9.5
+   Installed MultivariateStats ──────────── v0.10.4
+   Installed Xorg_xcb_util_renderutil_jll ─ v0.3.10+0
+   Installed Xorg_libICE_jll ────────────── v1.1.2+0
+   Installed CommonSolve ────────────────── v0.2.10
+   Installed Adapt ──────────────────────── v4.7.0
+   Installed DifferentiationInterface ───── v0.7.20
+   Installed Rmath ──────────────────────── v0.9.0
+   Installed libass_jll ─────────────────── v0.17.4+0
+   Installed Graphite2_jll ──────────────── v1.3.16+0
+   Installed Wayland_jll ────────────────── v1.24.0+0
+   Installed StableRNGs ─────────────────── v1.0.4
+   Installed Pixman_jll ─────────────────── v0.46.4+0
+   Installed IntegerMathUtils ───────────── v0.1.3
+   Installed Arpack_jll ─────────────────── v3.5.2+0
+   Installed Latexify ───────────────────── v0.16.10
+   Installed DataAPI ────────────────────── v1.16.0
+   Installed Xorg_xtrans_jll ────────────── v1.6.0+0
+   Installed libdrm_jll ─────────────────── v2.4.125+1
+   Installed BitFlags ───────────────────── v0.1.10
+   Installed FFMPEG_jll ─────────────────── v8.1.2+0
+   Installed Xorg_xkeyboard_config_jll ──── v2.47.0+2
+   Installed Tables ─────────────────────── v1.13.0
+   Installed RecipesBase ────────────────── v1.3.4
+   Installed LLVMOpenMP_jll ─────────────── v22.1.7+0
+   Installed FixedPointNumbers ──────────── v0.8.6
+   Installed Xorg_libXrandr_jll ─────────── v1.5.6+0
+   Installed Xorg_libXfixes_jll ─────────── v6.0.2+0
+   Installed TableOperations ────────────── v1.2.0
+   Installed Primes ─────────────────────── v0.5.7
+   Installed Optim ──────────────────────── v1.13.3
+   Installed IteratorInterfaceExtensions ── v1.0.0
+   Installed LAME_jll ───────────────────── v3.100.3+0
+   Installed Qt6Wayland_jll ─────────────── v6.10.2+1
+   Installed Qt6Base_jll ────────────────── v6.10.2+2
+   Installed GettextRuntime_jll ─────────── v0.22.4+0
+   Installed Libiconv_jll ───────────────── v1.18.0+0
+   Installed FFTA ───────────────────────── v0.3.1
+   Installed URIs ───────────────────────── v1.6.1
+   Installed PrecompileTools ────────────── v1.3.4
+   Installed QuadGK ─────────────────────── v2.11.3
+   Installed Libglvnd_jll ───────────────── v1.7.1+1
+   Installed Glib_jll ───────────────────── v2.86.3+0
+   Installed libvorbis_jll ──────────────── v1.3.8+0
+   Installed LaTeXStrings ───────────────── v1.4.0
+   Installed Arpack ─────────────────────── v0.5.4
+   Installed FillArrays ─────────────────── v1.16.0
+   Installed AxisAlgorithms ─────────────── v1.1.0
+   Installed ForwardDiff ────────────────── v1.4.1
+   Installed Requires ───────────────────── v1.3.1
+   Installed Observables ────────────────── v0.5.5
+   Installed Xorg_libXdmcp_jll ──────────── v1.1.6+0
+   Installed Xorg_libX11_jll ────────────── v1.8.13+0
+   Installed Unzip ──────────────────────── v0.2.0
+   Installed WoodburyMatrices ───────────── v1.1.0
+   Installed SortingAlgorithms ──────────── v1.2.3
+   Installed StructUtils ────────────────── v2.8.2
+   Installed Distributions ──────────────── v0.25.129
+  Installing 82 artifacts
+   Installed artifact Xorg_xcb_util_renderutil 32.1 KiB
+   Installed artifact Arpack                   138.3 KiB
+   Installed artifact Pixman                   390.8 KiB
+   Installed artifact libass                   427.8 KiB
+   Installed artifact Bzip2                    503.5 KiB
+   Installed artifact Qt6Wayland               1.4 MiB
+   Installed artifact Xorg_libpciaccess        26.2 KiB
+   Installed artifact Xorg_xtrans              48.2 KiB
+   Installed artifact LERC                     267.4 KiB
+   Installed artifact Xorg_xcb_util_wm         147.9 KiB
+   Installed artifact Expat                    297.5 KiB
+   Installed artifact Qt6ShaderTools           2.1 MiB
+   Installed artifact mtdev                    79.6 KiB
+   Installed artifact GLFW                     187.9 KiB
+   Installed artifact Xorg_libXi               1.6 MiB
+   Installed artifact Xorg_libSM               164.1 KiB
+   Installed artifact Libglvnd                 833.5 KiB
+   Installed artifact libinput                 1.0 MiB
+   Installed artifact Libmount                 6.9 MiB
+   Installed artifact eudev                    3.9 MiB
+   Installed artifact libpng                   329.4 KiB
+   Installed artifact Libuuid                  3.9 MiB
+   Installed artifact Libiconv                 1.9 MiB
+   Installed artifact Vulkan_Loader            177.3 KiB
+   Installed artifact Xorg_xcb_util_cursor     27.6 KiB
+   Installed artifact Dbus                     489.8 KiB
+   Installed artifact Xorg_xcb_util            39.5 KiB
+   Installed artifact libdecor                 44.1 KiB
+   Installed artifact Xorg_libXext             286.6 KiB
+   Installed artifact Xorg_libXau              36.6 KiB
+   Installed artifact Pango                    2.1 MiB
+   Installed artifact Xorg_xcb_util_image      54.3 KiB
+   Installed artifact Rmath                    121.9 KiB
+   Installed artifact libfdk_aac               2.8 MiB
+   Installed artifact x264                     2.1 MiB
+   Installed artifact JpegTurbo                1.9 MiB
+   Installed artifact xkbcommon                298.7 KiB
+   Installed artifact fzf                      3.3 MiB
+   Installed artifact LLVMOpenMP               680.4 KiB
+   Installed artifact Xorg_libXinerama         25.5 KiB
+   Installed artifact XZ                       1.6 MiB
+   Installed artifact Xorg_xcb_util_keysyms    17.8 KiB
+   Installed artifact FriBidi                  78.9 KiB
+   Installed artifact GettextRuntime           543.0 KiB
+   Installed artifact Zstd                     646.0 KiB
+   Installed artifact Graphite2                120.3 KiB
+   Installed artifact Ghostscript              31.4 MiB
+   Installed artifact x265                     1.4 MiB
+   Installed artifact Xorg_libXrandr           97.3 KiB
+   Installed artifact Xorg_libX11              4.8 MiB
+   Installed artifact HarfBuzz                 1.7 MiB
+   Installed artifact Xorg_libXrender          435.9 KiB
+   Installed artifact Xorg_libxkbfile          91.1 KiB
+   Installed artifact Xorg_libXdmcp            67.7 KiB
+   Installed artifact Xorg_xkbcomp             274.8 KiB
+   Installed artifact libvorbis                271.0 KiB
+   Installed artifact Qt6Svg                   386.4 KiB
+   Installed artifact GR                       19.3 MiB
+   Installed artifact Xorg_libxcb              2.1 MiB
+   Installed artifact FreeType2                1.5 MiB
+   Installed artifact Libffi                   44.2 KiB
+   Installed artifact libevdev                 117.1 KiB
+   Installed artifact Wayland                  390.6 KiB
+   Installed artifact Opus                     960.9 KiB
+   Installed artifact FFMPEG                   11.9 MiB
+   Installed artifact LAME                     292.5 KiB
+   Installed artifact OpenSpecFun              194.9 KiB
+   Installed artifact Fontconfig               984.8 KiB
+   Installed artifact libdrm                   368.0 KiB
+   Installed artifact MbedTLS                  2.2 MiB
+   Installed artifact Libtiff                  2.4 MiB
+   Installed artifact libva                    235.7 KiB
+   Installed artifact Ogg                      250.3 KiB
+   Installed artifact Xorg_libICE              384.9 KiB
+   Installed artifact libaom                   6.4 MiB
+   Installed artifact Cairo                    2.2 MiB
+   Installed artifact Xorg_libXfixes           59.0 KiB
+   Installed artifact Glib                     7.7 MiB
+   Installed artifact Xorg_libXcursor          227.1 KiB
+   Installed artifact Xorg_xkeyboard_config    1.1 MiB
+   Installed artifact Qt6Base                  23.1 MiB
+   Installed artifact Qt6Declarative           23.8 MiB
+Precompiling packages...
+    955.2 ms  ✓ Future
+   1087.8 ms  ✓ AbstractFFTs
+   1229.3 ms  ✓ Contour
+   1348.6 ms  ✓ IteratorInterfaceExtensions
+   1517.7 ms  ✓ LaTeXStrings
+   1562.4 ms  ✓ TensorCore
+   1578.9 ms  ✓ PositiveFactorizations
+   1614.6 ms  ✓ StatsAPI
+   2601.3 ms  ✓ ADTypes
+   1274.0 ms  ✓ Measures
+   1346.0 ms  ✓ OpenLibm_jll
+   1380.1 ms  ✓ Serialization
+   1626.5 ms  ✓ IntegerMathUtils
+   2451.8 ms  ✓ Gamma
+   1440.9 ms  ✓ InverseFunctions
+   2886.1 ms  ✓ FillArrays
+   1323.1 ms  ✓ CommonSolve
+   3172.6 ms  ✓ OffsetArrays
+   1799.5 ms  ✓ SuiteSparse_jll
+   2153.9 ms  ✓ Statistics
+   4131.3 ms  ✓ Format
+   1524.7 ms  ✓ DataValueInterfaces
+   1487.6 ms  ✓ EnumX
+   1566.6 ms  ✓ StableRNGs
+    891.6 ms  ✓ Reexport
+   2856.9 ms  ✓ Requires
+   1540.0 ms  ✓ DocStringExtensions
+   1306.5 ms  ✓ URIs
+    905.1 ms  ✓ SimpleBufferStream
+   2497.3 ms  ✓ AbstractTrees
+   1491.8 ms  ✓ CompositionsBase
+   1781.5 ms  ✓ Mmap
+   1201.8 ms  ✓ PtrArrays
+   6100.9 ms  ✓ Observables
+   6442.1 ms  ✓ OrderedCollections
+   7392.2 ms  ✓ Grisu
+   1105.9 ms  ✓ PCRE2_jll
+   6365.0 ms  ✓ Unzip
+   1407.7 ms  ✓ DataAPI
+   1641.4 ms  ✓ Adapt
+   1280.8 ms  ✓ BitFlags
+   2277.3 ms  ✓ TranscodingStreams
+   1487.8 ms  ✓ StaticArraysCore
+   1430.7 ms  ✓ Scratch
+   2264.6 ms  ✓ LoggingExtras
+   8024.3 ms  ✓ IrrationalConstants
+   2952.2 ms  ✓ Preferences
+  12595.4 ms  ✓ MacroTools
+   1662.7 ms  ✓ TableTraits
+   4502.8 ms  ✓ SentinelArrays
+   6275.8 ms  ✓ ConstructionBase
+   1904.8 ms  ✓ Primes
+   6473.1 ms  ✓ StructUtils
+   2776.0 ms  ✓ ConcurrentUtilities
+   1199.8 ms  ✓ InverseFunctions → InverseFunctionsDatesExt
+   6269.4 ms  ✓ Compat
+   3410.0 ms  ✓ HypergeometricFunctions
+   1353.5 ms  ✓ FillArrays → FillArraysStatisticsExt
+   1341.5 ms  ✓ Ratios
+   5690.1 ms  ✓ NaNMath
+   8999.7 ms  ✓ InteractiveUtils
+   7430.8 ms  ✓ DifferentiationInterface
+   1263.3 ms  ✓ CompositionsBase → CompositionsBaseInverseFunctionsExt
+   1265.5 ms  ✓ AliasTables
+   1553.0 ms  ✓ DelimitedFiles
+   1122.9 ms  ✓ Showoff
+   1302.0 ms  ✓ OffsetArrays → OffsetArraysAdaptExt
+   1258.4 ms  ✓ CodecZlib
+   6463.9 ms  ✓ Distances
+  10447.8 ms  ✓ Distributed
+   5703.0 ms  ✓ DataStructures
+   1781.2 ms  ✓ DiffResults
+   1839.7 ms  ✓ RelocatableFolders
+   5600.9 ms  ✓ Missings
+    741.9 ms  ✓ PrecompileTools
+   2176.1 ms  ✓ LogExpFunctions
+   1729.1 ms  ✓ JLLWrappers
+   6259.2 ms  ✓ ArrayInterface
+    970.1 ms  ✓ ConstructionBase → ConstructionBaseLinearAlgebraExt
+   2282.9 ms  ✓ CommonSubexpressions
+   6916.3 ms  ✓ OpenSSL
+   2110.9 ms  ✓ ADTypes → ADTypesConstructionBaseExt
+   2254.3 ms  ✓ Compat → CompatLinearAlgebraExt
+   2288.8 ms  ✓ StructUtils → StructUtilsStaticArraysCoreExt
+  12948.6 ms  ✓ FixedPointNumbers
+   2121.4 ms  ✓ SharedArrays
+   1875.8 ms  ✓ SortingAlgorithms
+   2483.0 ms  ✓ MuladdMacro
+   1223.9 ms  ✓ LogExpFunctions → LogExpFunctionsInverseFunctionsExt
+   7185.9 ms  ✓ Tables
+  16704.9 ms  ✓ SparseArrays
+   1555.8 ms  ✓ Graphite2_jll
+   4196.0 ms  ✓ RecipesBase
+   2190.6 ms  ✓ EpollShim_jll
+   2623.3 ms  ✓ Libmount_jll
+   2121.6 ms  ✓ Bzip2_jll
+   7542.8 ms  ✓ QuadGK
+   2635.6 ms  ✓ LLVMOpenMP_jll
+   2417.7 ms  ✓ Xorg_libpciaccess_jll
+   2225.6 ms  ✓ Rmath_jll
+   1739.6 ms  ✓ libpng_jll
+   2397.7 ms  ✓ Xorg_libICE_jll
+   2429.1 ms  ✓ Xorg_libXau_jll
+   1921.9 ms  ✓ libfdk_aac_jll
+   2131.7 ms  ✓ LAME_jll
+   1816.2 ms  ✓ LERC_jll
+   2013.2 ms  ✓ JpegTurbo_jll
+   2350.0 ms  ✓ fzf_jll
+   2198.6 ms  ✓ XZ_jll
+   1955.2 ms  ✓ Ogg_jll
+   1615.7 ms  ✓ x265_jll
+   2336.1 ms  ✓ mtdev_jll
+   2865.3 ms  ✓ Xorg_libXdmcp_jll
+   2956.2 ms  ✓ x264_jll
+   2975.4 ms  ✓ libaom_jll
+   2666.0 ms  ✓ Arpack_jll
+  17934.2 ms  ✓ Test
+   3098.2 ms  ✓ MbedTLS_jll
+   2130.4 ms  ✓ Zstd_jll
+   1769.8 ms  ✓ Expat_jll
+   2199.8 ms  ✓ Opus_jll
+   2139.7 ms  ✓ Xorg_xtrans_jll
+   2038.4 ms  ✓ Libffi_jll
+   2263.3 ms  ✓ Libiconv_jll
+   2519.6 ms  ✓ libevdev_jll
+   2073.1 ms  ✓ eudev_jll
+   2270.5 ms  ✓ OpenSpecFun_jll
+   1304.8 ms  ✓ ArrayInterface → ArrayInterfaceStaticArraysCoreExt
+   1807.9 ms  ✓ ArrayInterface → ArrayInterfaceFillArraysExt
+   2585.8 ms  ✓ FriBidi_jll
+   2384.0 ms  ✓ Libuuid_jll
+   1889.8 ms  ✓ Ratios → RatiosFixedPointNumbersExt
+   5232.3 ms  ✓ Setfield
+   2322.1 ms  ✓ StructUtils → StructUtilsTablesExt
+  24101.3 ms  ✓ Parsers
+   4423.9 ms  ✓ FFTA
+   2383.2 ms  ✓ WoodburyMatrices
+   2017.3 ms  ✓ SuiteSparse
+   1679.7 ms  ✓ Statistics → SparseArraysExt
+   2496.0 ms  ✓ FillArrays → FillArraysSparseArraysExt
+   1842.1 ms  ✓ Adapt → AdaptSparseArraysExt
+   8747.2 ms  ✓ ChainRulesCore
+   1988.7 ms  ✓ DifferentiationInterface → DifferentiationInterfaceSparseArraysExt
+   1509.8 ms  ✓ ArrayInterface → ArrayInterfaceSparseArraysExt
+   2914.0 ms  ✓ Distances → DistancesSparseArraysExt
+  10110.1 ms  ✓ ColorTypes
+   2473.1 ms  ✓ libdrm_jll
+   3149.4 ms  ✓ FreeType2_jll
+   2894.6 ms  ✓ Pixman_jll
+   2177.3 ms  ✓ Xorg_libSM_jll
+   3138.2 ms  ✓ Rmath
+  32735.7 ms  ✓ StaticArrays
+  12735.3 ms  ✓ Accessors
+   2575.7 ms  ✓ libvorbis_jll
+   1972.3 ms  ✓ ExceptionUnwrapping
+   2499.1 ms  ✓ Arpack
+   1682.4 ms  ✓ InverseFunctions → InverseFunctionsTestExt
+   1708.2 ms  ✓ TableOperations
+   2204.7 ms  ✓ Dbus_jll
+   2254.5 ms  ✓ GettextRuntime_jll
+   2483.8 ms  ✓ Libtiff_jll
+   6112.0 ms  ✓ Ghostscript_jll
+   3185.8 ms  ✓ Wayland_jll
+   5536.5 ms  ✓ AbstractFFTs → AbstractFFTsTestExt
+   4248.1 ms  ✓ MbedTLS
+   7176.6 ms  ✓ Xorg_libxcb_jll
+   2506.2 ms  ✓ libinput_jll
+   2571.1 ms  ✓ FiniteDiff
+   2345.4 ms  ✓ AxisAlgorithms
+   1193.9 ms  ✓ AbstractFFTs → AbstractFFTsChainRulesCoreExt
+   2530.0 ms  ✓ PDMats
+   1240.0 ms  ✓ ADTypes → ADTypesChainRulesCoreExt
+    967.7 ms  ✓ DifferentiationInterface → DifferentiationInterfaceChainRulesCoreExt
+   1491.2 ms  ✓ Distances → DistancesChainRulesCoreExt
+   1358.1 ms  ✓ ArrayInterface → ArrayInterfaceChainRulesCoreExt
+   1405.0 ms  ✓ ColorTypes → StyledStringsExt
+   7876.7 ms  ✓ SpecialFunctions
+   3479.0 ms  ✓ LogExpFunctions → LogExpFunctionsChainRulesCoreExt
+   6029.5 ms  ✓ ChainRulesCore → ChainRulesCoreSparseArraysExt
+   2527.6 ms  ✓ StaticArrays → StaticArraysStatisticsExt
+   3566.5 ms  ✓ Fontconfig_jll
+   2042.2 ms  ✓ FillArrays → FillArraysStaticArraysExt
+  11064.6 ms  ✓ StatsBase
+   2089.9 ms  ✓ Adapt → AdaptStaticArraysExt
+   6291.9 ms  ✓ StaticArrays → StaticArraysChainRulesCoreExt
+   2103.9 ms  ✓ ConstructionBase → ConstructionBaseStaticArraysExt
+   1574.9 ms  ✓ Accessors → LinearAlgebraExt
+   2270.0 ms  ✓ DifferentiationInterface → DifferentiationInterfaceStaticArraysExt
+  10879.5 ms  ✓ ColorVectorSpace
+   2115.8 ms  ✓ Accessors → StaticArraysExt
+   2706.3 ms  ✓ Accessors → TestExt
+  16700.7 ms  ✓ JSON
+   3930.2 ms  ✓ Glib_jll
+   2037.2 ms  ✓ FiniteDiff → FiniteDiffSparseArraysExt
+   2458.1 ms  ✓ Xorg_xcb_util_jll
+   2446.2 ms  ✓ Xorg_libX11_jll
+   1388.2 ms  ✓ FiniteDiff → FiniteDiffStaticArraysExt
+   1410.6 ms  ✓ DifferentiationInterface → DifferentiationInterfaceFiniteDiffExt
+   1966.0 ms  ✓ FillArrays → FillArraysPDMatsExt
+   1632.4 ms  ✓ DiffRules
+   1814.4 ms  ✓ PDMats → StatsBaseExt
+   6035.1 ms  ✓ SpecialFunctions → SpecialFunctionsChainRulesCoreExt
+  18320.2 ms  ✓ Colors
+   6459.9 ms  ✓ StatsFuns
+   2249.7 ms  ✓ ColorVectorSpace → SpecialFunctionsExt
+  13126.9 ms  ✓ Latexify
+   2342.9 ms  ✓ Xorg_xcb_util_image_jll
+   1812.1 ms  ✓ Xorg_xcb_util_keysyms_jll
+   1748.6 ms  ✓ Xorg_xcb_util_renderutil_jll
+   2187.7 ms  ✓ Xorg_libXext_jll
+   2567.8 ms  ✓ Xorg_libXrender_jll
+   2842.0 ms  ✓ Xorg_xcb_util_wm_jll
+   2248.0 ms  ✓ Xorg_libxkbfile_jll
+   2434.2 ms  ✓ Xorg_libXfixes_jll
+  11916.0 ms  ✓ Interpolations
+  15968.2 ms  ✓ NearestNeighbors
+   1846.7 ms  ✓ StatsFuns → StatsFunsInverseFunctionsExt
+   3079.6 ms  ✓ Widgets
+  13241.0 ms  ✓ Roots
+   2346.2 ms  ✓ Xorg_xcb_util_cursor_jll
+   2832.0 ms  ✓ Latexify → SparseArraysExt
+   1618.1 ms  ✓ Xorg_libXinerama_jll
+   4835.4 ms  ✓ StatsFuns → StatsFunsChainRulesCoreExt
+   2047.5 ms  ✓ Xorg_libXrandr_jll
+   2871.2 ms  ✓ Libglvnd_jll
+   3216.4 ms  ✓ Cairo_jll
+   2060.3 ms  ✓ Xorg_xkbcomp_jll
+   1487.7 ms  ✓ Xorg_libXi_jll
+   2679.8 ms  ✓ Xorg_libXcursor_jll
+   1491.9 ms  ✓ Roots → RootsChainRulesCoreExt
+   2606.1 ms  ✓ libva_jll
+  15319.8 ms  ✓ ForwardDiff
+   2099.9 ms  ✓ HarfBuzz_jll
+   2392.5 ms  ✓ Xorg_xkeyboard_config_jll
+   5084.4 ms  ✓ Clustering
+   2515.5 ms  ✓ ForwardDiff → ForwardDiffStaticArraysExt
+  15866.1 ms  ✓ ColorSchemes
+   1779.2 ms  ✓ Roots → RootsForwardDiffExt
+   2854.8 ms  ✓ Interpolations → InterpolationsForwardDiffExt
+   2127.9 ms  ✓ libass_jll
+   2303.3 ms  ✓ Pango_jll
+   2714.2 ms  ✓ xkbcommon_jll
+   5805.7 ms  ✓ DifferentiationInterface → DifferentiationInterfaceForwardDiffExt
+   2158.0 ms  ✓ Vulkan_Loader_jll
+   4188.0 ms  ✓ FFMPEG_jll
+   2822.5 ms  ✓ NLSolversBase
+   2942.4 ms  ✓ libdecor_jll
+   1737.9 ms  ✓ FFMPEG
+   2847.4 ms  ✓ GLFW_jll
+   6542.9 ms  ✓ Qt6Base_jll
+  18312.9 ms  ✓ Distributions
+   3490.0 ms  ✓ Qt6Svg_jll
+   4171.4 ms  ✓ Qt6ShaderTools_jll
+  10718.1 ms  ✓ LineSearches
+   6828.6 ms  ✓ GR_jll
+   8125.8 ms  ✓ Distributions → DistributionsTestExt
+   6710.3 ms  ✓ NLsolve
+   9799.0 ms  ✓ MultivariateStats
+  13711.5 ms  ✓ Distributions → DistributionsChainRulesCoreExt
+  83016.4 ms  ✓ Polynomials
+  68898.5 ms  ✓ HTTP
+  19326.3 ms  ✓ Qt6Declarative_jll
+   4089.6 ms  ✓ Polynomials → PolynomialsChainRulesCoreExt
+   7278.1 ms  ✓ KernelDensity
+  15731.7 ms  ✓ Optim
+   4341.3 ms  ✓ Polynomials → PolynomialsRecipesBaseExt
+   1915.3 ms  ✓ Qt6Wayland_jll
+  41902.7 ms  ✓ PlotUtils
+   7779.4 ms  ✓ PlotThemes
+  14301.9 ms  ✓ GR
+ 143217.8 ms  ✓ REPL
+  10882.8 ms  ✓ RecipesPipeline
+   1039.9 ms  ✓ JLFzf
+   2020.3 ms  ✓ UnicodeFun
+   8361.1 ms  ✓ Pkg → REPLExt
+  81977.1 ms  ✓ Plots
+   6634.3 ms  ✓ StatsPlots
+  277 dependencies successfully precompiled in 269 seconds. 26 already precompiled.
+4860
+COMMIT replab-joblevels
+--> af29dcb8f935
+Successfully tagged localhost/replab-joblevels:latest
+af29dcb8f93595f7af2bc2b52ed2659b990a382705cddb7fc956dfe064d84a0b
+code de sortie build : 0
+julia version 1.12.6
+ERROR: IOError: open("/opt/depot/logs/manifest_usage.toml.pid", 194, 292): read-only file system (EROFS)
+Stacktrace:
+  [1] _uv_error(prefix::String, c::Int32)
+    @ Base ./libuv.jl:114
+  [2] uv_error
+    @ ./libuv.jl:113 [inlined]
+  [3] open(path::String, flags::UInt16, mode::UInt16)
+    @ Base.Filesystem ./filesystem.jl:190
+  [4] tryopen_exclusive(path::String, mode::UInt16)
+    @ FileWatching.Pidfile /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:218
+  [5] open_exclusive(path::String; mode::UInt16, poll_interval::Int64, wait::Bool, stale_age::Int64, refresh::Float64)
+    @ FileWatching.Pidfile /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:245
+  [6] open_exclusive
+    @ /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:238 [inlined]
+  [7] mkpidlock(at::String, pid::Int32; stale_age::Int64, refresh::Float64, kwopts::@Kwargs{})
+    @ FileWatching.Pidfile /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:69
+  [8] mkpidlock
+    @ /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:64 [inlined]
+  [9] mkpidlock(f::Pkg.Types.var"#write_env_usage##0#write_env_usage##1"{Vector{String}, String, Dates.DateTime, String}, at::String, pid::Int32; kwopts::@Kwargs{stale_age::Int64})
+    @ FileWatching.Pidfile /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:94
+ [10] mkpidlock
+    @ /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:93 [inlined]
+ [11] mkpidlock
+    @ /usr/local/julia/share/julia/stdlib/v1.12/FileWatching/src/pidfile.jl:91 [inlined]
+ [12] write_env_usage(source_files::Vector{String}, usage_filepath::String)
+    @ Pkg.Types /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/Types.jl:684
+ [13] write_env_usage
+    @ /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/Types.jl:669 [inlined]
+ [14] Pkg.Types.EnvCache(env::Nothing)
+    @ Pkg.Types /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/Types.jl:426
+ [15] EnvCache
+    @ /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/Types.jl:394 [inlined]
+ [16] Context
+    @ /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/Types.jl:473 [inlined]
+ [17] status(pkgs::Vector{PackageSpec}; io::IOContext{IO}, kwargs::@Kwargs{mode::PackageMode})
+    @ Pkg.API /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/API.jl:160
+ [18] status(; name::Nothing, uuid::Nothing, version::Nothing, url::Nothing, rev::Nothing, path::Nothing, mode::PackageMode, subdir::Nothing, kwargs::@Kwargs{})
+    @ Pkg.API /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/API.jl:186
+ [19] status()
+    @ Pkg.API /usr/local/julia/share/julia/stdlib/v1.12/Pkg/src/API.jl:175
+ [20] top-level scope
+    @ none:1
+ [21] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [22] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [23] _start()
+    @ Base ./client.jl:550
+Copying blob sha256:6f94328331290cbd81edab450664d42da7b64c191416c9346cd5d28c84f76035
+Copying blob sha256:71fb8ec74849b1c51e9706cbb7187236773785033b85956c1071eeac35cbe306
+Copying blob sha256:2c573f45a5cf23f70442e5ba1c6a2e573814f21d1ef4b400a8579adf3ee2f2ee
+Copying blob sha256:7093931840cb780e6b3c9b8d4e0665bef7bb08ed6132ff0dea55d06344370c39
+Copying blob sha256:3da7c51b68377a904526186c9475e9fc16e5599295acdbe294900f4c2504e1e1
+Copying blob sha256:b1b1fd5b8c50dd9fa4bbb7f17e13af77b631a56d72b50e63faf24e37b01c252e
+Copying blob sha256:84037af9f0d80eab6bfdbdbbb76b795e4163799d7bee572c970e1f12b4640431
+Copying config sha256:af29dcb8f93595f7af2bc2b52ed2659b990a382705cddb7fc956dfe064d84a0b
+Writing manifest to image destination
+code de sortie save : 0
+eda104db190fdddc3af25bee37917fde4a9860b146893be5832f2d69dbe048f8  /home/replab/images/zenodo-22832796.tar
+af29dcb8f93595f7af2bc2b52ed2659b990a382705cddb7fc956dfe064d84a0b
+# ----
+# code de sortie : 0
+# durée (s)      : 518

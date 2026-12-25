@@ -1,0 +1,12 @@
+# commande : ssh sd-92569 grep -A2 "user" ~/work/z18589897/run/stdout.log
+# début    : 2026-12-09T20:28:13Z
+# ----
+   user  system elapsed 
+  0.028   0.015 674.130 
+[[1]]
+--
+   user  system elapsed 
+  0.018   0.004 407.245 
+# ----
+# code de sortie : 0
+# durée (s)      : 0

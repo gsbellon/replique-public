@@ -1,0 +1,24 @@
+# commande : ssh sd-92569 sleep 590; ls -l ~/work/z18589897/run; grep -A1 user ~/work/z18589897/run/stdout.log; tail -n 2 ~/work/z18589897/run_total.log
+# début    : 2026-12-09T20:28:16Z
+# ----
+total 36
+-rw-rw-r-- 1 replab replab 11410 Dec  9 21:03 simulations_sous_ensemble.R
+-rw-rw-r-- 1 replab replab   100 Dec  9 21:03 stderr.log
+-rw-rw-r-- 1 replab replab  7440 Dec  9 21:36 stdout.log
+-rw-r--r-- 1 replab replab   600 Dec  9 21:14 table_1.tex
+-rw-r--r-- 1 replab replab   400 Dec  9 21:36 table_2a_mean.tex
+-rw-r--r-- 1 replab replab   381 Dec  9 21:36 table_2a_sd.tex
+   user  system elapsed 
+  0.028   0.015 674.130 
+--
+   user  system elapsed 
+  0.018   0.004 407.245 
+   user  system elapsed 
+  0.018   0.006 418.775 
+   user  system elapsed 
+  0.020   0.006 491.514 
+ok : 6 x 'lapply(c(100,200,500,1000,2000,5000),'
+ok : 6 x 'n=c("100","200","500","1000","2000","5000"),t(sapply(1:6,'
+# ----
+# code de sortie : 0
+# durée (s)      : 590

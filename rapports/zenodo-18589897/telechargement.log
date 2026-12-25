@@ -1,0 +1,16 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-09T20:01:40Z
+# ----
+MD5 de la fiche : d972073fa2acbde826a72557d7e4cda6
+pkg.zip: OK
+code extraction : 0
+-rw-rw-r-- 1 replab replab 109874 Dec  9 21:01 ./README.pdf
+-rw-rw-r-- 1 replab replab  12050 Dec  9 21:01 ./simulations_manytoone.R
+-rw-rw-r-- 1 replab replab    746 Dec  9 21:01 ./table_1.tex
+-rw-rw-r-- 1 replab replab    665 Dec  9 21:01 ./table_2a_mean.tex
+-rw-rw-r-- 1 replab replab    622 Dec  9 21:01 ./table_2a_sd.tex
+-rw-rw-r-- 1 replab replab    665 Dec  9 21:01 ./table_2b_mean.tex
+-rw-rw-r-- 1 replab replab    622 Dec  9 21:01 ./table_2b_sd.tex
+# ----
+# code de sortie : 0
+# durée (s)      : 1

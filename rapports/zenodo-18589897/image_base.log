@@ -1,0 +1,17 @@
+# commande : ssh sd-92569 podman pull docker.io/rocker/r-ver:4.3.0 && podman image inspect --format "{{.Digest}} {{.Id}}" docker.io/rocker/r-ver:4.3.0
+# début    : 2026-12-09T20:01:59Z
+# ----
+Trying to pull docker.io/rocker/r-ver:4.3.0...
+Getting image source signatures
+Copying blob sha256:e7191ae70de749e2f17557dca23b97a61aaa1632f7f47b6a8b22aa80f4df0627
+Copying blob sha256:3c645031de2917ade93ec54b118d5d3e45de72ef580b8f419a8cdc41e01d042c
+Copying blob sha256:336082e130a7ee309302e72d4a0c02b127a39e5c9439bfbc1870d72f1a66b2a1
+Copying blob sha256:eb5ba85ece65d2813b14f5ee6751fc8cdc04db94bfe11d0f7f35baa975d9487d
+Copying blob sha256:d6f516f6689929307b58fbc01b28b835dddd016ba02f039222991d6188aa29a0
+Copying config sha256:103660d2b580e193c0d0814094f1c5313c96136479f58f1c09a804802fbb2953
+Writing manifest to image destination
+103660d2b580e193c0d0814094f1c5313c96136479f58f1c09a804802fbb2953
+sha256:ea752092695abe4f8895f22d2faae25c881b88efb688f49e3ff81e1d518f2c1c 103660d2b580e193c0d0814094f1c5313c96136479f58f1c09a804802fbb2953
+# ----
+# code de sortie : 0
+# durée (s)      : 12

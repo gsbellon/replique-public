@@ -39,8 +39,17 @@ Le paquet n'annonce aucune tolérance (README.txt, `RUN_ALL.py`) : défaut du 6 
 
 ## Ce qui n'est pas régénéré
 
-Les sorties de simulations `results/simulations/**` (67 dossiers d'expériences, `summary.csv` et `summary.txt`) restent celles du paquet : `diff -r` de `results/simulations` contre le paquet, code 0, pour `run1` et `run2` (elles n'ont pas été écrites). Les figures et les tableaux comparés ci-dessus en sont dérivés : le verdict *reproduit* dit que, à ces entrées livrées, le code du paquet retrouve les tableaux livrés et l'exemple empirique livré ; il ne dit rien du recalcul des simulations. Une expérience (102, `python 102_properties_rcf_goldi_svar.py`, 27 configurations × 10 000 simulations) est lancée en variante détachée (`lance_sim102.sh`, `run_sim102.log`, copie `run3`) ; son résultat, quand il sera relevé, sera ajouté ici sans changer le verdict ci-dessus.
+Les sorties de simulations `results/simulations/**` (67 dossiers d'expériences, `summary.csv` et `summary.txt`) restent celles du paquet : `diff -r` de `results/simulations` contre le paquet, code 0, pour `run1` et `run2` (elles n'ont pas été écrites). Les figures et les tableaux comparés ci-dessus en sont dérivés : le verdict *reproduit* dit que, à ces entrées livrées, le code du paquet retrouve les tableaux livrés et l'exemple empirique livré ; il ne dit rien du recalcul des simulations. Une expérience (102, `python 102_properties_rcf_goldi_svar.py`, 27 configurations × 10 000 simulations) est lancée en variante détachée (`lance_sim102.sh`, `run_sim102.log`, copie `run3`) ; son résultat est donné dans la section suivante, sans changer le verdict ci-dessus.
+
+## Variante : expérience de simulation 102 régénérée
+
+- Commande : `python 102_properties_rcf_goldi_svar.py` (script du paquet, 27 configurations × 10 000 simulations), lancée détachée par `lance_sim102.sh` (journal `run_sim102.log`) : début 2026-12-24T20:24:44Z, fin 2026-12-25T00:50:06Z, code 0, 15 922 s (`run_sim102.log`, relevé par `ssh sd-92569 'tail -5 ~/work/z21030557/run_sim102.log'`). Le paquet donne 459,41 s sur sa machine ; durée hors verdict, par nature.
+- Comparaison : `scp bin/compare_csv.py bin/compare_txt.py rapports/zenodo-21030557/compare_sim102.sh sd-92569:work/z21030557/` puis `bin/capture.sh rapports/zenodo-21030557/compare_sim102.log 'cd ~/work/z21030557 && sh compare_sim102.sh'` (code 0), au critère de CRITERE.md.
+- `summary.csv` (régénéré, `run3`) contre le livré : `bin/compare_csv.py --rtol 1e-6 --atol 1e-9` : `RESULTAT: identique` (`compare_sim102.log`). Les deux fichiers diffèrent à l'octet (`cmp`, code 1), par l'écriture du dernier chiffre de valeurs flottantes (par exemple `0.4652731944625704` contre `0.4652731944625703`) ; écart relatif de l'ordre de 10⁻¹⁶, très en dessous du critère.
+- `summary.txt` contre le livré : `bin/compare_txt.py` : une seule ligne diffère, la ligne 2, la durée (« 459 » contre « 15898 », « .41s » contre « .85s ») ; durée, hors verdict ; aucune autre différence.
+- `results.csv` (73 258 896 octets) est écrit par l'exécution ; le paquet ne le livre pas : rien à comparer.
+- Portée de cette variante : une expérience sur une cinquantaine ; les autres simulations ne sont pas régénérées.
 
 ## Historique
 
-Rien à signaler (rapport nouveau).
+Rien à signaler (rapport nouveau). 2026-12-25 : section « Variante » ajoutée (auteur) ; verdict inchangé ; l'état repasse à `brouillon` pour relecture de l'ajout.

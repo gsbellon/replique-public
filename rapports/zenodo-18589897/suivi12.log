@@ -1,0 +1,11 @@
+# commande : ssh sd-92569 sleep 598; ls -l ~/work/z18589897/run | grep table; grep -c user ~/work/z18589897/run/stdout.log; uptime
+# début    : 2026-12-09T20:58:08Z
+# ----
+-rw-r--r-- 1 replab replab   600 Dec  9 21:14 table_1.tex
+-rw-r--r-- 1 replab replab   400 Dec  9 21:36 table_2a_mean.tex
+-rw-r--r-- 1 replab replab   381 Dec  9 21:36 table_2a_sd.tex
+5
+ 22:08:06 up 54 days, 10:23,  2 users,  load average: 60.30, 38.19, 34.81
+# ----
+# code de sortie : 0
+# durée (s)      : 598

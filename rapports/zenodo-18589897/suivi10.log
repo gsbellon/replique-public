@@ -1,0 +1,12 @@
+# commande : ssh sd-92569 sleep 595; ls -l ~/work/z18589897/run | grep table; grep -c user ~/work/z18589897/run/stdout.log; tail -n 2 ~/work/z18589897/run_total.log
+# début    : 2026-12-09T20:38:10Z
+# ----
+-rw-r--r-- 1 replab replab   600 Dec  9 21:14 table_1.tex
+-rw-r--r-- 1 replab replab   400 Dec  9 21:36 table_2a_mean.tex
+-rw-r--r-- 1 replab replab   381 Dec  9 21:36 table_2a_sd.tex
+4
+ok : 6 x 'lapply(c(100,200,500,1000,2000,5000),'
+ok : 6 x 'n=c("100","200","500","1000","2000","5000"),t(sapply(1:6,'
+# ----
+# code de sortie : 0
+# durée (s)      : 595

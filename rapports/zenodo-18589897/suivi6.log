@@ -1,0 +1,32 @@
+# commande : ssh sd-92569 cat ~/work/z18589897/run/table_1.tex; tail -n 12 ~/work/z18589897/run/stdout.log
+# début    : 2026-12-09T20:18:25Z
+# ----
+% latex table generated in R 4.3.0 by xtable 1.8-4 package
+% Wed Dec  9 20:14:52 2026
+\begin{tabular}{lrrrrrr}
+  \hline
+  \hline
+20 & 0.8425 & 0.5770 & 0.8550 & 0.9550 & 0.2088 & 0.7077 \\ 
+  50 & 0.8228 & 0.5788 & 0.8308 & 0.9388 & 0.2302 & 0.7553 \\ 
+  100 & 0.8247 & 0.5702 & 0.8284 & 0.9326 & 0.2282 & 0.7633 \\ 
+  200 & 0.8203 & 0.5712 & 0.8228 & 0.9284 & 0.2303 & 0.7768 \\ 
+  500 & 0.8162 & 0.5740 & 0.8153 & 0.9225 & 0.2377 & 0.7869 \\ 
+  1000 & 0.8124 & 0.5646 & 0.8119 & 0.9194 & 0.2380 & 0.7942 \\ 
+  Limit & 0.8028 & 0.5547 & 0.8017 & 0.9117 & 0.2456 & 0.8028 \\ 
+   \hline
+\end{tabular}
+[[6]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+[[7]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+[[8]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+# ----
+# code de sortie : 0
+# durée (s)      : 0

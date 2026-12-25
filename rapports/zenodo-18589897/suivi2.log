@@ -1,0 +1,75 @@
+# commande : ssh sd-92569 cat ~/work/z18589897/run/stdout.log; ls -l ~/work/z18589897/run; uptime
+# début    : 2026-12-09T20:03:47Z
+# ----
+[[1]]
+[1] "evd"       "stats"     "graphics"  "grDevices" "utils"     "datasets" 
+[7] "methods"   "base"     
+
+[[2]]
+[1] "evd"       "stats"     "graphics"  "grDevices" "utils"     "datasets" 
+[7] "methods"   "base"     
+
+[[3]]
+[1] "evd"       "stats"     "graphics"  "grDevices" "utils"     "datasets" 
+[7] "methods"   "base"     
+
+[[4]]
+[1] "evd"       "stats"     "graphics"  "grDevices" "utils"     "datasets" 
+[7] "methods"   "base"     
+
+[[5]]
+[1] "evd"       "stats"     "graphics"  "grDevices" "utils"     "datasets" 
+[7] "methods"   "base"     
+
+[[6]]
+[1] "evd"       "stats"     "graphics"  "grDevices" "utils"     "datasets" 
+[7] "methods"   "base"     
+
+[[7]]
+[1] "evd"       "stats"     "graphics"  "grDevices" "utils"     "datasets" 
+[7] "methods"   "base"     
+
+[[8]]
+[1] "evd"       "stats"     "graphics"  "grDevices" "utils"     "datasets" 
+[7] "methods"   "base"     
+
+[[1]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+[[2]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+[[3]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+[[4]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+[[5]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+[[6]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+[[7]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+[[8]]
+[1] "data.table" "evd"        "stats"      "graphics"   "grDevices" 
+[6] "utils"      "datasets"   "methods"    "base"      
+
+total 20
+-rw-rw-r-- 1 replab replab 11410 Dec  9 21:03 simulations_sous_ensemble.R
+-rw-rw-r-- 1 replab replab   100 Dec  9 21:03 stderr.log
+-rw-rw-r-- 1 replab replab  1944 Dec  9 21:03 stdout.log
+ 21:03:48 up 54 days,  9:19,  2 users,  load average: 2.41, 0.70, 0.29
+# ----
+# code de sortie : 0
+# durée (s)      : 1

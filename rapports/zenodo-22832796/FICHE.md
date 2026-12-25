@@ -1,0 +1,5 @@
+Titre : Job Levels and Wages - Replication Material (Zenodo 22832796, publié le 2026-10-07, `fiche_zenodo.json`)
+Créateurs : Bayer, Christian — University of Bonn — ORCID 0000-0001-6369-6787 ; Kuhn, Moritz — University of Mannheim — ORCID 0000-0002-8850-8487 (`fiche_zenodo.json`)
+Article lié : aucun DOI dans la fiche ; le README annonce l'article « Job Levels and Wages », Review of Economic Studies (manuscrit accepté, MS33621) (`readme_22832796.log`)
+Sujet : Le paquet résout et simule un modèle de niveaux d'emploi et de salaires (Julia), et estime des liens entre niveaux d'emploi, salaires et carrières sur des données allemandes et américaines, en grande partie des microdonnées restreintes non livrées. La question de recherche, d'après le titre : comment les niveaux hiérarchiques des emplois déterminent-ils les salaires.
+Résultat : reproduit, portée paquet, couverture régénération (piste E seulement, le modèle Julia) : `summary_stats.txt` et `output_by_M_exportdata.csv` régénérés identiques aux fichiers livrés ; les 61 PDF ne diffèrent que par la date de création ; les pistes Stata ne sont ni exécutées ni couvertes (`RAPPORT.md`, `compare.log`).

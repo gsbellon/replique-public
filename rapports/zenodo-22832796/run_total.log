@@ -1,0 +1,16 @@
+# commande : ssh sd-92569 cat ~/work/z22832796/run_total.log
+# début    : 2026-12-25T21:39:06Z
+# ----
+DEBUT 2026-12-25T20:31:23Z
+=== instantiate début : 2026-12-25T20:31:23Z
+=== instantiate code : 0 ; durée (s) : 3
+=== StaticModelGraphs début : 2026-12-25T20:31:26Z
+=== StaticModelGraphs code : 0 ; durée (s) : 35
+=== StaticModelOutputByM début : 2026-12-25T20:32:01Z
+=== StaticModelOutputByM code : 0 ; durée (s) : 32
+=== CareerDynamicsModel début : 2026-12-25T20:32:33Z
+=== CareerDynamicsModel code : 0 ; durée (s) : 3415
+FIN 2026-12-25T21:29:28Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,12 @@
+# commande : ssh sd-92569 nproc; free -m; df -h ~
+# début    : 2026-12-09T20:01:49Z
+# ----
+8
+               total        used        free      shared  buff/cache   available
+Mem:           64094        1738        1579           4       61493       62355
+Swap:          12578           0       12578
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md1        928G   57G  825G   7% /
+# ----
+# code de sortie : 0
+# durée (s)      : 0
