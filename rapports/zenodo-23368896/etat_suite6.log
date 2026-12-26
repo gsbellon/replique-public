@@ -1,0 +1,14 @@
+# commande : ssh sd-92569 sleep 150; cat ~/work/z23368896/run_corr_total.log | tail -8
+# début    : 2026-12-26T20:42:33Z
+# ----
+(cd artigo-02/scripts && python3 margem_intensiva.py) : code 0 durée 15 s
+(cd artigo-02/scripts && python3 limite_desconto_nao_obtido.py) : code 0 durée 16 s
+(cd artigo-02/scripts && python3 robustez_selecao.py) : code 0 durée 10 s
+(cd artigo-02/scripts && python3 estabilidade_no_tempo.py) : code 0 durée 9 s
+(cd artigo-02/scripts && python3 cobertura_e_subalinea.py) : code 0 durée 12 s
+(cd artigo-02/scripts && python3 prova_da_propria_entidade.py) : code 0 durée 20 s
+(cd artigo-02/scripts && python3 prova_intra_entidade.py) : code 0 durée 86 s
+(cd artigo-02/scripts && python3 migracao_por_subalinea.py) : code 0 durée 42 s
+# ----
+# code de sortie : 0
+# durée (s)      : 150

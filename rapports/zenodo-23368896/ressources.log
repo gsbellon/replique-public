@@ -1,0 +1,13 @@
+# commande : ssh sd-92569 free -m; df -h ~; nproc; uptime
+# début    : 2026-12-26T20:15:54Z
+# ----
+               total        used        free      shared  buff/cache   available
+Mem:           64094        5311       15642           4       43858       58783
+Swap:          12578           0       12578
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md1        928G   97G  784G  11% /
+8
+ 21:15:54 up 71 days,  9:31,  3 users,  load average: 8.39, 8.12, 7.73
+# ----
+# code de sortie : 0
+# durée (s)      : 0

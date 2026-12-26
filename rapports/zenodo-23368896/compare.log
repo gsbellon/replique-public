@@ -1,0 +1,626 @@
+# commande : ssh sd-92569 cd ~/work/z23368896 && sh compare.sh
+# début    : 2026-12-26T20:46:48Z
+# ----
+=== Fichiers régénérés
+total 72
+-rw-r--r-- 1 replab replab  6575 Dec 26 21:42 cobertura_e_subalinea.json
+-rw-r--r-- 1 replab replab  2874 Dec 26 21:42 estabilidade_no_tempo.json
+-rw-r--r-- 1 replab replab  2083 Dec 26 21:41 limite_desconto_nao_obtido.json
+-rw-r--r-- 1 replab replab  1831 Dec 26 21:41 margem_intensiva.json
+-rw-r--r-- 1 replab replab  1915 Dec 26 21:44 migracao_por_subalinea.json
+-rw-r--r-- 1 replab replab   488 Dec 26 21:45 numeros_descritivos.json
+-rw-r--r-- 1 replab replab   913 Dec 26 21:45 precos_por_subalinea.json
+-rw-r--r-- 1 replab replab 13130 Dec 26 21:40 primeiro_contrato_do_par.json
+-rw-r--r-- 1 replab replab   257 Dec 26 21:42 prova_da_propria_entidade.json
+-rw-r--r-- 1 replab replab  1055 Dec 26 21:44 prova_intra_entidade.json
+-rw-r--r-- 1 replab replab  1461 Dec 26 21:39 refinamentos.json
+-rw-r--r-- 1 replab replab  2356 Dec 26 21:41 registo_do_fecho.json
+-rw-r--r-- 1 replab replab  3018 Dec 26 21:38 resultados.json
+-rw-r--r-- 1 replab replab  3037 Dec 26 21:42 robustez_selecao.json
+=== Manifeste (verificar_manifesto.py, journal de l'exécution)
+ALTERADO   dados/painel_completo.parquet
+ALTERADO   dados_xlsx/contratos2012.xlsx
+ALTERADO   dados_xlsx/contratos2013.xlsx
+ALTERADO   dados_xlsx/contratos2014.xlsx
+ALTERADO   dados_xlsx/contratos2015.xlsx
+ALTERADO   dados_xlsx/contratos2016.xlsx
+ALTERADO   dados_xlsx/contratos2017.xlsx
+ALTERADO   dados_xlsx/contratos2018.xlsx
+ALTERADO   dados_xlsx/contratos2019.xlsx
+ALTERADO   dados_xlsx/contratos2020.xlsx
+ALTERADO   dados_xlsx/contratos2021.xlsx
+ALTERADO   dados_xlsx/contratos2022.xlsx
+ALTERADO   dados_xlsx/contratos2023.xlsx
+ALTERADO   dados_xlsx/contratos2024.xlsx
+ALTERADO   dados_xlsx/contratos2025.xlsx
+ALTERADO   dados_xlsx/contratos2026.xlsx
+
+0 iguais, 0 em falta, 16 alterados
+# code 1
+=== Comparaisons
+--- resultados.json
+$.quota_valor_pares_5anos: 64.7 -> 65.0
+$.pares_total: 19429 -> 19962
+$.assinatura_ordem[0][1]: 444412 -> 456028
+$.assinatura_ordem[1][1]: 344753 -> 352877
+$.assinatura_ordem[2][1]: 338526 -> 347867
+$.assinatura_ordem[2][2]: 11.9 -> 11.8
+$.assinatura_ordem[3][1]: 697597 -> 728588
+$.assinatura_ordem[3][2]: 16.3 -> 16.2
+$.conc_para_excl: 7520 -> 7612
+$.excl_para_conc: 3932 -> 4117
+$.racio_direccao: 1.91 -> 1.85
+$.pares_avaliados_direccao: 127085 -> 130192
+$.preco_antes_limpeza: 198351 -> 203973
+$.preco_eliminados: 357 -> 384
+$.preco_eliminados_pct: 0.18 -> 0.19
+$.amostra_preco_n: 197994 -> 203589
+$.desc_condicional.exclusividade[0]: 13605 -> 13988
+$.desc_condicional.exclusividade[1]: 21.18 -> 21.14
+$.desc_condicional.exclusividade[2]: 2.68 -> 2.64
+$.desc_condicional.via do valor[0]: 44621 -> 45034
+$.desc_condicional.via do valor[1]: 9.8 -> 9.76
+$.desc_condicional.via do valor[2]: 2.94 -> 2.89
+$.desc_condicional.urgencia[0]: 4861 -> 5073
+$.desc_condicional.urgencia[1]: 20.55 -> 20.81
+$.desc_condicional.urgencia[2]: 3.4 -> 3.61
+$.bruto.exclusividade[0]: 63893 -> 66027
+$.bruto.exclusividade[1]: 4.51 -> 4.48
+$.bruto.exclusividade[2]: 78.7 -> 78.8
+... 79 autres différences non détaillées
+RESULTAT: differe (129)
+pkg/artigo-02/saidas-esperadas/resultados.json run2/artigo-02/saida/resultados.json differ: byte 21, line 2
+cmp : code 1
+12934e1fca93cb919d1797d799c157c143a90bcd737b295f0db2ca756141bddd  pkg/artigo-02/saidas-esperadas/resultados.json
+c962fc8a5dff330019e021d7833158316c46b1438f4ea242f9ad9f24112eb603  run2/artigo-02/saida/resultados.json
+--- refinamentos.json
+$.het.baixa especificidade.faixas[2][2]: 6.2 -> 6.1
+$.het.baixa especificidade.faixas[3][1]: 43012 -> 45394
+$.het.baixa especificidade.faixas[3][2]: 7.6 -> 7.5
+$.het.baixa especificidade.pares: 28183 -> 28998
+$.het.baixa especificidade.conc_para_excl: 1006 -> 1015
+$.het.baixa especificidade.excl_para_conc: 390 -> 403
+$.het.baixa especificidade.racio: 2.58 -> 2.52
+$.preco_base.coef_log: 0.3828 -> 0.3842
+$.preco_base.ep: 0.0129 -> 0.0125
+$.preco_base.n: 150188 -> 154113
+$.preco_base.pct: 46.6 -> 46.9
+$.preco_base_forn.coef_log: 0.323 -> 0.3228
+$.preco_base_forn.ep: 0.027 -> 0.0263
+$.par_fe.n: 1560242 -> 1613270
+$.par_fe.pares: 207426 -> 212285
+$.par_fe.coefs[0][1]: 1.97 -> 2.02
+$.par_fe.coefs[1][1]: 4.0 -> 4.06
+$.par_fe.coefs[2][1]: 4.52 -> 4.56
+$.fragmentacao.30d: 24.3 -> 24.2
+$.fragmentacao.60d: 31.1 -> 31.0
+$.fragmentacao.a20_30d: 9.9 -> 9.7
+$.fragmentacao.a20_60d: 12.1 -> 11.9
+$.fragmentacao.n_e24: 132825 -> 136792
+$.fragmentacao.n_a20: 414630 -> 426399
+$.prazos.urgência[0]: 186296 -> 193652
+$.prazos.exclusividade[0]: 222280 -> 227762
+$.prazos.exclusividade[1]: 78.0 -> 80.0
+$.prazos.exclusividade[2]: 6.9 -> 7.0
+$.prazos.via do valor[0]: 1190472 -> 1221514
+RESULTAT: differe (46)
+pkg/artigo-02/saidas-esperadas/refinamentos.json run2/artigo-02/saida/refinamentos.json differ: byte 57, line 4
+cmp : code 1
+9267bfca03b194c3cf533fce8c4eb257bb992646dc0308c452eb279c440cb96e  pkg/artigo-02/saidas-esperadas/refinamentos.json
+2e28c95633314688f2c2efae6f5059c7cbd756ae8e2447bcda8f979b4dfe8a76  run2/artigo-02/saida/refinamentos.json
+--- primeiro_contrato_do_par.json
+$.T1[0].linhas[2].celulas: 896 -> 918
+$.T1[0].linhas[3].desconto_ep: 0.69 -> 0.7
+$.T1[0].linhas[3].ao_preco_base_pp: 14.11 -> 14.01
+$.T1[0].linhas[3].ao_preco_base_ep: 3.78 -> 3.58
+$.T1[0].linhas[3].n: 49728 -> 50570
+$.T1[0].linhas[3].n_exclusividade: 7316 -> 7519
+$.T1[0].linhas[3].n_identifica: 590 -> 594
+$.T1[0].linhas[3].celulas: 218 -> 221
+$.T1[0].linhas[4].desconto_pp: -3.05 -> -2.88
+$.T1[0].linhas[4].desconto_ep: 0.52 -> 0.5
+$.T1[0].linhas[4].ao_preco_base_pp: 15.05 -> 14.91
+$.T1[0].linhas[4].ao_preco_base_ep: 1.93 -> 1.92
+$.T1[0].linhas[4].n: 49728 -> 50570
+$.T1[0].linhas[4].n_exclusividade: 7316 -> 7519
+$.T1[0].linhas[4].n_identifica: 1312 -> 1332
+$.T1[0].linhas[4].celulas: 335 -> 336
+$.T1[1].linhas[0].desconto_pp: -1.55 -> -1.48
+$.T1[1].linhas[0].ao_preco_base_pp: 26.32 -> 25.75
+$.T1[1].linhas[0].ao_preco_base_ep: 0.83 -> 0.81
+$.T1[1].linhas[0].n: 28455 -> 29283
+$.T1[1].linhas[0].n_exclusividade: 5882 -> 6082
+$.T1[1].linhas[0].n_identifica: 22214 -> 22944
+$.T1[1].linhas[0].celulas: 710 -> 728
+$.T1[1].linhas[1].desconto_pp: -2.1 -> -1.82
+$.T1[1].linhas[1].desconto_ep: 0.25 -> 0.24
+$.T1[1].linhas[1].ao_preco_base_pp: 22.09 -> 20.95
+$.T1[1].linhas[1].ao_preco_base_ep: 1.16 -> 1.11
+$.T1[1].linhas[1].n: 28455 -> 29283
+... 295 autres différences non détaillées
+RESULTAT: differe (345)
+pkg/artigo-02/saidas-esperadas/primeiro_contrato_do_par.json run2/artigo-02/saida/primeiro_contrato_do_par.json differ: byte 24, line 2
+cmp : code 1
+bc8037269f936d12a21f2bf98fe2d4f600b6c0f58c55e7793ff2ceaeff6b8768  pkg/artigo-02/saidas-esperadas/primeiro_contrato_do_par.json
+bbfd696d1b88f0d73ba26a3d532d868a681e5c1b0e0f832ae4dae0db15942d87  run2/artigo-02/saida/primeiro_contrato_do_par.json
+--- registo_do_fecho.json
+$.todas.quadro7[1].esperado_pct: 31.1 -> 30.7
+$.todas.quadro7[1].diferenca_pp: -8.95 -> -8.56
+$.todas.racios.registo_valor_sobre_exclusividade: 1.8 -> 1.79
+$.todas.racios.falta_de_registo_exclusividade_sobre_valor: 1.37 -> 1.36
+$.acima_20000.n_exclusividade: 74911 -> 76991
+$.acima_20000.n_via_do_valor: 98579 -> 100521
+$.acima_20000.registado_exclusividade_pct: 24.7 -> 24.8
+$.acima_20000.registado_via_do_valor_pct: 46.4 -> 45.7
+$.acima_20000.mediana_prazo_dias.exclusividade: 217.0 -> 215.0
+$.acima_20000.ano_medio.exclusividade: 2020.7 -> 2020.8
+$.acima_20000.ano_medio.via do valor: 2015.7 -> 2015.9
+$.acima_20000.fosso_por_ano_pp.2013: 19.5 -> 19.4
+$.acima_20000.fosso_por_ano_pp.2015: 5.8 -> 5.9
+$.acima_20000.fosso_por_ano_pp.2016: 11.2 -> 11.3
+$.acima_20000.fosso_por_ano_pp.2018: 10.2 -> 10.3
+$.acima_20000.fosso_por_ano_pp.2020: 18.2 -> 18.3
+$.acima_20000.fosso_por_ano_pp.2021: 24.0 -> 24.1
+$.acima_20000.fosso_por_ano_pp.2022: 14.8 -> 15.0
+$.acima_20000.fosso_por_ano_pp.2023: 17.1 -> 17.9
+$.acima_20000.fosso_por_ano_pp.2024: 13.4 -> 14.2
+$.acima_20000.fosso_por_ano_pp.2026: -0.6 -> -2.7
+$.acima_20000.quadro7[0].contratos: 23933 -> 25090
+$.acima_20000.quadro7[0].registado_pct: 28.6 -> 27.9
+$.acima_20000.quadro7[0].esperado_pct: 33.6 -> 32.7
+$.acima_20000.quadro7[0].diferenca_pp: -5.01 -> -4.72
+$.acima_20000.quadro7[0].ep: 0.34 -> 0.33
+$.acima_20000.quadro7[1].contratos: 9506 -> 9823
+$.acima_20000.quadro7[1].registado_pct: 24.7 -> 24.6
+... 5 autres différences non détaillées
+RESULTAT: differe (55)
+pkg/artigo-02/saidas-esperadas/registo_do_fecho.json run2/artigo-02/saida/registo_do_fecho.json differ: byte 105, line 4
+cmp : code 1
+1e62747e4e25bc7055b0a3f9a8336d2b4f284933cfcb5640ffdfad4ebea1a102  pkg/artigo-02/saidas-esperadas/registo_do_fecho.json
+50c4aa3a1c1f8b1eb6a5ebde6726b074c793a2dc5302f74ebcf8de6d72e9950f  run2/artigo-02/saida/registo_do_fecho.json
+--- margem_intensiva.json
+$.vs via do valor.condicional_desconto_positivo[1][5]: 22484 -> 23046
+$.vs via do valor.condicional_desconto_positivo[2][1]: -2.12 -> -2.2
+$.vs via do valor.condicional_desconto_positivo[2][3]: 58226 -> 59022
+$.vs via do valor.condicional_desconto_positivo[2][4]: 13605 -> 13988
+$.vs via do valor.condicional_desconto_positivo[2][5]: 10025 -> 10158
+$.vs via do valor.condicional_desconto_positivo[3][1]: -1.42 -> -1.9
+$.vs via do valor.condicional_desconto_positivo[3][2]: 1.05 -> 1.02
+$.vs via do valor.condicional_desconto_positivo[3][3]: 58226 -> 59022
+$.vs via do valor.condicional_desconto_positivo[3][4]: 13605 -> 13988
+$.vs via do valor.condicional_desconto_positivo[3][5]: 1604 -> 1650
+$.vs via do valor.condicional_desconto_positivo[4][1]: -5.75 -> -5.81
+$.vs via do valor.condicional_desconto_positivo[4][2]: 0.85 -> 0.87
+$.vs via do valor.condicional_desconto_positivo[4][3]: 58226 -> 59022
+$.vs via do valor.condicional_desconto_positivo[4][4]: 13605 -> 13988
+$.vs via do valor.condicional_desconto_positivo[4][5]: 3095 -> 3138
+$.vs urgencia.incondicional[0][1]: 0.19 -> -0.02
+$.vs urgencia.incondicional[0][3]: 88555 -> 91502
+$.vs urgencia.incondicional[0][4]: 80725 -> 83632
+$.vs urgencia.incondicional[1][1]: 0.26 -> 0.04
+$.vs urgencia.incondicional[1][3]: 88555 -> 91502
+$.vs urgencia.incondicional[1][4]: 61614 -> 63876
+$.vs urgencia.incondicional[2][1]: 0.03 -> -0.15
+$.vs urgencia.incondicional[2][2]: 0.53 -> 0.54
+$.vs urgencia.incondicional[2][3]: 88555 -> 91502
+$.vs urgencia.incondicional[2][4]: 43070 -> 44651
+$.vs urgencia.incondicional[3][1]: 0.78 -> 0.7
+$.vs urgencia.incondicional[3][2]: 0.75 -> 0.74
+$.vs urgencia.incondicional[3][3]: 88555 -> 91502
+... 30 autres différences non détaillées
+RESULTAT: differe (80)
+pkg/artigo-02/saidas-esperadas/margem_intensiva.json run2/artigo-02/saida/margem_intensiva.json differ: byte 82, line 6
+cmp : code 1
+968933f8bd8914692774a6b0774b5cb3c4a5c0915cdde52a19d2fe488a47040c  pkg/artigo-02/saidas-esperadas/margem_intensiva.json
+e97d04ad827defcb90fd660efe8669a3f76253f52d369d8d91cb391b20cef1ca  run2/artigo-02/saida/margem_intensiva.json
+--- limite_desconto_nao_obtido.json
+$.limites[1].pct_do_valor_adjudicado: 1.4 -> 1.34
+$.limite_por_especificacao_desconto_via_valor_media_MEUR.CPV a 8 dígitos: 203.3 -> 205.9
+$.limite_por_especificacao_desconto_via_valor_media_MEUR.CPV × ano: 163.6 -> 162.0
+$.limite_por_especificacao_desconto_via_valor_media_MEUR.fornecedor × CPV: 143.0 -> 145.4
+$.limite_por_especificacao_desconto_via_valor_media_MEUR.fornecedor × CPV × ano: 104.9 -> 103.1
+$.limite_por_especificacao_desconto_via_valor_media_MEUR.entidade × CPV × ano: 87.2 -> 88.2
+$.registos_preco_base_desmesurado.exclusividade_base_10x: 1557 -> 1596
+$.registos_preco_base_desmesurado.preco_base_desses_exclusividade_MEUR: 153339.9 -> 153452.4
+$.robustez.amostra do artigo.n: 149889 -> 153800
+$.robustez.amostra do artigo.ao_preco_base_pp[0]: 12.89 -> 12.35
+$.robustez.amostra do artigo.ao_preco_base_pp[1]: 1.23 -> 1.21
+$.robustez.amostra do artigo.desconto_pp[0]: -1.93 -> -1.92
+$.robustez.amostra do artigo.desconto_condicional_pp[0]: -1.42 -> -1.9
+$.robustez.amostra do artigo.desconto_condicional_pp[1]: 1.05 -> 1.02
+$.robustez.amostra do artigo.media_desconto_negociados_exclusividade: 21.18 -> 21.14
+$.robustez.sem preco base acima de 10 vezes o valor.n: 148313 -> 152185
+$.robustez.sem preco base acima de 10 vezes o valor.ao_preco_base_pp[0]: 12.93 -> 12.39
+$.robustez.sem preco base acima de 10 vezes o valor.ao_preco_base_pp[1]: 1.23 -> 1.21
+$.robustez.sem preco base acima de 10 vezes o valor.desconto_pp[1]: 0.27 -> 0.26
+$.robustez.sem preco base acima de 10 vezes o valor.desconto_condicional_pp[0]: -1.6 -> -2.07
+$.robustez.sem preco base acima de 10 vezes o valor.desconto_condicional_pp[1]: 1.02 -> 0.99
+$.robustez.sem preco base acima de 10 vezes o valor.media_desconto_negociados_exclusividade: 11.55 -> 11.54
+$.robustez.sem descontos acima de 50 por cento.n: 145755 -> 149592
+$.robustez.sem descontos acima de 50 por cento.ao_preco_base_pp[0]: 12.55 -> 12.05
+$.robustez.sem descontos acima de 50 por cento.ao_preco_base_pp[1]: 1.22 -> 1.2
+$.robustez.sem descontos acima de 50 por cento.desconto_pp[0]: -1.67 -> -1.66
+$.robustez.sem descontos acima de 50 por cento.desconto_condicional_pp[0]: -2.34 -> -2.61
+$.robustez.sem descontos acima de 50 por cento.desconto_condicional_pp[1]: 0.59 -> 0.61
+$.robustez.sem descontos acima de 50 por cento.media_desconto_negociados_exclusividade: 5.21 -> 5.2
+RESULTAT: differe (47)
+pkg/artigo-02/saidas-esperadas/limite_desconto_nao_obtido.json run2/artigo-02/saida/limite_desconto_nao_obtido.json differ: byte 32, line 2
+cmp : code 1
+216e5eff281ef54815a9262857b146bdb001af3da97baaaf78d474490ed82442  pkg/artigo-02/saidas-esperadas/limite_desconto_nao_obtido.json
+6922565bbb5ed24b891855b41234de37445b0469e63a2771f4079930264aa31f  run2/artigo-02/saida/limite_desconto_nao_obtido.json
+--- robustez_selecao.json
+$.oster.contra a via do valor.Rmax=2.0xR1.beta_sem_controlos: 30.59 -> 30.12
+$.oster.contra a via do valor.Rmax=2.0xR1.R2_sem_controlos: 0.0964 -> 0.094
+$.oster.contra a via do valor.Rmax=2.0xR1.beta_com_celula: 12.89 -> 12.35
+$.oster.contra a via do valor.Rmax=2.0xR1.R2_com_celula: 0.819 -> 0.8168
+$.oster.contra a via do valor.Rmax=2.0xR1.delta: 2.91 -> 2.74
+$.oster.contra a via do valor.Rmax=2.0xR1.beta_estrela: 8.45 -> 7.84
+$.oster.contra a urgencia.Rmax=1.3xR1.beta_sem_controlos: -1.58 -> -1.27
+$.oster.contra a urgencia.Rmax=1.3xR1.R2_sem_controlos: 0.0003 -> 0.0002
+$.oster.contra a urgencia.Rmax=1.3xR1.beta_com_celula: -2.48 -> -2.56
+$.oster.contra a urgencia.Rmax=1.3xR1.R2_com_celula: 0.622 -> 0.6178
+$.oster.contra a urgencia.Rmax=1.3xR1.Rmax: 0.8086 -> 0.8032
+$.oster.contra a urgencia.Rmax=1.3xR1.delta: -9.22 -> -6.62
+$.oster.contra a urgencia.Rmax=1.3xR1.beta_estrela: -2.75 -> -2.95
+$.oster.contra a urgencia.Rmax=2.0xR1.beta_sem_controlos: -1.58 -> -1.27
+$.oster.contra a urgencia.Rmax=2.0xR1.R2_sem_controlos: 0.0003 -> 0.0002
+$.oster.contra a urgencia.Rmax=2.0xR1.beta_com_celula: -2.48 -> -2.56
+$.oster.contra a urgencia.Rmax=2.0xR1.R2_com_celula: 0.622 -> 0.6178
+$.oster.contra a urgencia.Rmax=2.0xR1.delta: -4.55 -> -3.21
+$.oster.contra a urgencia.Rmax=2.0xR1.beta_estrela: -3.02 -> -3.36
+$.reforma_2018.por_ano.2020.diferenca_pp: 3.78 -> 3.79
+$.reforma_2018.por_ano.2021.acima_pct: 13.72 -> 13.73
+$.reforma_2018.por_ano.2021.diferenca_pp: 3.34 -> 3.35
+$.reforma_2018.por_ano.2022.acima_pct: 13.53 -> 13.55
+$.reforma_2018.por_ano.2022.diferenca_pp: 1.3 -> 1.31
+$.reforma_2018.por_ano.2023.abaixo_pct: 11.36 -> 11.44
+$.reforma_2018.por_ano.2023.acima_pct: 13.19 -> 13.29
+$.reforma_2018.por_ano.2023.diferenca_pp: 1.84 -> 1.85
+$.reforma_2018.por_ano.2024.abaixo_pct: 9.59 -> 9.63
+... 9 autres différences non détaillées
+RESULTAT: differe (59)
+pkg/artigo-02/saidas-esperadas/robustez_selecao.json run2/artigo-02/saida/robustez_selecao.json differ: byte 105, line 5
+cmp : code 1
+8b46ee3e64eba9f388cf5ffba5e4947c0bdb1ff56d16eb65e075f9fb4e401b46  pkg/artigo-02/saidas-esperadas/robustez_selecao.json
+2b270c04b9871a10006b3de2690f91c3cb041e91dff402ee1c055e4e7958d732  run2/artigo-02/saida/robustez_selecao.json
+--- estabilidade_no_tempo.json
+$.contratos_por_via_e_ano.2021.urgencia: 2827 -> 2864
+$.contratos_por_via_e_ano.2022.via_do_valor: 1164 -> 1168
+$.contratos_por_via_e_ano.2022.exclusividade: 5513 -> 5576
+$.contratos_por_via_e_ano.2022.urgencia: 2303 -> 2331
+$.contratos_por_via_e_ano.2023.via_do_valor: 1214 -> 1212
+$.contratos_por_via_e_ano.2023.exclusividade: 6530 -> 6554
+$.contratos_por_via_e_ano.2023.urgencia: 2943 -> 2952
+$.contratos_por_via_e_ano.2024.via_do_valor: 1070 -> 1061
+$.contratos_por_via_e_ano.2024.exclusividade: 7113 -> 7163
+$.contratos_por_via_e_ano.2024.urgencia: 2931 -> 2974
+$.contratos_por_via_e_ano.2025.via_do_valor: 1171 -> 1172
+$.contratos_por_via_e_ano.2025.exclusividade: 8237 -> 8254
+$.contratos_por_via_e_ano.2025.urgencia: 2908 -> 2917
+$.contratos_por_via_e_ano.2026.via_do_valor: 766 -> 2484
+$.contratos_por_via_e_ano.2026.exclusividade: 5713 -> 7528
+$.contratos_por_via_e_ano.2026.urgencia: 2005 -> 2659
+$.contra_a_via_do_valor.periodo_todo.n: 149889 -> 153800
+$.contra_a_via_do_valor.periodo_todo.ao_preco_base_pp: 12.89 -> 12.35
+$.contra_a_via_do_valor.periodo_todo.ao_preco_base_ep: 1.23 -> 1.21
+$.contra_a_via_do_valor.periodo_todo.desconto_pp: -1.93 -> -1.92
+$.contra_a_via_do_valor.2012_2018.n: 94695 -> 94806
+$.contra_a_via_do_valor.2012_2018.ao_preco_base_pp: 17.1 -> 16.91
+$.contra_a_via_do_valor.2012_2018.ao_preco_base_ep: 1.47 -> 1.49
+$.contra_a_via_do_valor.2012_2018.desconto_pp: -2.69 -> -2.75
+$.contra_a_via_do_valor.2019_2026.n: 55194 -> 58994
+$.contra_a_via_do_valor.2019_2026.ao_preco_base_pp: 1.98 -> 1.49
+$.contra_a_via_do_valor.2019_2026.ao_preco_base_ep: 1.9 -> 1.8
+$.contra_a_via_do_valor.2019_2026.desconto_ep: 0.38 -> 0.34
+... 33 autres différences non détaillées
+RESULTAT: differe (83)
+pkg/artigo-02/saidas-esperadas/estabilidade_no_tempo.json run2/artigo-02/saida/estabilidade_no_tempo.json differ: byte 93, line 5
+cmp : code 1
+d76777e6ae482a80f203936304f2fef3bcb37c1250568e0f1072390f9b45f0e7  pkg/artigo-02/saidas-esperadas/estabilidade_no_tempo.json
+9986cee4829e2a663a76fdfb0768bd6ef784efcbecd34eccf1ff2a2aa0bbfea0  run2/artigo-02/saida/estabilidade_no_tempo.json
+--- cobertura_e_subalinea.json
+$.por_ano.2025.quota_valor_sobre_o_total: 8.1 -> 8.0
+$.por_ano.2026.contratos: 151283 -> 215260
+$.por_ano.2026.nao_classificados: 420 -> 614
+$.por_ano.2026.quota_sobre_o_total: 10.1 -> 9.6
+$.por_ano.2026.quota_sobre_os_classificados: 10.1 -> 9.7
+$.por_ano.2026.quota_valor_sobre_o_total: 7.8 -> 7.9
+$.por_ano.2026.quota_valor_sobre_os_classificados: 7.8 -> 7.9
+$.quota_valor_min: 7.8 -> 7.9
+$.quota_valor_corrigida_min: 7.8 -> 7.9
+$.cobertura_subalinea_por_ano.2020.alinea_e: 15194 -> 15193
+$.cobertura_subalinea_por_ano.2020.com_subalinea: 15183 -> 15182
+$.cobertura_subalinea_por_ano.2021.alinea_e: 19390 -> 19391
+$.cobertura_subalinea_por_ano.2021.com_subalinea: 19372 -> 19373
+$.cobertura_subalinea_por_ano.2022.alinea_e: 20937 -> 20938
+$.cobertura_subalinea_por_ano.2022.com_subalinea: 20932 -> 20933
+$.cobertura_subalinea_por_ano.2023.alinea_e: 21553 -> 21516
+$.cobertura_subalinea_por_ano.2023.com_subalinea: 21543 -> 21506
+$.cobertura_subalinea_por_ano.2024.alinea_e: 22515 -> 22576
+$.cobertura_subalinea_por_ano.2024.com_subalinea: 22411 -> 22472
+$.cobertura_subalinea_por_ano.2025.alinea_e: 23647 -> 23739
+$.cobertura_subalinea_por_ano.2025.com_subalinea: 23476 -> 23568
+$.cobertura_subalinea_por_ano.2026.alinea_e: 15307 -> 20747
+$.cobertura_subalinea_por_ano.2026.com_subalinea: 15277 -> 20704
+$.subalinea_todo_o_periodo.i.contratos: 23646 -> 24557
+$.subalinea_todo_o_periodo.i.valor_MEUR: 527.1 -> 547.5
+$.subalinea_todo_o_periodo.i.pct_contratos: 10.6 -> 10.7
+$.subalinea_todo_o_periodo.i.pct_valor: 5.2 -> 5.3
+$.subalinea_todo_o_periodo.ii.contratos: 88352 -> 91147
+... 26 autres différences non détaillées
+RESULTAT: differe (76)
+pkg/artigo-02/saidas-esperadas/cobertura_e_subalinea.json run2/artigo-02/saida/cobertura_e_subalinea.json differ: byte 30, line 2
+cmp : code 1
+322dd659114a81f65b32ce934a8ab0cdba890458eece7f2c845a4a190c429e70  pkg/artigo-02/saidas-esperadas/cobertura_e_subalinea.json
+1ef62de88c307968e7f7442793856547c6076371ab9e21257385ac5a92ed51e4  run2/artigo-02/saida/cobertura_e_subalinea.json
+--- prova_da_propria_entidade.json
+$.exclusividade.contratos: 224001 -> 229615
+$.exclusividade.alguma_vez_pct: 64.79 -> 65.31
+$.exclusividade.ate_ao_ano_pct: 45.59 -> 45.99
+$.exclusividade.quota_valor_pct: 68.43 -> 68.89
+$.via do valor.contratos: 1194431 -> 1228779
+$.via do valor.alguma_vez_pct: 54.27 -> 54.62
+$.via do valor.ate_ao_ano_pct: 37.86 -> 38.4
+$.via do valor.quota_valor_pct: 75.54 -> 75.72
+RESULTAT: differe (8)
+pkg/artigo-02/saidas-esperadas/prova_da_propria_entidade.json run2/artigo-02/saida/prova_da_propria_entidade.json differ: byte 40, line 3
+cmp : code 1
+3c73d1e79b958cb4250430fc79d1cfb770600cd9018cda1814e175d54bde524e  pkg/artigo-02/saidas-esperadas/prova_da_propria_entidade.json
+02b92158b5caff60f0a1b125d953191dd8f5baaacc7756ffd65ed2a5f0295b72  run2/artigo-02/saida/prova_da_propria_entidade.json
+--- prova_intra_entidade.json
+$.celulas_com_prova: 77677 -> 79956
+$.dentro_da_celula.referencia: exclusividade, ano > prova.n: 1158358 -> 1197950
+$.dentro_da_celula.referencia: exclusividade, ano > prova.coef_pp: -0.34 -> -0.35
+$.dentro_da_celula.referencia: exclusividade, ano > prova.ep_pp: 0.71 -> 0.72
+$.dentro_da_celula.referencia: exclusividade, ano > prova.t: -0.47 -> -0.49
+$.dentro_da_celula.referencia: exclusividade, ano > prova.media_do_resultado_pct: 12.16 -> 12.05
+$.dentro_da_celula.referencia: via do valor, ano > prova.n: 1158358 -> 1197950
+$.dentro_da_celula.referencia: via do valor, ano > prova.coef_pp: -2.2 -> -2.29
+$.dentro_da_celula.referencia: via do valor, ano > prova.ep_pp: 0.69 -> 0.68
+$.dentro_da_celula.referencia: via do valor, ano > prova.t: -3.2 -> -3.39
+$.dentro_da_celula.referencia: via do valor, ano > prova.media_do_resultado_pct: 48.66 -> 48.59
+$.dentro_da_celula.placebo: obras de arte, 2019+, ano > prova.n: 564914 -> 592627
+$.dentro_da_celula.placebo: obras de arte, 2019+, ano > prova.t: -0.78 -> -0.74
+$.dentro_da_celula.placebo: obras de arte, 2019+, ano > prova.media_do_resultado_pct: 0.96 -> 0.94
+$.dentro_da_celula.variante: so ajustes diretos, ano > prova.n: 515393 -> 531553
+$.dentro_da_celula.variante: so ajustes diretos, ano > prova.coef_pp: -2.26 -> -2.34
+$.dentro_da_celula.variante: so ajustes diretos, ano > prova.ep_pp: 1.45 -> 1.46
+$.dentro_da_celula.variante: so ajustes diretos, ano > prova.t: -1.56 -> -1.6
+$.dentro_da_celula.variante: so ajustes diretos, ano > prova.media_do_resultado_pct: 25.96 -> 25.8
+$.dentro_da_celula.CONTAMINADA: ano >= prova, nao usar.n: 1051799 -> 1090603
+$.dentro_da_celula.CONTAMINADA: ano >= prova, nao usar.coef_pp: -2.46 -> -2.25
+$.dentro_da_celula.CONTAMINADA: ano >= prova, nao usar.ep_pp: 0.71 -> 0.81
+$.dentro_da_celula.CONTAMINADA: ano >= prova, nao usar.t: -3.47 -> -2.78
+$.dentro_da_celula.CONTAMINADA: ano >= prova, nao usar.media_do_resultado_pct: 12.33 -> 12.28
+$.dentro_da_celula.variante: so ajustes diretos, ano >= prova.n: 501143 -> 522526
+$.dentro_da_celula.variante: so ajustes diretos, ano >= prova.coef_pp: -2.36 -> -1.79
+$.dentro_da_celula.variante: so ajustes diretos, ano >= prova.ep_pp: 1.91 -> 2.11
+$.dentro_da_celula.variante: so ajustes diretos, ano >= prova.t: -1.24 -> -0.85
+$.dentro_da_celula.variante: so ajustes diretos, ano >= prova.media_do_resultado_pct: 24.88 -> 24.68
+RESULTAT: differe (31)
+pkg/artigo-02/saidas-esperadas/prova_intra_entidade.json run2/artigo-02/saida/prova_intra_entidade.json differ: byte 16, line 2
+cmp : code 1
+aacff5ad3a9e9398be8c01d9f0a3ce4e190dec35be2411883c5df077bdf5f689  pkg/artigo-02/saidas-esperadas/prova_intra_entidade.json
+30721dfc483f1b5fac9fc105c05c5e141c76acdd1d48aad61591fc11990c87ad  run2/artigo-02/saida/prova_intra_entidade.json
+--- migracao_por_subalinea.json
+$.gradiente.subalinea iii.faixas[0][2]: 1.37 -> 1.36
+$.gradiente.subalinea iii.faixas[1][1]: 215712 -> 223696
+$.gradiente.subalinea iii.faixas[2][1]: 235078 -> 244217
+$.gradiente.subalinea iii.faixas[2][2]: 4.04 -> 4.03
+$.gradiente.subalinea iii.faixas[3][1]: 551312 -> 581456
+$.gradiente.subalinea iii.faixas[3][2]: 5.05 -> 5.0
+$.gradiente.subalinea iii.do_1o_ao_10o: 3.68 -> 3.64
+$.gradiente.subalinea iii.razao_10o_sobre_1o: 3.69 -> 3.68
+$.gradiente.subalinea i.faixas[0][1]: 258997 -> 270569
+$.gradiente.subalinea i.faixas[0][2]: 2.66 -> 2.67
+$.gradiente.subalinea i.faixas[1][1]: 215712 -> 223696
+$.gradiente.subalinea i.faixas[1][2]: 2.06 -> 2.09
+$.gradiente.subalinea i.faixas[2][1]: 235078 -> 244217
+$.gradiente.subalinea i.faixas[2][2]: 1.67 -> 1.66
+$.gradiente.subalinea i.faixas[3][1]: 551312 -> 581456
+$.gradiente.subalinea i.faixas[3][2]: 0.57 -> 0.56
+$.gradiente.subalinea i.do_1o_ao_10o: -2.09 -> -2.11
+$.pares_avaliados_direccao: 89265 -> 92608
+$.direccao.alinea e), agregada.para_a_exclusividade: 4610 -> 4697
+$.direccao.alinea e), agregada.a_sair_dela: 3519 -> 3686
+$.direccao.alinea e), agregada.racio: 1.31 -> 1.27
+$.direccao.subalinea ii.para_a_exclusividade: 2978 -> 3023
+$.direccao.subalinea ii.a_sair_dela: 2567 -> 2628
+$.direccao.subalinea ii.racio: 1.16 -> 1.15
+$.direccao.subalinea iii.para_a_exclusividade: 2301 -> 2314
+$.direccao.subalinea iii.a_sair_dela: 1680 -> 1733
+$.direccao.subalinea iii.racio: 1.37 -> 1.34
+$.direccao.subalinea i.para_a_exclusividade: 653 -> 675
+... 2 autres différences non détaillées
+RESULTAT: differe (52)
+pkg/artigo-02/saidas-esperadas/migracao_por_subalinea.json run2/artigo-02/saida/migracao_por_subalinea.json differ: byte 116, line 3
+cmp : code 1
+83e78900d759f37219bcece5c58ba1dc1cdccc2cc1b668c5f08d1ea0fe0bad0e  pkg/artigo-02/saidas-esperadas/migracao_por_subalinea.json
+28ff07e937ed99319380f9fb5e7aedc78e096a42f10aec2bae0736996cb7c613  run2/artigo-02/saida/migracao_por_subalinea.json
+--- numeros_descritivos.json
+$.contratos_extrato: 2242324 -> 2309350
+$.contratos_bens_servicos: 2055794 -> 2118779
+$.contratos_por_tipo.bs: 2055794 -> 2118779
+$.contratos_por_tipo.obras: 183317 -> 187318
+$.contratos_por_tipo.outros: 3213 -> 3253
+$.concorrentes_preenchido_n: 803697 -> 827378
+$.concorrentes_preenchido_pct: 35.84 -> 35.83
+$.concorrentes_preenchido_pct_bs: 34.01 -> 34.0
+$.celulas_ent_cpv8_ano: 162865 -> 168262
+$.entidades_nas_celulas: 5644 -> 5729
+$.preco_antes_limpeza: 198351 -> 203973
+$.preco_eliminados: 357 -> 384
+$.preco_eliminados_pct: 0.18 -> 0.19
+$.amostra_preco_n: 197994 -> 203589
+RESULTAT: differe (14)
+pkg/artigo-02/saidas-esperadas/numeros_descritivos.json run2/artigo-02/saida/numeros_descritivos.json differ: byte 26, line 2
+cmp : code 1
+6e06375fa7d4dda3a234f310285e0651838766b0313bdbaaeef7dab1a0ad82c0  pkg/artigo-02/saidas-esperadas/numeros_descritivos.json
+88ce80b1d026fe5cc7321eec77bbdd095d30a1a4a2369072ac65e0ff34d4a720  run2/artigo-02/saida/numeros_descritivos.json
+--- precos_por_subalinea.json
+$.amostra_preco_n: 90680 -> 96134
+$.contra_a_via_do_valor.alinea e), agregada.n: 55194 -> 58994
+$.contra_a_via_do_valor.alinea e), agregada.fornecedores: 6484 -> 7407
+$.contra_a_via_do_valor.alinea e), agregada.desconto_ep: 0.38 -> 0.34
+$.contra_a_via_do_valor.alinea e), agregada.ao_preco_base_pp: 1.98 -> 1.49
+$.contra_a_via_do_valor.alinea e), agregada.ao_preco_base_ep: 1.9 -> 1.8
+$.contra_a_via_do_valor.alinea e), agregada.contratos_no_grupo: 46833 -> 48913
+$.contra_a_via_do_valor.subalinea ii.n: 32779 -> 35525
+$.contra_a_via_do_valor.subalinea ii.fornecedores: 4779 -> 5717
+$.contra_a_via_do_valor.subalinea ii.desconto_pp: 0.35 -> 0.37
+$.contra_a_via_do_valor.subalinea ii.desconto_ep: 0.47 -> 0.42
+$.contra_a_via_do_valor.subalinea ii.ao_preco_base_pp: 2.57 -> 1.98
+$.contra_a_via_do_valor.subalinea ii.ao_preco_base_ep: 2.28 -> 2.09
+$.contra_a_via_do_valor.subalinea ii.contratos_no_grupo: 24418 -> 25444
+$.contra_a_via_do_valor.subalinea iii.n: 25378 -> 27959
+$.contra_a_via_do_valor.subalinea iii.fornecedores: 4422 -> 5377
+$.contra_a_via_do_valor.subalinea iii.desconto_ep: 0.62 -> 0.59
+$.contra_a_via_do_valor.subalinea iii.ao_preco_base_pp: 0.35 -> 0.09
+$.contra_a_via_do_valor.subalinea iii.ao_preco_base_ep: 3.01 -> 3.04
+$.contra_a_via_do_valor.subalinea iii.contratos_no_grupo: 17017 -> 17878
+$.contra_a_via_do_valor.subalinea i, obras de arte.n: 13597 -> 15503
+$.contra_a_via_do_valor.subalinea i, obras de arte.fornecedores: 4077 -> 5039
+$.contra_a_via_do_valor.subalinea i, obras de arte.desconto_pp: 0.15 -> 0.14
+$.contra_a_via_do_valor.subalinea i, obras de arte.desconto_ep: 0.44 -> 0.38
+$.contra_a_via_do_valor.subalinea i, obras de arte.ao_preco_base_pp: 4.55 -> 2.43
+$.contra_a_via_do_valor.subalinea i, obras de arte.ao_preco_base_ep: 3.59 -> 2.97
+$.contra_a_via_do_valor.subalinea i, obras de arte.contratos_no_grupo: 5236 -> 5422
+RESULTAT: differe (27)
+pkg/artigo-02/saidas-esperadas/precos_por_subalinea.json run2/artigo-02/saida/precos_por_subalinea.json differ: byte 48, line 3
+cmp : code 1
+a3d7fcea5b217cd3fd1daf5be08ffa300d47e1f6b021cdc694031e16f9efedab  pkg/artigo-02/saidas-esperadas/precos_por_subalinea.json
+27ff8ecbdb0994d00e0e696619bae9f98a5e1119326cdc156a9b5c975b5f61e9  run2/artigo-02/saida/precos_por_subalinea.json
+--- comparacao_europeia.json
+ABSENT du régénéré
+--- robustez_logit_probit.json
+ABSENT du régénéré
+=== Journaux d'exécution (fin)
+--- logs_corr/cobertura_e_subalinea.py.log
+ "primeiro_ano_com_cobertura_substancial": 2018,
+ "subalinea_todo_o_periodo_total": 229185,
+ "subalinea_2019_2026_total": 159637
+}
+escrito saida/cobertura_e_subalinea.json
+# code 0
+--- logs_corr/comparacao_europeia.py.log
+Traceback (most recent call last):
+  File "/work/artigo-02/scripts/comparacao_europeia.py", line 36, in <module>
+    with open(FONTE, newline="", encoding="utf8", errors="replace") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/work/_dados-partilhados/dados_ted_ue/eu_tenders_all_countries.csv'
+# code 1
+--- logs_corr/construir_base.py.log
+  tipoFimContrato             33.55%
+  fundamentAjusteDireto       32.73%
+  CritMateriais              100.00%
+
+CPV distintos a 8 digitos: 7499   a 4: 1266   a 2: 45
+# code 0
+--- logs_corr/descarregar_xlsx.py.log
+2023: 74.8 MB em 13s
+2024: 86.4 MB em 14s
+2025: 97.3 MB em 17s
+2026: 89.0 MB em 15s
+descarga concluida
+# code 0
+--- logs_corr/estabilidade_no_tempo.py.log
+  periodo_todo             n  91502   ao preco base   -2.56 (1.16)   desconto  +0.70 (0.74)
+  2012_2018                n  21300   ao preco base  +14.45 (2.41)   desconto  -7.31 (1.34)
+  2019_2026                n  70202   ao preco base   -5.20 (1.40)   desconto  +1.94 (0.89)
+  2019_2026_sem_pandemia   n  54660   ao preco base   -2.65 (1.16)   desconto  +1.14 (0.80)
+  so_2020_2021             n  15542   ao preco base  -11.50 (2.61)   desconto  +3.91 (1.56)
+# code 0
+--- logs_corr/exclusividade24.py.log
+  fornecedor × CPV            -0.15 (0.54)      -1.91 (1.03)     91502     44651     1761
+  fornecedor × CPV × ano       0.70 (0.74)      -2.56 (1.16)     91502     25314     2331
+  entidade × CPV × ano         1.02 (0.52)      -0.64 (0.85)     91502     29166     1180
+
+escrito em 02-Exclusividade-artigo-24/resultados.json
+# code 0
+--- logs_corr/limite_desconto_nao_obtido.py.log
+
+robustez das estimativas centrais (fornecedor x CPV x ano):
+  amostra do artigo                          n=153800 ao preco base [np.float64(12.35), np.float64(1.21)] desconto [np.float64(-1.92), np.float64(0.27)] condicional [np.float64(-1.9), np.float64(1.02)] media negociados excl 21.14
+  sem preco base acima de 10 vezes o valor   n=152185 ao preco base [np.float64(12.39), np.float64(1.21)] desconto [np.float64(-1.99), np.float64(0.26)] condicional [np.float64(-2.07), np.float64(0.99)] media negociados excl 11.54
+  sem descontos acima de 50 por cento        n=149592 ao preco base [np.float64(12.05), np.float64(1.2)] desconto [np.float64(-1.66), np.float64(0.17)] condicional [np.float64(-2.61), np.float64(0.61)] media negociados excl 5.20
+# code 0
+--- logs_corr/margem_intensiva.py.log
+  CPV a 8 digitos             -0.02 (0.46)        -2.98 (1.30)  n= 19061 excl=13988 ident=16007
+  CPV x ano                    0.04 (0.56)        -0.13 (1.42)  n= 19061 excl=13988 ident=10317
+  fornecedor x CPV            -0.15 (0.54)        -4.06 (2.08)  n= 19061 excl=13988 ident= 6868
+  fornecedor x CPV x ano       0.70 (0.74)         2.13 (2.67)  n= 19061 excl=13988 ident= 2810
+  entidade x CPV x ano         1.02 (0.52)         4.05 (1.86)  n= 19061 excl=13988 ident= 3442
+# code 0
+--- logs_corr/migracao_por_subalinea.py.log
+subalinea ii            para   3023   a sair   2628   racio 1.15
+subalinea iii           para   2314   a sair   1733   racio 1.34
+subalinea i             para    675   a sair    661   racio 1.02
+
+pares avaliados: 92608 | contratos 2019-2026: 1319938
+# code 0
+--- logs_corr/numeros_descritivos.py.log
+ "desc_bruto_minimo_pct": -99900.0,
+ "preco_eliminados": 384,
+ "preco_eliminados_pct": 0.19,
+ "amostra_preco_n": 203589
+}
+# code 0
+--- logs_corr/precos_por_subalinea.py.log
+                                  desconto (pp)     ao preco base (pp) n do grupo
+alinea e), agregada              0.04 (0.34)           1.49 (1.80)      48913
+subalinea ii                     0.37 (0.42)           1.98 (2.09)      25444
+subalinea iii                   -0.21 (0.59)           0.09 (3.04)      17878
+subalinea i, obras de arte       0.14 (0.38)           2.43 (2.97)       5422
+# code 0
+--- logs_corr/primeiro_contrato_do_par.py.log
+  CPV a 8 digitos          ao preco base   24.95 (0.54)  desconto  -2.07 (0.19)  n= 147764 excl= 62628 ident=135377
+  CPV x ano                ao preco base   19.57 (0.64)  desconto  -2.21 (0.16)  n= 147764 excl= 62628 ident= 95792
+  fornecedor x CPV         ao preco base   17.65 (0.77)  desconto  -2.41 (0.28)  n= 147764 excl= 62628 ident= 50684
+  fornecedor x CPV x ano   ao preco base   12.44 (1.23)  desconto  -1.98 (0.28)  n= 147764 excl= 62628 ident= 12180
+  entidade x CPV x ano     ao preco base   10.82 (0.85)  desconto  -2.53 (0.26)  n= 147764 excl= 62628 ident= 16894
+# code 0
+--- logs_corr/prova_da_propria_entidade.py.log
+  quota do valor nesses contratos:                              75.72%
+
+diferenca, exclusividade menos via do valor, ate ao ano: +7.59 p.p.
+-> a classe de produto grosseira afectaria as duas vias por igual;
+   este diferencial nao se explica por ela.
+# code 0
+--- logs_corr/prova_intra_entidade.py.log
+referencia: via do valor, ano > prova            -2.29 pp (0.68)  t  -3.39   media 48.59%  n  1197950
+placebo: obras de arte, 2019+, ano > prova       -0.06 pp (0.08)  t  -0.74   media  0.94%  n   592627
+variante: so ajustes diretos, ano > prova        -2.34 pp (1.46)  t  -1.60   media 25.80%  n   531553
+CONTAMINADA: ano >= prova, nao usar              -2.25 pp (0.81)  t  -2.78   media 12.28%  n  1090603
+variante: so ajustes diretos, ano >= prova       -1.79 pp (2.11)  t  -0.85   media 24.68%  n   522526
+# code 0
+--- logs_corr/refinamentos.py.log
+
+4b. PRAZOS DE EXECUÇÃO
+    urgência       n= 193652  mediana   20 dias  acima de um ano   0.6%
+    exclusividade  n= 227762  mediana   80 dias  acima de um ano   7.0%
+    via do valor   n=1221514  mediana  180 dias  acima de um ano  16.3%
+# code 0
+--- logs_corr/registo_do_fecho.py.log
+  medianas de prazo: {'exclusividade': 215.0, 'via do valor': 180.0}  ano medio: {'exclusividade': 2020.8, 'via do valor': 2015.9}
+  fosso 2016 11.3, 2022 15.0
+  Q7 classe de produto, ano, vintil de valor  n= 25090 reg 27.9 esp 32.7 dif -4.72 (0.33)
+  Q7 fornecedor, classe de produto, ano       n=  9823 reg 24.6 esp 32.4 dif -7.75 (0.57)
+  racios: {'registo_valor_sobre_exclusividade': np.float64(1.84), 'falta_de_registo_exclusividade_sobre_valor': np.float64(1.38)}
+# code 0
+--- logs_corr/robustez_selecao.py.log
+  contra a via do valor    Rmax=2.0xR1    delta   2.74   beta*   +7.84
+  contra a urgencia        Rmax=1.3xR1    delta  -6.62   beta*   -2.95
+  contra a urgencia        Rmax=2.0xR1    delta  -3.21   beta*   -3.36
+
+reforma de 2018: DiD bruto +0.91 pontos, com tendencia previa a subir
+# code 0
+--- logs_corr/verificar_manifesto.py.log
+ALTERADO   dados_xlsx/contratos2024.xlsx
+ALTERADO   dados_xlsx/contratos2025.xlsx
+ALTERADO   dados_xlsx/contratos2026.xlsx
+
+0 iguais, 0 em falta, 16 alterados
+# code 1
+# ----
+# code de sortie : 0
+# durée (s)      : 1

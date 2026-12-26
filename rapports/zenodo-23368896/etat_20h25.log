@@ -1,0 +1,15 @@
+# commande : ssh sd-92569 cat ~/work/z23368896/run_corr_total.log; ls -la ~/work/z23368896/run2/_dados-partilhados/dados_xlsx
+# début    : 2026-12-26T20:18:37Z
+# ----
+DEBUT 2026-12-26T20:18:15Z
+total 101036
+drwxrwxr-x 2 replab replab     4096 Dec 26 21:18 .
+drwxrwxr-x 5 replab replab     4096 Dec 26 21:18 ..
+-rw-r--r-- 1 replab replab 24455689 Dec 26 21:18 contratos2012.xlsx
+-rw-r--r-- 1 replab replab 31554920 Dec 26 21:18 contratos2013.xlsx
+-rw-r--r-- 1 replab replab 39045421 Dec 26 21:18 contratos2014.xlsx
+-rw-r--r-- 1 replab replab  8388608 Dec 26 21:18 contratos2015.xlsx
+-rw-r--r-- 1 replab replab     2267 Dec 26 21:18 _urls_xlsx.json
+# ----
+# code de sortie : 0
+# durée (s)      : 0

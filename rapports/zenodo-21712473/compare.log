@@ -1,0 +1,104 @@
+# commande : ssh sd-92569 cd ~/work/z21712473 && sh compare.sh
+# début    : 2026-12-26T20:48:10Z
+# ----
+=== CSV
+--- outputs/simulation/final_table_simulation.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/3-replication-package/outputs/simulation/final_table_simulation.csv run1/outputs/simulation/final_table_simulation.csv differ: byte 180, line 2
+cmp : code 1
+--- outputs/application/final_table_application.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/3-replication-package/outputs/application/final_table_application.csv run1/outputs/application/final_table_application.csv differ: byte 309, line 3
+cmp : code 1
+--- outputs/application/final_table_application_fullsample.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/3-replication-package/outputs/application/final_table_application_fullsample.csv run1/outputs/application/final_table_application_fullsample.csv differ: byte 193, line 2
+cmp : code 1
+--- data/simulation/simulation_fixed_populations.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/3-replication-package/data/simulation/simulation_fixed_populations.csv run1/data/simulation/simulation_fixed_populations.csv differ: byte 266, line 4
+cmp : code 1
+--- data/simulation/simulation_fixed_populations_codebook.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp : code 0
+--- data/application/intermediate_analysis_ready/selected_schools_drawS100.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp : code 0
+=== JSON
+$.python_version: '3.13.11' -> '3.13.18'
+RESULTAT: differe (1)
+pkg/3-replication-package/outputs/simulation/simulation_run_metadata.json run1/outputs/simulation/simulation_run_metadata.json differ: byte 93, line 5
+cmp : code 1
+=== Texte
+--- outputs/simulation/final_table_simulation.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp : code 0
+--- outputs/application/final_table_application.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp : code 0
+--- outputs/application/final_table_application_fullsample.tex
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp : code 0
+--- outputs/application/application_design_metadata_drawS100.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp : code 0
+=== Binaires (octet par octet)
+--- outputs/simulation/simulation_results.pkl
+pkg/3-replication-package/outputs/simulation/simulation_results.pkl run1/outputs/simulation/simulation_results.pkl differ: byte 134, line 1
+cmp : code 1
+8f08f4268c13dac9d76bc92d6e724e6ecc9fd8b28444702e718958181a73d992  pkg/3-replication-package/outputs/simulation/simulation_results.pkl
+a845db789f014cacc5e28a3d6584fa1b0c4f2c62110be529e98167b19433579d  run1/outputs/simulation/simulation_results.pkl
+--- outputs/simulation/simulation_run_metadata.pkl
+pkg/3-replication-package/outputs/simulation/simulation_run_metadata.pkl run1/outputs/simulation/simulation_run_metadata.pkl differ: byte 87, line 1
+cmp : code 1
+4ad421270b9de2feeb6391234d9ec03ba61cbb2b6734e1c46b3b590b4dcff076  pkg/3-replication-package/outputs/simulation/simulation_run_metadata.pkl
+f4044dd54a0bf149d309981d78f333ea0136e2eb58a45a9b9c261cefe825aced  run1/outputs/simulation/simulation_run_metadata.pkl
+--- data/simulation/simulation_fixed_populations.dta
+pkg/3-replication-package/data/simulation/simulation_fixed_populations.dta run1/data/simulation/simulation_fixed_populations.dta differ: byte 121, line 1
+cmp : code 1
+199fb08325ced999eaaee2da36b11b8e907cf4ae6d9f5bcc7162b730ee329efa  pkg/3-replication-package/data/simulation/simulation_fixed_populations.dta
+449b00eb1ab762c01dac249da062ddbbc9a6f4a4c45b51ac30b4a63630c6e0c0  run1/data/simulation/simulation_fixed_populations.dta
+--- data/application/intermediate_analysis_ready/selected_schools_drawS100.dta
+pkg/3-replication-package/data/application/intermediate_analysis_ready/selected_schools_drawS100.dta run1/data/application/intermediate_analysis_ready/selected_schools_drawS100.dta differ: byte 121, line 1
+cmp : code 1
+2441d4f8c454b80bce33fb20860e67643aadf54e715dfe47e26e0f4d6eacd111  pkg/3-replication-package/data/application/intermediate_analysis_ready/selected_schools_drawS100.dta
+e21517166dd8f497d93b68def4ec29ff15030029b5162a46268758f3c031443d  run1/data/application/intermediate_analysis_ready/selected_schools_drawS100.dta
+=== Fichiers livrés absents ou ajoutés après exécution
+32a33
+> ./simulation/__pycache__/functions.cpython-313.pyc
+code diff listes : 1
+=== Journaux d'exécution
+--- logs/application_run_application.py.log
+Attitudes (E1) 0.236477 0.042875 0.152443 0.320511 0.046727  0.144894  0.328059            0.082420
+Behaviour (E1) 0.174728 0.045468 0.085612 0.263844 0.050648  0.075460  0.273996            0.102263
+     Work (E1) 0.090547 0.021243 0.048911 0.132183 0.026893  0.037838  0.143256            0.210080
+ College1 (E1) 0.086279 0.017124 0.052717 0.119842 0.023771  0.039690  0.132869            0.279606
+ College2 (E1) 0.087749 0.016185 0.056027 0.119472 0.023995  0.040719  0.134779            0.325485
+     Work (E2) 0.037064 0.017213 0.003327 0.070801 0.023078 -0.008168  0.082297            0.254147
+    Work2 (E2) 0.062977 0.015599 0.032403 0.093552 0.023740  0.016448  0.109507            0.342906
+# code 0
+--- logs/application_run_application.py_fullsample.log
+Attitudes (E1) 0.203972 0.027668 0.149743 0.258202 0.028054  0.148988  0.258957            0.013728
+Behaviour (E1) 0.216145 0.026607 0.163997 0.268293 0.027303  0.162631  0.269659            0.025523
+     Work (E1) 0.057580 0.015143 0.027901 0.087260 0.014694  0.028781  0.086380           -0.030573
+ College1 (E1) 0.055816 0.013761 0.028846 0.082787 0.014034  0.028310  0.083322            0.019469
+ College2 (E1) 0.067436 0.014051 0.039895 0.094976 0.014005  0.039987  0.094885           -0.003327
+     Work (E2) 0.035345 0.014095 0.007719 0.062970 0.014195  0.007524  0.063166            0.007033
+    Work2 (E2) 0.047427 0.013709 0.020558 0.074297 0.013979  0.020030  0.074825            0.019281
+# code 0
+--- logs/simulation_run_sim.py.log
+
+Saved: /work/outputs/simulation/simulation_results.pkl
+Saved: /work/outputs/simulation/final_table_simulation.csv
+Saved: /work/outputs/simulation/final_table_simulation.tex
+Saved: /work/outputs/simulation/simulation_run_metadata.pkl
+Saved: /work/outputs/simulation/simulation_run_metadata.json
+End: 2026-12-26T20:45:46.769501 Elapsed: 0:41:13.205516
+# code 0
+# ----
+# code de sortie : 0
+# durée (s)      : 2

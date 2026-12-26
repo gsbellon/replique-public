@@ -1,0 +1,6 @@
+FROM docker.io/library/python@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
+# Image de base : python:3.13-slim-bookworm (README : « Tested with Python 3.13 » ; même empreinte que zenodo-25408581/Containerfile).
+# Dépendances : versions du README (« NumPy 2.5, SciPy 1.18, Matplotlib 3.11 ») épinglées exactement dans requirements_pin.txt ;
+# versions résolues relevées par pip freeze (/opt/freeze.txt). Réseau nécessaire à la construction seulement ; exécutions --network none.
+COPY requirements_pin.txt /opt/requirements_pin.txt
+RUN pip install --no-cache-dir -r /opt/requirements_pin.txt && pip freeze > /opt/freeze.txt

@@ -1,0 +1,118 @@
+# commande : ssh sd-92569 cd work/z21712473/pkg/3-replication-package && sed -n 85,125p simulation/run_sim.py && sed -n 287,326p simulation/run_sim.py && cat outputs/simulation/simulation_run_metadata.json && cat outputs/application/application_design_metadata_drawS100.txt
+# début    : 2026-12-26T20:02:49Z
+# ----
+    ).to_csv(codebook_path, index=False)
+
+    return csv_path, dta_path, codebook_path
+
+
+def build_metadata(true_ates):
+    return {
+        "dgp_seed": DGP_SEED,
+        "sampling_seed": SAMPLING_SEED,
+        "final_rep": FINAL_REP,
+        "python_version": sys.version.split()[0],
+        "population_units": N,
+        "population_clusters": C,
+        "sampled_clusters": S,
+        "treated_clusters": S1,
+        "minimum_cluster_size": min_size,
+        "r1_rule": "n_c=floor(0.8*N_c)",
+        "r2_rule": "n_c=100",
+        "point_estimator": "difference in unit-level arm means (Remark 3.1 in the manuscript)",
+        "mc_standard_deviation_ddof": 0,
+        "true_ates": {
+            "DGP1": true_ates[0],
+            "DGP2": true_ates[1],
+            "DGP3": true_ates[2],
+            "DGP4": true_ates[3],
+        },
+    }
+
+
+def write_metadata(meta):
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    meta_path = OUTPUT_DIR / "simulation_run_metadata.pkl"
+    meta_json_path = OUTPUT_DIR / "simulation_run_metadata.json"
+    with meta_path.open("wb") as f:
+        pickle.dump(meta, f)
+    meta_json_path.write_text(json.dumps(meta, indent=2) + "\n")
+    return meta_path, meta_json_path
+
+
+def run_mc_once(data_list, rep, sampling_seed):
+    # Keep finite populations fixed; randomize only sampling/assignment.
+def main(write_data_only=False):
+    start = datetime.now()
+    print("Start:", start.isoformat())
+    print(
+        f"Finite-pop simulation with fixed seeds: dgp_seed={DGP_SEED}, sampling_seed={SAMPLING_SEED}, rep={FINAL_REP}"
+    )
+
+    data_list, true_ates = generate_fixed_populations(DGP_SEED)
+    fixed_csv, fixed_dta, fixed_codebook = write_fixed_population_data(data_list, DGP_SEED)
+    meta = build_metadata(true_ates)
+    meta_path, meta_json_path = write_metadata(meta)
+    if write_data_only:
+        print("\nSaved:", fixed_csv)
+        print("Saved:", fixed_dta)
+        print("Saved:", fixed_codebook)
+        print("Saved:", meta_path)
+        print("Saved:", meta_json_path)
+        end = datetime.now()
+        print("End:", end.isoformat(), "Elapsed:", end - start)
+        return
+
+    final_results = run_mc_once(data_list=data_list, rep=FINAL_REP, sampling_seed=SAMPLING_SEED)
+    final_df = results_to_df(final_results)
+    pkl_path, csv_path, tex_path = write_outputs(final_df, final_results, DGP_SEED, FINAL_REP)
+
+    print("\nFinal table:")
+    print(final_df.to_string(index=False))
+    print("\nSaved:", fixed_csv)
+    print("Saved:", fixed_dta)
+    print("Saved:", fixed_codebook)
+    print("\nSaved:", pkl_path)
+    print("Saved:", csv_path)
+    print("Saved:", tex_path)
+    print("Saved:", meta_path)
+    print("Saved:", meta_json_path)
+    end = datetime.now()
+    print("End:", end.isoformat(), "Elapsed:", end - start)
+
+
+if __name__ == "__main__":
+{
+  "dgp_seed": 500,
+  "sampling_seed": 42,
+  "final_rep": 1000,
+  "python_version": "3.13.11",
+  "population_units": 20000,
+  "population_clusters": 120,
+  "sampled_clusters": 80,
+  "treated_clusters": 40,
+  "minimum_cluster_size": 100,
+  "r1_rule": "n_c=floor(0.8*N_c)",
+  "r2_rule": "n_c=100",
+  "point_estimator": "difference in unit-level arm means (Remark 3.1 in the manuscript)",
+  "mc_standard_deviation_ddof": 0,
+  "true_ates": {
+    "DGP1": 50.09957571219455,
+    "DGP2": 49.53663843727622,
+    "DGP3": 43.70649620021071,
+    "DGP4": 56.71269981740543
+  }
+}
+GLOBAL_SEED=156331
+fixed_S=100
+fixed_seed=399
+treated_pool=150, control_pool=164
+missing_Total_Consent_in_baseline=[2711]
+N_c_source=baseline_school_cleaned.Total_Consent
+missing_N_c_fallback=45.0
+n_c_source=outcome-specific nonmissing analysis count
+point_estimator=difference in unit-level arm means (Remark 3.1 in the manuscript)
+N_c summary over 314 schools: min=40.0, q25=57.0, median=75.0, q75=95.8, max=338.0, mean=81.93
+# ----
+# code de sortie : 0
+# durée (s)      : 0

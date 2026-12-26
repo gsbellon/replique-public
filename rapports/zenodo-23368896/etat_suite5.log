@@ -1,0 +1,20 @@
+# commande : ssh sd-92569 sleep 200; cat ~/work/z23368896/run_corr_total.log; date -u
+# début    : 2026-12-26T20:39:11Z
+# ----
+DEBUT 2026-12-26T20:18:15Z
+(cd _dados-partilhados/scripts && python3 descarregar_xlsx.py) : code 0 durée 178 s
+(cd _dados-partilhados/scripts && python3 construir_base.py) : code 0 durée 1000 s
+(cd _dados-partilhados/scripts && python3 verificar_manifesto.py) : code 1 durée 0 s
+(cd artigo-02/scripts && python3 exclusividade24.py) : code 0 durée 38 s
+(cd artigo-02/scripts && python3 refinamentos.py) : code 0 durée 82 s
+(cd artigo-02/scripts && python3 primeiro_contrato_do_par.py) : code 0 durée 56 s
+(cd artigo-02/scripts && python3 registo_do_fecho.py) : code 0 durée 31 s
+(cd artigo-02/scripts && python3 margem_intensiva.py) : code 0 durée 15 s
+(cd artigo-02/scripts && python3 limite_desconto_nao_obtido.py) : code 0 durée 16 s
+(cd artigo-02/scripts && python3 robustez_selecao.py) : code 0 durée 10 s
+(cd artigo-02/scripts && python3 estabilidade_no_tempo.py) : code 0 durée 9 s
+(cd artigo-02/scripts && python3 cobertura_e_subalinea.py) : code 0 durée 12 s
+Sat Dec 26 08:42:31 PM UTC 2026
+# ----
+# code de sortie : 0
+# durée (s)      : 200

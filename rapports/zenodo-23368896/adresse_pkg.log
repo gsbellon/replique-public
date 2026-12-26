@@ -1,0 +1,7 @@
+# commande : ssh sd-92569 grep -rnoiE '[a-z0-9._-]+@[a-z0-9.-]+' ~/work/z23368896/pkg
+# début    : 2026-12-26T20:18:36Z
+# ----
+/home/replab/work/z23368896/pkg/_dados-partilhados/scripts/descarregar_xlsx.py:9:joao@geraldes.eu
+# ----
+# code de sortie : 0
+# durée (s)      : 0

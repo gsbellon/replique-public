@@ -1,0 +1,77 @@
+# commande : ssh sd-92569 cd ~/work/z23368896 && sh prepare.sh
+# début    : 2026-12-26T20:16:31Z
+# ----
+2b54a71a7e393e6576b5ef65b32041c6  dl/pkg.zip
+pkg/artigo-02/saidas-esperadas/cobertura_e_subalinea.json
+pkg/artigo-02/saidas-esperadas/comparacao_europeia.json
+pkg/artigo-02/saidas-esperadas/estabilidade_no_tempo.json
+pkg/artigo-02/saidas-esperadas/limite_desconto_nao_obtido.json
+pkg/artigo-02/saidas-esperadas/margem_intensiva.json
+pkg/artigo-02/saidas-esperadas/migracao_por_subalinea.json
+pkg/artigo-02/saidas-esperadas/numeros_descritivos.json
+pkg/artigo-02/saidas-esperadas/precos_por_subalinea.json
+pkg/artigo-02/saidas-esperadas/primeiro_contrato_do_par.json
+pkg/artigo-02/saidas-esperadas/prova_da_propria_entidade.json
+pkg/artigo-02/saidas-esperadas/prova_intra_entidade.json
+pkg/artigo-02/saidas-esperadas/refinamentos.json
+pkg/artigo-02/saidas-esperadas/registo_do_fecho.json
+pkg/artigo-02/saidas-esperadas/resultados.json
+pkg/artigo-02/saidas-esperadas/robustez_logit_probit.json
+pkg/artigo-02/saidas-esperadas/robustez_selecao.json
+pkg/artigo-02/scripts/cobertura_e_subalinea.py
+pkg/artigo-02/scripts/comparacao_europeia.py
+pkg/artigo-02/scripts/estabilidade_no_tempo.py
+pkg/artigo-02/scripts/exclusividade24.py
+pkg/artigo-02/scripts/limite_desconto_nao_obtido.py
+pkg/artigo-02/scripts/margem_intensiva.py
+pkg/artigo-02/scripts/migracao_por_subalinea.py
+pkg/artigo-02/scripts/numeros_descritivos.py
+pkg/artigo-02/scripts/precos_por_subalinea.py
+pkg/artigo-02/scripts/primeiro_contrato_do_par.py
+pkg/artigo-02/scripts/prova_da_propria_entidade.py
+pkg/artigo-02/scripts/prova_intra_entidade.py
+pkg/artigo-02/scripts/refinamentos.py
+pkg/artigo-02/scripts/registo_do_fecho.py
+pkg/artigo-02/scripts/robustez_logit_probit.R
+pkg/artigo-02/scripts/robustez_selecao.py
+pkg/artigo-02/scripts/verificacao_independente.R
+pkg/_dados-partilhados/MANIFESTO-SHA256.txt
+pkg/_dados-partilhados/scripts/construir_base.py
+pkg/_dados-partilhados/scripts/descarregar_xlsx.py
+pkg/_dados-partilhados/scripts/gerar_manifesto.py
+pkg/_dados-partilhados/scripts/verificar_manifesto.py
+pkg/LICENSE
+pkg/README.md
+pkg/.zenodo.json
+--- réseau / sous-processus / système dans les scripts
+pkg/_dados-partilhados/scripts/descarregar_xlsx.py:4:import json, os, sys, time, urllib.request
+pkg/_dados-partilhados/scripts/descarregar_xlsx.py:7:API=("https://dados.gov.pt/api/1/datasets/"
+pkg/_dados-partilhados/scripts/descarregar_xlsx.py:10:j=json.load(urllib.request.urlopen(urllib.request.Request(API,headers=UA),timeout=120))
+pkg/_dados-partilhados/scripts/descarregar_xlsx.py:24:    with urllib.request.urlopen(urllib.request.Request(urls[a],headers=UA),timeout=600) as r, open(d,"wb") as f:
+--- versions demandées
+pkg/_dados-partilhados/scripts/construir_base.py:11:import os, glob, re, time, numpy as np, pandas as pd, openpyxl
+pkg/_dados-partilhados/scripts/construir_base.py:15:    wb=openpyxl.load_workbook(caminho, read_only=True, data_only=True)
+pkg/artigo-02/scripts/migracao_por_subalinea.py:25:import pandas as pd
+pkg/artigo-02/scripts/robustez_selecao.py:25:import numpy as np
+pkg/artigo-02/scripts/robustez_selecao.py:26:import pandas as pd
+pkg/artigo-02/scripts/prova_intra_entidade.py:41:import numpy as np
+pkg/artigo-02/scripts/prova_intra_entidade.py:42:import pandas as pd
+pkg/artigo-02/scripts/precos_por_subalinea.py:26:import numpy as np
+pkg/artigo-02/scripts/precos_por_subalinea.py:27:import pandas as pd
+pkg/artigo-02/scripts/refinamentos.py:14:import numpy as np
+pkg/artigo-02/scripts/refinamentos.py:15:import pandas as pd
+pkg/artigo-02/scripts/cobertura_e_subalinea.py:21:import pandas as pd
+pkg/artigo-02/scripts/registo_do_fecho.py:22:import numpy as np
+pkg/artigo-02/scripts/registo_do_fecho.py:23:import pandas as pd
+pkg/artigo-02/scripts/exclusividade24.py:19:import numpy as np
+pkg/artigo-02/scripts/exclusividade24.py:20:import pandas as pd
+pkg/artigo-02/scripts/primeiro_contrato_do_par.py:23:import numpy as np
+pkg/artigo-02/scripts/primeiro_contrato_do_par.py:24:import pandas as pd
+pkg/artigo-02/scripts/limite_desconto_nao_obtido.py:27:import numpy as np
+pkg/artigo-02/scripts/estabilidade_no_tempo.py:26:import numpy as np
+pkg/artigo-02/scripts/estabilidade_no_tempo.py:27:import pandas as pd
+pkg/artigo-02/scripts/numeros_descritivos.py:23:import pandas as pd
+pkg/artigo-02/scripts/prova_da_propria_entidade.py:28:import pandas as pd
+# ----
+# code de sortie : 0
+# durée (s)      : 0

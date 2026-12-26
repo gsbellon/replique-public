@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 cat ~/work/z21712473/run_total.log; podman ps --format "{{.Names}} {{.Status}}"
+# début    : 2026-12-26T20:04:23Z
+# ----
+DEBUT 2026-12-26T20:04:10Z
+python application/run_application.py : code 0 durée 9 s
+dreamy_mirzakhani Up 24 hours
+angry_newton Up 4 seconds
+# ----
+# code de sortie : 0
+# durée (s)      : 0

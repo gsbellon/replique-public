@@ -1,0 +1,5 @@
+FROM docker.io/library/python@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
+# Image de base : python:3.13-slim-bookworm (même empreinte que zenodo-21712473/Containerfile ; le README dit « Python 3.9 ou plus »).
+# Dépendances (README : pandas >= 2.2, numpy, pyarrow, openpyxl) : versions exactes choisies par le mainteneur, relevées par pip freeze.
+# Réseau nécessaire à la construction seulement ; l'étape de téléchargement des données ouvre le réseau (voir lance_run.sh), le reste --network none.
+RUN pip install --no-cache-dir pandas==2.2.3 numpy==2.2.6 pyarrow==19.0.1 openpyxl==3.1.5 && pip freeze > /opt/freeze.txt

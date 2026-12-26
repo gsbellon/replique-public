@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 pdftotext ~/work/z21712473/pkg/3-replication-package/ReadMe.pdf - | grep -noiE '[a-z0-9._-]+@[a-z0-9.-]+'
+# début    : 2026-12-26T20:50:14Z
+# ----
+# ----
+# code de sortie : 1
+# durée (s)      : 0

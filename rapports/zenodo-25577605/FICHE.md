@@ -1,0 +1,5 @@
+Titre : Locked-in share of matrix swelling in fractured rock: scripts and figure data for the reciprocal-theorem, finite-volume and finite-element solutions (Zenodo 25577605, publié le 2026-12-23, `fiche_zenodo.json`)
+Créateurs : Liu, Jishan — affiliation non donnée — ORCID 0000-0002-2744-0319 (`fiche_zenodo.json` ; le README cite aussi Zeng, J. et Huang, Y. comme coauteurs de l'article)
+Article lié : aucun DOI dans la fiche ; le README et la fiche disent « Submitted to Mechanics of Materials (2026) »
+Sujet : Des scripts Python (éléments finis en NumPy/SciPy) calculent la part du gonflement de la matrice qui reste bloquée dans les fractures d'une roche, pour plusieurs géométries, et ajustent une forme fermée. La question de recherche : quelle fraction du gonflement de la matrice se traduit en fermeture des fractures.
+Résultat : divergent, portée paquet, couverture régénération : 18 CSV identiques sous le critère, mais une valeur de `checks.json` (`ligament_net_traction_change`, 7,47·10⁻⁶ livrée contre 5,22·10⁻⁶ régénérée) et le fichier livré `sweep_curves.json` (non produit par le code) sortent du critère (`RAPPORT.md`, `compare.log`).

@@ -1,0 +1,13 @@
+# commande : ssh sd-92569 sleep 240; cat ~/work/z23368896/run_corr_total.log; ls -l ~/work/z23368896/run2/_dados-partilhados/dados_xlsx | tail -3; ls -l ~/work/z23368896/run2/_dados-partilhados/dados; date -u
+# début    : 2026-12-26T20:18:59Z
+# ----
+DEBUT 2026-12-26T20:18:15Z
+(cd _dados-partilhados/scripts && python3 descarregar_xlsx.py) : code 0 durée 178 s
+-rw-r--r-- 1 replab replab 97250443 Dec 26 21:20 contratos2025.xlsx
+-rw-r--r-- 1 replab replab 88951711 Dec 26 21:21 contratos2026.xlsx
+-rw-r--r-- 1 replab replab     2267 Dec 26 21:18 _urls_xlsx.json
+total 0
+Sat Dec 26 08:22:59 PM UTC 2026
+# ----
+# code de sortie : 0
+# durée (s)      : 240

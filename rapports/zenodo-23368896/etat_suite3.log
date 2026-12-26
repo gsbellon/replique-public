@@ -1,0 +1,13 @@
+# commande : ssh sd-92569 sleep 540; cat ~/work/z23368896/run_corr_total.log; ls -l ~/work/z23368896/run2/_dados-partilhados/dados; tail -3 ~/work/z23368896/logs_corr/construir_base.py.log; date -u
+# début    : 2026-12-26T20:23:03Z
+# ----
+DEBUT 2026-12-26T20:18:15Z
+(cd _dados-partilhados/scripts && python3 descarregar_xlsx.py) : code 0 durée 178 s
+total 0
+2021:  187387 linhas, 49 colunas, 73s
+2022:  176527 linhas, 49 colunas, 69s
+2023:  192158 linhas, 49 colunas, 76s
+Sat Dec 26 08:32:03 PM UTC 2026
+# ----
+# code de sortie : 0
+# durée (s)      : 540

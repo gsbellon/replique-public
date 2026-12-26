@@ -1,0 +1,8 @@
+# commande : ssh sd-92569 cd ~/work/z25577605 && grep -rn -E "sweep_curves|json.dump|ligament_net_traction" pkg/code pkg/README.md
+# début    : 2026-12-23T20:18:08Z
+# ----
+pkg/code/reproduce.py:190:                  ligament_net_traction_change=R["perm"]["ligament_net"], t50=R["t50"])
+pkg/code/reproduce.py:191:    json.dump(checks, open(os.path.join(d, "checks.json"), "w"), indent=1)
+# ----
+# code de sortie : 0
+# durée (s)      : 0

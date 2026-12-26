@@ -1,0 +1,144 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-23T20:13:10Z
+# ----
+0a1e97afff9836709274b954ed48ce77  pkg.zip
+code extraction : 0
+# Locked-in share of matrix swelling in fractured rock: scripts and data
+
+Scripts and data that reproduce every computed number, table and figure of
+
+> Liu, J., Zeng, J., Huang, Y. Why swelling locks in: a diffusion–deformation solution for the locked-in share of matrix swelling in fractured rock. Submitted to *Mechanics of Materials* (2026).
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `code/locked_share.py` | Solver: graded triangular mesh of the quarter cell, plane-strain (or plane-stress) linear elasticity with the periodic-cell boundary conditions, auxiliary pressurised-fracture field *h* (Eq. 5), Westergaard field of superposed rows (Eq. 8), diffusion from the fracture face, share from Eq. (4) and directly from the fracture-volume change, fit of the closed form (Eq. A.5) |
+| `code/reproduce.py` | Runs every case of the paper and writes `data/` and `figures/` |
+| `data/sweep_geometry.csv` | Fitted β₀, r and rms error, g_max, its time t* and matrix progress q*, t₅₀ for c/L = 0.25, 0.4 and s/L = 0.25–3 (Sections 5.1–5.3, 6.2; Fig. 4) |
+| `data/share_c*_s*.csv` | Share curves β(t, q) for each geometry (Figs. 3, 5) |
+| `data/conc_dependent_D.csv` | Concentration-dependent diffusivity (Section 5.2) |
+| `data/heterogeneity.csv` | Infill and sorptive ligament bands, cleat-wall layers, inert bridges (Sections 5.4, 5.5; Figs. 6, 7) |
+| `data/contact.csv` | Contact springs: share at q = 0.05, matrix-strain dip and its time (Section 5.6; Fig. 8) |
+| `data/westergaard_vs_fe.csv` | Superposed Westergaard rows against finite elements (Section 4.4; Fig. C1) |
+| `data/table1_shi2020.csv` | Table 1: strain falls digitised from Fig. 8 of Shi et al. (2020), with the Poisson's ratio computed from them |
+| `data/checks.json` | Face value 2(1+ν)/3, reciprocity check, mesh refinement, permeability-share differences, ligament net-traction check |
+| `figures/Figure_2.png` … `Figure_9.png`, `Figure_C1.png` | The paper's computed figures (1000 dpi). Fig. 1 is a schematic and is not computed |
+
+## Running
+
+```
+pip install numpy scipy matplotlib
+python code/reproduce.py output
+```
+
+About 3–5 minutes on a laptop; results go to `output/data` and `output/figures`. Tested with Python 3.13, NumPy 2.5, SciPy 1.18, Matplotlib 3.11.
+
+## Conventions
+
+Lengths are scaled by the fracture period L along a row, time by L²/D, stiffness by E. Fracture half-length c, row spacing s, Poisson's ratio ν = 0.27, equilibrium swelling ε_eq = 1. The share β is the fraction of the matrix swelling volume that goes into the fractures; g = qβ is the locked-in strain normalised by ε_eq.
+
+## Licence
+
+Code: MIT. Data and figures: CC BY 4.0.
+---- requirements.txt
+numpy>=2.0
+scipy>=1.11
+matplotlib>=3.7
+---- code/reproduce.py (tête)
+"""
+Reproduce every computed number, table and figure (Figs. 2-9 and C1) of
+"Why swelling locks in: a diffusion-deformation solution for the locked-in share
+of matrix swelling in fractured rock" (Liu, Zeng, Huang).
+
+Usage:  python reproduce.py [output_folder]      (about 3-5 minutes on a laptop)
+Needs:  numpy, scipy, matplotlib, and locked_share.py in the same folder.
+Writes: data/*.csv (every number quoted in the paper) and figures/Figure_*.png.
+Table 1 (digitised gauge records of Shi et al., 2020) is in data/table1_shi2020.csv;
+the Poisson's ratios in its last column are computed here from its F and rise columns.
+"""
+import os
+import sys
+import json
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import TwoSlopeNorm
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import locked_share as ls  # noqa: E402
+
+NU = ls.NU
+C0, S0 = 0.25, 1.0  # base geometry
+
+
+def compute_all():
+    R = {}
+    # ---------------- geometry sweep (Figs. 3-5; Sections 5.1-5.3, 6.2)
+    sweep, curves = [], {}
+    for c in (0.25, 0.4):
+        for s in (0.25, 0.5, 1.0, 1.5, 2.0, 3.0):
+            X = ls.run_case(c, s)
+            b = X["beta"].copy(); b[0] = np.nan
+            b0, r, rms = ls.fit_closed_form(X["q"], b)
+            pk = ls.peak_metrics(X["t"], X["q"], X["beta"])
+            sweep.append(dict(c_L=c, s_L=s, beta0_fit=b0, r_fit=r, rms=rms, **pk))
+            curves[(c, s)] = dict(t=X["t"], q=X["q"], beta=b)
+    R["sweep"], R["curves"] = sweep, curves
+    # ---------------- base case, convergence, reciprocity
+    B = ls.run_case(C0, S0)
+    m, el, h = B["m"], B["el"], B["h"]
+    R["base"] = B
+    Bf = ls.run_case(C0, S0, refine=2)
+    qg = np.array([0.01, 0.05, 0.1, 0.2, 0.3, 0.5])
+    R["convergence"] = float(np.max(np.abs(np.interp(qg, Bf["q"], np.nan_to_num(Bf["beta"]))
+                                           - np.interp(qg, B["q"], np.nan_to_num(B["beta"])))))
+    bd, Ud = ls.direct_share(el, B["Ue"])
+    ok = B["q"] > 1e-4
+    R["reciprocity_maxdiff"] = float(np.nanmax(np.abs(bd[ok] - B["beta"][ok])))
+    R["h_cell_mean_FE"] = float((h * m["A"]).sum() / m["V"])
+    face_row = (m["yc"] < m["ys"][1]) & (m["xc"] < 0.5 * C0)
+    R["h_face_row"] = float(h[face_row].mean())
+    # ---------------- Westergaard rows vs FE (Fig. C1)
+    R["westergaard"] = {}
+    for s in (0.5, 1.0, 2.0):
+        X = ls.run_case(C0, s)
+        hW = ls.westergaard_h(X["m"]["xc"], X["m"]["yc"], C0, s)
+        qW, bW = ls.share(X["m"], hW, X["Ue"])
+        sel = (X["q"] > 0.02) & (X["q"] < 0.98)
+        ratio = bW[sel] / X["beta"][sel]
+        R["westergaard"][s] = dict(q=X["q"], fe=X["beta"], w=bW, ratio_min=float(ratio.min()),
+                                   ratio_max=float(ratio.max()), ratio_median=float(np.median(ratio)),
+                                   cell_mean=float((hW * X["m"]["A"]).sum() / X["m"]["V"]))
+    # ---------------- concentration-dependent diffusivity (Section 5.2)
+    cd = []
+    for ratio in (0.1, 1.0, 10.0, 100.0):
+        X = ls.run_case(C0, S0, gamma=None if ratio == 1.0 else np.log(ratio))
+        b = X["beta"].copy(); b[0] = np.nan
+        b0, r, rms = ls.fit_closed_form(X["q"], b)
+        pk = ls.peak_metrics(X["t"], X["q"], X["beta"])
+        cd.append(dict(Dsat_over_D0=ratio, beta0_fit=b0, r_fit=r, rms=rms, gmax=pk["gmax"],
+                       tstar_t50=pk["tstar_t50"]))
+    R["conc_D"] = cd
+    # ---------------- heterogeneous capacity (Figs. 6, 7; Sections 5.4, 5.5)
+    t, Ue = B["t"], B["Ue"]
+    band = ls.ligament_band(m, 0.04)
+    R["band_fraction"] = float(m["A"][band].sum() / m["V"])
+---- data/checks.json
+{
+ "face_value": 0.8466666666666667,
+ "h_face_row_mean": 0.8286965534599062,
+ "h_cell_mean_FE": 4.9183367881872053e-14,
+ "reciprocity_maxdiff": 1.0524914273446484e-13,
+ "mesh_refinement_maxdiff": 0.001543004809427151,
+ "band_volume_fraction": 0.04025825475994565,
+ "perm_along_maxdiff_all_q": 0.083766043577578,
+ "perm_along_maxdiff_q_gt_0p2": 0.00020517859830393448,
+ "ligament_net_traction_change": 7.467768162173975e-06,
+ "t50": 0.09051485014784462
+}---- grep réseau
+# ----
+# code de sortie : 1
+# durée (s)      : 1

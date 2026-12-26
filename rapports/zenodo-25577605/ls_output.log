@@ -1,0 +1,29 @@
+# commande : ssh sd-92569 cd ~/work/z25577605 && ls -la run1/output/data && tail -5 logs/run1.reproduce.log
+# début    : 2026-12-23T20:18:09Z
+# ----
+total 468
+drwxr-xr-x 2 replab replab  4096 Dec 23 21:15 .
+drwxr-xr-x 4 replab replab  4096 Dec 23 21:15 ..
+-rw-r--r-- 1 replab replab   454 Dec 23 21:15 checks.json
+-rw-r--r-- 1 replab replab   465 Dec 23 21:15 conc_dependent_D.csv
+-rw-r--r-- 1 replab replab   770 Dec 23 21:15 contact.csv
+-rw-r--r-- 1 replab replab   583 Dec 23 21:15 heterogeneity.csv
+-rw-r--r-- 1 replab replab 36093 Dec 23 21:15 share_c0.25_s0.25.csv
+-rw-r--r-- 1 replab replab 36130 Dec 23 21:15 share_c0.25_s0.5.csv
+-rw-r--r-- 1 replab replab 36109 Dec 23 21:15 share_c0.25_s1.0.csv
+-rw-r--r-- 1 replab replab 36093 Dec 23 21:15 share_c0.25_s1.5.csv
+-rw-r--r-- 1 replab replab 36100 Dec 23 21:15 share_c0.25_s2.0.csv
+-rw-r--r-- 1 replab replab 36093 Dec 23 21:15 share_c0.25_s3.0.csv
+-rw-r--r-- 1 replab replab 36117 Dec 23 21:15 share_c0.4_s0.25.csv
+-rw-r--r-- 1 replab replab 36117 Dec 23 21:15 share_c0.4_s0.5.csv
+-rw-r--r-- 1 replab replab 36093 Dec 23 21:15 share_c0.4_s1.0.csv
+-rw-r--r-- 1 replab replab 36093 Dec 23 21:15 share_c0.4_s1.5.csv
+-rw-r--r-- 1 replab replab 36093 Dec 23 21:15 share_c0.4_s2.0.csv
+-rw-r--r-- 1 replab replab 36093 Dec 23 21:15 share_c0.4_s3.0.csv
+-rw-r--r-- 1 replab replab  2087 Dec 23 21:15 sweep_geometry.csv
+-rw-r--r-- 1 replab replab   261 Dec 23 21:15 table1_shi2020.csv
+-rw-r--r-- 1 replab replab   315 Dec 23 21:15 westergaard_vs_fe.csv
+done: output
+# ----
+# code de sortie : 0
+# durée (s)      : 0

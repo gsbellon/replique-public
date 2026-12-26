@@ -1,0 +1,8 @@
+# commande : ssh sd-92569 mkdir -p ~/work/z21712473/art && cd ~/work/z21712473/art && curl -sS -L -m 90 -o utag026.pdf -w "http %{http_code} %{size_download}\n" -A "Mozilla/5.0" https://academic.oup.com/ectj/advance-article-pdf/doi/10.1093/ectj/utag026/70611018/utag026.pdf; file utag026.pdf
+# début    : 2026-12-26T20:49:21Z
+# ----
+http 403 5212
+utag026.pdf: HTML document, ASCII text, with very long lines (5212), with no line terminators
+# ----
+# code de sortie : 0
+# durée (s)      : 0

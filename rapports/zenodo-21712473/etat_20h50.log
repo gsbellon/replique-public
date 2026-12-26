@@ -1,0 +1,11 @@
+# commande : ssh sd-92569 tail -3 ~/work/z21712473/run_total.log; date -u; podman ps --format "{{.Names}} {{.Status}}"
+# début    : 2026-12-26T20:48:05Z
+# ----
+python application/run_application.py --full-sample : code 0 durée 12 s
+python simulation/run_sim.py : code 0 durée 2476 s
+FIN 2026-12-26T20:45:47Z
+Sat Dec 26 08:48:06 PM UTC 2026
+dreamy_mirzakhani Up 25 hours
+# ----
+# code de sortie : 0
+# durée (s)      : 1

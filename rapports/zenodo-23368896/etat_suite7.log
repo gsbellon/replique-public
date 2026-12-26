@@ -1,0 +1,11 @@
+# commande : ssh sd-92569 sleep 100; cat ~/work/z23368896/run_corr_total.log | tail -5
+# début    : 2026-12-26T20:45:06Z
+# ----
+(cd artigo-02/scripts && python3 migracao_por_subalinea.py) : code 0 durée 42 s
+(cd artigo-02/scripts && python3 numeros_descritivos.py) : code 0 durée 21 s
+(cd artigo-02/scripts && python3 precos_por_subalinea.py) : code 0 durée 6 s
+(cd artigo-02/scripts && python3 comparacao_europeia.py) : code 1 durée 1 s
+FIN 2026-12-26T20:45:18Z
+# ----
+# code de sortie : 0
+# durée (s)      : 100

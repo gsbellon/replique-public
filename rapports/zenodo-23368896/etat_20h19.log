@@ -1,0 +1,22 @@
+# commande : ssh sd-92569 cat ~/work/z23368896/run_total.log; ls -la ~/work/z23368896/run1/_dados-partilhados/; ls -la ~/work/z23368896/run1/_dados-partilhados/dados_xlsx; cat ~/work/z23368896/logs/*.log | head -30
+# début    : 2026-12-26T20:17:59Z
+# ----
+DEBUT 2026-12-26T20:17:55Z
+(cd _dados-partilhados/scripts && python3 descarregar_xlsx.py) : code 1 durée 1 s
+ARRET après descarregar_xlsx.py (code 1)
+FIN-ECHEC 2026-12-26T20:17:56Z
+total 16
+drwxrwxr-x 3 replab replab 4096 Dec 26 21:16 .
+drwxrwxr-x 4 replab replab 4096 Dec 26 21:16 ..
+-rw-rw-r-- 1 replab replab 2339 Dec 26 21:16 MANIFESTO-SHA256.txt
+drwxrwxr-x 2 replab replab 4096 Dec 26 21:16 scripts
+ls: cannot access '/home/replab/work/z23368896/run1/_dados-partilhados/dados_xlsx': No such file or directory
+Traceback (most recent call last):
+  File "/work/_dados-partilhados/scripts/descarregar_xlsx.py", line 17, in <module>
+    json.dump(urls, open(os.path.join(B,"dados_xlsx","_urls_xlsx.json"),"w"), indent=1)
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/work/_dados-partilhados/dados_xlsx/_urls_xlsx.json'
+# code 1
+# ----
+# code de sortie : 0
+# durée (s)      : 1

@@ -1,0 +1,24 @@
+# commande : ssh sd-92569 cat ~/work/z21712473/run_total.log; ls ~/work/z21712473/logs; tail -n 12 ~/work/z21712473/logs/application_run_application.py.log
+# début    : 2026-12-26T20:04:31Z
+# ----
+DEBUT 2026-12-26T20:04:10Z
+python application/run_application.py : code 0 durée 9 s
+python application/run_application.py --full-sample : code 0 durée 12 s
+application_run_application.py_fullsample.log
+application_run_application.py.log
+simulation_run_sim.py.log
+Saved: /work/outputs/application/application_design_metadata_drawS100.txt
+
+Table:
+       Outcome  tau_hat     se_H  ci_H_lo  ci_H_hi    se_LZ  ci_LZ_lo  ci_LZ_hi  reduction_ci_vs_lz
+Attitudes (E1) 0.236477 0.042875 0.152443 0.320511 0.046727  0.144894  0.328059            0.082420
+Behaviour (E1) 0.174728 0.045468 0.085612 0.263844 0.050648  0.075460  0.273996            0.102263
+     Work (E1) 0.090547 0.021243 0.048911 0.132183 0.026893  0.037838  0.143256            0.210080
+ College1 (E1) 0.086279 0.017124 0.052717 0.119842 0.023771  0.039690  0.132869            0.279606
+ College2 (E1) 0.087749 0.016185 0.056027 0.119472 0.023995  0.040719  0.134779            0.325485
+     Work (E2) 0.037064 0.017213 0.003327 0.070801 0.023078 -0.008168  0.082297            0.254147
+    Work2 (E2) 0.062977 0.015599 0.032403 0.093552 0.023740  0.016448  0.109507            0.342906
+# code 0
+# ----
+# code de sortie : 0
+# durée (s)      : 0

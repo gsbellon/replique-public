@@ -1,0 +1,7 @@
+FROM docker.io/library/python@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
+# Image de base : python:3.13-slim-bookworm (le README dit seulement « Python 3 » ; les métadonnées livrées donnent python_version 3.13.11 :
+# choix du mainteneur, même empreinte que zenodo-25577605/Containerfile).
+# Dépendances : celles de requirements.txt du paquet (versions exactes, copiées telles quelles par lance_build.sh), versions résolues
+# relevées par pip freeze (/opt/freeze.txt). Réseau nécessaire à la construction seulement ; exécutions --network none.
+COPY requirements.txt /opt/requirements.txt
+RUN pip install --no-cache-dir -r /opt/requirements.txt && pip freeze > /opt/freeze.txt

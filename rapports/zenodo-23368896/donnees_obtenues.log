@@ -1,0 +1,77 @@
+# commande : ssh sd-92569 cd ~/work/z23368896 && ls -l run2/_dados-partilhados/dados_xlsx run2/_dados-partilhados/dados && sha256sum run2/_dados-partilhados/dados_xlsx/*.xlsx run2/_dados-partilhados/dados/painel_completo.parquet && head -20 logs_corr/construir_base.py.log && cat logs_corr/descarregar_xlsx.py.log | head -3 && cat run_total.log && cat logs/descarregar_xlsx.py.log
+# début    : 2026-12-26T20:47:00Z
+# ----
+run2/_dados-partilhados/dados:
+total 782916
+-rw-r--r-- 1 replab replab 801700830 Dec 26 21:37 painel_completo.parquet
+
+run2/_dados-partilhados/dados_xlsx:
+total 866296
+-rw-r--r-- 1 replab replab 24455689 Dec 26 21:18 contratos2012.xlsx
+-rw-r--r-- 1 replab replab 31554920 Dec 26 21:18 contratos2013.xlsx
+-rw-r--r-- 1 replab replab 39045421 Dec 26 21:18 contratos2014.xlsx
+-rw-r--r-- 1 replab replab 41196284 Dec 26 21:18 contratos2015.xlsx
+-rw-r--r-- 1 replab replab 45882638 Dec 26 21:18 contratos2016.xlsx
+-rw-r--r-- 1 replab replab 50880463 Dec 26 21:19 contratos2017.xlsx
+-rw-r--r-- 1 replab replab 49074246 Dec 26 21:19 contratos2018.xlsx
+-rw-r--r-- 1 replab replab 54206955 Dec 26 21:19 contratos2019.xlsx
+-rw-r--r-- 1 replab replab 64228074 Dec 26 21:19 contratos2020.xlsx
+-rw-r--r-- 1 replab replab 71138368 Dec 26 21:19 contratos2021.xlsx
+-rw-r--r-- 1 replab replab 67948769 Dec 26 21:20 contratos2022.xlsx
+-rw-r--r-- 1 replab replab 74839451 Dec 26 21:20 contratos2023.xlsx
+-rw-r--r-- 1 replab replab 86401153 Dec 26 21:20 contratos2024.xlsx
+-rw-r--r-- 1 replab replab 97250443 Dec 26 21:20 contratos2025.xlsx
+-rw-r--r-- 1 replab replab 88951711 Dec 26 21:21 contratos2026.xlsx
+-rw-r--r-- 1 replab replab     2267 Dec 26 21:18 _urls_xlsx.json
+ddc631f72602d5666fdf46007eee9123ebd0d666a160fd5921be594dcad691b5  run2/_dados-partilhados/dados_xlsx/contratos2012.xlsx
+da96e905431f441153a20d32d09d9c9f0ac6a6bf51e5891543e66b42d0a75f05  run2/_dados-partilhados/dados_xlsx/contratos2013.xlsx
+5bdae3c4f8eca7fcf6417d8b1d3006b53d24afd9bbf07e3f73392b8e91504f0d  run2/_dados-partilhados/dados_xlsx/contratos2014.xlsx
+e30464e0d75192dc3ae1a779d531739312e6733764a52baecaa485ceb08aec8d  run2/_dados-partilhados/dados_xlsx/contratos2015.xlsx
+6efff850c39d98d1adc36fdd6a312026091053efda1e04452e1225f12bfc75ad  run2/_dados-partilhados/dados_xlsx/contratos2016.xlsx
+fd51c3f3d8cae4a145394533f1fb892233b5558f7a6d4c5cbfbaf4873fd16726  run2/_dados-partilhados/dados_xlsx/contratos2017.xlsx
+6d9a3f3cba92bd0149b83adc675e14060c4abdc1b326737d92f223584b8662ba  run2/_dados-partilhados/dados_xlsx/contratos2018.xlsx
+4ec39cf94b0eb4e87b71ddca231e4cce2b4ab06a24d3cdcbf270d4110d5450ab  run2/_dados-partilhados/dados_xlsx/contratos2019.xlsx
+bb1ae9fca81f35aecb4406e1f269938546e131de97cf4a0ee29897c44a1df039  run2/_dados-partilhados/dados_xlsx/contratos2020.xlsx
+9af1c65e3978d2d915598c90ccf742e768e2216f18dd0f22b160e260fbc47d29  run2/_dados-partilhados/dados_xlsx/contratos2021.xlsx
+573ffd0adc933a55f4ec0ec296fbe980b42d095a37417582dc8f2716addf259b  run2/_dados-partilhados/dados_xlsx/contratos2022.xlsx
+9ada7f2d654cfffc45e902e8e54ffb37fa8aab1765e31ca95ae464a3b81dfa9d  run2/_dados-partilhados/dados_xlsx/contratos2023.xlsx
+9ef7bf9ed59883577207bad02655feaef389056614d02bda45e504310d34f146  run2/_dados-partilhados/dados_xlsx/contratos2024.xlsx
+fbe99a0728811e0c665c1796fade2fa456631b11340e0862b44f721df6ed4c6b  run2/_dados-partilhados/dados_xlsx/contratos2025.xlsx
+71576731fdee91e093d907d8b75406ae4c963bf56a4817fdef6ef983da4f532b  run2/_dados-partilhados/dados_xlsx/contratos2026.xlsx
+1a8d7031b0e8a639aa1c66f7ec60719b2330a17a64e5245b2c6f99f47c45839a  run2/_dados-partilhados/dados/painel_completo.parquet
+2012:   64783 linhas, 49 colunas, 25s
+2013:   83217 linhas, 49 colunas, 32s
+2014:  102516 linhas, 49 colunas, 40s
+2015:  107636 linhas, 49 colunas, 42s
+2016:  114897 linhas, 49 colunas, 45s
+2017:  128583 linhas, 49 colunas, 50s
+2018:  127883 linhas, 49 colunas, 49s
+2019:  145502 linhas, 49 colunas, 58s
+2020:  176493 linhas, 49 colunas, 67s
+2021:  187387 linhas, 49 colunas, 73s
+2022:  176527 linhas, 49 colunas, 69s
+2023:  192158 linhas, 49 colunas, 76s
+2024:  226506 linhas, 49 colunas, 89s
+2025:  248420 linhas, 49 colunas, 97s
+2026:  226842 linhas, 49 colunas, 88s
+
+total: 2309350 linhas, 49 colunas
+
+gravado /work/_dados-partilhados/dados/painel_completo.parquet
+
+15 ficheiros: ['2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026']
+2012: 24.5 MB em 3s
+2013: 31.6 MB em 5s
+DEBUT 2026-12-26T20:17:55Z
+(cd _dados-partilhados/scripts && python3 descarregar_xlsx.py) : code 1 durée 1 s
+ARRET après descarregar_xlsx.py (code 1)
+FIN-ECHEC 2026-12-26T20:17:56Z
+Traceback (most recent call last):
+  File "/work/_dados-partilhados/scripts/descarregar_xlsx.py", line 17, in <module>
+    json.dump(urls, open(os.path.join(B,"dados_xlsx","_urls_xlsx.json"),"w"), indent=1)
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/work/_dados-partilhados/dados_xlsx/_urls_xlsx.json'
+# code 1
+# ----
+# code de sortie : 0
+# durée (s)      : 7

@@ -1,0 +1,11 @@
+# commande : ssh sd-92569 grep -rnoiE '[a-z0-9._-]+@[a-z0-9.-]+' ~/work/z21712473/pkg
+# début    : 2026-12-26T20:50:10Z
+# ----
+grep: /home/replab/work/z21712473/pkg/3-replication-package/data/application/intermediate_analysis_ready/final_data_py.dta: binary file matches
+grep: /home/replab/work/z21712473/pkg/3-replication-package/data/simulation/simulation_fixed_populations.dta: binary file matches
+grep: /home/replab/work/z21712473/pkg/3-replication-package/ReadMe.pdf: binary file matches
+grep: /home/replab/work/z21712473/pkg/3-replication-package/outputs/simulation/simulation_results.pkl: binary file matches
+grep: /home/replab/work/z21712473/pkg/3-replication-package/outputs/simulation/simulation_run_metadata.pkl: binary file matches
+# ----
+# code de sortie : 0
+# durée (s)      : 0

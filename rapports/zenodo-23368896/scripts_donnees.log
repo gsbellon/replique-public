@@ -1,0 +1,188 @@
+# commande : ssh sd-92569 cd work/z23368896/dl && python3 -I -c "import zipfile; z=zipfile.ZipFile(\"pkg.zip\"); [print(\"=====\", n, chr(10), z.read(n).decode()) for n in [\"_dados-partilhados/scripts/descarregar_xlsx.py\",\"_dados-partilhados/scripts/verificar_manifesto.py\",\"_dados-partilhados/scripts/construir_base.py\",\"_dados-partilhados/MANIFESTO-SHA256.txt\"]]"
+# début    : 2026-12-26T20:15:55Z
+# ----
+===== _dados-partilhados/scripts/descarregar_xlsx.py 
+ # -*- coding: utf-8 -*-
+"""Descarrega os XLSX anuais do Portal Base, que tem 39 colunas, e nao os ZIP,
+que tem 18 e o CPV vazio. Ver o registo do erro de 25-08-2026 no PROJETO.md."""
+import json, os, sys, time, urllib.request
+B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DST=os.path.join(B,"dados_xlsx")
+API=("https://dados.gov.pt/api/1/datasets/"
+     "contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/")
+UA={"User-Agent":"replicacao-academica/1.0 (investigacao; joao@geraldes.eu)"}
+j=json.load(urllib.request.urlopen(urllib.request.Request(API,headers=UA),timeout=120))
+urls={}
+for r in j["resources"]:
+    if r.get("format")!="xlsx": continue
+    t=str(r.get("title","")); 
+    ano="".join(c for c in t if c.isdigit())[:4]
+    if len(ano)==4: urls[ano]=r["url"]
+json.dump(urls, open(os.path.join(B,"dados_xlsx","_urls_xlsx.json"),"w"), indent=1)
+print(f"{len(urls)} ficheiros: {sorted(urls)}", flush=True)
+for a in sorted(urls):
+    d=os.path.join(DST,f"contratos{a}.xlsx")
+    if os.path.exists(d) and os.path.getsize(d)>1_000_000:
+        print(f"{a}: ja existe, {os.path.getsize(d)/1e6:.1f} MB", flush=True); continue
+    t0=time.time()
+    with urllib.request.urlopen(urllib.request.Request(urls[a],headers=UA),timeout=600) as r, open(d,"wb") as f:
+        while True:
+            b=r.read(1<<20)
+            if not b: break
+            f.write(b)
+    print(f"{a}: {os.path.getsize(d)/1e6:.1f} MB em {time.time()-t0:.0f}s", flush=True)
+    time.sleep(2)
+print("descarga concluida")
+
+===== _dados-partilhados/scripts/verificar_manifesto.py 
+ """Confirma que o extrato do Portal Base continua a ser o que sustenta os artigos.
+
+Os recursos do dados.gov.pt tem data e hora no caminho e sao versionados: o IMPIC
+pode substitui-los a qualquer momento. O manifesto congela o extrato de 25-08-2026.
+Se alguma linha falhar, os resultados publicados deixam de ser reproduziveis a
+partir destes ficheiros e e preciso perceber porque.
+"""
+import hashlib, os, sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAN = os.path.join(RAIZ, "MANIFESTO-SHA256.txt")
+
+
+def sha(caminho, buf=1 << 22):
+    h = hashlib.sha256()
+    with open(caminho, "rb") as f:
+        while (b := f.read(buf)):
+            h.update(b)
+    return h.hexdigest()
+
+
+ok = falta = difere = 0
+for linha in open(MAN):
+    if linha.startswith("#") or not linha.strip():
+        continue
+    esperado, tam, rel = linha.split(None, 2)
+    p = os.path.join(RAIZ, rel.strip())
+    if not os.path.exists(p):
+        falta += 1
+        print("EM FALTA  ", rel.strip())
+    elif os.path.getsize(p) != int(tam) or sha(p) != esperado:
+        difere += 1
+        print("ALTERADO  ", rel.strip())
+    else:
+        ok += 1
+
+print("\n%d iguais, %d em falta, %d alterados" % (ok, falta, difere))
+sys.exit(0 if falta == difere == 0 else 1)
+
+===== _dados-partilhados/scripts/construir_base.py 
+ # -*- coding: utf-8 -*-
+"""Constroi o painel completo a partir dos XLSX de 39 colunas.
+
+Substitui a base antiga, que vinha dos ZIP de 18 colunas com o CPV vazio.
+Nota de 28-08-2026: aqueles ZIP deixaram de existir. O IMPIC republicou-os a 23-08-2026
+com os mesmos 39 campos dos XLSX. Este script continua a ler os XLSX, por
+reprodutibilidade dos numeros publicados, e nao por defeito do outro formato.
+Saida: dados/painel_completo.parquet, uma linha por contrato, mais os campos
+derivados que os testes usam.
+"""
+import os, glob, re, time, numpy as np, pandas as pd, openpyxl
+B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def ler(caminho):
+    wb=openpyxl.load_workbook(caminho, read_only=True, data_only=True)
+    ws=wb[wb.sheetnames[0]]
+    it=ws.iter_rows(values_only=True)
+    hdr=[str(h).strip() if h is not None else "" for h in next(it)]
+    linhas=[r for r in it if any(v is not None for v in r)]
+    wb.close()
+    return pd.DataFrame(linhas, columns=hdr)
+
+partes=[]
+for f in sorted(glob.glob(os.path.join(B,"dados_xlsx","contratos*.xlsx"))):
+    ano=int(re.search(r"(\d{4})", os.path.basename(f)).group(1))
+    t0=time.time(); d=ler(f); d["ano_ficheiro"]=ano
+    print(f"{ano}: {len(d):>7} linhas, {d.shape[1]} colunas, {time.time()-t0:.0f}s", flush=True)
+    partes.append(d)
+D=pd.concat(partes, ignore_index=True, sort=False)
+print(f"\ntotal: {len(D)} linhas, {D.shape[1]} colunas", flush=True)
+
+# ---- campos derivados, com os mesmos nomes que os scripts ja usam
+D["ano"]=pd.to_numeric(D.get("Ano"), errors="coerce").fillna(D.ano_ficheiro).astype(int)
+D["v"]=pd.to_numeric(D.get("precoContratual"), errors="coerce")
+D["base"]=pd.to_numeric(D.get("precoBaseProcedimento"), errors="coerce")
+D["efetivo"]=pd.to_numeric(D.get("PrecoTotalEfetivo"), errors="coerce")
+D["prazo"]=pd.to_numeric(D.get("prazoExecucao"), errors="coerce")
+tc=D.get("tipoContrato", pd.Series(dtype=object)).fillna("")
+D["tipo"]=np.where(tc.str.contains("bens móveis|serviços",case=False,na=False,regex=True),"bs",
+          np.where(tc.str.contains("Empreitadas",case=False,na=False),"obras","outros"))
+D["tipo_fino"]=np.where(tc.str.contains("bens móveis",case=False,na=False),"bens",
+               np.where(tc.str.contains("serviços",case=False,na=False),"servicos",
+               np.where(tc.str.contains("Empreitadas",case=False,na=False),"obras","outros")))
+D["ent"]=D.get("adjudicante", pd.Series(dtype=object)).fillna("").astype(str).str.extract(r"(\d{9})",expand=False)
+D["forn"]=D.get("adjudicatarios", pd.Series(dtype=object)).fillna("").astype(str).str.extract(r"(\d{9})",expand=False)
+# CPV: codigo de 8 digitos mais digito de controlo, e divisao a 2 e a 4 digitos
+cpv=D.get("CPV", pd.Series(dtype=object)).fillna("").astype(str)
+D["cpv"]=cpv.str.extract(r"(\d{8}-\d)",expand=False)
+D["cpv8"]=D.cpv.str.slice(0,8)
+D["cpv4"]=D.cpv.str.slice(0,4)
+D["cpv2"]=D.cpv.str.slice(0,2)
+fu=D.get("fundamentacao", pd.Series(dtype=object)).fillna("")
+D["e24"]=fu.str.contains(r"24\.º, n\.º 1, alínea e\)",regex=True,na=False)
+D["c24"]=fu.str.contains(r"24\.º, n\.º 1, alínea c\)",regex=True,na=False)
+D["a20"]=fu.str.contains(r"20\.º",regex=True,na=False)
+tp=D.get("tipoprocedimento", pd.Series(dtype=object)).fillna("")
+D["ajuste"]=tp.str.contains("Ajuste Direto",case=False,na=False)
+D["competitivo"]=tp.str.contains("Concurso público|Consulta Prévia",case=False,regex=True,na=False)
+for c in ["dataCelebracaoContrato","dataPublicacao","dataFechoContrato","dataDecisaoAdjudicacao"]:
+    if c in D.columns: D[c+"_d"]=pd.to_datetime(D[c], errors="coerce")
+loc=D.get("LocalExecucao", pd.Series(dtype=object)).fillna("").astype(str)
+D["concelho"]=loc.str.split(",").str[-1].str.strip().replace("", np.nan)
+D["distrito"]=loc.str.split(",").str[1].str.strip() if True else np.nan
+
+# tipos mistos: varias colunas de texto trazem numeros em algumas linhas, o que
+# faz o parquet falhar. Uniformizar para texto antes de gravar.
+for c in D.columns:
+    if D[c].dtype == object:
+        D[c] = D[c].astype("string")
+out=os.path.join(B,"dados","painel_completo.parquet")
+D.to_parquet(out, index=False)
+print(f"\ngravado {out}")
+print("\nPREENCHIMENTO DOS CAMPOS NOVOS, amostra completa:")
+for c in ["cpv","idprocedimento","objectoContrato","LocalExecucao","dataDecisaoAdjudicacao",
+          "dataFechoContrato","tipoFimContrato","fundamentAjusteDireto","TipoCriterioAdjudicacao","CritMateriais"]:
+    if c in D.columns:
+        pc=100*D[c].notna().mean() if c!="cpv" else 100*D.cpv.notna().mean()
+        print(f"  {c:<26} {pc:6.2f}%")
+print(f"\nCPV distintos a 8 digitos: {D.cpv8.nunique()}   a 4: {D.cpv4.nunique()}   a 2: {D.cpv2.nunique()}")
+
+===== _dados-partilhados/MANIFESTO-SHA256.txt 
+ # Arquivo de replicacao, somas de controlo SHA-256
+# Subconjunto para o artigo Becoming the Only Supplier, extraido do manifesto
+# da carteira gerado em 2026-08-28 por scripts/gerar_manifesto.py.
+# Cobre exactamente os ficheiros de que este artigo depende: os quinze
+# Contratos anuais do Portal Base em .xlsx, publicados pelo IMPIC no
+# dados.gov.pt, e o painel construido a partir deles.
+# O extrato esta congelado em 25-08-2026. Os recursos do dados.gov.pt sao
+# versionados e substituiveis, por isso e o manifesto, e nao a data da
+# descarga, que identifica a versao usada.
+
+1c4e649374c1206f376b31e3ba0b26bdc2af482941c2aa64ef3d9acb6e1a5f5c     561271297  dados/painel_completo.parquet
+96c9b03dfd3ee39e87b9b7ed4e111a269dcb05528fd7a827e6c18036b9b88fba      16976129  dados_xlsx/contratos2012.xlsx
+0a353417b8e881682ee448509196a76a304fafa9e68876a7264ae4c893004c9d      20494847  dados_xlsx/contratos2013.xlsx
+2897dfcd26ab1bcc7e987c23f3e378fc3e18b14da33d1e0e2bcfa41694ed0b6f      24663198  dados_xlsx/contratos2014.xlsx
+2d405e1c0e40fae89c949b98514282253b63e418a9ed16dd649a64ed55dd8905      25580841  dados_xlsx/contratos2015.xlsx
+fbb43e10cdcab3e20a28c71f08419d3cacaa8c9c94e231ec51b0801ab24686b6      27389811  dados_xlsx/contratos2016.xlsx
+77cff22f9f98a99354e63a4fd70260d8d2b0e387f8697bc489eccd6b9218cf08      30703532  dados_xlsx/contratos2017.xlsx
+e601536b7ec100b0858e649dbe2de4da3f57a67f63cf04da77c771f93c70d8df      30607435  dados_xlsx/contratos2018.xlsx
+1aa87c010ae50e9db7df443378374cc61cec63d4ad51bdf8ee17463c3872612b      35204704  dados_xlsx/contratos2019.xlsx
+3ec0809caf56ee8132198b2835d1ac6c06cc643a847762a5f474d147128807cc      41605658  dados_xlsx/contratos2020.xlsx
+718cc050ecd169fdd4e8779a90c0569c5622ff8771aa5288207744dc5ae537e4      46197682  dados_xlsx/contratos2021.xlsx
+803bccc96caca2560d6cb31417d67169a0a0ce38f89e3365d5c5c5eb3b2c11cd      44371231  dados_xlsx/contratos2022.xlsx
+4b534790d017b2866668e58db93fcfb147686092478521535b84c235af4f03cc      49433400  dados_xlsx/contratos2023.xlsx
+db82af5fe0edb30ea40393cf9931c6df614680605831be9fdc924db1551912c0      57862265  dados_xlsx/contratos2024.xlsx
+8cbd9563db1e8c7f1deb18c494ad767e4f4579458eecb9353f4f76c80ff8bbea      66255618  dados_xlsx/contratos2025.xlsx
+1af213f4a9df93829c659b2e1dd9ec7f121ce510680053b563380aa18f868d0a      43002142  dados_xlsx/contratos2026.xlsx
+
+# ----
+# code de sortie : 0
+# durée (s)      : 1

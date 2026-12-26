@@ -1,0 +1,50 @@
+# commande : ssh sd-92569 cd work/z21712473/pkg/3-replication-package && grep -n -i -E "joblib|multiprocessing|n_jobs|Pool|http|socket|requests|to_csv|to_latex|write|open\(|argparse|argv" simulation/run_sim.py simulation/functions.py application/run_application.py
+# début    : 2026-12-26T20:02:33Z
+# ----
+simulation/run_sim.py:2:import argparse
+simulation/run_sim.py:58:def write_fixed_population_data(data_list, dgp_seed):
+simulation/run_sim.py:73:    fixed_pop.to_csv(csv_path, index=False)
+simulation/run_sim.py:74:    fixed_pop.to_stata(dta_path, write_index=False, version=118)
+simulation/run_sim.py:85:    ).to_csv(codebook_path, index=False)
+simulation/run_sim.py:114:def write_metadata(meta):
+simulation/run_sim.py:118:    with meta_path.open("wb") as f:
+simulation/run_sim.py:120:    meta_json_path.write_text(json.dumps(meta, indent=2) + "\n")
+simulation/run_sim.py:239:def write_outputs(df, results_dict, dgp_seed, rep):
+simulation/run_sim.py:245:    with pkl_path.open("wb") as f:
+simulation/run_sim.py:247:    df.to_csv(csv_path, index=False)
+simulation/run_sim.py:283:    tex_path.write_text("\n".join(lines) + "\n")
+simulation/run_sim.py:287:def main(write_data_only=False):
+simulation/run_sim.py:295:    fixed_csv, fixed_dta, fixed_codebook = write_fixed_population_data(data_list, DGP_SEED)
+simulation/run_sim.py:297:    meta_path, meta_json_path = write_metadata(meta)
+simulation/run_sim.py:298:    if write_data_only:
+simulation/run_sim.py:310:    pkl_path, csv_path, tex_path = write_outputs(final_df, final_results, DGP_SEED, FINAL_REP)
+simulation/run_sim.py:327:    parser = argparse.ArgumentParser()
+simulation/run_sim.py:329:        "--write-data-only",
+simulation/run_sim.py:334:    main(write_data_only=args.write_data_only)
+application/run_application.py:1:import argparse
+application/run_application.py:302:def choose_sample_ids(seed, treated_pool, control_pool, s_each):
+application/run_application.py:304:    treat_ids = sorted(rng.sample(treated_pool, s_each))
+application/run_application.py:305:    ctrl_ids = sorted(rng.sample(control_pool, s_each))
+application/run_application.py:314:    df.to_csv(csv_path, index=False)
+application/run_application.py:322:    fmt.to_latex(tex_path, index=False, escape=False)
+application/run_application.py:331:    selected.to_csv(selected_csv, index=False)
+application/run_application.py:332:    selected.to_stata(selected_dta, write_index=False, version=118)
+application/run_application.py:336:def save_design_metadata(all_school_ids, treated_pool, control_pool, missing_Nc, Nc_design_map):
+application/run_application.py:345:        f"treated_pool={len(treated_pool)}, control_pool={len(control_pool)}",
+application/run_application.py:362:    meta_txt.write_text("\n".join(meta_lines) + "\n")
+application/run_application.py:366:def run(write_data_only=False, full_sample=False):
+application/run_application.py:376:    treated_pool = sorted([sid for sid in all_school_ids if treat_map[sid] == 1])
+application/run_application.py:377:    control_pool = sorted([sid for sid in all_school_ids if treat_map[sid] == 0])
+application/run_application.py:378:    if len(treated_pool) != 150 or len(control_pool) != 164:
+application/run_application.py:379:        raise ValueError(f"Unexpected treatment counts: treated={len(treated_pool)}, control={len(control_pool)}")
+application/run_application.py:387:    sampled_ids, treated_ids, control_ids = choose_sample_ids(FIXED_SEED, treated_pool, control_pool, s_each)
+application/run_application.py:389:    meta_txt = save_design_metadata(all_school_ids, treated_pool, control_pool, missing_Nc, Nc_design_map)
+application/run_application.py:391:    if write_data_only:
+application/run_application.py:403:            treated_sample_ids=treated_pool,
+application/run_application.py:404:            control_sample_ids=control_pool,
+application/run_application.py:434:    parser = argparse.ArgumentParser()
+application/run_application.py:436:        "--write-data-only",
+application/run_application.py:446:    run(write_data_only=args.write_data_only, full_sample=args.full_sample)
+# ----
+# code de sortie : 0
+# durée (s)      : 0
