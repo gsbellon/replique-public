@@ -1,0 +1,5 @@
+Titre : Replication package for: "The Local Approach to Causal Inference under Network Interference" (Zenodo 17552893, `fiche_zenodo.json`)
+Créateurs : Auerbach, Eric — Northwestern University ; Guo, Hongchang — Northwestern University ; Tabord-Meehan, Max — University of Toronto ; pas d'ORCID dans la fiche (`fiche_zenodo.json`)
+Article lié : la fiche cite l'article (*Quantitative Economics*, « forthcoming ») sans DOI ni lien ; aucun lien dans la fiche
+Sujet : Le paquet contient le code Python, les données et les sorties (tables LaTeX `.txt`, figures `.eps`) d'une méthode d'inférence causale en présence d'interférence sur un réseau, avec une application empirique et des simulations. La question est de savoir si les tables, p-valeurs et figures livrées se retrouvent par les commandes du paquet.
+Résultat : divergent, portée paquet, couverture régénération partielle (Tables 1, 2, 12, 13 et p-valeurs identiques à l'octet ; 12 figures `.eps` sur 12 différentes de 192 à 5 994 lignes de coordonnées hors `CreationDate` ; Tables 3 à 11 non régénérées). Cause non établie.

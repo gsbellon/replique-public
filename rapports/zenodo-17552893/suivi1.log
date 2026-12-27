@@ -1,0 +1,40 @@
+# commande : ssh sd-92569 cat work/z17552893/run_total.log; ls -l work/z17552893/runEA work/z17552893/runF67 | grep -v csv; podman ps; uptime
+# début    : 2026-12-11T20:04:37Z
+# ----
+DEBUT 2026-12-11T20:04:26Z
+work/z17552893/runEA:
+total 700
+drwxrwxr-x 2 replab replab 131072 Dec 11 21:02 Adjacency Matrices
+drwxrwxr-x 2 replab replab   4096 Dec 11 21:02 Adjacency Matrix Keys
+-rw-rw-r-- 1 replab replab  50488 Dec 11 21:02 empirical-application.py
+-rw-rw-r-- 1 replab replab    167 Dec 11 21:02 empirical-application.sh
+-rw-rw-r-- 1 replab replab  65534 Dec 11 21:02 Figure10.eps
+-rw-rw-r-- 1 replab replab 214675 Dec 11 21:02 Figure11.eps
+-rw-rw-r-- 1 replab replab  27173 Dec 11 21:02 Figure12.eps
+-rw-rw-r-- 1 replab replab  90101 Dec 11 21:02 Figure8.eps
+-rw-rw-r-- 1 replab replab  97309 Dec 11 21:02 Figure9.eps
+-rw-rw-r-- 1 replab replab    134 Dec 11 21:02 p-values-empirical-applicaiton.txt
+-rw-rw-r-- 1 replab replab    473 Dec 11 21:02 Table12.txt
+-rw-rw-r-- 1 replab replab    474 Dec 11 21:02 Table13.txt
+-rw-rw-r-- 1 replab replab    325 Dec 11 21:04 Table1.txt
+-rw-rw-r-- 1 replab replab    643 Dec 11 21:02 Table2.txt
+
+work/z17552893/runF67:
+total 228
+-rw-rw-r-- 1 replab replab 21143 Dec 11 21:02 Figure6-(a).eps
+-rw-rw-r-- 1 replab replab 21901 Dec 11 21:02 Figure6-(b).eps
+-rw-rw-r-- 1 replab replab 21295 Dec 11 21:02 Figure6-(c).eps
+-rw-rw-r-- 1 replab replab 21121 Dec 11 21:02 Figure6-(d).eps
+-rw-rw-r-- 1 replab replab 10837 Dec 11 21:02 Figure6-(d).pdf
+-rw-rw-r-- 1 replab replab 21681 Dec 11 21:02 Figure6-(e).eps
+-rw-rw-r-- 1 replab replab 21118 Dec 11 21:02 Figure6-(f).eps
+-rw-rw-r-- 1 replab replab 31588 Dec 11 21:02 Figure7.eps
+-rw-rw-r-- 1 replab replab 34482 Dec 11 21:02 figures6-7.py
+-rw-rw-r-- 1 replab replab   156 Dec 11 21:02 figures6-7.sh
+CONTAINER ID  IMAGE                             COMMAND               CREATED        STATUS         PORTS       NAMES
+72393c3baf11  localhost/replab-17552893:latest  timeout 43200 pyt...  9 seconds ago  Up 10 seconds              blissful_lamport
+d0129182d94c  localhost/replab-17552893:latest  timeout 43200 pyt...  9 seconds ago  Up 10 seconds              happy_dijkstra
+ 21:04:37 up 56 days,  9:19,  2 users,  load average: 0.95, 0.38, 0.19
+# ----
+# code de sortie : 0
+# durée (s)      : 0

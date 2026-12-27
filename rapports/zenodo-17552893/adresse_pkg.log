@@ -1,0 +1,26 @@
+# commande : ssh sd-92569 cd work/z17552893 && grep -rIio '[a-z0-9._-]*@[a-z0-9.-]*' README.txt pkg/Replication_Package --include=*.py --include=*.sh --include=*.txt --include=*.ipynb --include=*.yml | sort -u | head -20
+# début    : 2026-12-11T20:04:42Z
+# ----
+pkg/Replication_Package/Table3/.ipynb_checkpoints/Table3-checkpoint.ipynb:@
+pkg/Replication_Package/Table3/.ipynb_checkpoints/Table3-checkpoint.txt:@
+pkg/Replication_Package/Table3/single_computer_codes/.ipynb_checkpoints/Table3-checkpoint.py:@
+pkg/Replication_Package/Table3/single_computer_codes/.ipynb_checkpoints/Table3-checkpoint.txt:@
+pkg/Replication_Package/Table3/single_computer_codes/Table3.py:@
+pkg/Replication_Package/Table3/single_computer_codes/Table3.txt:@
+pkg/Replication_Package/Table3/Table3.ipynb:@
+pkg/Replication_Package/Table3/Table3.txt:@
+pkg/Replication_Package/Tables4-5/.ipynb_checkpoints/Table4-checkpoint.txt:@
+pkg/Replication_Package/Tables4-5/.ipynb_checkpoints/Tables4-5-checkpoint.ipynb:@
+pkg/Replication_Package/Tables4-5/single_computer_codes/.ipynb_checkpoints/Table3-checkpoint.py:@
+pkg/Replication_Package/Tables4-5/single_computer_codes/.ipynb_checkpoints/Table4-checkpoint.txt:@
+pkg/Replication_Package/Tables4-5/single_computer_codes/.ipynb_checkpoints/Table5-checkpoint.txt:@
+pkg/Replication_Package/Tables4-5/single_computer_codes/.ipynb_checkpoints/Tables4-5-checkpoint.py:@
+pkg/Replication_Package/Tables4-5/single_computer_codes/Table4.txt:@
+pkg/Replication_Package/Tables4-5/single_computer_codes/Table5.txt:@
+pkg/Replication_Package/Tables4-5/single_computer_codes/Tables4-5.py:@
+pkg/Replication_Package/Tables4-5/Table4.txt:@
+pkg/Replication_Package/Tables4-5/Table5.txt:@
+pkg/Replication_Package/Tables4-5/Tables4-5.ipynb:@
+# ----
+# code de sortie : 0
+# durée (s)      : 1

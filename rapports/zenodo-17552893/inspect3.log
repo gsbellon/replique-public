@@ -1,0 +1,73 @@
+# commande : ssh sd-92569 cd work/z17552893/pkg/Replication_Package/Figures6-7 && ls -l . && cat *.sh && grep -n -E '^(import|from)|seed|Pool|savefig|open\(|getcwd|chdir' *.py
+# début    : 2026-12-11T20:04:00Z
+# ----
+total 228
+-rw-rw-r-- 1 replab replab 21143 Dec 11 21:02 Figure6-(a).eps
+-rw-rw-r-- 1 replab replab 21901 Dec 11 21:02 Figure6-(b).eps
+-rw-rw-r-- 1 replab replab 21295 Dec 11 21:02 Figure6-(c).eps
+-rw-rw-r-- 1 replab replab 21121 Dec 11 21:02 Figure6-(d).eps
+-rw-rw-r-- 1 replab replab 10837 Dec 11 21:02 Figure6-(d).pdf
+-rw-rw-r-- 1 replab replab 21681 Dec 11 21:02 Figure6-(e).eps
+-rw-rw-r-- 1 replab replab 21118 Dec 11 21:02 Figure6-(f).eps
+-rw-rw-r-- 1 replab replab 31588 Dec 11 21:02 Figure7.eps
+-rw-rw-r-- 1 replab replab 34482 Dec 11 21:02 figures6-7.py
+-rw-rw-r-- 1 replab replab   156 Dec 11 21:02 figures6-7.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+conda init
+eval "$(conda shell.bash hook)"
+
+conda activate my-virtenv-py310
+
+python3 figures6-7.py
+
+conda deactivate
+1:import numpy as np
+2:import networkx as nx
+3:import networkx.algorithms.isomorphism as iso
+4:import random
+5:import copy
+6:import pandas as pd
+7:import csv
+8:from itertools import chain
+9:import matplotlib.pyplot as plt
+10:from timeit import default_timer as timer
+317:def gen_data(T, m, coeff = [0, 0, 0], seed = 0):
+318:    np.random.seed(seed)
+319:    random.seed(seed)
+386:    plt.savefig(fig_file_name, format="eps")
+389:def gen_data(T, m, coeff = [0, 0, 0], seed = 0):
+390:    np.random.seed(seed)
+391:    random.seed(seed)
+414:def gen_data_WS_2_02(T, m, coeff = [0, 0, 0], seed = 0):
+415:    np.random.seed(seed)
+416:    random.seed(seed)
+441:def gen_data_WS_2_08(T, m, coeff = [0, 0, 0], seed = 0):
+442:    np.random.seed(seed)
+443:    random.seed(seed)
+468:def gen_data_WS_2_0275(T, m, coeff = [0, 0, 0], seed = 0):
+469:    np.random.seed(seed)
+470:    random.seed(seed)
+495:def gen_data_RG(T, m, coeff = [0, 0, 0], seed = 0):
+496:    np.random.seed(seed)
+497:    random.seed(seed)
+525:G_new = gen_data(1, 100, coeff, seed = 0)[0]
+553:G_list = gen_data(T, m, coeff, seed = 19)
+589:G_new = gen_data_WS_2_02(20, 20, coeff, seed = 6)[0]
+608:G_list = gen_data_WS_2_02(T, m, coeff, seed = 19)
+642:G_new = gen_data_WS_2_08(20, 20, coeff, seed = 4)[0]
+661:G_list = gen_data_WS_2_08(T, m, coeff, seed = 19)
+697:G_new = gen_data(1, 100, coeff, seed = 0)[0]
+725:G_list = gen_data_WS_2_0275(T, m, coeff, seed = 19)
+762:G_new = gen_data(1, 100, coeff, seed = 0)[0]
+783:G_list = gen_data_RG(T, m, coeff, seed = 19)
+817:G_new = gen_data(1, 100, coeff, seed = 0)[0]
+845:G_list = gen_data_RG(T, m, coeff, seed = 19)
+881:G_new = gen_data_WS_2_02(20, 20, coeff, seed = 6)[0]
+884:G_new = gen_data(1, 100, coeff, seed = 0)[0]
+912:G_list = gen_data(T, m, coeff, seed = 19)
+986:    plt.savefig(fig_file_name, format="eps")
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,99 @@
+# commande : ssh sd-92569 cd ~/work/z17552893 && sh lance_build.sh
+# début    : 2026-12-11T20:03:22Z
+# ----
+STEP 1/3: FROM docker.io/library/python@sha256:c8ef926b002a8371fff6b4f40142dcc6d6f7e217f7afce2c2d1ed2e6c28e2b7c
+STEP 2/3: COPY requirements.txt /opt/requirements.txt
+--> 96972352cf77
+STEP 3/3: RUN pip install --no-cache-dir -r /opt/requirements.txt && pip freeze > /opt/freeze.txt
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 113.3 MB/s eta 0:00:00
+Collecting networkx==3.3
+  Downloading networkx-3.3-py3-none-any.whl (1.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 122.5 MB/s eta 0:00:00
+Collecting pandas==2.2.3
+  Downloading pandas-2.2.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 101.8 MB/s eta 0:00:00
+Collecting matplotlib==3.5.3
+  Downloading matplotlib-3.5.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.9/11.9 MB 110.9 MB/s eta 0:00:00
+Collecting scipy==1.11.4
+  Downloading scipy-1.11.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (36.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.4/36.4 MB 100.7 MB/s eta 0:00:00
+Collecting igraph==0.11.8
+  Downloading igraph-0.11.8-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 119.1 MB/s eta 0:00:00
+Collecting cycler==0.12.1
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting fonttools==4.53.1
+  Downloading fonttools-4.53.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 120.3 MB/s eta 0:00:00
+Collecting kiwisolver==1.4.7
+  Downloading kiwisolver-1.4.7-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 124.7 MB/s eta 0:00:00
+Collecting packaging==24.1
+  Downloading packaging-24.1-py3-none-any.whl (53 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.0/54.0 kB 322.6 MB/s eta 0:00:00
+Collecting pillow==10.4.0
+  Downloading pillow-10.4.0-cp310-cp310-manylinux_2_28_x86_64.whl (4.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 118.5 MB/s eta 0:00:00
+Collecting pyparsing==3.1.4
+  Downloading pyparsing-3.1.4-py3-none-any.whl (104 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 104.1/104.1 kB 255.9 MB/s eta 0:00:00
+Collecting python-dateutil==2.9.0.post0
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 266.2 MB/s eta 0:00:00
+Collecting pytz==2024.2
+  Downloading pytz-2024.2-py2.py3-none-any.whl (508 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 508.0/508.0 kB 179.8 MB/s eta 0:00:00
+Collecting six==1.16.0
+  Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+Collecting tzdata==2024.1
+  Downloading tzdata-2024.1-py2.py3-none-any.whl (345 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 345.4/345.4 kB 265.4 MB/s eta 0:00:00
+Collecting texttable>=1.6.2
+  Downloading texttable-1.7.5-py2.py3-none-any.whl (11 kB)
+Installing collected packages: texttable, pytz, tzdata, six, pyparsing, pillow, packaging, numpy, networkx, kiwisolver, igraph, fonttools, cycler, scipy, python-dateutil, pandas, matplotlib
+Successfully installed cycler-0.12.1 fonttools-4.53.1 igraph-0.11.8 kiwisolver-1.4.7 matplotlib-3.5.3 networkx-3.3 numpy-1.26.4 packaging-24.1 pandas-2.2.3 pillow-10.4.0 pyparsing-3.1.4 python-dateutil-2.9.0.post0 pytz-2024.2 scipy-1.11.4 six-1.16.0 texttable-1.7.5 tzdata-2024.1
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip available: 22.2.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+COMMIT replab-17552893
+--> e6dfb2a5531c
+Successfully tagged localhost/replab-17552893:latest
+e6dfb2a5531c846e52ef646ec8605fc295c0321a66fdae0eb4fe504a09ff753e
+code de sortie build : 0
+Python 3.10.6
+cycler==0.12.1
+fonttools==4.53.1
+igraph==0.11.8
+kiwisolver==1.4.7
+matplotlib==3.5.3
+networkx==3.3
+numpy==1.26.4
+packaging==24.1
+pandas==2.2.3
+pillow==10.4.0
+pyparsing==3.1.4
+python-dateutil==2.9.0.post0
+pytz==2024.2
+scipy==1.11.4
+six==1.16.0
+texttable==1.7.5
+tzdata==2024.1
+Copying blob sha256:6485bed636274e42b47028c43ad5f9c036dd7cf2b40194bd556ddad2a98eea63
+Copying blob sha256:630337cfb78d31699fcdb8a27e1f99634a549c15716c8c9d903077cfca3f8902
+Copying blob sha256:32b9bc3b8eb433c476de796e8e81291258cb216fa3783351ab56895ef2a18b2b
+Copying blob sha256:b8f247f444e0854be2a34db683382ceec1139f4e4eb5392a1e932156dc7cf5c0
+Copying blob sha256:4b8ee3794d71eb90fdc19e64d18d8f74ff7fce41d42b0fd23a278d8802cbe27b
+Copying blob sha256:2732dad583a0878efa9461ab6bcff07ff9cca63e0fe8b6f40b612dfa567c7c42
+Copying blob sha256:b82a8f27d6917547abbf82c93736288605f64a9b9f3da974bfd500dcfc839690
+Copying config sha256:e6dfb2a5531c846e52ef646ec8605fc295c0321a66fdae0eb4fe504a09ff753e
+Writing manifest to image destination
+code de sortie save : 0
+3db423c9654158c881e18d01bfd5a5ab3700ffbb62a4466632959649192bf2cf  /home/replab/images/zenodo-17552893.tar
+e6dfb2a5531c846e52ef646ec8605fc295c0321a66fdae0eb4fe504a09ff753e
+# ----
+# code de sortie : 0
+# durée (s)      : 28

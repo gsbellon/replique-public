@@ -1,0 +1,17 @@
+# commande : ssh sd-92569 podman pull docker.io/library/python:3.10.6-slim-bullseye && podman image inspect --format "{{.Digest}} {{.Id}} {{index .RepoTags 0}}" docker.io/library/python:3.10.6-slim-bullseye
+# début    : 2026-12-11T20:03:02Z
+# ----
+Trying to pull docker.io/library/python:3.10.6-slim-bullseye...
+Getting image source signatures
+Copying blob sha256:f8c2fbfe50466578cc9034b8cee6d8363342c8b10926bb7e26f0b745688147fd
+Copying blob sha256:7a6db449b51b92eac5c81cdbd82917785343f1664b2be57b22337b0a40c5b29d
+Copying blob sha256:e238bceb29579b6804c25c4e8c81612003af698ef4ca42c46fa87d4ef371653c
+Copying blob sha256:ce77f44508b5f38a750faa3ee16a3195699537f07efd516df1a7a9fd3cb87ae1
+Copying blob sha256:455a39ac3ab8cbaae8472aafdbd60c6a286eaa41cbfebc22c8d2f5d8639805c5
+Copying config sha256:af1108142cf5dcd629f5542acc4dd4cc055d658821016362fef6dd4759dc9e9f
+Writing manifest to image destination
+af1108142cf5dcd629f5542acc4dd4cc055d658821016362fef6dd4759dc9e9f
+sha256:c8ef926b002a8371fff6b4f40142dcc6d6f7e217f7afce2c2d1ed2e6c28e2b7c af1108142cf5dcd629f5542acc4dd4cc055d658821016362fef6dd4759dc9e9f docker.io/library/python:3.10.6-slim-bullseye
+# ----
+# code de sortie : 0
+# durée (s)      : 5

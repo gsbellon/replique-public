@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 cd work/z17552893 && curl -sSL -m 120 -o art.pdf -w '%{http_code} %{content_type}\n' https://www.econometricsociety.org/publications/quantitative-economics/2026/01/01/The-Local-Approach-to-Causal-Inference-under-Network-Interference/file/quan70002.pdf && pdftotext -l 2 art.pdf art.txt && grep -n -i -E '@|e-mail|email|corresponding' art.txt | head -20
+# début    : 2026-12-11T20:05:16Z
+# ----
+200 application/pdf
+31:Eric Auerbach: eric.auerbach@northwestern.edu
+32:Hongchang Guo: hongchangguo2028@u.northwestern.edu
+33:Max Tabord-Meehan: m.tabordmeehan@utoronto.ca
+# ----
+# code de sortie : 0
+# durée (s)      : 1

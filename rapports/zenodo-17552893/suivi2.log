@@ -1,0 +1,26 @@
+# commande : ssh sd-92569 cat work/z17552893/run_total.log; ls -l --time-style=full-iso work/z17552893/runEA work/z17552893/runF67 | grep -E "Table|Figure|p-val" ; uptime
+# début    : 2026-12-11T20:05:24Z
+# ----
+DEBUT 2026-12-11T20:04:26Z
+-rw-rw-r-- 1 replab replab  65534 2026-12-11 21:02:18.490622634 +0100 Figure10.eps
+-rw-rw-r-- 1 replab replab 214675 2026-12-11 21:02:18.490622634 +0100 Figure11.eps
+-rw-rw-r-- 1 replab replab  27173 2026-12-11 21:02:18.490622634 +0100 Figure12.eps
+-rw-rw-r-- 1 replab replab  90101 2026-12-11 21:02:18.490622634 +0100 Figure8.eps
+-rw-rw-r-- 1 replab replab  97309 2026-12-11 21:02:18.490622634 +0100 Figure9.eps
+-rw-rw-r-- 1 replab replab    134 2026-12-11 21:02:18.490622634 +0100 p-values-empirical-applicaiton.txt
+-rw-rw-r-- 1 replab replab    473 2026-12-11 21:02:18.490622634 +0100 Table12.txt
+-rw-rw-r-- 1 replab replab    474 2026-12-11 21:02:18.490622634 +0100 Table13.txt
+-rw-rw-r-- 1 replab replab    325 2026-12-11 21:04:33.471981224 +0100 Table1.txt
+-rw-rw-r-- 1 replab replab    643 2026-12-11 21:02:18.494622792 +0100 Table2.txt
+-rw-rw-r-- 1 replab replab 21143 2026-12-11 21:02:18.482622317 +0100 Figure6-(a).eps
+-rw-rw-r-- 1 replab replab 21901 2026-12-11 21:02:18.482622317 +0100 Figure6-(b).eps
+-rw-rw-r-- 1 replab replab 21295 2026-12-11 21:02:18.482622317 +0100 Figure6-(c).eps
+-rw-rw-r-- 1 replab replab 21121 2026-12-11 21:02:18.482622317 +0100 Figure6-(d).eps
+-rw-rw-r-- 1 replab replab 10837 2026-12-11 21:02:18.478622158 +0100 Figure6-(d).pdf
+-rw-rw-r-- 1 replab replab 21681 2026-12-11 21:02:18.482622317 +0100 Figure6-(e).eps
+-rw-rw-r-- 1 replab replab 21118 2026-12-11 21:02:18.478622158 +0100 Figure6-(f).eps
+-rw-rw-r-- 1 replab replab 31588 2026-12-11 21:02:18.482622317 +0100 Figure7.eps
+ 21:05:24 up 56 days,  9:20,  2 users,  load average: 1.60, 0.64, 0.29
+# ----
+# code de sortie : 0
+# durée (s)      : 0

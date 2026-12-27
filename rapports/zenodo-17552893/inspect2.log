@@ -1,0 +1,110 @@
+# commande : ssh sd-92569 cd work/z17552893/pkg/Replication_Package/Empirical-Application && grep -n -E '^(import|from)|seed|Pool|n_jobs|savefig|open\(|chdir|getcwd|os\.|argsort|/Users|read_csv|to_csv|np.loadtxt|^def ' empirical-application.py
+# début    : 2026-12-11T20:02:53Z
+# ----
+1:import numpy as np
+2:import networkx as nx
+3:import networkx.algorithms.isomorphism as iso
+4:import random
+5:import copy
+6:import pandas as pd
+7:import csv
+8:from itertools import chain
+9:import matplotlib.pyplot as plt
+10:from timeit import default_timer as timer
+11:from decimal import Decimal
+12:import scipy.stats as st
+13:import igraph as ig
+14:import os
+137:def r_is_isomorphic(R1, R2):
+159:def make_R_list_nodes(G):
+167:def r_network_distance(R1, R2, max_radius, min_radius = 0):
+184:def ASF_hat(R, G_list, max_radius, k): 
+196:        smallest_idx = np.argsort(np.array(dist_list)) 
+203:def ASF_hat_ave(R, G_list, max_radius, k): 
+225:        smallest_idx = np.argsort(np.array(dist_list)) 
+233:def make_psi(dist_list):
+241:def upper_inverse(function_domain, function_values):
+257:def F_hat(data, x):
+261:def CvM(data1, data2):
+266:def approx_perm(R1, R2, G_list, max_radius, q, test_level = 0, B = 999):
+288:    smallest_idx1 = np.argsort(np.array(dist_list1))
+289:    smallest_idx2 = np.argsort(np.array(dist_list2))
+323:def approx_perm_rank_degree(R1, R2, G_list, max_radius, q, test_level = 0, B = 999):
+346:    smallest_idx1 = np.argsort(np.array(dist_list1))
+347:    smallest_idx2 = np.argsort(np.array(dist_list2))
+348:    # np.random.seed(shuffle_seed)
+349:    # random.seed(shuffle_seed)
+372:        degree_rank = np.argsort(np.array(degree_list))
+384:        degree_rank = np.argsort(np.array(degree_list))
+425:def approx_perm_shuffle(R1, R2, G_list, max_radius, q, shuffle_seed, test_level = 0, B = 999):
+448:    smallest_idx1 = np.argsort(np.array(dist_list1))
+449:    smallest_idx2 = np.argsort(np.array(dist_list2))
+450:    np.random.seed(shuffle_seed)
+451:    random.seed(shuffle_seed)
+517:def EST_CI_ave(R1, R2, G_list, max_radius, k, alpha): 
+552:    smallest_idx1 = np.argsort(np.array(dist_list1))
+553:    smallest_idx2 = np.argsort(np.array(dist_list2))
+572:def zip_race(idx_list1, idx_list2, q):
+582:def find_NN(R, R_list, max_radius):
+600:def find_NN_ave(R, R_list, max_radius):
+612:def gen_data(T, m, coeff = [0, 0, 0], seed = 0):
+613:    np.random.seed(seed)
+614:    random.seed(seed)
+653:def plot_ecdfs(datasets, network_names, fig_file_name):
+681:    plt.savefig(fig_file_name, format="eps")
+685:def rounding_2dec(number):
+688:def rounding_3dec(number):
+692:filepath = os.getcwd() + "/"
+698:    with open(filepath + 'Adjacency Matrix Keys/key_HH_vilno_%d.csv' %k,'r') as csv_file:
+703:    G_visitgo = nx.relabel_nodes(nx.Graph(pd.read_csv(filepath + 'Adjacency Matrices/adj_visitgo_HH_vilno_%d.csv' %k, \
+705:    G_visitcome = nx.relabel_nodes(nx.Graph(pd.read_csv(filepath + 'Adjacency Matrices/adj_visitcome_HH_vilno_%d.csv' %k, \
+707:    G_friends = nx.relabel_nodes(nx.Graph(pd.read_csv(filepath + 'Adjacency Matrices/adj_nonrel_HH_vilno_%d.csv' %k, \
+710:    G_lend = nx.relabel_nodes(nx.Graph(pd.read_csv(filepath + 'Adjacency Matrices/adj_lendmoney_HH_vilno_%d.csv' %k, \
+712:    G_borrow = nx.relabel_nodes(nx.Graph(pd.read_csv(filepath + 'Adjacency Matrices/adj_borrowmoney_HH_vilno_%d.csv' %k, \
+714:    G_kercome = nx.relabel_nodes(nx.Graph(pd.read_csv(filepath + 'Adjacency Matrices/adj_keroricecome_HH_vilno_%d.csv' %k, \
+716:    G_kergo = nx.relabel_nodes(nx.Graph(pd.read_csv(filepath + 'Adjacency Matrices/adj_keroricego_HH_vilno_%d.csv' %k, \
+746:with open(f"Table1.txt", 'w') as my_output:
+760:"""This was a lazy way to generate the fork/spoon/knife etc subgraphs by first generating a graph with a given seed and then
+762:# G_new = rc.gen_data(1, 100, [0,0,0], seed = 0)[0]
+766:G_new = gen_data(1, 100, [0,0,0], seed = 0)[0]
+778:np.random.seed(19)
+779:random.seed(19)
+792:np.random.seed(19)
+793:random.seed(19)
+806:np.random.seed(19)
+807:random.seed(19)
+828:with open(f"p-values-empirical-applicaiton.txt", 'w') as my_output:
+878:    plt.savefig(fig_file_name, format="eps")
+887:np.random.seed(19)
+888:random.seed(19)
+903:np.random.seed(19)
+904:random.seed(19)
+919:np.random.seed(19)
+920:random.seed(19)
+935:np.random.seed(19)
+936:random.seed(19)
+951:np.random.seed(19)
+952:random.seed(19)
+967:np.random.seed(19)
+968:random.seed(19)
+978:with open(f"Table2.txt", 'w') as my_output:
+1005:shuffle_seed_set = [1,2,3,4,5,6,7,8,9,10]
+1009:for i in range(len(shuffle_seed_set)):
+1010:    shuffle_seed = shuffle_seed_set[i]
+1011:    p1_q5, dist_list12_1_q5, dist_list12_2_q5, nbh_list12_1_q5, nbh_list12_2_q5 = approx_perm_shuffle(R1.root_nbhd(2), R2.root_nbhd(2), G_list, 3, q, shuffle_seed)
+1012:    p2_q5, dist_list23_2_q5, dist_list23_3_q5, nbh_list23_2_q5, nbh_list23_3_q5 = approx_perm_shuffle(R2.root_nbhd(2), R3.root_nbhd(2), G_list, 3, q, shuffle_seed)
+1022:shuffle_seed_set = [1,2,3,4,5,6,7,8,9,10]
+1026:for i in range(len(shuffle_seed_set)):
+1027:    shuffle_seed = shuffle_seed_set[i]
+1028:    p1_q10, dist_list12_1_q10, dist_list12_2_q10, nbh_list12_1_q10, nbh_list12_2_q10 = approx_perm_shuffle(R1.root_nbhd(2), R2.root_nbhd(2), G_list, 3, q, shuffle_seed)
+1029:    p2_q10, dist_list23_2_q10, dist_list23_3_q10, nbh_list23_2_q10, nbh_list23_3_q10 = approx_perm_shuffle(R2.root_nbhd(2), R3.root_nbhd(2), G_list, 3, q, shuffle_seed)
+1039:shuffle_seed_set = [1,2,3,4,5,6,7,8,9,10]
+1043:for i in range(len(shuffle_seed_set)):
+1044:    shuffle_seed = shuffle_seed_set[i]
+1045:    p1_q20, dist_list12_1_q20, dist_list12_2_q20, nbh_list12_1_q20, nbh_list12_2_q20 = approx_perm_shuffle(R1.root_nbhd(2), R2.root_nbhd(2), G_list, 3, q, shuffle_seed)
+1046:    p2_q20, dist_list23_2_q20, dist_list23_3_q20, nbh_list23_2_q20, nbh_list23_3_q20 = approx_perm_shuffle(R2.root_nbhd(2), R3.root_nbhd(2), G_list, 3, q, shuffle_seed)
+1068:with open(f"Table12.txt", 'w') as my_output:
+1083:with open(f"Table13.txt", 'w') as my_output:
+# ----
+# code de sortie : 0
+# durée (s)      : 0

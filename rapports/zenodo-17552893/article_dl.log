@@ -1,0 +1,8 @@
+# commande : ssh sd-92569 cd work/z17552893 && curl -sSL -m 90 -o art.html -w '%{http_code} %{content_type} %{url_effective}\n' https://doi.org/10.3982/QE2484 && ls -l art.html && grep -oE 'https?://[^"]*\.pdf[^"]*|citation_pdf_url[^>]*' art.html | head
+# début    : 2026-12-11T20:05:06Z
+# ----
+200 text/html; charset=utf-8 https://www.econometricsociety.org/publications/quantitative-economics/2026/01/01/The-Local-Approach-to-Causal-Inference-under-Network-Interference
+-rw-rw-r-- 1 replab replab 71383 Dec 11 21:05 art.html
+# ----
+# code de sortie : 0
+# durée (s)      : 1

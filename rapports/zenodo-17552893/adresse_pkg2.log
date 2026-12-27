@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 cd work/z17552893 && grep -rIiohE '[a-z0-9._-]+@[a-z0-9-]+\.[a-z0-9.-]+' README.txt dl/fiche.json pkg/Replication_Package | sort -u | head -20
+# début    : 2026-12-11T20:04:47Z
+# ----
+# ----
+# code de sortie : 0
+# durée (s)      : 1

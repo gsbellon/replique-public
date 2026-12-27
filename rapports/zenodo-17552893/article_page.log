@@ -1,0 +1,22 @@
+# commande : ssh sd-92569 cd work/z17552893 && grep -oiE '[^" ]*(pdf|download|supplement|replication)[^" ]*' art.html | sort -u | head -20; grep -oiE '[a-z0-9._-]+@[a-z0-9-]+\.[a-z0-9.-]+' art.html | sort -u
+# début    : 2026-12-11T20:05:13Z
+# ----
+2024.pdf
+>Download</button></p>
+<h3>Download
+><h3>Supplement
+PDF</a>
+/publications/quantitative-economics/2026/01/01/The-Local-Approach-to-Causal-Inference-under-Network-Interference/file/quan70002.pdf
+/publications/quantitative-economics/2026/01/01/The-Local-Approach-to-Causal-Inference-under-Network-Interference/supp/QE2484SUPP.pdf
+/publications/quantitative-economics/online/supplemental-material
+replication
+>Replication
+Replication
+supplement
+>Supplemental
+supplemental_material
+supplemental_material_A
+supplemental_material_B
+# ----
+# code de sortie : 0
+# durée (s)      : 0

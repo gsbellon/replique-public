@@ -1,0 +1,7 @@
+FROM docker.io/library/python@sha256:c8ef926b002a8371fff6b4f40142dcc6d6f7e217f7afce2c2d1ed2e6c28e2b7c
+# Image de base : python:3.10.6-slim-bullseye (image_base.log : empreinte du manifeste ; Python 3.10.6 comme le README
+# du paquet pour l'environnement my-virtenv-py310). Dépendances : versions exactes du README (section 5) et de
+# my-virtenv-py310/packages.txt ; dépendances indirectes épinglées aux versions de my-virtenv-py38/packages.txt du paquet
+# quand elles y figurent. Réseau nécessaire à la construction seulement ; les exécutions restent --network none.
+COPY requirements.txt /opt/requirements.txt
+RUN pip install --no-cache-dir -r /opt/requirements.txt && pip freeze > /opt/freeze.txt
