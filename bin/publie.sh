@@ -73,7 +73,18 @@ for d in rapports/zenodo-*/; do
   grep -q 'état : publiable\|état : retiré' "$r" || continue
   sous_embargo "$d" && continue
   conforme "$d" || { echo "$(date -u +%FT%TZ) $d : RAPPORT.md non conforme à sa dernière inscription, non publié"; continue; }
-  mkdir -p "$PUB/$d" && cp -r "$d/." "$PUB/$d/" && rm -f "$PUB/$d/NOTIFICATION.md" "$PUB/$d"/ENVOI* "$PUB/$d"/AVIS* "$PUB/$d/REPONSE.brouillon.md" "$PUB/$d"/RECU-*
+  mkdir -p "$PUB/$d" && cp -r "$d/." "$PUB/$d/" && rm -f "$PUB/$d/NOTIFICATION.md" "$PUB/$d"/ENVOI* "$PUB/$d"/AVIS* "$PUB/$d"/*.brouillon.md "$PUB/$d"/*.tmp "$PUB/$d"/RECU-*
 done
+# Un fichier publié ne nomme pas un dossier sous embargo (6 quater, revue n° 9). Les mentions antérieures à la règle
+# sont listées dans journal/MENTIONS-CONNUES.txt (non publié) ; toute autre est signalée ici, et le bulletin en fait une anomalie.
+nouvelles=""
+for x in $EMBARGO; do
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    f="${f#"$PUB"/}"
+    grep -qxF "$x $f" journal/MENTIONS-CONNUES.txt 2>/dev/null || nouvelles="$nouvelles $x:$f"
+  done < <(grep -rl --exclude-dir=.git -- "$x" "$PUB" 2>/dev/null)
+done
+if [ -n "$nouvelles" ]; then echo "$(date -u +%FT%TZ) mention nouvelle d'un dossier sous embargo dans un fichier publié :$nouvelles"; fi
 cd "$PUB" && git add -A
 if ! git diff --cached --quiet; then git -c user.name=replab -c user.email=replab@replique-pilote commit -qm "publication $(date -u +%FT%TZ)" && git push -q -u origin main && echo "$(date -u +%FT%TZ) publication poussée"; else echo "$(date -u +%FT%TZ) rien à publier"; fi

@@ -1,0 +1,65 @@
+# commande : ssh sd-92569 cd work/z25165100/pkg/national_team_matches_codeforces_practice_v1.4.3 && grep -nE "sys.argv|open\(|to_csv|json.dump|savefig|\.write|read_csv|ROOT|seed" code/main_analysis_v1.py code/event_study_v1.py code/make_tables_v1.py code/eb71_numbers.py code/eb71_verify.py
+# début    : 2026-12-13T20:01:05Z
+# ----
+code/main_analysis_v1.py:18:R = __import__('os').environ.get('P1_ROOT') or __import__('pathlib').Path(__file__).resolve().parents[1].as_posix() + '/'  # project root (was the cloud path /mnt/project-files/P1_entertainment_shocks/)
+code/main_analysis_v1.py:33:    G = pd.read_csv(R+'data/events/national_team_matches_kickoff_utc_v2.csv', parse_dates=['kick'])
+code/main_analysis_v1.py:36:    C = pd.read_csv(R+'data/events/cricket_matches_kickoff_utc.csv', parse_dates=['kick'])
+code/main_analysis_v1.py:53:        df = pd.read_csv(panel)
+code/main_analysis_v1.py:99:        self.F = pd.read_csv(cells)  # country, h, n, ok, nr, rsum
+code/main_analysis_v1.py:180:    if len(sys.argv) > 4 and sys.argv[4] == 'pulled':
+code/main_analysis_v1.py:188:def one_draw(seed):
+code/main_analysis_v1.py:189:    rng = np.random.default_rng(seed); Es = shift_events(_E, rng)
+code/main_analysis_v1.py:194:def one_boot(seed):
+code/main_analysis_v1.py:195:    rng = np.random.default_rng(seed)
+code/main_analysis_v1.py:208:    part, out = sys.argv[1], sys.argv[3]
+code/main_analysis_v1.py:209:    lo, hi = (map(int, sys.argv[2].split('-')) if '-' in sys.argv[2] else (1, int(sys.argv[2])))
+code/main_analysis_v1.py:210:    cells = R+'data/pull/flex_country_hour_v1.csv' if sys.argv[1] != 'validate' else R+'research_notes/pilot/flex_country_hour_active.csv'
+code/main_analysis_v1.py:218:        pd.DataFrame(res, columns=['rigid','flex_during','flex_post24','flex_post72','deltaC']).to_csv(out, index=False); sys.exit()
+code/main_analysis_v1.py:235:    G2 = pd.read_csv(R+'data/events/national_team_matches_kickoff_utc_v2.csv', parse_dates=['kick'])
+code/main_analysis_v1.py:243:    pd.DataFrame(L).to_csv(out, index=False); print(pd.DataFrame(L).round(4).to_string())
+code/event_study_v1.py:4:import os, sys; os.environ.setdefault('FAST','1'); sys.argv = sys.argv[:1] + ['x','0','x']
+code/event_study_v1.py:80:    pd.DataFrame(out).to_csv(R+'results/event_study_v1.csv', index=False)
+code/make_tables_v1.py:6:R = __import__('os').environ.get('P1_ROOT') or __import__('pathlib').Path(__file__).resolve().parents[1].as_posix() + '/'  # project root (was the cloud path /mnt/project-files/P1_entertainment_shocks/)
+code/make_tables_v1.py:7:sys.argv = ['x', 'x', '0', 'x']; sys.path.insert(0, R + 'code')
+code/make_tables_v1.py:16:M = pd.read_csv(R+'results/main_estimates_v1.csv').set_index('spec'); m = M.loc['main']
+code/make_tables_v1.py:17:P = pd.read_csv(R+'results/placebo_draws_v1.csv')
+code/make_tables_v1.py:18:B = pd.read_csv(R+'results/bootstrap_draws_v1.csv').dropna()
+code/make_tables_v1.py:22:H = pd.read_csv(R+'results/holm_v1.csv').set_index('hypothesis')
+code/make_tables_v1.py:26:F = pd.read_csv(R+'data/pull/flex_country_hour_v1.csv'); U = pd.read_csv(R+'data/pull/flex_users_by_country_v1.csv')
+code/make_tables_v1.py:28:G = pd.read_csv(R+'data/events/national_team_matches_kickoff_utc_v2.csv'); C = pd.read_csv(R+'data/events/cricket_matches_kickoff_utc.csv')
+code/make_tables_v1.py:65:open(T+'table1.md', 'w').write(t1)
+code/make_tables_v1.py:95:open(T+'table2.md', 'w').write(t2 + "\n\n**Panel B. Cumulative accounting (pre-registered catch-up measure, expressed as totals)**\n\n" + t2b)
+code/make_tables_v1.py:107:open(T+'table3.md', 'w').write(t3)
+code/make_tables_v1.py:111:S = pd.read_csv(R+'results/outcome_split_v1.csv')
+code/make_tables_v1.py:112:Wd = pd.read_csv(R+'results/outcome_split_inference_v1.csv') if os.path.exists(R+'results/outcome_split_inference_v1.csv') else None
+code/make_tables_v1.py:113:PL = pd.read_csv(R+'results/outcome_split_placebo_v1.csv') if os.path.exists(R+'results/outcome_split_placebo_v1.csv') else None
+code/make_tables_v1.py:132:open(T+'table4.md', 'w').write(t4)
+code/make_tables_v1.py:135:ES = pd.read_csv(R+'results/event_study_v1.csv')
+code/make_tables_v1.py:145:open(T+'tableA2_event_study.md', 'w').write(ta2)
+code/make_tables_v1.py:147:open(T+'tableA5_holm.md', 'w').write(ta5)
+code/make_tables_v1.py:149:json.dump(N, open(T+'numbers.json', 'w'), indent=1, default=float)
+code/make_tables_v1.py:150:print('tables written'); print(json.dumps({k: v for k, v in N.items() if 'split' in k or 'cum' in k}, indent=0, default=float)[:3000])
+code/eb71_numbers.py:1:"""Complete estimates for the four additional rows. Requires exactly 999 valid seeds."""
+code/eb71_numbers.py:4:ROOT = pathlib.Path(__file__).resolve().parent.parent; R = ROOT / 'results'; X = R / 'eb_v7_1'
+code/eb71_numbers.py:10:P = pd.read_csv(X / 'robust_point.csv').set_index('sample').loc['larger']
+code/eb71_numbers.py:11:B = pd.read_csv(X / 'robust_larger.csv'); ok = B.dropna()
+code/eb71_numbers.py:12:assert len(ok)==999 and sorted(B.seed)==list(range(20261201,20262200)) and np.isfinite(B.values).all()
+code/eb71_numbers.py:20:C = pd.read_csv(X / 'coef_point.csv')
+code/eb71_numbers.py:48:es = pd.read_csv(R / 'expansion' / 'ext_v1' / 'event_study.csv'); es = es[(es['sample'] == 'all') & es.bin.str.startswith('pre')]
+code/eb71_numbers.py:54:B10 = pd.read_csv(R / 'ext1210' / 'robust_larger.csv').dropna()
+code/eb71_numbers.py:57:w = pd.read_csv(R / 'expansion' / 'ext_v1' / 'wild.csv').set_index(['sample', 'term']).wild_p
+code/eb71_numbers.py:59:sp = pd.read_csv(R / 'expansion' / 'ext_v1' / 'split.csv'); N['WL_P24_S2'] = f"{sp[(sp['sample'] == 'all') & (sp.test == 'post0_24_win_minus_nowin')].wild_p.iloc[0]:.3f}"
+code/eb71_numbers.py:60:wm = pd.read_csv(R / 'fresh_r1' / 'wild_main_v1.csv').set_index(['sample', 'term']); N['CT_FOOTBALL_WILD'] = f"{wm.loc[('football', 'rigid')].wild_p:.3f}"
+code/eb71_numbers.py:62:rr = pd.read_csv(R / 'fresh_r1' / 'rigid_boot_redo_v1.csv'); dc = rr.deltaC_clean.dropna(); N['DC_BOOT_P'] = f'{2 * norm.sf(0.05621125138635377 / dc.std()):.3f}'
+code/eb71_numbers.py:63:XE = R / 'expansion' / 'ext_v1'; m = pd.read_csv(XE / 'main_estimates.csv').set_index('spec').loc['main']
+code/eb71_numbers.py:64:bt = pd.read_csv(XE / 'boot_draws.csv'); dce = rr.rigid_clean.values - bt.flex_during.values; sd = np.nanstd(dce, ddof=1)
+code/eb71_numbers.py:72:(X / 'numbers_v7.json').write_text(json.dumps(N, ensure_ascii=False, indent=1), encoding='utf-8')
+code/eb71_numbers.py:73:(X / 'robust_summary_v7.json').write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding='utf-8')
+code/eb71_numbers.py:74:print(json.dumps(info, indent=1)); print(json.dumps(N, ensure_ascii=False, indent=1))
+code/eb71_verify.py:6:def read(p):return pd.read_csv(R/p)
+code/eb71_verify.py:7:s=Path(sys.argv[1]).read_text(encoding='utf8')
+code/eb71_verify.py:19:  assert d.seed.nunique()==len(d)==999 and np.isfinite(d.to_numpy()).all()
+code/eb71_verify.py:32:pd.DataFrame(dist,columns='sample column point sd min p025 p25 median p75 p975 max nonpositive_fraction'.split()).to_csv(X/'distributions.csv',index=False)
+# ----
+# code de sortie : 0
+# durée (s)      : 0

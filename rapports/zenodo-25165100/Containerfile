@@ -1,0 +1,7 @@
+FROM docker.io/library/python@sha256:34bb71a7de6dbecc839d8d6f8aaff8c4bf67ce01634764eaf929cb64d3ae315e
+# Image de base : python:3.14.2-slim-bookworm (image_base.log : empreinte du manifeste ; Python 3.14.2 comme le README).
+# Dépendances : versions exactes du README (NumPy 2.5.2, SciPy 1.18.0, pandas 3.0.5, Matplotlib 3.11.1, psutil 7.2.2) ;
+# dépendances indirectes résolues à la construction et relevées (pip freeze). Réseau nécessaire à la construction seulement ;
+# l'exécution reste --network none.
+COPY requirements.txt /opt/requirements.txt
+RUN pip install --no-cache-dir -r /opt/requirements.txt && pip freeze > /opt/freeze.txt

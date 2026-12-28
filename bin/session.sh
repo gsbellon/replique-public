@@ -35,7 +35,7 @@ for i in 1 2 3; do reseau_ok && break; echo "réseau indisponible, essai $i/3" >
 git pull -q --ff-only 2>/dev/null || true
 
 if reseau_ok; then
-timeout 2h claude -p "$(cat "prompts/$ROLE.md")" \
+timeout 1h claude -p "$(cat "prompts/$ROLE.md")" \
   --output-format json \
   --max-turns "$MAX_TURNS" \
   --max-budget-usd "$MAX_BUDGET_USD" \

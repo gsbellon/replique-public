@@ -1,0 +1,5 @@
+Titre : Replication package: Programming practice around national-team matches (Codeforces, 2010-2025) (Zenodo 25165100, `fiche_zenodo.json`)
+Créateurs : Zhu, Wei — University of Groningen, Faculty of Economics and Business, Department of Economics, Econometrics and Finance ; ORCID 0000-0003-4517-578X (`fiche_zenodo.json`)
+Article lié : aucun lien dans la fiche ; le README cite un manuscrit de 2026 (« Lost, Not Postponed? Programming Practice around National-Team Matches »), sans DOI de revue
+Sujet : Le paquet contient des comptes agrégés de soumissions publiques Codeforces par pays et par heure, les calendriers de matchs nationaux de football et de cricket 2010-2025, et le code Python d'estimation (PPML, event study, inférence par bootstrap). La question est de savoir si la pratique de programmation baisse pendant les matchs des équipes nationales et si elle est rattrapée ensuite.
+Résultat : divergent, portée paquet, couverture régénération partielle (24 fichiers de résultats sur 25 identiques au critère ; trois valeurs de `main_estimates_v1.csv` s'écartent de 1,1·10⁻⁶ à 9,8·10⁻⁶ en relatif ; bootstrap non régénéré).

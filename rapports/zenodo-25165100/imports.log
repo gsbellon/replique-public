@@ -1,0 +1,64 @@
+# commande : ssh sd-92569 cd work/z25165100/pkg/national_team_matches_codeforces_practice_v1.4.3/code && grep -hE "^\s*(import|from) " *.py | sort | uniq -c | sort -rn | head -60
+# début    : 2026-12-13T20:01:25Z
+# ----
+      9 import numpy as np, pandas as pd
+      9 import json, pathlib, numpy as np, pandas as pd
+      8 from scipy.stats import norm
+      6     from multiprocessing import Pool
+      5     import scipy.sparse as sp, scipy.sparse.linalg as spl
+      4  import psutil
+      4 import os,sys,pathlib
+      4 import os, sys, csv, pathlib, importlib.util
+      4 import numpy as np,pandas as pd
+      4 import ext1211_robust as mod
+      4 from scipy.stats import norm
+      3 import sys, json, pathlib, importlib.util, numpy as np, pandas as pd
+      3         import scipy.sparse as sp, scipy.sparse.linalg as spl
+      3  import psutil
+      3 import numpy as np,pandas as pd
+      3 import main_analysis_v1 as ma
+      3 import ext1211_robust as mod
+      3 from main_analysis_v1 import *
+      2 import pathlib, pandas as pd, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+      2 import outcome_split_inference_v1 as osi
+      2 import os,sys,pathlib
+      2 import os, sys; os.environ.setdefault('FAST','1'); sys.argv = sys.argv[:1] + ['x','0','x']
+      2 import os, sys, json, pathlib, importlib.util
+      2     import ctypes; k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p; k.SetPriorityClass.argtypes = (ctypes.c_void_p, ctypes.c_uint32)
+      2 from pathlib import Path
+      1 import sys, re, random, numpy as np, pandas as pd
+      1 import sys, re, numpy as np, pandas as pd
+      1 import sys, re, json, random, numpy as np, pandas as pd
+      1 import sys, re, json, numpy as np, pandas as pd
+      1 import sys,pathlib,os
+      1 import sys; PARTIAL = '--partial' in sys.argv  # layout test before the bootstrap is complete
+      1 import sys, json, pathlib, importlib.util, collections
+      1 import sys, json, pathlib, importlib.util
+      1 import sys, json, numpy as np, pandas as pd, importlib.util, pathlib
+      1 import scipy.sparse.linalg as spl
+      1             import scipy.sparse as sp, scipy.sparse.linalg as spl
+      1 import outcome_split_inference_v1 as osi; osi.R = ma.R
+      1         import outcome_split_inference_v1 as o2
+      1 import os, sys, pathlib
+      1 import os, sys, pandas as pd
+      1 import os, sys, json, re, pathlib, importlib.util
+      1 import os, sys, json, numpy as np, pandas as pd
+      1 import os, sys, json
+      1 import os, sys, itertools; os.environ.setdefault('FAST','1'); MODE = sys.argv[1] if len(sys.argv) > 1 else 'wild'
+      1     import os; os.environ['MINMEAN'] = '0.5'; ra = Rigid(R+'research_notes/pilot/football_contest_country_active.csv')
+      1 import os
+      1 import numpy as np,pandas as pd,sys,re
+      1 import numpy as np, pandas as pd
+      1 import json, sys, pathlib, numpy as np, pandas as pd
+      1 import json, pathlib
+      1 import json, math, pathlib, numpy as np, pandas as pd
+      1 import event_study_v1 as es; es.R = ma.R
+      1 import csv, json, math, pathlib, re
+      1 from scipy.stats import chi2
+      1 from scipy import sparse
+      1 from multiprocessing import Pool
+      1 from main_analysis_v1 import load_events, Rigid
+      1 from collections import Counter
+# ----
+# code de sortie : 0
+# durée (s)      : 1

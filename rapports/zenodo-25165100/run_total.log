@@ -1,0 +1,282 @@
+# commande : ssh sd-92569 cat work/z25165100/run_total.log
+# début    : 2026-12-13T20:10:18Z
+# ----
+DEBUT 2026-12-13T20:03:04Z
+8
+== ETAPE main : python -X utf8 code/main_analysis_v1.py main 0 results/main_estimates_v1.csv (DEBUT 2026-12-13T20:03:06Z)
+-- ETAPE main code 0 durée 53 s
+exploratory_outcome_rated_problem_rating_sum done
+                                            spec  rigid_b  rigid_se  rigid_treated_cells  rigid_countries  flex_during_b  flex_during_se  flex_post24_b  flex_post24_se  flex_post72_b  flex_post72_se  flex_treated_hours  flex_countries    flex_subs  deltaC  deltaC_se_approx
+0                                           main  -0.1113    0.0285                  236               76        -0.1676          0.0647        -0.0748          0.0297         0.0063          0.0500                2736              70     140624.0  0.0562            0.0707
+1                                   cricket_only  -0.1332    0.0454                   98               76        -0.1242          0.0877        -0.0589          0.0156         0.0372          0.0831                1460               4      72063.0 -0.0090            0.0988
+2                                  football_only  -0.0255    0.0432                  138               76        -0.2643          0.1072        -0.0755          0.0607        -0.0276          0.0418                1276              67      68561.0  0.2388            0.1156
+3                                     drop_India  -0.1280    0.0398                  197               75        -0.1179          0.0699        -0.0914          0.0414         0.0379          0.0579                2085              69     102341.0 -0.0101            0.0804
+4                                drop_Bangladesh  -0.1308    0.0360                  211               75        -0.2330          0.0409        -0.0679          0.0359        -0.0444          0.0263                2207              69     111423.0  0.1022            0.0545
+5                                  drop_Pakistan  -0.1111    0.0290                  204               75        -0.1654          0.0704        -0.0711          0.0309         0.0155          0.0522                2444              69     132051.0  0.0543            0.0761
+6                                     drop_Egypt  -0.1221    0.0321                  229               75        -0.1763          0.0669        -0.0823          0.0314         0.0049          0.0526                2640              69     133596.0  0.0542            0.0742
+7                             top_attention_only  -0.1877    0.0614                   98               76        -0.1405          0.0967        -0.0872          0.0440         0.0279          0.0672                1134              31      58604.0 -0.0472            0.1146
+8                             exclude_qualifiers  -0.1144    0.0303                  196               76        -0.1862          0.0683        -0.0879          0.0310         0.0100          0.0539                2464              59     118455.0  0.0718            0.0747
+9                    football_espn_verified_only  -0.1124    0.0286                  231               76        -0.1758          0.0654        -0.0835          0.0311        -0.0050          0.0517                2630              69     136029.0  0.0634            0.0714
+10            rigid_active_users_same_population  -0.0961    0.0351                  219               73        -0.1676          0.0647        -0.0748          0.0297         0.0063          0.0500                2736              70     140624.0  0.0715            0.0736
+11            exploratory_outcome_OK_submissions  -0.1113    0.0285                  236               76        -0.1913          0.0490        -0.0583          0.0351        -0.0091          0.0520                2547              70      62439.0  0.0799            0.0567
+12  exploratory_outcome_rated_problem_rating_sum  -0.1113    0.0285                  236               76        -0.1713          0.0684        -0.0940          0.0379        -0.0043          0.0546                2625              70  188580300.0  0.0599            0.0741
+== ETAPE event : python -X utf8 code/event_study_v1.py (DEBUT 2026-12-13T20:03:59Z)
+-- ETAPE event code 0 durée 15 s
+18   cricket    post6_12 -0.0251  0.0772
+19   cricket   post12_24 -0.0282  0.0350
+20   cricket   post24_48  0.0426  0.0996
+21   cricket   post48_72  0.0704  0.0731
+22  football  pre-24_-13  0.0069  0.0630
+23  football   pre-12_-7 -0.0055  0.1141
+24  football    pre-6_-4 -0.0117  0.1207
+25  football    pre-3_-1 -0.1553  0.0929
+26  football      during -0.3188  0.1316
+27  football     post0_3 -0.1640  0.1045
+28  football     post3_6 -0.1326  0.1182
+29  football    post6_12 -0.0756  0.1431
+30  football   post12_24 -0.1077  0.0907
+31  football   post24_48 -0.0688  0.0719
+32  football   post48_72 -0.0206  0.0515
+== ETAPE x_main : python -X utf8 code/ext_analysis_v1.py main data/pull/flex_country_hour_expansion_v1.csv results/expansion/ext_v1 (DEBUT 2026-12-13T20:04:14Z)
+-- ETAPE x_main code 0 durée 131 s
+main
+cricket_only
+football_only
+drop_India
+drop_Bangladesh
+drop_Pakistan
+drop_Egypt
+top_attention_only
+exclude_qualifiers
+football_espn_verified_only
+exploratory_outcome_OK_submissions
+exploratory_outcome_rated_problem_rating_sum
+{"order": ["during", "p24", "p72"], "beta": [-0.16938519064723404, -0.05075222184802863, 0.012493514922986568], "se": [0.020439515759097582, 0.021291772061471308, 0.02774261466662729], "loss_subs": [-3390.851951937488, -4181.738659824573, 1820.7391033170147], "counterfactual_subs": [21761.8521261469, 84503.73865899743, 144826.26240713245], "clusters": 70, "ratio_post24_to_during_levels": 1.2332412972011895, "ratio_total24_to_during_levels": 2.2332412972011895, "ratio_total72_to_during_levels": 1.6962850605018347, "baseline_per_hour_during": 4.237120741072216, "baseline_per_hour_p24": 1.9791956777917705}
+== ETAPE x_event : python -X utf8 code/ext_analysis_v1.py event data/pull/flex_country_hour_expansion_v1.csv results/expansion/ext_v1 (DEBUT 2026-12-13T20:06:25Z)
+-- ETAPE x_event code 0 durée 24 s
+== ETAPE x_wild : python -X utf8 code/ext_analysis_v1.py wild data/pull/flex_country_hour_expansion_v1.csv results/expansion/ext_v1 (DEBUT 2026-12-13T20:06:49Z)
+-- ETAPE x_wild code 0 durée 81 s
+{'sample': 'all', 'term': 'during', 'est': np.float64(-0.16938519064723404), 'cluster_se': np.float64(0.020439515759097582), 'wild_p': 0.0038003800380038005, 'n_weights': 9999, 'clusters': 70}
+{'sample': 'all', 'term': 'post0_24', 'est': np.float64(-0.05075222184802863), 'cluster_se': np.float64(0.021291772061471308), 'wild_p': 0.0334033403340334, 'n_weights': 9999, 'clusters': 70}
+{'sample': 'all', 'term': 'post24_72', 'est': np.float64(0.012493514922986568), 'cluster_se': np.float64(0.02774261466662729), 'wild_p': 0.7644764476447645, 'n_weights': 9999, 'clusters': 70}
+{'sample': 'cricket', 'term': 'during', 'est': np.float64(-0.14760349153844757), 'cluster_se': np.float64(0.011706666927340723), 'wild_p': 0.1388888888888889, 'n_weights': 1296, 'clusters': 4}
+{'sample': 'cricket', 'term': 'post0_24', 'est': np.float64(-0.020190145972051553), 'cluster_se': np.float64(0.01541819629116515), 'wild_p': 0.37037037037037035, 'n_weights': 1296, 'clusters': 4}
+{'sample': 'cricket', 'term': 'post24_72', 'est': np.float64(0.05018136253572362), 'cluster_se': np.float64(0.03360243653174046), 'wild_p': 0.3888888888888889, 'n_weights': 1296, 'clusters': 4}
+{'sample': 'football', 'term': 'during', 'est': np.float64(-0.17051032295093518), 'cluster_se': np.float64(0.05576561179802445), 'wild_p': 0.0116011601160116, 'n_weights': 9999, 'clusters': 67}
+{'sample': 'football', 'term': 'post0_24', 'est': np.float64(-0.07955729920774493), 'cluster_se': np.float64(0.036651684780215896), 'wild_p': 0.052005200520052, 'n_weights': 9999, 'clusters': 67}
+{'sample': 'football', 'term': 'post24_72', 'est': np.float64(-0.03478490237747069), 'cluster_se': np.float64(0.03579750134135807), 'wild_p': 0.36523652365236525, 'n_weights': 9999, 'clusters': 67}
+{'sample': 'all', 'term': 'during_ok', 'est': np.float64(-0.191420200838869), 'cluster_se': np.float64(0.02071607779135591), 'wild_p': 0.0014001400140014, 'n_weights': 9999, 'clusters': 70}
+{'sample': 'all', 'term': 'during_rsum', 'est': np.float64(-0.1425526539992128), 'cluster_se': np.float64(0.023215708920078286), 'wild_p': 0.0027002700270027003, 'n_weights': 9999, 'clusters': 70}
+== ETAPE x_split : python -X utf8 code/ext_analysis_v1.py split data/pull/flex_country_hour_expansion_v1.csv results/expansion/ext_v1 (DEBUT 2026-12-13T20:08:10Z)
+-- ETAPE x_split code 0 durée 59 s
+{'sample': 'all', 'test': 'post0_24_win_minus_nowin', 'est': np.float64(-0.042239124375289885), 'cluster_se': 0.03294720194927649, 'wild_p': 0.41294129412941294, 'n_weights': 9999, 'clusters': 70, 'b_win': np.float64(-0.07446679373452907), 'se_win': np.float64(0.025511272639885514), 'b_nowin': np.float64(-0.03222766935923918), 'se_nowin': np.float64(0.027080528795227904)}
+{'sample': 'all', 'test': 'post24_72_win_minus_nowin', 'est': np.float64(-0.0719120123553424), 'cluster_se': 0.017078892327066865, 'wild_p': 0.0673067306730673, 'n_weights': 9999, 'clusters': 70, 'b_win': np.float64(-0.02712633584898048), 'se_win': np.float64(0.025893379172204595), 'b_nowin': np.float64(0.04478567650636192), 'se_nowin': np.float64(0.027240355661637343)}
+{'sample': 'football', 'test': 'post0_24_win_minus_nowin', 'est': np.float64(-0.018466135696470543), 'cluster_se': 0.0807024227361565, 'wild_p': 0.8306830683068307, 'n_weights': 9999, 'clusters': 67, 'b_win': np.float64(-0.08913737169844786), 'se_win': np.float64(0.07094728654306694), 'b_nowin': np.float64(-0.07067123600197732), 'se_nowin': np.float64(0.04086906701625932)}
+{'sample': 'football', 'test': 'post24_72_win_minus_nowin', 'est': np.float64(-0.08339882078042474), 'cluster_se': 0.060495084759721145, 'wild_p': 0.18021802180218022, 'n_weights': 9999, 'clusters': 67, 'b_win': np.float64(-0.09197834657471993), 'se_win': np.float64(0.06099913237629326), 'b_nowin': np.float64(-0.008579525794295186), 'se_nowin': np.float64(0.03562023924218463)}
+{'sample': 'cricket', 'test': 'post0_24_win_minus_nowin', 'est': np.float64(-0.05813725759262542), 'cluster_se': 0.03916927120243747, 'wild_p': 0.3425925925925926, 'n_weights': 1296, 'clusters': 4, 'b_win': np.float64(-0.04956928685089633), 'se_win': np.float64(0.01687116414772314), 'b_nowin': np.float64(0.008567970741729092), 'se_nowin': np.float64(0.023467443223639847)}
+{'sample': 'cricket', 'test': 'post24_72_win_minus_nowin', 'est': np.float64(-0.07713569509071305), 'cluster_se': 0.006070404191245573, 'wild_p': 0.1388888888888889, 'n_weights': 1296, 'clusters': 4, 'b_win': np.float64(0.014021423127861202), 'se_win': np.float64(0.023845897284728978), 'b_nowin': np.float64(0.09115711821857425), 'se_nowin': np.float64(0.01793490073370554)}
+== ETAPE n_fresh_r1_numbers : python -X utf8 code/fresh_r1_numbers.py (DEBUT 2026-12-13T20:09:09Z)
+-- ETAPE n_fresh_r1_numbers code 0 durée 1 s
+ "LV_R2_CI": "[1.3, 7.4]",
+ "LV_D_ABS": "925",
+ "LV_P24_ABS": "1,698",
+ "LV_PRE_MULT": "1.9",
+ "LV_WEEK_MULT": "1.7",
+ "LV_T24_PCT_NEG": "98",
+ "LV_SHARE_T24_NEG": 0.985,
+ "LV_SHARE_T72_NEG": 0.805,
+ "RIG_CI": "[−0.198, −0.029]",
+ "DC_CI": "[−0.120, +0.223]",
+ "DC_SD": "0.086",
+ "DC_BOOT_P": "0.52",
+ "DC_NB": 999,
+ "RIG_NB": 999
+}
+== ETAPE n_fresh_r2_checks : python -X utf8 code/fresh_r2_checks.py (DEBUT 2026-12-13T20:09:10Z)
+-- ETAPE n_fresh_r2_checks code 0 durée 24 s
+first {"spill": {"beta": [-0.1506, -0.0637, 0.0107], "se": [0.0575, 0.0349, 0.0492], "r1": [1.39, -0.16, 5.66], "r2": [2.39, 0.84, 6.66], "p24": [-1445, -3127, 107], "share": 0.9649}, "week": {"beta": [-0.1693, -0.0685, 0.0245], "se": [0.0315, 0.0418, 0.0167], "r1": [1.66, -0.31, 4.59], "r2": [2.66, 0.69, 5.59], "p24": [-1551, -3541, 299], "share": 0.9493}}
+second {"spill": {"beta": [-0.1628, -0.0376, 0.0205], "se": [0.0214, 0.0196, 0.0267], "r1": [0.76, -0.01, 1.29], "r2": [1.76, 0.99, 2.29], "p24": [-3099, -6396, 40], "share": 0.97355}, "week": {"beta": [-0.1541, -0.0408, 0.015], "se": [0.016, 0.0151, 0.0151], "r1": [1.09, 0.36, 1.72], "r2": [2.09, 1.36, 2.72], "p24": [-3347, -5863, -960], "share": 0.99745}}
+== ETAPE n_fresh_r2_numbers : python -X utf8 code/fresh_r2_numbers.py (DEBUT 2026-12-13T20:09:34Z)
+-- ETAPE n_fresh_r2_numbers code 0 durée 0 s
+ "R2_MIN": "1.3",
+ "R2_MAX": "2.8",
+ "S2_FB_PRE_MIN": "5.6",
+ "S2_FB_PRE_MAX": "9.4",
+ "LOGIDX_D_CI": "[−0.88, −0.12]",
+ "LOGIDX_P24_CI": "[−3.73, −0.16]",
+ "LOGIDX_P72_CI": "[−4.08, +4.87]",
+ "EX_D_BOOT_PCT_CI": "[−20.8, −9.4]",
+ "BOOT_WIDTH_RATIO": "2.0",
+ "EX_N_CAPPED": 36,
+ "EX_NOMINAL": "11,920",
+ "EX_N_FULL": 37,
+ "EX_OVERLAP": "1,750",
+ "EX_OVERLAP_PCT": "62"
+}
+== ETAPE n_fresh_r3_numbers : python -X utf8 code/fresh_r3_numbers.py (DEBUT 2026-12-13T20:09:34Z)
+-- ETAPE n_fresh_r3_numbers code 0 durée 0 s
+ "S2_SUB_ALL": {
+  "cricket_only": -13.7,
+  "football_only": -15.7,
+  "drop_India": -15.6,
+  "drop_Bangladesh": -16.0,
+  "drop_Pakistan": -15.5,
+  "drop_Egypt": -15.1,
+  "top_attention_only": -12.8,
+  "exclude_qualifiers": -16.0,
+  "football_espn_verified_only": -15.8
+ },
+ "S1_MATCH_HOURS_USED": 2736,
+ "S2_MATCH_HOURS_USED": 3827,
+ "MATCH_HOURS_BUILT": 5136
+}
+== ETAPE n_fresh_r4_numbers : python -X utf8 code/fresh_r4_numbers.py (DEBUT 2026-12-13T20:09:34Z)
+-- ETAPE n_fresh_r4_numbers code 0 durée 0 s
+{'S2_SPILL_R2_CI2': '[0.99, 2.3]', 'S2_PRE_R2': '2.1', 'S2_WKPRE_R2': '2.1'}
+== ETAPE n_fresh_r5_text_numbers : python -X utf8 code/fresh_r5_text_numbers.py (DEBUT 2026-12-13T20:09:34Z)
+-- ETAPE n_fresh_r5_text_numbers code 0 durée 1 s
+{'EX_ES_PREBIN_MIN': '+2', 'EX_ES_PREBIN_MAX': '+4', 'EX_ES_PREBIN_ALLPOS': True, 'EX_ES_PREBIN_ALLINSIG': True, 'S1_SHARE_BD': '21', 'DC_SAMEPOP': '+0.07', 'WL_P24_S1': '0.25', 'WL_P24_S2': '0.41'} [np.float64(2.13), np.float64(4.01), np.float64(3.27)]
+== ETAPE n_fresh_r6_numbers : python -X utf8 code/fresh_r6_numbers.py (DEBUT 2026-12-13T20:09:35Z)
+-- ETAPE n_fresh_r6_numbers code 0 durée 1 s
+ "S1_R2_WITHPRE": "2.8",
+ "S2_PRE_NET": "+931",
+ "S2_R2_WITHPRE": "1.0",
+ "CT_CRICKET_PCT": "12.5",
+ "CT_CRICKET_WILD": "0.035",
+ "DC_CRICKET_S1": "−0.01",
+ "DC_CRICKET_S2": "+0.01",
+ "CT_FOOTBALL_PCT": "2.5",
+ "CT_FOOTBALL_WILD": "0.59",
+ "DC_FOOTBALL_S1": "+0.24",
+ "DC_FOOTBALL_S2": "+0.15",
+ "S1_PRE3_P": "0.002",
+ "S2_PRE_R2_WITHPRE": "1.8",
+ "S2_WKPRE_R2_WITHPRE": "2.0"
+}
+== ETAPE n_fresh_close_numbers : python -X utf8 code/fresh_close_numbers.py (DEBUT 2026-12-13T20:09:36Z)
+-- ETAPE n_fresh_close_numbers code 0 durée 0 s
+"S2_WEEK_P": "15.6",
+"S2_WEEK_P_CI": "[5.3, 52.8]",
+"S2_WEEK_T": "29.9",
+"S2_WEEK_T_CI": "[18.3, 72.8]",
+"S2_WEEK_RATIO": "2.1",
+"S2_SPILL_D": "15.0",
+"S2_SPILL_D_CI": "[11.0, 21.0]",
+"S2_SPILL_P": "11.5",
+"S2_SPILL_P_CI": "[0.1, 52.0]",
+"S2_SPILL_T": "26.5",
+"S2_SPILL_T_CI": "[11.3, 70.7]",
+"S2_SPILL_RATIO": "1.8",
+"N_CELLS_T_EXCL0": "7",
+"N_CELLS_P_EXCL0": "5"
+}
+== ETAPE n_fresh_ext_numbers : python -X utf8 code/fresh_ext_numbers.py (DEBUT 2026-12-13T20:09:36Z)
+-- ETAPE n_fresh_ext_numbers code 0 durée 1 s
+ "EX_ES_P1224_CI": "[−4.7, +6.4]",
+ "EX_ES_P2448": "+3.6",
+ "EX_ES_P2448_CI": "[−2.7, +10.4]",
+ "EX_ES_P4872": "+3.0",
+ "EX_ES_P4872_CI": "[−2.9, +9.2]",
+ "EX_SPLIT_P24": "−0.042",
+ "EX_SPLIT_P24_W": "0.41",
+ "EX_SPLIT_P72": "−0.072",
+ "EX_SPLIT_P72_W": "0.07",
+ "EX_ELIG": "49,750",
+ "EX_USERS": "9,515",
+ "EX_PULLED": "1,255,798",
+ "EX_SHARE_IN": "32",
+ "EX_SHARE_BD": "22"
+}
+== ETAPE n_fresh1209_support_v1 : python -X utf8 code/fresh1209_support_v1.py (DEBUT 2026-12-13T20:09:37Z)
+-- ETAPE n_fresh1209_support_v1 code 0 durée 7 s
+  "p24_hours": 29578,
+  "p24_share_no_within_date_contrast": 0.0253,
+  "p24_obs_subs": 80322.0,
+  "p72_hours": 56830,
+  "p72_share_no_within_date_contrast": 0.5054,
+  "p72_obs_subs": 146647.0,
+  "none_hours": 120345,
+  "none_share_no_within_date_contrast": 0.8294,
+  "none_obs_subs": 248405.0,
+  "hours_in_two_or_more_windows": 2603,
+  "share_treated_hours_in_two_or_more_windows": 0.0288,
+  "share_treated_hours_in_windows_of_two_or_more_matches": 0.0299,
+  "share_p24_hours_in_windows_of_two_or_more_matches": 0.0543
+ }
+}
+== ETAPE n_fresh1209_numbers : python -X utf8 code/fresh1209_numbers.py (DEBUT 2026-12-13T20:09:44Z)
+-- ETAPE n_fresh1209_numbers code 0 durée 0 s
+{
+ "S1_D_PAIRS_PCT_CI": "[−26.0, −3.1]",
+ "S2_D_PAIRS_PCT_CI": "[−20.1, −10.1]",
+ "S1_P24_NOCONTRAST_PCT": "3.5",
+ "S1_P72_NOCONTRAST_PCT": "50",
+ "S1_P24_MULTI_PCT": "7.8",
+ "S2_P24_NOCONTRAST_PCT": "2.5",
+ "S2_P72_NOCONTRAST_PCT": "51",
+ "S2_P24_MULTI_PCT": "5.4"
+}
+== ETAPE n_fresh1209_r2_ties : python -X utf8 code/fresh1209_r2_ties.py (DEBUT 2026-12-13T20:09:44Z)
+-- ETAPE n_fresh1209_r2_ties code 0 durée 1 s
+{'n_events': 3814, 'n_p24_hours': 91500, 'n_tied': 3880, 'ES_TIE_PCT': '4'}
+== ETAPE n_fresh1209_r4_holm : python -X utf8 code/fresh1209_r4_holm.py (DEBUT 2026-12-13T20:09:45Z)
+-- ETAPE n_fresh1209_r4_holm code 0 durée 1 s
+{'S1_HOLMMAX_D': '0.14', 'S1_HOLMMAX_P24': '0.20', 'S2_HOLMMAX_D': '0.03', 'S2_HOLMMAX_P24': '0.17'}
+{'S1': {'p': [0.0225022502250225, 0.0391039103910391, 0.9290929092909292], 'holm6_upper': [0.13501350135013498, 0.19551955195519552, 1.0]}, 'S2': {'p': [0.0038003800380038, 0.0334033403340334, 0.7644764476447645], 'holm6_upper': [0.0228022802280228, 0.16701670167016702, 1.0]}}
+== ETAPE n_ext1210_numbers : python -X utf8 code/ext1210_numbers.py (DEBUT 2026-12-13T20:09:46Z)
+-- ETAPE n_ext1210_numbers code 0 durée 0 s
+ "S1_X_TMAX": "50.0",
+ "S1_X_NT9": 8,
+ "S1_X_NT9_WORD": "eight",
+ "S1_X_NNET_WORD": "one",
+ "S1_X_PREDROP_MIN": "−8.9",
+ "S1_X_PREDROP_MAX": "2.4",
+ "S2_X_TMIN": "18.0",
+ "S2_X_TMAX": "53.6",
+ "S2_X_NT9": 6,
+ "S2_X_NT9_WORD": "six",
+ "S2_X_NNET_WORD": "none",
+ "S2_X_PREDROP_MIN": "1.3",
+ "S2_X_PREDROP_MAX": "4.4",
+ "PARTIAL": false
+}
+== ETAPE n_eb71_numbers : python -X utf8 code/eb71_numbers.py (DEBUT 2026-12-13T20:09:46Z)
+-- ETAPE n_eb71_numbers code 0 durée 1 s
+ "S2_V7_FB_CP24_ABS": "7.6",
+ "V7_ES_PREBIN_MIN": "−1.7",
+ "V7_ES_PREBIN_MAX": "+4.0",
+ "S2_V7_FBP_PREDROP": "67.2",
+ "V7_MDE_NET_PRE": "121",
+ "V7_MDE_NET_FBP": "178",
+ "EX_FOOTBALL_D_WILD": "0.012",
+ "EX_CRICKET_D_WILD": "0.139",
+ "WL_P24_S2": "0.413",
+ "CT_FOOTBALL_WILD": "0.590",
+ "CT_CRICKET_WILD": "0.035",
+ "DC_BOOT_P": "0.515",
+ "EX_DC_P": "0.232",
+ "PARTIAL": false
+}
+== ETAPE verify : python -X utf8 code/eb71_verify.py tables.md (DEBUT 2026-12-13T20:09:47Z)
+-- ETAPE verify code 0 durée 1 s
+II 49 point and percentile triples OK
+IV 33 point and percentile triples OK
+I III practice, V draws and VI OK
+VIII 16 rows OK
+IX OK
+== ETAPE fig : python -X utf8 code/fig_event_study_EB_v7_1.py results (DEBUT 2026-12-13T20:09:48Z)
+-- ETAPE fig code 0 durée 1 s
+wrote fig1_event_study_EB_v7_1.png
+wrote figA1_event_study_initial_EB_v7_1.png
+FIN_IN 2026-12-13T20:09:49Z
+28 /work/.ecrits.txt
+conteneur code 0 durée 405 s fin 2026-12-13T20:09:49Z
+== results/main_estimates_v1.csv
+ligne 5, colonne deltaC: '-0.010100959844467267' -> '-0.010100971012486248'
+ligne 13, colonne flex_post72_b: '-0.009053571065574324' -> '-0.009053546558466616'
+ligne 14, colonne flex_post72_b: '-0.004283598999763756' -> '-0.004283641029235606'
+RESULTAT: differe (3)
+FIN 2026-12-13T20:09:50Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

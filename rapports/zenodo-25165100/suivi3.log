@@ -1,0 +1,7 @@
+# commande : ssh sd-92569 grep -E "^(-- ETAPE|FIN|==)" work/z25165100/run_total.log
+# début    : 2026-12-13T20:03:20Z
+# ----
+== ETAPE main : python -X utf8 code/main_analysis_v1.py main 0 results/main_estimates_v1.csv (DEBUT 2026-12-13T20:03:06Z)
+# ----
+# code de sortie : 0
+# durée (s)      : 0

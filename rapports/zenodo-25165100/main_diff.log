@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 cd work/z25165100 && python3 -I compare_csv.py --rtol 1e-6 --atol 1e-9 pkg/national_team_matches_codeforces_practice_v1.4.3/results/main_estimates_v1.csv run/results/main_estimates_v1.csv
+# début    : 2026-12-13T20:10:31Z
+# ----
+ligne 5, colonne deltaC: '-0.010100959844467267' -> '-0.010100971012486248'
+ligne 13, colonne flex_post72_b: '-0.009053571065574324' -> '-0.009053546558466616'
+ligne 14, colonne flex_post72_b: '-0.004283598999763756' -> '-0.004283641029235606'
+RESULTAT: differe (3)
+# ----
+# code de sortie : 1
+# durée (s)      : 0

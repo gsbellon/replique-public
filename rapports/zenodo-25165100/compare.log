@@ -1,0 +1,63 @@
+# commande : ssh sd-92569 cat work/z25165100/compare.log
+# début    : 2026-12-13T20:10:18Z
+# ----
+== results/eb_v7_1/distributions.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/eb_v7_1/numbers_v7.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/eb_v7_1/robust_summary_v7.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/event_study_v1.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/expansion/ext_v1/event_study.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/expansion/ext_v1/levels_point.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/expansion/ext_v1/main_estimates.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/expansion/ext_v1/split.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/expansion/ext_v1/wild.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/expansion/numbers_ext.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/ext1210/numbers_ext1210.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/ext1210/robust_summary.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/figures/fig1_event_study_EB_v7_1.png
+SANS HOMOLOGUE LIVRE
+== results/figures/figA1_event_study_initial_EB_v7_1.png
+SANS HOMOLOGUE LIVRE
+== results/fresh_close/holm6_fresh1209_r4.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_close/numbers_close.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_close/numbers_fresh1209.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_close/support_fresh1209.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_close/ties_fresh1209_r2.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_r1/numbers_v2.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_r2/checks_v1.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_r2/numbers_r2.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_r3/numbers_r3.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_r4/numbers_r4.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_r5/numbers_r5_text.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/fresh_r6/numbers_r6.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/main_estimates_v1.csv
+ligne 5, colonne deltaC: '-0.010100959844467267' -> '-0.010100971012486248'
+ligne 13, colonne flex_post72_b: '-0.009053571065574324' -> '-0.009053546558466616'
+ligne 14, colonne flex_post72_b: '-0.004283598999763756' -> '-0.004283641029235606'
+RESULTAT: differe (3)
+# ----
+# code de sortie : 0
+# durée (s)      : 0

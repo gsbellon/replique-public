@@ -1,0 +1,21 @@
+# commande : ssh sd-92569 sh work/z25165100/png.sh
+# début    : 2026-12-13T20:10:30Z
+# ----
+-rw-rw-r-- 1 replab replab 103754 Dec 13 21:00 pkg/national_team_matches_codeforces_practice_v1.4.3/results/fig1_event_study.png
+-rw-rw-r-- 1 replab replab 106000 Dec 13 21:00 pkg/national_team_matches_codeforces_practice_v1.4.3/results/figA1_event_study_initial.png
+-rw-r--r-- 1 replab replab 118299 Dec 13 21:09 run/results/figures/fig1_event_study_EB_v7_1.png
+-rw-r--r-- 1 replab replab 120593 Dec 13 21:09 run/results/figures/figA1_event_study_initial_EB_v7_1.png
+e6e0b6cd60c366ffa41a3eed4c33a0c7b28290c92414177fba6d96eb7fe7a439  pkg/national_team_matches_codeforces_practice_v1.4.3/results/fig1_event_study.png
+c493903222fb5b1b59865c29fc251d046aca414cd30a7b9fc247dc7f4b3a0275  pkg/national_team_matches_codeforces_practice_v1.4.3/results/figA1_event_study_initial.png
+de1e37e3257a995b64aa721e95ab69c21060b31482e8ce0c87ed5d409665dd39  run/results/figures/fig1_event_study_EB_v7_1.png
+b7508586cd44604716cc3efc25d4fbe71cc233768fb8cf93f1c121f6bd0511a9  run/results/figures/figA1_event_study_initial_EB_v7_1.png
+pkg/national_team_matches_codeforces_practice_v1.4.3/results/fig1_event_study.png run/results/figures/fig1_event_study_EB_v7_1.png differ: byte 137, line 3
+cmp fig1 code 1
+pkg/national_team_matches_codeforces_practice_v1.4.3/results/figA1_event_study_initial.png run/results/figures/figA1_event_study_initial_EB_v7_1.png differ: byte 137, line 3
+cmp figA1 code 1
+paquet livré : lignes de MANIFEST_SHA256 des PNG
+e6e0b6cd60c366ffa41a3eed4c33a0c7b28290c92414177fba6d96eb7fe7a439  results/fig1_event_study.png
+c493903222fb5b1b59865c29fc251d046aca414cd30a7b9fc247dc7f4b3a0275  results/figA1_event_study_initial.png
+# ----
+# code de sortie : 0
+# durée (s)      : 0

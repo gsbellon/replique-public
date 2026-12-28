@@ -1,0 +1,114 @@
+# commande : ssh sd-92569 cd work/z25165100/pkg/national_team_matches_codeforces_practice_v1.4.3/code && sed -n 200,245p main_analysis_v1.py && echo ======= && sed -n 1,40p ext_analysis_v1.py && echo ===== && grep -nE "sys.argv|seed|NPROC|FAST" ext_analysis_v1.py
+# début    : 2026-12-13T20:01:13Z
+# ----
+    fx = Flex.__new__(Flex); fx.F = F; fx.pulled = None
+    try:
+        br = Rigid.fit(df, Rigid.treat(df, E))[0]; bf = fx.fit(E)[0]
+        return [br, *bf, br - bf[0]]
+    except Exception:
+        return [np.nan]*5
+
+if __name__ == '__main__':
+    part, out = sys.argv[1], sys.argv[3]
+    lo, hi = (map(int, sys.argv[2].split('-')) if '-' in sys.argv[2] else (1, int(sys.argv[2])))
+    cells = R+'data/pull/flex_country_hour_v1.csv' if sys.argv[1] != 'validate' else R+'research_notes/pilot/flex_country_hour_active.csv'
+    _E, _rig, _flex = setup(cells)
+    if part == 'validate':  # SE-only check against frozen scripts on pilot cells
+        fx = Flex(R+'research_notes/pilot/flex_country_hour_active.csv'); fx.F = fx.F.rename(columns={'hour_utc_index':'h'})
+        df = _rig.df; T = Rigid.treat(df, _E); print('rigid SE', round(Rigid.fit(df, T)[1], 4), 'treated cells', int(T.sum()))
+        r = fx.fit(_E); print('flex SE', np.round(r[1], 4), 'treated hours', r[2]); sys.exit()
+    if part in ('placebo', 'boot'):
+        with Pool(4) as p: res = p.map(one_draw if part == 'placebo' else one_boot, range(lo, hi+1))
+        pd.DataFrame(res, columns=['rigid','flex_during','flex_post24','flex_post72','deltaC']).to_csv(out, index=False); sys.exit()
+    # ---- main ----
+    L = []
+    def run(label, E, drop=(), rig=None, outcome='n'):
+        rg = rig or _rig; df = rg.data(drop)
+        br, ser, ntr, ncr = Rigid.fit(df, Rigid.treat(df, E[~E.country.isin(drop)]))
+        bf, sef, nth, ncf, nsub = _flex.fit(E, drop, outcome)
+        L.append(dict(spec=label, rigid_b=br, rigid_se=ser, rigid_treated_cells=ntr, rigid_countries=ncr,
+                      flex_during_b=bf[0], flex_during_se=sef[0], flex_post24_b=bf[1], flex_post24_se=sef[1],
+                      flex_post72_b=bf[2], flex_post72_se=sef[2], flex_treated_hours=nth, flex_countries=ncf, flex_subs=nsub,
+                      deltaC=br-bf[0], deltaC_se_approx=float(np.sqrt(ser**2+sef[0]**2))))
+        print(label, 'done', flush=True)
+    run('main', _E)
+    run('cricket_only', _E[_E.sport == 'cricket']); run('football_only', _E[_E.sport == 'football'])
+    run('drop_India', _E, drop=('India',))
+    for c in ('Bangladesh','Pakistan','Egypt'): run(f'drop_{c}', _E, drop=(c,))
+    run('top_attention_only', _E[_E.top]); run('exclude_qualifiers', _E[~_E.qual])
+    G2 = pd.read_csv(R+'data/events/national_team_matches_kickoff_utc_v2.csv', parse_dates=['kick'])
+    bad = set((int(k.value//10**9)) for k in G2.kick[G2.kick_src != 'espn_api'])
+    run('football_espn_verified_only', _E[~_E.t0.isin(bad)])
+    import os; os.environ['MINMEAN'] = '0.5'; ra = Rigid(R+'research_notes/pilot/football_contest_country_active.csv')
+    run('rigid_active_users_same_population', _E, rig=ra)
+    os.environ['MINMEAN'] = '2'
+    run('exploratory_outcome_OK_submissions', _E, outcome='ok')
+    run('exploratory_outcome_rated_problem_rating_sum', _E, outcome='rsum')
+    pd.DataFrame(L).to_csv(out, index=False); print(pd.DataFrame(L).round(4).to_string())
+=======
+"""Expansion-sample analyses (NOT pre-registered extension; plan data/pull/expansion_plan_v1.md, deviation record
+data/pull/pap_deviation_2026-12-01_expansion.md). Same estimators and code paths as the v2 analyses, applied to a different
+practice-side cell file. The contest side and its data are unchanged.
+Usage: python -X utf8 ext_analysis_v1.py <mode> <cells.csv> <outdir>
+modes: main | event | wild | split | levels | placebo | boot | split_placebo
+Validation: running 'main' with data/pull/flex_country_hour_v1.csv must reproduce results/main_estimates_v1.csv."""
+import os, sys, json, pathlib, importlib.util
+os.environ.setdefault('FAST', '1')
+MODE, CELLS, OUTD = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
+HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent
+sys.argv = sys.argv[:1] + ['x', '0', 'x']; sys.path.insert(0, str(HERE))
+import main_analysis_v1 as ma
+ma.R = str(ROOT).replace('\\', '/') + '/'
+import outcome_split_inference_v1 as osi; osi.R = ma.R
+import event_study_v1 as es; es.R = ma.R
+import numpy as np, pandas as pd
+spec = importlib.util.spec_from_file_location('dg', HERE / 'fresh_r1_diagnostics.py'); dg = importlib.util.module_from_spec(spec); spec.loader.exec_module(dg)
+spec2 = importlib.util.spec_from_file_location('fi', HERE / 'fresh_r1_inference.py'); fi = None
+OUTD.mkdir(parents=True, exist_ok=True); gs = ma.gs
+V1CELLS = ROOT / 'data/pull' / 'flex_country_hour_v1.csv'
+
+def pulled_sets(E):
+    P = {}
+    for c, g in E.groupby('country'):
+        hs = set()
+        for h0, d in zip(g.h0, g.flex_h): hs.update(range(h0 - 768, h0 + d + 769))
+        P[c] = hs
+    return P
+
+def clean_rigid(df):
+    df = df[df.groupby(['country', 'year']).n.transform('sum') > 0]
+    return df[df.groupby('contest_id').n.transform('sum') > 0].reset_index(drop=True)
+
+def xbuild_main(D, E):
+    lab = {}
+    for c, h0, d in zip(E.country, E.h0, E.flex_h):
+        for h in range(h0, h0 + d): lab[(c, h)] = 'during'
+    for c, h0, d in zip(E.country, E.h0, E.flex_h):
+        for h in range(h0 + d, h0 + d + 24): lab.setdefault((c, h), 'post0_24')
+    for c, h0, d in zip(E.country, E.h0, E.flex_h):
+=====
+8:os.environ.setdefault('FAST', '1')
+9:MODE, CELLS, OUTD = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
+11:sys.argv = sys.argv[:1] + ['x', '0', 'x']; sys.path.insert(0, str(HERE))
+52:def _placebo(seed):
+53:    rng = np.random.default_rng(seed); Es = ma.shift_events(_E, rng)
+54:    try: bf = _fx.fit(Es)[0]; return [seed, *bf]
+55:    except Exception: return [seed, np.nan, np.nan, np.nan]
+57:def _boot(seed):
+58:    rng = np.random.default_rng(seed); pick = rng.choice(_cs, len(_cs), replace=True)
+62:    try: bf = fx.fit(E)[0]; return [seed, *bf]
+63:    except Exception: return [seed, np.nan, np.nan, np.nan]
+65:def _levels(seed):
+66:    rng = np.random.default_rng(seed); cs = sorted(set(_F.country)); pick = rng.choice(cs, len(cs), replace=True)
+69:    out = [seed]
+76:def _split_placebo(seed):
+77:    rng = np.random.default_rng(10_000 + seed); Es = ma.shift_events(_Es_res, rng); row = [seed]
+92:    NP = int(os.environ.get('NPROC', '6'))
+144:        seeds = range(1, n + 1) if MODE in ('placebo', 'boot') else (range(n) if MODE == 'split_placebo' else [20261201 + s for s in range(n)])
+147:        with Pool(NP, initializer=init, initargs=(CELLS,)) as pool: rows = pool.map(fn, seeds, chunksize=4)
+148:        cols = {'placebo': ['seed', 'flex_during', 'flex_post24', 'flex_post72'], 'boot': ['seed', 'flex_during', 'flex_post24', 'flex_post72'],
+149:                'levels': ['seed'] + [f'{s}_{t}' for s in ('main', 'pre', 'week') for t in ('d', 'p24', 'p72')],
+150:                'split_placebo': ['seed'] + [f'{s}_{w}' for s in ('all', 'football', 'cricket') for w in ('post0_24', 'post24_72')]}[MODE]
+# ----
+# code de sortie : 0
+# durée (s)      : 1

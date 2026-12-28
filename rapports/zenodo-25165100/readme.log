@@ -1,0 +1,68 @@
+# commande : ssh sd-92569 cat work/z25165100/pkg/national_team_matches_codeforces_practice_v1.4.3/README.md work/z25165100/pkg/national_team_matches_codeforces_practice_v1.4.3/code/run_ext_v1.sh
+# début    : 2026-12-13T20:00:58Z
+# ----
+# Replication package: programming practice around national-team matches
+
+Data and code for Wei Zhu, *Lost, Not Postponed? Programming Practice around National-Team Matches* (manuscript, 2026). Contact: w.zhu@rug.nl (University of Groningen).
+
+Replication dataset DOI: https://doi.org/10.5281/zenodo.25165100 (reserved for this deposit). This identifier refers to the replication package, not the article.
+
+## What is here
+
+| Path | Content |
+|---|---|
+| `data/events/` | national-team football matches 2010–2025 with kickoff times in UTC (`national_team_matches_kickoff_utc_v2.csv`; `_v2_scores.csv` adds scores; the first version is kept for the frozen pilot code) and South Asian international cricket matches (`cricket_matches_kickoff_utc.csv`, `cricket_results_espn.csv`) |
+| `data/pull/` | practice counts by country and UTC hour (`h` = hours since 1970-01-01 UTC): `n` submissions, `ok` accepted, `nr` with a rated problem, `rsum` sum of problem ratings. Initial sample `flex_country_hour_v1.csv`, larger sample `flex_country_hour_expansion_v1.csv`; sampled users per country; the larger sample's pull script, plan, frame counts and log; the record of deviations from the analysis plan |
+| `research_notes/pilot/` | rated-contest participants by contest and country (`football_contest_country_v3.csv`, `..._active.csv`), the pilot practice counts and the match-window file used by the pull |
+| `research_notes/identification/` | the analysis plan (v0.2, in Chinese) frozen on 2026-12-01 and its freeze record with SHA-256 hashes of the plan and the three frozen scripts |
+| `code/` | estimation, inference, number and figure scripts (see run order below) |
+| `results/` | estimates and draw files used in the article, so all numbers can be checked without re-running; `results/fig1_event_study.png` is Figure 1 and `results/figA1_event_study_initial.png` Figure 2 |
+| `MANIFEST_SHA256.txt` | SHA-256 of every file |
+
+Privacy: all counts are aggregates of public Codeforces API records. User names were held only in memory during the pulls and are not stored anywhere in this package; no individual submissions are included. The code of the initial sample's original in-browser draw was not kept, so that draw cannot be repeated; `data/pull/expansion_pull_v1.py` re-implements the sampling rule for the larger sample.
+
+## Software
+
+Python 3.14.2 and psutil 7.2.2 (Windows) with NumPy 2.5.2, SciPy 1.18.0, pandas 3.0.5 and Matplotlib 3.11.1 (versions used for the final runs; the earliest runs used a Linux cloud container). Run every script from the package root with `python -X utf8 code/<script>.py ...`. Scripts that read the project root use the folder above `code/`; `P1_ROOT` overrides it. Bootstrap scripts take a worker count; set `OMP_NUM_THREADS=1` (they do so themselves).
+
+## Run order
+
+1. Events and internally planned analysis (initial sample): `build_flex_events_v1.py`, `main_analysis_v1.py <main|placebo|boot> <n_draws> <out_prefix>`, `event_study_v1.py`, `build_cricket_results_v1.py` (needs an ESPN export that is not redistributed; its output `cricket_results_espn.csv` is included), `outcome_split_v1.py`, `outcome_split_inference_v1.py <wild|placebo>`, `make_tables_v1.py`.
+2. Inference repairs and conversion to submissions lost: `fresh_r1_diagnostics.py <B> <out_json>`, `fresh_r1_inference.py <boot|wild>`, `fresh_r1_numbers.py`.
+3. Larger sample (not pre-registered): `expansion_pull_v1.py` (queries the Codeforces API; not needed to reproduce the results), `bash code/run_ext_v1.sh`, `fresh_ext_numbers.py`.
+4. Checks and numbers added in review: `fresh_r2_binned_levels.py <out_json>`, `fresh_r2_checks.py`, `fresh_r2_numbers.py`, `fresh_r3_numbers.py`, `fresh_r4_numbers.py`, `fresh_r5_table2_boot.py <first|second> 999 <workers>`, `fresh_r5_numbers.py`, `fresh_r5_text_numbers.py`, `fresh_r6_numbers.py`.
+5. Table 2 (submissions lost per 100 expected match-hour submissions, pairs bootstrap): `fresh_close_table2_additive.py point 0 1`, then `... first 999 <workers>` and `... second 999 <workers>`, then `fresh_close_numbers.py`.
+6. After step 8, run fig_event_study_EB_v7_1.py results to produce Figures 1 and 2 under results/figures/ (`fig1_event_study_AEL_v2.py` draws the earlier two-sample figure).
+7. Numbers added in the December 2026 review: `fresh1209_support_v1.py` (identifying-support shares), `fresh1209_numbers.py`, `fresh1209_r2_ties.py` (event-study tie share), `fresh1209_r4_holm.py` (six-test Holm upper bounds, rounded up).
+8. Robustness checks added after an external assessment of 10 December 2026 (not pre-registered; `data/pull/pap_deviation_2026-12-10_external.md`): `ext1210_factcheck.py` and `ext1210_factcheck_c1.py` (descriptive checks), `ext1210_robust.py point 0 1` then `ext1210_robust.py <initial|larger> 999 <workers>` (pairs bootstrap, resumable; `EXT_IDLE=1` runs it at low priority on Windows), `ext1210_es_week.py` (event study with country-by-week effects; catch-up ratio intervals), `ext1210_numbers.py` (numbers for Tables II and IV). Outputs in `results/ext1210/`.
+9. For the four extra rows of Table II, run ext1211_robust.py point 0 1 and ext1211_robust.py larger 999 <workers> in a working copy. Create results/ext1211 first. Copy robust_point.csv, coef_point.csv and robust_larger.csv from that directory to results/eb_v7_1. Run eb71_numbers.py. The release already contains these three CSVs and their summary. Compare draws by seed because run order varies.
+10. To reproduce Tables V to VIII, use eb71_checks.py and eb71_matched.py (save its console output as contest.txt in results/eb_v7_1). The Windows scripts also use psutil for idle priority. Use matched.csv for identical support. The common rows in sensitivity.csv record the first pass only. Use contest.txt for exposure shares in the fitted sample. The historical treated_pairs calculation in ext1210 is superseded. Table IX combines outcome_split_v1.csv and outcome_split_inference_v1.csv with expansion/ext_v1/split.csv and the restricted row of main_estimates_v1.csv.
+11. Run eb71_followup.py to reproduce followup.txt (observed and fitted bin totals, influence by country presence and endpoint tests), eb71_paired.py for matching seeds across specifications and the enumerated cricket test, eb71_leads.py for the clustered intervals on the lead coefficients and eb71_horizons.py for the timing checks. Wald tests use the full country-cluster covariance matrix. The conditional delta diagnostics hold bin counts fixed and include the derivative of the denominator. The article reports the timing profile in points and uses country pairs intervals in its loss tables. For a cross-check, run eb71_verify.py tables.md to compare rounded estimates to stored results and to generate distributions.csv. The extract tables.md contains the table bodies for this version only. The article and review files are excluded.
+12. The frozen scripts rigid_ppml_v1.py, flex_ppml_v1.py and build_flex_events_v1.py are retained with the original freeze record. The December 13 deviation record supplies the outcome missing in the December 11 note. No fresh collection is required. Treat legacy scripts and logs as provenance for historical steps. Start from the retained aggregates. Full collection cannot be reconstructed from current public lists.
+
+The optional eb71_utc.py diagnostic did not converge. It is included only to document the attempted check and has no role in the reported estimates. The article tables use the 70-country practice bootstrap for shortfalls and the joint 76-country draw frame for contrasts and planned ratios. Use the exact mean 5136/1780 for the historical 878-case ratio and 2.885 for the updated 999-draw calculation.
+
+## Licences
+
+Code: MIT. Data and results: CC BY 4.0, except Wikipedia-derived match schedules (CC BY-SA 4.0). Details in `LICENSE`. Please cite the deposit (`CITATION.cff`) and the article.
+#!/usr/bin/env bash
+# Runs all expansion-sample analyses in order; a mode whose output already exists is skipped (resumable).
+set -u
+P="${P1_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"  # project root (folder above code/); was an absolute local path until 2026-12-09
+cd "$P"
+C=data/pull/flex_country_hour_expansion_v1.csv; O=results/expansion/ext_v1; mkdir -p "$O"
+LOG="$O/run_log.txt"
+export FAST=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 NPROC=6
+for m in main:main_estimates.csv event:event_study.csv wild:wild.csv split:split.csv levels:levels_draws.csv placebo:placebo_draws.csv boot:boot_draws.csv split_placebo:split_placebo_draws.csv; do
+  mode=${m%%:*}; out=${m#*:}
+  if [ -f "$O/$out" ]; then echo "$(date -u +%FT%TZ) skip $mode" >> "$LOG"; continue; fi
+  echo "$(date -u +%FT%TZ) start $mode" >> "$LOG"
+  [ "$mode" = main ] || [ "$mode" = event ] || [ "$mode" = wild ] || [ "$mode" = split ] && export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
+  python -X utf8 code/ext_analysis_v1.py "$mode" "$C" "$O" > "$O/$mode.log" 2>&1
+  echo "$(date -u +%FT%TZ) end $mode exit=$?" >> "$LOG"
+  export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+done
+echo "$(date -u +%FT%TZ) ALL DONE" >> "$LOG"
+# ----
+# code de sortie : 0
+# durée (s)      : 0

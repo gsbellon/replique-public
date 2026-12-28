@@ -110,6 +110,8 @@ def bulletin():
     L.append("Publication : " + (pub[-1][:110] if pub else "aucune trace") + ".")
     if not suspendu and not any(l[:20] >= debut_iso and ("publication poussée" in l or "rien à publier" in l) for l in pub[-6:]):
         anomalies.append("pas de publication cette nuit")
+    if any(l[:20] >= debut_iso and "mention nouvelle" in l for l in pub[-12:]):
+        anomalies.append("un fichier publié nomme un dossier sous embargo (voir journal/publication.log)")
     jour = now.astimezone().strftime("%d/%m")
     if anomalies:
         objet = "[Réplique] %s : ANOMALIE — %s" % (jour, " ; ".join(anomalies))

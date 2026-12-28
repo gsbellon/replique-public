@@ -1,0 +1,7 @@
+# commande : ssh sd-92569 cd work/z25165100 && grep -c "RESULTAT: identique" compare.log
+# début    : 2026-12-13T20:22:30Z
+# ----
+24
+# ----
+# code de sortie : 0
+# durée (s)      : 0
