@@ -1,0 +1,88 @@
+# commande : ssh sd-92569 cd ~/work/z25642455 && sh lance_build.sh
+# début    : 2026-12-28T20:01:57Z
+# ----
+STEP 1/3: FROM docker.io/library/python@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
+STEP 2/3: COPY requirements_pin.txt /opt/requirements_pin.txt
+--> 5d9db65f5f47
+STEP 3/3: RUN pip install --no-cache-dir -r /opt/requirements_pin.txt && pip freeze > /opt/freeze.txt
+Collecting numpy==2.5.3 (from -r /opt/requirements_pin.txt (line 1))
+  Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy==1.18.1 (from -r /opt/requirements_pin.txt (line 2))
+  Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting matplotlib==3.11.2 (from -r /opt/requirements_pin.txt (line 3))
+  Downloading matplotlib-3.11.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.11.2->-r /opt/requirements_pin.txt (line 3))
+  Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib==3.11.2->-r /opt/requirements_pin.txt (line 3))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib==3.11.2->-r /opt/requirements_pin.txt (line 3))
+  Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.11.2->-r /opt/requirements_pin.txt (line 3))
+  Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib==3.11.2->-r /opt/requirements_pin.txt (line 3))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=9 (from matplotlib==3.11.2->-r /opt/requirements_pin.txt (line 3))
+  Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib==3.11.2->-r /opt/requirements_pin.txt (line 3))
+  Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.11.2->-r /opt/requirements_pin.txt (line 3))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib==3.11.2->-r /opt/requirements_pin.txt (line 3))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 96.8 MB/s  0:00:00
+Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 91.3 MB/s  0:00:00
+Downloading matplotlib-3.11.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 91.8 MB/s  0:00:00
+Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (384 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 106.8 MB/s  0:00:00
+Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 130.0 MB/s  0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 119.1 MB/s  0:00:00
+Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, pyparsing, pillow, packaging, numpy, kiwisolver, fonttools, cycler, scipy, python-dateutil, contourpy, matplotlib
+
+Successfully installed contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 kiwisolver-1.5.1 matplotlib-3.11.2 numpy-2.5.3 packaging-26.4 pillow-13.0.0 pyparsing-3.3.4 python-dateutil-4.0.0 scipy-1.18.1 tzdata-2026.6
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+COMMIT replab-25642455
+--> 25e1bb15bc5e
+Successfully tagged localhost/replab-25642455:latest
+25e1bb15bc5e75cedca820921c84625bda9899f18d293c01cdf8ad730660b83f
+code de sortie build : 0
+Python 3.13.18
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.3
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.4
+python-dateutil==4.0.0
+scipy==1.18.1
+tzdata==2026.6
+Copying blob sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530
+Copying blob sha256:4a8147b5796f3e7a29ed304fabdba66bf8bb85569df5a9da876f4b1ba47ca1e2
+Copying blob sha256:c6402831a234783a6ee71674626773b634d11de4ba8cf6965ea7278a467dc690
+Copying blob sha256:b27989fcfcaee264d91c9980a3cb75c827fa2f75f65c19b7ba7fec713d77b694
+Copying blob sha256:a2a73c2731d7e3d36203755401f70d40cdfff380cb9e97ca91cbf7e71d250efc
+Copying blob sha256:61907f65017b4da3bda5ae3fa2ffc9b12bb474cf18301bc9a9552af635b5ba00
+Copying config sha256:25e1bb15bc5e75cedca820921c84625bda9899f18d293c01cdf8ad730660b83f
+Writing manifest to image destination
+code de sortie save : 0
+4a51614498a10c2c44eb9e5789087fd43d9c1db8a953d9ebabbc258f28e7952c  /home/replab/images/zenodo-25642455.tar
+25e1bb15bc5e75cedca820921c84625bda9899f18d293c01cdf8ad730660b83f
+# ----
+# code de sortie : 0
+# durée (s)      : 43

@@ -1,0 +1,236 @@
+# commande : ssh sd-92569 cd ~/work/z25642455 && sh compare.sh
+# début    : 2026-12-28T22:00:16Z
+# ----
+################ run1 contre le livré
+--- data/checks.json
+$.ligament_net_traction_change: 7.467768162173975e-06 -> 5.22029301560099e-06
+RESULTAT: differe (1)
+pkg/data/checks.json run1/output/data/checks.json differ: byte 71, line 3
+cmp data/checks.json : code 1
+--- data/conc_dependent_D.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/conc_dependent_D.csv run1/output/data/conc_dependent_D.csv differ: byte 65, line 2
+cmp data/conc_dependent_D.csv : code 1
+--- data/contact.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/contact.csv run1/output/data/contact.csv differ: byte 98, line 2
+cmp data/contact.csv : code 1
+--- data/heterogeneity.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/heterogeneity.csv run1/output/data/heterogeneity.csv differ: byte 69, line 2
+cmp data/heterogeneity.csv : code 1
+--- data/share_c0.25_s0.25.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s0.25.csv run1/output/data/share_c0.25_s0.25.csv differ: byte 134, line 3
+cmp data/share_c0.25_s0.25.csv : code 1
+--- data/share_c0.25_s0.5.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s0.5.csv run1/output/data/share_c0.25_s0.5.csv differ: byte 156, line 3
+cmp data/share_c0.25_s0.5.csv : code 1
+--- data/share_c0.25_s1.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s1.0.csv run1/output/data/share_c0.25_s1.0.csv differ: byte 61, line 2
+cmp data/share_c0.25_s1.0.csv : code 1
+--- data/share_c0.25_s1.5.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s1.5.csv run1/output/data/share_c0.25_s1.5.csv differ: byte 157, line 3
+cmp data/share_c0.25_s1.5.csv : code 1
+--- data/share_c0.25_s2.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s2.0.csv run1/output/data/share_c0.25_s2.0.csv differ: byte 134, line 3
+cmp data/share_c0.25_s2.0.csv : code 1
+--- data/share_c0.25_s3.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s3.0.csv run1/output/data/share_c0.25_s3.0.csv differ: byte 60, line 2
+cmp data/share_c0.25_s3.0.csv : code 1
+--- data/share_c0.4_s0.25.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s0.25.csv run1/output/data/share_c0.4_s0.25.csv differ: byte 60, line 2
+cmp data/share_c0.4_s0.25.csv : code 1
+--- data/share_c0.4_s0.5.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s0.5.csv run1/output/data/share_c0.4_s0.5.csv differ: byte 59, line 2
+cmp data/share_c0.4_s0.5.csv : code 1
+--- data/share_c0.4_s1.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s1.0.csv run1/output/data/share_c0.4_s1.0.csv differ: byte 60, line 2
+cmp data/share_c0.4_s1.0.csv : code 1
+--- data/share_c0.4_s1.5.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s1.5.csv run1/output/data/share_c0.4_s1.5.csv differ: byte 61, line 2
+cmp data/share_c0.4_s1.5.csv : code 1
+--- data/share_c0.4_s2.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s2.0.csv run1/output/data/share_c0.4_s2.0.csv differ: byte 136, line 3
+cmp data/share_c0.4_s2.0.csv : code 1
+--- data/share_c0.4_s3.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s3.0.csv run1/output/data/share_c0.4_s3.0.csv differ: byte 156, line 3
+cmp data/share_c0.4_s3.0.csv : code 1
+--- data/sweep_geometry.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/sweep_geometry.csv run1/output/data/sweep_geometry.csv differ: byte 81, line 2
+cmp data/sweep_geometry.csv : code 1
+--- data/table1_shi2020.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp data/table1_shi2020.csv : code 0
+--- data/westergaard_vs_fe.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/westergaard_vs_fe.csv run1/output/data/westergaard_vs_fe.csv differ: byte 80, line 2
+cmp data/westergaard_vs_fe.csv : code 1
+=== Fichiers de data/ et figures/ : livrés contre régénérés (listes)
+code diff listes : 0
+=== trois contrôles d'arrondi de checks.json : valeurs livrée et régénérée
+pkg/data/checks.json: "h_cell_mean_FE": 4.9183367881872053e-14,
+pkg/data/checks.json: "reciprocity_maxdiff": 1.0524914273446484e-13,
+pkg/data/checks.json: "ligament_net_traction_change": 7.467768162173975e-06,
+run1/output/data/checks.json: "h_cell_mean_FE": 4.2745483801870376e-14,
+run1/output/data/checks.json: "reciprocity_maxdiff": 2.199351811782435e-13,
+run1/output/data/checks.json: "ligament_net_traction_change": 5.22029301560099e-06,
+=== figures (hors verdict, information) : cmp
+pkg/figures/Figure_2.png run1/output/figures/Figure_2.png differ: byte 20, line 3
+cmp figures/Figure_2.png : code 1
+pkg/figures/Figure_3.png run1/output/figures/Figure_3.png differ: byte 20, line 3
+cmp figures/Figure_3.png : code 1
+pkg/figures/Figure_4.png run1/output/figures/Figure_4.png differ: byte 20, line 3
+cmp figures/Figure_4.png : code 1
+pkg/figures/Figure_5.png run1/output/figures/Figure_5.png differ: byte 20, line 3
+cmp figures/Figure_5.png : code 1
+pkg/figures/Figure_6.png run1/output/figures/Figure_6.png differ: byte 20, line 3
+cmp figures/Figure_6.png : code 1
+pkg/figures/Figure_7.png run1/output/figures/Figure_7.png differ: byte 20, line 3
+cmp figures/Figure_7.png : code 1
+pkg/figures/Figure_8.png run1/output/figures/Figure_8.png differ: byte 20, line 3
+cmp figures/Figure_8.png : code 1
+pkg/figures/Figure_9.png run1/output/figures/Figure_9.png differ: byte 20, line 3
+cmp figures/Figure_9.png : code 1
+pkg/figures/Figure_C1.png run1/output/figures/Figure_C1.png differ: byte 20, line 3
+cmp figures/Figure_C1.png : code 1
+################ run2 contre le livré
+--- data/checks.json
+$.ligament_net_traction_change: 7.467768162173975e-06 -> 5.22029301560099e-06
+RESULTAT: differe (1)
+pkg/data/checks.json run2/output/data/checks.json differ: byte 71, line 3
+cmp data/checks.json : code 1
+--- data/conc_dependent_D.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/conc_dependent_D.csv run2/output/data/conc_dependent_D.csv differ: byte 65, line 2
+cmp data/conc_dependent_D.csv : code 1
+--- data/contact.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/contact.csv run2/output/data/contact.csv differ: byte 98, line 2
+cmp data/contact.csv : code 1
+--- data/heterogeneity.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/heterogeneity.csv run2/output/data/heterogeneity.csv differ: byte 69, line 2
+cmp data/heterogeneity.csv : code 1
+--- data/share_c0.25_s0.25.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s0.25.csv run2/output/data/share_c0.25_s0.25.csv differ: byte 134, line 3
+cmp data/share_c0.25_s0.25.csv : code 1
+--- data/share_c0.25_s0.5.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s0.5.csv run2/output/data/share_c0.25_s0.5.csv differ: byte 156, line 3
+cmp data/share_c0.25_s0.5.csv : code 1
+--- data/share_c0.25_s1.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s1.0.csv run2/output/data/share_c0.25_s1.0.csv differ: byte 61, line 2
+cmp data/share_c0.25_s1.0.csv : code 1
+--- data/share_c0.25_s1.5.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s1.5.csv run2/output/data/share_c0.25_s1.5.csv differ: byte 157, line 3
+cmp data/share_c0.25_s1.5.csv : code 1
+--- data/share_c0.25_s2.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s2.0.csv run2/output/data/share_c0.25_s2.0.csv differ: byte 134, line 3
+cmp data/share_c0.25_s2.0.csv : code 1
+--- data/share_c0.25_s3.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.25_s3.0.csv run2/output/data/share_c0.25_s3.0.csv differ: byte 60, line 2
+cmp data/share_c0.25_s3.0.csv : code 1
+--- data/share_c0.4_s0.25.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s0.25.csv run2/output/data/share_c0.4_s0.25.csv differ: byte 60, line 2
+cmp data/share_c0.4_s0.25.csv : code 1
+--- data/share_c0.4_s0.5.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s0.5.csv run2/output/data/share_c0.4_s0.5.csv differ: byte 59, line 2
+cmp data/share_c0.4_s0.5.csv : code 1
+--- data/share_c0.4_s1.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s1.0.csv run2/output/data/share_c0.4_s1.0.csv differ: byte 60, line 2
+cmp data/share_c0.4_s1.0.csv : code 1
+--- data/share_c0.4_s1.5.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s1.5.csv run2/output/data/share_c0.4_s1.5.csv differ: byte 61, line 2
+cmp data/share_c0.4_s1.5.csv : code 1
+--- data/share_c0.4_s2.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s2.0.csv run2/output/data/share_c0.4_s2.0.csv differ: byte 136, line 3
+cmp data/share_c0.4_s2.0.csv : code 1
+--- data/share_c0.4_s3.0.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/share_c0.4_s3.0.csv run2/output/data/share_c0.4_s3.0.csv differ: byte 156, line 3
+cmp data/share_c0.4_s3.0.csv : code 1
+--- data/sweep_geometry.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/sweep_geometry.csv run2/output/data/sweep_geometry.csv differ: byte 81, line 2
+cmp data/sweep_geometry.csv : code 1
+--- data/table1_shi2020.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+cmp data/table1_shi2020.csv : code 0
+--- data/westergaard_vs_fe.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+pkg/data/westergaard_vs_fe.csv run2/output/data/westergaard_vs_fe.csv differ: byte 80, line 2
+cmp data/westergaard_vs_fe.csv : code 1
+=== Fichiers de data/ et figures/ : livrés contre régénérés (listes)
+code diff listes : 0
+=== trois contrôles d'arrondi de checks.json : valeurs livrée et régénérée
+pkg/data/checks.json: "h_cell_mean_FE": 4.9183367881872053e-14,
+pkg/data/checks.json: "reciprocity_maxdiff": 1.0524914273446484e-13,
+pkg/data/checks.json: "ligament_net_traction_change": 7.467768162173975e-06,
+run2/output/data/checks.json: "h_cell_mean_FE": 4.2745483801870376e-14,
+run2/output/data/checks.json: "reciprocity_maxdiff": 2.199351811782435e-13,
+run2/output/data/checks.json: "ligament_net_traction_change": 5.22029301560099e-06,
+=== figures (hors verdict, information) : cmp
+pkg/figures/Figure_2.png run2/output/figures/Figure_2.png differ: byte 20, line 3
+cmp figures/Figure_2.png : code 1
+pkg/figures/Figure_3.png run2/output/figures/Figure_3.png differ: byte 20, line 3
+cmp figures/Figure_3.png : code 1
+pkg/figures/Figure_4.png run2/output/figures/Figure_4.png differ: byte 20, line 3
+cmp figures/Figure_4.png : code 1
+pkg/figures/Figure_5.png run2/output/figures/Figure_5.png differ: byte 20, line 3
+cmp figures/Figure_5.png : code 1
+pkg/figures/Figure_6.png run2/output/figures/Figure_6.png differ: byte 20, line 3
+cmp figures/Figure_6.png : code 1
+pkg/figures/Figure_7.png run2/output/figures/Figure_7.png differ: byte 20, line 3
+cmp figures/Figure_7.png : code 1
+pkg/figures/Figure_8.png run2/output/figures/Figure_8.png differ: byte 20, line 3
+cmp figures/Figure_8.png : code 1
+pkg/figures/Figure_9.png run2/output/figures/Figure_9.png differ: byte 20, line 3
+cmp figures/Figure_9.png : code 1
+pkg/figures/Figure_C1.png run2/output/figures/Figure_C1.png differ: byte 20, line 3
+cmp figures/Figure_C1.png : code 1
+################ run1 contre run2 (tolérance nulle)
+cmp run1/run2 data/checks.json : code 0
+cmp run1/run2 data/conc_dependent_D.csv : code 0
+cmp run1/run2 data/contact.csv : code 0
+cmp run1/run2 data/heterogeneity.csv : code 0
+cmp run1/run2 data/share_c0.25_s0.25.csv : code 0
+cmp run1/run2 data/share_c0.25_s0.5.csv : code 0
+cmp run1/run2 data/share_c0.25_s1.0.csv : code 0
+cmp run1/run2 data/share_c0.25_s1.5.csv : code 0
+cmp run1/run2 data/share_c0.25_s2.0.csv : code 0
+cmp run1/run2 data/share_c0.25_s3.0.csv : code 0
+cmp run1/run2 data/share_c0.4_s0.25.csv : code 0
+cmp run1/run2 data/share_c0.4_s0.5.csv : code 0
+cmp run1/run2 data/share_c0.4_s1.0.csv : code 0
+cmp run1/run2 data/share_c0.4_s1.5.csv : code 0
+cmp run1/run2 data/share_c0.4_s2.0.csv : code 0
+cmp run1/run2 data/share_c0.4_s3.0.csv : code 0
+cmp run1/run2 data/sweep_geometry.csv : code 0
+cmp run1/run2 data/table1_shi2020.csv : code 0
+cmp run1/run2 data/westergaard_vs_fe.csv : code 0
+# ----
+# code de sortie : 0
+# durée (s)      : 2

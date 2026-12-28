@@ -1,0 +1,89 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-28T20:01:23Z
+# ----
+e3c75fa03dc5a32bcf628cba59039521  pkg.zip
+code extraction : 0
+./code/locked_share.py
+./code/reproduce.py
+./data/checks.json
+./data/conc_dependent_D.csv
+./data/contact.csv
+./data/heterogeneity.csv
+./data/share_c0.25_s0.25.csv
+./data/share_c0.25_s0.5.csv
+./data/share_c0.25_s1.0.csv
+./data/share_c0.25_s1.5.csv
+./data/share_c0.25_s2.0.csv
+./data/share_c0.25_s3.0.csv
+./data/share_c0.4_s0.25.csv
+./data/share_c0.4_s0.5.csv
+./data/share_c0.4_s1.0.csv
+./data/share_c0.4_s1.5.csv
+./data/share_c0.4_s2.0.csv
+./data/share_c0.4_s3.0.csv
+./data/sweep_geometry.csv
+./data/table1_shi2020.csv
+./data/westergaard_vs_fe.csv
+./figures/Figure_2.png
+./figures/Figure_3.png
+./figures/Figure_4.png
+./figures/Figure_5.png
+./figures/Figure_6.png
+./figures/Figure_7.png
+./figures/Figure_8.png
+./figures/Figure_9.png
+./figures/Figure_C1.png
+./README.md
+./requirements.txt
+# Locked-in share of matrix swelling in fractured rock: scripts and data
+
+Scripts and data that reproduce every computed number, table and figure of
+
+> Liu, J., Zeng, J., Huang, Y. How much matrix swelling closes the cleats? A diffusion–deformation solution for permeability loss and recovery during CO₂ injection into coal. Submitted to *SPE Journal* (2026).
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `code/locked_share.py` | Solver: graded triangular mesh of the quarter cell, plane-strain (or plane-stress) linear elasticity with the periodic-cell boundary conditions, auxiliary pressurised-fracture field *h* (Eq. 5), Westergaard field of superposed rows (Eq. 8), diffusion from the fracture face, share from Eq. (4) and directly from the fracture-volume change, fit of the closed form (Eq. A.5) |
+| `code/reproduce.py` | Runs every case of the paper and writes `data/` and `figures/` |
+| `data/sweep_geometry.csv` | Fitted β₀, r and rms error, g_max, its time t* and matrix progress q*, t₅₀ for c/L = 0.25, 0.4 and s/L = 0.25–3 (Sections 5.1–5.3, 6.2; Fig. 4) |
+| `data/share_c*_s*.csv` | Share curves β(t, q) for each geometry (Figs. 3, 5) |
+| `data/conc_dependent_D.csv` | Concentration-dependent diffusivity (Section 5.2) |
+| `data/heterogeneity.csv` | Infill and sorptive ligament bands, cleat-wall layers, inert bridges (Sections 5.4, 5.5; Figs. 6, 7) |
+| `data/contact.csv` | Contact springs: share at q = 0.05, matrix-strain dip and its time (Section 5.6; Fig. 8) |
+| `data/westergaard_vs_fe.csv` | Superposed Westergaard rows against finite elements (Section 4.4; Fig. C1) |
+| `data/table1_shi2020.csv` | Table 1: strain falls digitised from Fig. 8 of Shi et al. (2020), with the Poisson's ratio computed from them |
+| `data/checks.json` | Face value 2(1+ν)/3, reciprocity check, mesh refinement, permeability-share differences, ligament net-traction check |
+| `figures/Figure_2.png` … `Figure_9.png`, `Figure_C1.png` | The paper's computed figures (1000 dpi). Fig. 1 is a schematic and is not computed |
+
+## Running
+
+```
+pip install numpy scipy matplotlib
+python code/reproduce.py output
+```
+
+About 2–5 minutes on a laptop; results go to `output/data` and `output/figures`. The shipped files were produced with Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1 and Matplotlib 3.11.2 (`requirements.txt`).
+
+## What to expect on re-running
+
+- The CSV files reproduce the shipped values to within 10⁻⁶ relative.
+- Three entries of `data/checks.json` are round-off checks whose value should be zero: `h_cell_mean_FE`, `reciprocity_maxdiff` and `ligament_net_traction_change` (|ΣR|/Σ|R| of the change of ligament reactions, a sum of nearly cancelling terms). Their digits depend on the library versions and platform; the paper uses only their bounds (below 5 × 10⁻⁵, 10⁻¹² and 10⁻⁵). For example, NumPy 2.5.0 and SciPy 1.18.0 give `ligament_net_traction_change` = 5.2 × 10⁻⁶ instead of the shipped 7.5 × 10⁻⁶.
+- Figures are not expected to be byte-identical.
+
+## Conventions
+
+Lengths are scaled by the fracture period L along a row, time by L²/D, stiffness by E. Fracture half-length c, row spacing s, Poisson's ratio ν = 0.27, equilibrium swelling ε_eq = 1. The share β is the fraction of the matrix swelling volume that goes into the fractures; g = qβ is the locked-in strain normalised by ε_eq.
+
+## Licence
+
+Code: MIT. Data and figures: CC BY 4.0.
+---- requirements.txt
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+---- grep réseau
+# ----
+# code de sortie : 1
+# durée (s)      : 1
