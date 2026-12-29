@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 curl -sS -m 30 -H "Accept: application/json" https://pub.orcid.org/v3.0/0000-0001-5467-0825/email
+# début    : 2026-12-14T20:03:39Z
+# ----
+{"last-modified-date":null,"email":[],"path":"/0000-0001-5467-0825/email"}# ----
+# code de sortie : 0
+# durée (s)      : 1

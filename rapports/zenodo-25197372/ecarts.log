@@ -1,0 +1,32 @@
+# commande : ssh sd-92569 cd ~/work/z25197372 && sh ecarts.sh
+# début    : 2026-12-14T20:30:13Z
+# ----
+decompte identiques (cmp) :
+12
+decompte differents (cmp) :
+5
+decompte fichiers comparés :
+17
+== lp_one_size.txt : après retrait de la durée finale ' N s' de chaque ligne
+identique après retrait des durées
+== oracle.txt : après remplacement de np.float64(x) par x
+identique après remplacement
+== two_segment.txt : après remplacement de '-0.' par '0.'
+/tmp/ts_liv.txt /tmp/ts_run.txt differ: byte 145, line 12
+== lignes de oracle.txt (livré, exécuté)
+m=9, S={2,3,4,5,7,9} {2: 1.0, 3: np.float64(1.0), 4: 1.0, 5: 1.0, 7: 1.0, 9: 1.0} feasible
+m=9, S={1,2,3,4,6,7,8,9} {1: 1.0, 2: np.float64(1.0), 3: 1.0, 4: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0} feasible
+m=10, S={1,2,3,4,7,8,9,10} {1: 1.0, 2: 1.0, 3: np.float64(1.0), 4: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: np.float64(1.0)} feasible
+m=9, S={2,3,4,5,7,9} {2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 7: 1.0, 9: np.float64(1.0)} feasible
+m=9, S={1,2,3,4,6,7,8,9} {1: 1.0, 2: np.float64(1.0), 3: np.float64(1.0), 4: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: np.float64(1.0)} feasible
+m=10, S={1,2,3,4,7,8,9,10} {1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0} feasible
+== two_segment.txt ligne 12 (livré, exécuté)
+eqres [0. 0.]
+eqres [-0.  0.]
+81b1ec3aff0c6624705ec31ffaf22e192870c86559b30c6768674b4a798527dd  pkg/replication_package/outputs/fig_profile.png
+1d6a9e1744dcdc36d8abc2138f08e7caddf89558ace7f5ff48ae71ff7ba45a05  run/outputs/fig_profile.png
+ed76dcacad2ff5c72f93dc6498acc645b929b083746095d87952e43720ee610d  pkg/replication_package/outputs/fig_profile.pdf
+fa34781c258313504099f6b11263d006c882354c9d6ee8dcc7d8f6e37006e652  run/outputs/fig_profile.pdf
+# ----
+# code de sortie : 0
+# durée (s)      : 0

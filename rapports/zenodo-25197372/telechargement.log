@@ -1,0 +1,130 @@
+# commande : ssh sd-92569 sh work/telechargement_25197372.sh
+# début    : 2026-12-14T20:01:46Z
+# ----
+5221910ebd761f0820076db6995838f0  pkg.zip
+replication_package_v1.0.1.zip
+pkg.zip: OK
+code extraction : 0
+-rw-rw-r-- 1 replab replab   471 Dec 14 21:01 ./replication_package/CITATION.cff
+-rw-rw-r-- 1 replab replab  2603 Dec 14 21:01 ./replication_package/code/attainment_check.py
+-rw-rw-r-- 1 replab replab  2703 Dec 14 21:01 ./replication_package/code/calibrate.py
+-rw-rw-r-- 1 replab replab   637 Dec 14 21:01 ./replication_package/code/check_m3.py
+-rw-rw-r-- 1 replab replab  3119 Dec 14 21:01 ./replication_package/code/costly_breakdown.py
+-rw-rw-r-- 1 replab replab  2626 Dec 14 21:01 ./replication_package/code/cutplane.py
+-rw-rw-r-- 1 replab replab  2662 Dec 14 21:01 ./replication_package/code/fail_probe.py
+-rw-rw-r-- 1 replab replab  1299 Dec 14 21:01 ./replication_package/code/fig_profile.py
+-rw-rw-r-- 1 replab replab  2160 Dec 14 21:01 ./replication_package/code/gen_check2.py
+-rw-rw-r-- 1 replab replab  2383 Dec 14 21:01 ./replication_package/code/general3.py
+-rw-rw-r-- 1 replab replab  1742 Dec 14 21:01 ./replication_package/code/general.py
+-rw-rw-r-- 1 replab replab  1397 Dec 14 21:01 ./replication_package/code/lower_bound.py
+-rw-rw-r-- 1 replab replab   857 Dec 14 21:01 ./replication_package/code/lp_one_size.py
+-rw-rw-r-- 1 replab replab  1058 Dec 14 21:01 ./replication_package/code/one_size_check.py
+-rw-rw-r-- 1 replab replab  2780 Dec 14 21:01 ./replication_package/code/oracle.py
+-rw-rw-r-- 1 replab replab  2131 Dec 14 21:01 ./replication_package/code/psi_independent.py
+-rw-rw-r-- 1 replab replab  1239 Dec 14 21:01 ./replication_package/code/sharp.py
+-rw-rw-r-- 1 replab replab  1663 Dec 14 21:01 ./replication_package/code/single_ramp.py
+-rw-rw-r-- 1 replab replab  2209 Dec 14 21:01 ./replication_package/code/symsplit.py
+-rw-rw-r-- 1 replab replab  1226 Dec 14 21:01 ./replication_package/code/two_level.py
+-rw-rw-r-- 1 replab replab  1706 Dec 14 21:01 ./replication_package/code/two_segment.py
+-rw-rw-r-- 1 replab replab  1182 Dec 14 21:01 ./replication_package/code/twoslope_check.py
+-rw-rw-r-- 1 replab replab   557 Dec 14 21:01 ./replication_package/code/vww_analytic.py
+-rw-rw-r-- 1 replab replab   579 Dec 14 21:01 ./replication_package/code/vww_check.py
+-rw-rw-r-- 1 replab replab  2275 Dec 14 21:01 ./replication_package/extras/exact_below_gamma.py
+-rw-rw-r-- 1 replab replab  1120 Dec 14 21:01 ./replication_package/LICENSE
+-rw-rw-r-- 1 replab replab  1213 Dec 14 21:01 ./replication_package/outputs/calibrate_power.txt
+-rw-rw-r-- 1 replab replab   884 Dec 14 21:01 ./replication_package/outputs/check_m3.txt
+-rw-rw-r-- 1 replab replab   251 Dec 14 21:01 ./replication_package/outputs/costly_breakdown.txt
+-rw-rw-r-- 1 replab replab  1173 Dec 14 21:01 ./replication_package/outputs/fail_probe.txt
+-rw-rw-r-- 1 replab replab 20009 Dec 14 21:01 ./replication_package/outputs/fig_profile.pdf
+-rw-rw-r-- 1 replab replab 39181 Dec 14 21:01 ./replication_package/outputs/fig_profile.png
+-rw-rw-r-- 1 replab replab   309 Dec 14 21:01 ./replication_package/outputs/lower_bound.txt
+-rw-rw-r-- 1 replab replab   986 Dec 14 21:01 ./replication_package/outputs/lp_one_size.txt
+-rw-rw-r-- 1 replab replab   392 Dec 14 21:01 ./replication_package/outputs/one_size_check.txt
+-rw-rw-r-- 1 replab replab   328 Dec 14 21:01 ./replication_package/outputs/oracle.txt
+-rw-rw-r-- 1 replab replab   489 Dec 14 21:01 ./replication_package/outputs/sharp.txt
+-rw-rw-r-- 1 replab replab   714 Dec 14 21:01 ./replication_package/outputs/single_ramp.txt
+-rw-rw-r-- 1 replab replab   403 Dec 14 21:01 ./replication_package/outputs/two_level.txt
+-rw-rw-r-- 1 replab replab   148 Dec 14 21:01 ./replication_package/outputs/two_segment.txt
+-rw-rw-r-- 1 replab replab   547 Dec 14 21:01 ./replication_package/outputs/twoslope_check.txt
+-rw-rw-r-- 1 replab replab  1794 Dec 14 21:01 ./replication_package/outputs/vww_analytic.txt
+-rw-rw-r-- 1 replab replab   221 Dec 14 21:01 ./replication_package/outputs/vww_check.txt
+-rw-rw-r-- 1 replab replab  3267 Dec 14 21:01 ./replication_package/README.md
+-rw-rw-r-- 1 replab replab    39 Dec 14 21:01 ./replication_package/requirements.txt
+-rw-rw-r-- 1 replab replab   994 Dec 14 21:01 ./replication_package/run_all.sh
+-rw-rw-r-- 1 replab replab  1959 Dec 14 21:01 ./replication_package/.zenodo.json
+./replication_package/requirements.txt
+./replication_package/README.md
+./replication_package/run_all.sh
+=== README.md
+# Replication package
+
+**Calibrating products of arbitrarily dependent p-values over data-selected subsets**
+Elena Udrescu, Alexandru Udrescu, Ana-Maria Suduc, Mihai Bîzoi
+Research Center for Automation, Computer Science, and Electrical Engineering, Valahia University of Târgoviște, Romania
+
+All results in the paper are proved analytically; this code reproduces every numerical statement and the checks used to classify random instances.
+
+## Requirements
+Python 3.10+ with NumPy ≥ 2.0, SciPy ≥ 1.11 and Matplotlib ≥ 3.7 (tested: Python 3.13, NumPy 2.x, SciPy 1.1x). `pip install -r requirements.txt`, then `sh run_all.sh` regenerates `outputs/` (about 15–45 min depending on hardware, dominated by `check_m3.py`). Scripts are run from `code/`.
+
+## What reproduces what
+| Script (seeds/arguments) | Paper item | Output | Time |
+|---|---|---|---|
+| `sharp.py` | constants $a_s$, $u_s$ (Section 4) | `sharp.txt` | s |
+| `two_level.py` | Theorem 2 (fuse or fall back), all regimes, example $M=0.11291$ | `two_level.txt` | s |
+| `single_ramp.py` | single-ramp bound; Example 1, Proposition 2 | `single_ramp.txt` | s |
+| `general.py`, `general3.py` | $\Psi(a,b)$ and its minimisation (Definition 1, Theorem 3) | — | — |
+| `attainment_check.py`, `gen_check2.py`, `symsplit.py` | certificate: Theorems 4, 5, 6 and Lemma 5 (tolerances 1e-9 to 1e-5, absolute for values below 1; finite-difference Khintchine split) | used by the scripts below | — |
+| `fail_probe.py 7 8 9 10` | Section 7: 508 random instances, category counts | `fail_probe.txt` | 20 s |
+| `costly_breakdown.py` | Section 7: costly (235) / not costly (273), by theorem | `costly_breakdown.txt` | 20 s |
+| `one_size_check.py 1 600 3,4` and `2 600 5,...,10` | Theorem 7 and Remark 5 | `one_size_check.txt` | 2 min |
+| `lp_one_size.py 5 3` and `6 6` | Theorem 7 against cutting-plane bounds | `lp_one_size.txt` | 3 min |
+| `cutplane.py`, `psi_independent.py`, `check_m3.py` (seed 11) | Remark 3; Corollary 1 against cutting-plane bounds | `check_m3.txt` | 30 min |
+| `two_segment.py`, `twoslope_check.py` | Theorem 8, Table 1 upper bounds and mean conditions | `two_segment.txt`, `twoslope_check.txt` | s |
+| `lower_bound.py` | Table 1 lower bounds | `lower_bound.txt` | 1 min |
+| `oracle.py` | exact separation oracle for piecewise-linear profiles: feasibility of the Table 1 profiles | `oracle.txt` | s |
+| `fig_profile.py` | Figure 1 (Example 1; parameters from `general3.candidates`, single ramp from Example 1) | `fig_profile.pdf` | s |
+| `vww_check.py`, `vww_analytic.py` | Section 6, Proposition 4 | `vww_check.txt`, `vww_analytic.txt` | s |
+| `calibrate.py` (seed 1) | Section 8, Table 2 | `calibrate_power.txt` | 10 s |
+
+`extras/exact_below_gamma.py` is an exploratory exact LP not used in the paper.
+
+## Calibration for your own size set
+```python
+from calibrate import calibrate_thresholds
+t, level, certified = calibrate_thresholds(S=[1, 3], m=5, alpha=0.05)
+```
+`t[s]` are thresholds for $\prod_{i\le s}P_{(i)}\le t_s$; `level` is $\Psi^\ast\le\alpha$, exact when `certified` is true. A custom `shape` (dict $s\mapsto t^0_s$) can be passed.
+
+## Licence
+MIT (see LICENSE). Citation metadata: CITATION.cff. Archived on Zenodo: https://doi.org/10.5281/zenodo.25066261 (all versions).
+=== requirements.txt
+numpy>=2.0
+scipy>=1.11
+matplotlib>=3.7
+=== run_all.sh
+#!/bin/sh
+set -e
+cd "$(dirname "$0")/code"
+mkdir -p ../outputs
+python sharp.py > ../outputs/sharp.txt
+python two_level.py > ../outputs/two_level.txt
+python single_ramp.py > ../outputs/single_ramp.txt
+python vww_check.py > ../outputs/vww_check.txt
+python vww_analytic.py > ../outputs/vww_analytic.txt
+python two_segment.py > ../outputs/two_segment.txt
+python twoslope_check.py > ../outputs/twoslope_check.txt
+python lower_bound.py > ../outputs/lower_bound.txt
+python oracle.py > ../outputs/oracle.txt
+python fail_probe.py 7 8 9 10 > ../outputs/fail_probe.txt
+python costly_breakdown.py > ../outputs/costly_breakdown.txt
+python calibrate.py > ../outputs/calibrate_power.txt
+python one_size_check.py 1 600 3,4 > ../outputs/one_size_check.txt
+python one_size_check.py 2 600 5,6,7,8,9,10 >> ../outputs/one_size_check.txt
+python lp_one_size.py 5 3 > ../outputs/lp_one_size.txt
+python lp_one_size.py 6 6 >> ../outputs/lp_one_size.txt
+python fig_profile.py
+python check_m3.py > ../outputs/check_m3.txt
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,74 @@
+# commande : ssh sd-92569 cd ~/work/z25197372 && sh recompare.sh
+# début    : 2026-12-24T22:42:31Z
+# ----
+== outputs/calibrate_power.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/check_m3.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/costly_breakdown.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/fail_probe.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/lower_bound.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/lp_one_size.txt
+ligne 1: 17 -> 30
+ligne 2: 65 -> 102
+ligne 3: 4 -> 6
+ligne 4: 9 -> 15
+ligne 5: 2 -> 3
+ligne 6: 4 -> 8
+ligne 8: 12 -> 24
+ligne 9: 2 -> 4
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (8)
+code: 1
+== outputs/one_size_check.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/oracle.txt
+représentations différentes d'un même nombre, hors différences : 1 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/sharp.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/single_ramp.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/two_level.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/two_segment.txt
+représentations différentes d'un même nombre, hors différences : 1 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/twoslope_check.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/vww_analytic.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+== outputs/vww_check.txt
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code: 0
+# ----
+# code de sortie : 0
+# durée (s)      : 0

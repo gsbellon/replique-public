@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 sleep 540; tail -n 3 work/z25197372/run_total.log; ls -l work/z25197372/run/outputs/check_m3.txt
+# début    : 2026-12-14T20:10:54Z
+# ----
+  q = (xf - fulc) * (fx - fnfc)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+-rw-rw-r-- 1 replab replab 505 Dec 14 21:17 work/z25197372/run/outputs/check_m3.txt
+# ----
+# code de sortie : 0
+# durée (s)      : 540

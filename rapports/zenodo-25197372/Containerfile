@@ -1,0 +1,6 @@
+FROM docker.io/library/python@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
+# Image de base : python:3.13-slim-bookworm (image_base.log ; Python 3.13.18, le README dit « tested: Python 3.13 »).
+# Dépendances : le paquet ne donne que des bornes basses ; versions résolues par resolve.log, écrites en versions exactes
+# dans requirements.txt. Réseau nécessaire à la construction seulement ; l'exécution reste --network none.
+COPY requirements.txt /opt/requirements.txt
+RUN pip install --no-cache-dir -r /opt/requirements.txt && pip freeze > /opt/freeze.txt

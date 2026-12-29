@@ -1,0 +1,34 @@
+# commande : ssh sd-92569 cat work/z25197372/run_total.log; ls -l work/z25197372/run/outputs
+# début    : 2026-12-14T20:03:43Z
+# ----
+DEBUT 2026-12-14T20:03:31Z
+8
+Python 3.13.18
+/usr/local/bin/python
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+total 120
+-rw-rw-r-- 1 replab replab  1213 Dec 14 21:01 calibrate_power.txt
+-rw-rw-r-- 1 replab replab   884 Dec 14 21:01 check_m3.txt
+-rw-rw-r-- 1 replab replab   251 Dec 14 21:01 costly_breakdown.txt
+-rw-rw-r-- 1 replab replab   300 Dec 14 21:03 fail_probe.txt
+-rw-rw-r-- 1 replab replab 20009 Dec 14 21:01 fig_profile.pdf
+-rw-rw-r-- 1 replab replab 39181 Dec 14 21:01 fig_profile.png
+-rw-rw-r-- 1 replab replab   309 Dec 14 21:03 lower_bound.txt
+-rw-rw-r-- 1 replab replab   986 Dec 14 21:01 lp_one_size.txt
+-rw-rw-r-- 1 replab replab   392 Dec 14 21:01 one_size_check.txt
+-rw-rw-r-- 1 replab replab   328 Dec 14 21:03 oracle.txt
+-rw-rw-r-- 1 replab replab   489 Dec 14 21:03 sharp.txt
+-rw-rw-r-- 1 replab replab   714 Dec 14 21:03 single_ramp.txt
+-rw-rw-r-- 1 replab replab   403 Dec 14 21:03 two_level.txt
+-rw-rw-r-- 1 replab replab   150 Dec 14 21:03 two_segment.txt
+-rw-rw-r-- 1 replab replab   547 Dec 14 21:03 twoslope_check.txt
+-rw-rw-r-- 1 replab replab  1794 Dec 14 21:03 vww_analytic.txt
+-rw-rw-r-- 1 replab replab   221 Dec 14 21:03 vww_check.txt
+# ----
+# code de sortie : 0
+# durée (s)      : 0

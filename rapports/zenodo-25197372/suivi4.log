@@ -1,0 +1,10 @@
+# commande : ssh sd-92569 sleep 580; tail -n 3 work/z25197372/run_total.log; ls -l work/z25197372/run/outputs/check_m3.txt
+# début    : 2026-12-14T20:19:57Z
+# ----
+RESULTAT: identique (cmp)
+== fichiers livrés dans outputs/ non écrits par l'exécution
+FIN 2026-12-14T20:25:43Z
+-rw-rw-r-- 1 replab replab 884 Dec 14 21:25 work/z25197372/run/outputs/check_m3.txt
+# ----
+# code de sortie : 0
+# durée (s)      : 580

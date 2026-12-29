@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 grep -rIio '[a-z0-9._-]*@[a-z0-9.-]*' work/z25197372/pkg work/z25197372/dl/fiche.json
+# début    : 2026-12-14T20:03:37Z
+# ----
+# ----
+# code de sortie : 1
+# durée (s)      : 0

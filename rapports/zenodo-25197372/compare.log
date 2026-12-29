@@ -1,0 +1,72 @@
+== outputs/calibrate_power.txt
+RESULTAT: identique (cmp)
+== outputs/check_m3.txt
+RESULTAT: identique (cmp)
+== outputs/costly_breakdown.txt
+RESULTAT: identique (cmp)
+== outputs/fail_probe.txt
+RESULTAT: identique (cmp)
+== outputs/fig_profile.pdf
+pkg/replication_package/outputs/fig_profile.pdf run/outputs/fig_profile.pdf differ: byte 398, line 17
+RESULTAT: differe (cmp)
+== outputs/fig_profile.png
+pkg/replication_package/outputs/fig_profile.png run/outputs/fig_profile.png differ: byte 127, line 3
+RESULTAT: differe (cmp)
+== outputs/lower_bound.txt
+RESULTAT: identique (cmp)
+== outputs/lp_one_size.txt
+pkg/replication_package/outputs/lp_one_size.txt run/outputs/lp_one_size.txt differ: byte 96, line 1
+RESULTAT: differe (cmp)
+1,6c1,6
+< 4 [2, 3] {2: np.float64(8.617), 3: np.float64(10.967)} minPsi 0.086972 LP 0.085746 0.087478 OK 17 s
+< 4 [3] {3: np.float64(15.476)} minPsi 0.019351 LP 0.019133 0.019519 OK 65 s
+< 5 [1, 2, 3] {1: np.float64(3.913), 2: np.float64(7.003), 3: np.float64(9.28)} minPsi 0.194569 LP 0.192665 0.196557 OK 4 s
+< 5 [2, 4] {2: np.float64(6.237), 4: np.float64(10.453)} minPsi 0.260713 LP 0.257704 0.26291 OK 9 s
+< 4 [1, 2, 3] {1: np.float64(3.383), 2: np.float64(5.792), 3: np.float64(7.965)} minPsi 0.243134 LP 0.23949 0.244328 OK 2 s
+< 6 [1, 2, 4] {1: np.float64(3.449), 2: np.float64(6.439), 4: np.float64(9.482)} minPsi 0.403419 LP 0.397806 0.405842 OK 4 s
+---
+> 4 [2, 3] {2: np.float64(8.617), 3: np.float64(10.967)} minPsi 0.086972 LP 0.085746 0.087478 OK 30 s
+> 4 [3] {3: np.float64(15.476)} minPsi 0.019351 LP 0.019133 0.019519 OK 102 s
+> 5 [1, 2, 3] {1: np.float64(3.913), 2: np.float64(7.003), 3: np.float64(9.28)} minPsi 0.194569 LP 0.192665 0.196557 OK 6 s
+> 5 [2, 4] {2: np.float64(6.237), 4: np.float64(10.453)} minPsi 0.260713 LP 0.257704 0.26291 OK 15 s
+> 4 [1, 2, 3] {1: np.float64(3.383), 2: np.float64(5.792), 3: np.float64(7.965)} minPsi 0.243134 LP 0.23949 0.244328 OK 3 s
+> 6 [1, 2, 4] {1: np.float64(3.449), 2: np.float64(6.439), 4: np.float64(9.482)} minPsi 0.403419 LP 0.397806 0.405842 OK 8 s
+8,9c8,9
+< 6 [2, 4] {2: np.float64(7.682), 4: np.float64(13.731)} minPsi 0.143624 LP 0.141428 0.144285 OK 12 s
+< 4 [1, 2, 3] {1: np.float64(3.011), 2: np.float64(6.089), 3: np.float64(6.363)} minPsi 0.409591 LP 0.403336 0.411484 OK 2 s
+---
+> 6 [2, 4] {2: np.float64(7.682), 4: np.float64(13.731)} minPsi 0.143624 LP 0.141428 0.144285 OK 24 s
+> 4 [1, 2, 3] {1: np.float64(3.011), 2: np.float64(6.089), 3: np.float64(6.363)} minPsi 0.409591 LP 0.403336 0.411484 OK 4 s
+== outputs/one_size_check.txt
+RESULTAT: identique (cmp)
+== outputs/oracle.txt
+pkg/replication_package/outputs/oracle.txt run/outputs/oracle.txt differ: byte 34, line 1
+RESULTAT: differe (cmp)
+1,3c1,3
+< m=9, S={2,3,4,5,7,9} {2: 1.0, 3: np.float64(1.0), 4: 1.0, 5: 1.0, 7: 1.0, 9: 1.0} feasible
+< m=9, S={1,2,3,4,6,7,8,9} {1: 1.0, 2: np.float64(1.0), 3: 1.0, 4: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0} feasible
+< m=10, S={1,2,3,4,7,8,9,10} {1: 1.0, 2: 1.0, 3: np.float64(1.0), 4: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: np.float64(1.0)} feasible
+---
+> m=9, S={2,3,4,5,7,9} {2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 7: 1.0, 9: np.float64(1.0)} feasible
+> m=9, S={1,2,3,4,6,7,8,9} {1: 1.0, 2: np.float64(1.0), 3: np.float64(1.0), 4: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: np.float64(1.0)} feasible
+> m=10, S={1,2,3,4,7,8,9,10} {1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0} feasible
+== outputs/sharp.txt
+RESULTAT: identique (cmp)
+== outputs/single_ramp.txt
+RESULTAT: identique (cmp)
+== outputs/two_level.txt
+RESULTAT: identique (cmp)
+== outputs/two_segment.txt
+pkg/replication_package/outputs/two_segment.txt run/outputs/two_segment.txt differ: byte 142, line 12
+RESULTAT: differe (cmp)
+12c12
+< eqres [0. 0.]
+---
+> eqres [-0.  0.]
+== outputs/twoslope_check.txt
+RESULTAT: identique (cmp)
+== outputs/vww_analytic.txt
+RESULTAT: identique (cmp)
+== outputs/vww_check.txt
+RESULTAT: identique (cmp)
+== fichiers livrés dans outputs/ non écrits par l'exécution

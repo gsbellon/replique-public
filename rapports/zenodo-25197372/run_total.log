@@ -1,0 +1,28 @@
+DEBUT 2026-12-14T20:03:31Z
+8
+Python 3.13.18
+/usr/local/bin/python
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2357: RuntimeWarning: invalid value encountered in scalar multiply
+  q = (xf - fulc) * (fx - fnfc)
+run_all.sh code 0 durée 1329 s
+FIN_IN 2026-12-14T20:25:42Z
+18 /work/.ecrits.txt
+conteneur code 0 durée 1332 s fin 2026-12-14T20:25:43Z
+== outputs/vww_analytic.txt
+RESULTAT: identique (cmp)
+== outputs/vww_check.txt
+RESULTAT: identique (cmp)
+== fichiers livrés dans outputs/ non écrits par l'exécution
+FIN 2026-12-14T20:25:43Z

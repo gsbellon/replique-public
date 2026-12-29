@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 curl -sS -m 30 -H "Accept: application/json" https://pub.orcid.org/v3.0/0009-0000-2468-0133/email
+# début    : 2026-12-14T20:03:38Z
+# ----
+{"last-modified-date":{"value":1786731059905},"email":[{"created-date":{"value":1786729937281},"last-modified-date":{"value":1786731059905},"source":{"source-orcid":{"uri":"https://orcid.org/0009-0000-2468-0133","path":"0009-0000-2468-0133","host":"orcid.org"},"source-client-id":null,"source-name":{"value":"Elena Udrescu"},"assertion-origin-orcid":null,"assertion-origin-client-id":null,"assertion-origin-name":null},"email":"elena.gadina.is@valahia.ro","path":null,"visibility":"public","verified":true,"primary":true,"put-code":null}],"path":"/0009-0000-2468-0133/email"}# ----
+# code de sortie : 0
+# durée (s)      : 0

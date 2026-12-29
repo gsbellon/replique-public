@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 curl -sS -m 30 -H "Accept: application/json" https://pub.orcid.org/v3.0/0009-0009-3553-9704/email
+# début    : 2026-12-14T20:03:38Z
+# ----
+{"last-modified-date":{"value":1786731270432},"email":[{"created-date":{"value":1786731197754},"last-modified-date":{"value":1786731270432},"source":{"source-orcid":{"uri":"https://orcid.org/0009-0009-3553-9704","path":"0009-0009-3553-9704","host":"orcid.org"},"source-client-id":null,"source-name":{"value":"Alexandru Udrescu"},"assertion-origin-orcid":null,"assertion-origin-client-id":null,"assertion-origin-name":null},"email":"alexandru.udrescu@valahia.ro","path":null,"visibility":"public","verified":true,"primary":true,"put-code":null}],"path":"/0009-0009-3553-9704/email"}# ----
+# code de sortie : 0
+# durée (s)      : 0
