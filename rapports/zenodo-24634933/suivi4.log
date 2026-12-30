@@ -1,0 +1,13 @@
+# commande : ssh sd-92569 tail -n 6 ~/work/z24634933/run_total.log; date -u
+# début    : 2026-12-15T20:13:20Z
+# ----
+=== code 0 durée 11 s
+=== ETAPE python -m pytest  début 2026-12-15T20:12:27Z
+......                                                                   [100%]
+6 passed in 2.52s
+=== code 0 durée 3 s
+=== ETAPE python scripts/run_all_experiments.py  début 2026-12-15T20:12:30Z
+Tue Dec 15 08:13:20 PM UTC 2026
+# ----
+# code de sortie : 0
+# durée (s)      : 0

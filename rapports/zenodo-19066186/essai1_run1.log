@@ -1,0 +1,21 @@
+# commande : ssh sd-92569 cat work/z19066186/logs/run1.log work/z19066186/run_total.log
+# début    : 2026-12-26T21:24:45Z
+# ----
+Execution mode: full
+Mode purpose: Manuscript-scale reproduction mode for paper tables/figures and reported numbers.
+Warning message:
+In system2("Rscript", c("code/00_setup.R"), env = c(paste0("SCSPILL_MODE=",  :
+  running command 'SCSPILL_MODE=full SCSPILL_INSTALL_MISSING=false SCSPILL_ENFORCE_LOCK=false 'Rscript' code/00_setup.R 2>&1' had status 1
+Error: Missing required packages:
+mcmcse
+Set SCSPILL_INSTALL_MISSING=true to auto-install from CRAN.
+Execution halted
+Error: Dependency setup failed.
+Execution halted
+# code 1
+DEBUT 2026-12-26T21:23:00Z
+run1 : code 1 durée 3 s
+FIN 2026-12-26T21:23:03Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

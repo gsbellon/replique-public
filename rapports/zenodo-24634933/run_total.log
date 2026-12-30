@@ -1,0 +1,55 @@
+# commande : ssh sd-92569 cat ~/work/z24634933/run_total.log
+# début    : 2026-12-15T20:20:23Z
+# ----
+DEBUT 2026-12-15T20:12:13Z
+8
+Python 3.12.16
+=== sha256sum -c AVANT
+results/monitoring_and_workflow_results.json: OK
+results/primary_transfer_results.json: OK
+results/requalification_budget_curves.json: OK
+results/transfer_decision_matrix.json: OK
+results/worked_example_results.json: OK
+=== ETAPE python -m src.benchmark_builder  début 2026-12-15T20:12:16Z
+Built PUB-SHIFT v1.0: SYNTH = 17280 | REAL = 540
+=== code 0 durée 11 s
+=== ETAPE python -m pytest  début 2026-12-15T20:12:27Z
+......                                                                   [100%]
+6 passed in 2.52s
+=== code 0 durée 3 s
+=== ETAPE python scripts/run_all_experiments.py  début 2026-12-15T20:12:30Z
+[1/4] Running Worked Example (`Section VI`)...
+[2/4] Running Primary Locked Synth + Federal Register Transfer & Budget Curves...
+[3/4] Running 10,000-Replication Sequential, Reuse-Optimism & Queue Simulations...
+[4/4] All locked experiments and simulations completed cleanly in 398.3s!
+=== code 0 durée 399 s
+=== ETAPE python scripts/extra_diagnostics.py  début 2026-12-15T20:19:09Z
+wrote results/extra_diagnostics.json
+=== code 0 durée 61 s
+=== ETAPE python scripts/make_paper_outputs.py  début 2026-12-15T20:20:10Z
+wrote 16 tables, 5 figures and 76 register entries to /work/paper_outputs
+=== code 0 durée 4 s
+=== sha256sum -c APRES
+sha256sum: WARNING: 9 computed checksums did NOT match
+paper_outputs/figures/Figure_A_error_and_coverage_by_threshold.png: FAILED
+paper_outputs/figures/Figure_B_relabeling_budgets.png: FAILED
+paper_outputs/figures/Figure_C_threshold_reuse.png: FAILED
+paper_outputs/figures/Figure_D_monitoring.png: FAILED
+paper_outputs/figures/Figure_E_reviewer_capacity.png: FAILED
+paper_outputs/tables/T4_relabeling_budgets.csv: FAILED
+results/extra_diagnostics.json: FAILED
+results/primary_transfer_results.json: FAILED
+results/requalification_budget_curves.json: FAILED
+sha256sum -c APRES code 0
+FIN_IN 2026-12-15T20:20:14Z
+40 /work/.ecrits.txt
+conteneur code 0 durée 481 s fin 2026-12-15T20:20:14Z
+== results/transfer_decision_matrix.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/worked_example_results.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== fichiers livrés (results, records, paper_outputs, data/processed) non écrits par l'exécution
+FIN 2026-12-15T20:20:16Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

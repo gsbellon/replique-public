@@ -1,0 +1,303 @@
+DEBUT 2026-12-26T22:29:59Z
+STEP 1/2: FROM localhost/replab-19066186
+STEP 2/2: RUN Rscript -e 'options(Ncpus = 2); install.packages(c("limSolve", "nloptr", "quadprog", "e1071", "bayesplot"), repos = "https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01", dependencies = TRUE)'
+Installing packages into '/usr/local/lib/R/site-library'
+(as 'lib' is unspecified)
+also installing the dependencies 'rbibutils', 'Rdpack', 'minqa', 'reformulas', 'miniUI', 'crosstalk', 'StanHeaders', 'RcppParallel', 'QuickJSR', 'RcppEigen', 'BH', 'lme4', 'colourpicker', 'DT', 'gtools', 'shinyjs', 'shinythemes', 'threejs', 'mlbench', 'ggridges', 'ggfortify', 'loo', 'rstan', 'rstanarm', 'rstantools', 'shinystan'
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/rbibutils_2.3.tar.gz'
+Content type 'binary/octet-stream' length 1139187 bytes (1.1 MB)
+==================================================
+downloaded 1.1 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/Rdpack_2.6.4.tar.gz'
+Content type 'binary/octet-stream' length 624396 bytes (609 KB)
+==================================================
+downloaded 609 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/minqa_1.2.8.tar.gz'
+Content type 'binary/octet-stream' length 119528 bytes (116 KB)
+==================================================
+downloaded 116 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/reformulas_0.4.1.tar.gz'
+Content type 'binary/octet-stream' length 133868 bytes (130 KB)
+==================================================
+downloaded 130 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/miniUI_0.1.2.tar.gz'
+Content type 'binary/octet-stream' length 34535 bytes (33 KB)
+==================================================
+downloaded 33 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/crosstalk_1.2.1.tar.gz'
+Content type 'binary/octet-stream' length 404887 bytes (395 KB)
+==================================================
+downloaded 395 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/StanHeaders_2.32.10.tar.gz'
+Content type 'binary/octet-stream' length 3127347 bytes (3.0 MB)
+==================================================
+downloaded 3.0 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/RcppParallel_5.1.10.tar.gz'
+Content type 'binary/octet-stream' length 1957343 bytes (1.9 MB)
+==================================================
+downloaded 1.9 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/QuickJSR_1.7.0.tar.gz'
+Content type 'binary/octet-stream' length 564039 bytes (550 KB)
+==================================================
+downloaded 550 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/RcppEigen_0.3.4.0.2.tar.gz'
+Content type 'binary/octet-stream' length 1844658 bytes (1.8 MB)
+==================================================
+downloaded 1.8 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/BH_1.87.0-1.tar.gz'
+Content type 'binary/octet-stream' length 13349382 bytes (12.7 MB)
+==================================================
+downloaded 12.7 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/lme4_1.1-37.tar.gz'
+Content type 'binary/octet-stream' length 4232072 bytes (4.0 MB)
+==================================================
+downloaded 4.0 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/colourpicker_1.3.0.tar.gz'
+Content type 'binary/octet-stream' length 1335194 bytes (1.3 MB)
+==================================================
+downloaded 1.3 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/DT_0.33.tar.gz'
+Content type 'binary/octet-stream' length 1790364 bytes (1.7 MB)
+==================================================
+downloaded 1.7 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/gtools_3.9.5.tar.gz'
+Content type 'binary/octet-stream' length 354761 bytes (346 KB)
+==================================================
+downloaded 346 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/shinyjs_2.1.0.tar.gz'
+Content type 'binary/octet-stream' length 1082708 bytes (1.0 MB)
+==================================================
+downloaded 1.0 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/shinythemes_1.2.0.tar.gz'
+Content type 'binary/octet-stream' length 963629 bytes (941 KB)
+==================================================
+downloaded 941 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/threejs_0.3.4.tar.gz'
+Content type 'binary/octet-stream' length 812629 bytes (793 KB)
+==================================================
+downloaded 793 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/mlbench_2.1-6.tar.gz'
+Content type 'binary/octet-stream' length 1045254 bytes (1020 KB)
+==================================================
+downloaded 1020 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/ggridges_0.5.6.tar.gz'
+Content type 'binary/octet-stream' length 2256274 bytes (2.2 MB)
+==================================================
+downloaded 2.2 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/ggfortify_0.4.17.tar.gz'
+Content type 'binary/octet-stream' length 2162028 bytes (2.1 MB)
+==================================================
+downloaded 2.1 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/loo_2.8.0.tar.gz'
+Content type 'binary/octet-stream' length 1842116 bytes (1.8 MB)
+==================================================
+downloaded 1.8 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/rstan_2.32.7.tar.gz'
+Content type 'binary/octet-stream' length 13450557 bytes (12.8 MB)
+==================================================
+downloaded 12.8 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/rstanarm_2.32.1.tar.gz'
+Content type 'binary/octet-stream' length 10154091 bytes (9.7 MB)
+==================================================
+downloaded 9.7 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/rstantools_2.4.0.tar.gz'
+Content type 'binary/octet-stream' length 166151 bytes (162 KB)
+==================================================
+downloaded 162 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/shinystan_2.6.0.tar.gz'
+Content type 'binary/octet-stream' length 1336320 bytes (1.3 MB)
+==================================================
+downloaded 1.3 MB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/limSolve_1.5.7.2.tar.gz'
+Content type 'binary/octet-stream' length 788833 bytes (770 KB)
+==================================================
+downloaded 770 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/nloptr_2.2.1.tar.gz'
+Content type 'binary/octet-stream' length 558596 bytes (545 KB)
+==================================================
+downloaded 545 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/quadprog_1.5-8.tar.gz'
+Content type 'binary/octet-stream' length 30224 bytes (29 KB)
+==================================================
+downloaded 29 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/e1071_1.7-16.tar.gz'
+Content type 'binary/octet-stream' length 588237 bytes (574 KB)
+==================================================
+downloaded 574 KB
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01/src/contrib/bayesplot_1.12.0.tar.gz'
+Content type 'binary/octet-stream' length 5053578 bytes (4.8 MB)
+==================================================
+downloaded 4.8 MB
+
+begin installing package rbibutils
+begin installing package minqa
+* installing *binary* package 'minqa' ...
+* DONE (minqa)
+begin installing package miniUI
+* installing *binary* package 'rbibutils' ...
+* DONE (rbibutils)
+begin installing package crosstalk
+* installing *binary* package 'miniUI' ...
+* DONE (miniUI)
+begin installing package RcppParallel
+* installing *binary* package 'crosstalk' ...
+* DONE (crosstalk)
+begin installing package QuickJSR
+* installing *binary* package 'QuickJSR' ...
+* DONE (QuickJSR)
+begin installing package RcppEigen
+* installing *binary* package 'RcppParallel' ...
+* DONE (RcppParallel)
+begin installing package BH
+* installing *binary* package 'RcppEigen' ...
+* DONE (RcppEigen)
+begin installing package gtools
+* installing *binary* package 'gtools' ...
+* DONE (gtools)
+begin installing package shinyjs
+* installing *binary* package 'shinyjs' ...
+* DONE (shinyjs)
+begin installing package shinythemes
+* installing *binary* package 'shinythemes' ...
+* DONE (shinythemes)
+begin installing package mlbench
+* installing *binary* package 'mlbench' ...
+* DONE (mlbench)
+begin installing package ggridges
+* installing *binary* package 'ggridges' ...
+* DONE (ggridges)
+begin installing package ggfortify
+* installing *binary* package 'ggfortify' ...
+* DONE (ggfortify)
+begin installing package loo
+* installing *binary* package 'loo' ...
+* DONE (loo)
+begin installing package nloptr
+* installing *binary* package 'nloptr' ...
+* DONE (nloptr)
+begin installing package quadprog
+* installing *binary* package 'quadprog' ...
+* DONE (quadprog)
+begin installing package e1071
+* installing *binary* package 'e1071' ...
+* DONE (e1071)
+begin installing package Rdpack
+* installing *binary* package 'Rdpack' ...
+* DONE (Rdpack)
+begin installing package StanHeaders
+* installing *binary* package 'StanHeaders' ...
+* DONE (StanHeaders)
+begin installing package colourpicker
+* installing *binary* package 'colourpicker' ...
+* DONE (colourpicker)
+begin installing package DT
+* installing *binary* package 'DT' ...
+* DONE (DT)
+begin installing package threejs
+* installing *binary* package 'threejs' ...
+* DONE (threejs)
+begin installing package rstantools
+* installing *binary* package 'rstantools' ...
+* DONE (rstantools)
+begin installing package limSolve
+* installing *binary* package 'limSolve' ...
+* DONE (limSolve)
+begin installing package bayesplot
+* installing *binary* package 'bayesplot' ...
+* DONE (bayesplot)
+begin installing package reformulas
+* installing *binary* package 'reformulas' ...
+* DONE (reformulas)
+begin installing package lme4
+* installing *binary* package 'lme4' ...
+* DONE (lme4)
+* installing *binary* package 'BH' ...
+* DONE (BH)
+begin installing package rstan
+* installing *binary* package 'rstan' ...
+* DONE (rstan)
+begin installing package shinystan
+* installing *binary* package 'shinystan' ...
+* DONE (shinystan)
+begin installing package rstanarm
+* installing *binary* package 'rstanarm' ...
+* DONE (rstanarm)
+
+The downloaded source packages are in
+	'/tmp/RtmpNqHXHU/downloaded_packages'
+COMMIT replab-19066186-corr
+--> f424ac8af13c
+Successfully tagged localhost/replab-19066186-corr:latest
+f424ac8af13cb578dbde2f42efbe94a640a4a8c7c1a79b0e35ab5291f821e5c7
+code de sortie build : 0
+              Package       Version   
+Rcpp          Rcpp          1.0.12    
+RcppArmadillo RcppArmadillo 0.12.4.1.0
+Matrix        Matrix        1.6-0     
+progress      progress      1.2.2     
+dplyr         dplyr         1.1.2     
+tidyr         tidyr         1.3.0     
+ggplot2       ggplot2       3.5.2     
+stringr       stringr       1.5.0     
+knitr         knitr         1.43      
+rmarkdown     rmarkdown     2.23      
+kableExtra    kableExtra    1.4.0     
+ggpattern     ggpattern     1.2.1     
+purrr         purrr         1.0.1     
+readr         readr         2.1.4     
+glue          glue          1.6.2     
+coda          coda          0.19-4.1  
+mcmcse        mcmcse        1.5-0     
+posterior     posterior     1.6.1     
+limSolve      limSolve      1.5.7.2   
+nloptr        nloptr        2.2.1     
+quadprog      quadprog      1.5-8     
+e1071         e1071         1.7-16    
+bayesplot     bayesplot     1.12.0    
+Copying blob sha256:0b9c994b0484c0bc61f9de7c28a58745a504704254c5e8ed12349ebee3393a66
+Copying blob sha256:7fb14617a116b5f8987527cd0d836278508bb33b9512b7b9b0ab16768f1e895d
+Copying blob sha256:229b2ed5bd940c1905fe89d1b1280e9690ce7ce33f38e6cb927070acdc479077
+Copying blob sha256:d9ac4245eda5862f3c768486cd6f4e3dac21f8176178ebe2ec811499b5d0863f
+Copying blob sha256:b35a07f707e98d1ac34e8d5d7602c296f53bf4bd07f95ad9da3d40a5ed1418f1
+Copying blob sha256:52ef0ac52861340ae0ed4d6846b2bc5653d7cb50eae2e063a685d1a385c05a9f
+Copying blob sha256:29595fc6d961910d39d40cc1bdddd351a78d7cb920a57d68e0beee0bf4f53c42
+Copying blob sha256:869e66f40e98368ee78fdcddb4fa5d9273f903c34c707661059e4df46950811e
+Copying blob sha256:437d64b36dcefb6d334c38e3e7a1ef0f9400918dbac79edbb10a04dabfa03008
+Copying blob sha256:ef2a7409e8736a2d1318fdd0f068bd3c147477400c12c52c0b6bb7e9952a5fec
+Copying blob sha256:b5a4d8d860d8f41a7724a6bfb0575f5817a5addefed837f267dad6daa12d4ef6
+Copying config sha256:f424ac8af13cb578dbde2f42efbe94a640a4a8c7c1a79b0e35ab5291f821e5c7
+Writing manifest to image destination
+code de sortie save : 0
+503e339b10be063bb4f71784de115c3455561d4fad1ef3bada3cfd49ae521866  /home/replab/images/zenodo-19066186-corr.tar
+FIN 2026-12-26T22:31:56Z

@@ -1,0 +1,23 @@
+# commande : ssh sd-92569 tail -n 30 ~/work/z24634933/run_total.log
+# début    : 2026-12-15T20:13:00Z
+# ----
+DEBUT 2026-12-15T20:12:13Z
+8
+Python 3.12.16
+=== sha256sum -c AVANT
+results/monitoring_and_workflow_results.json: OK
+results/primary_transfer_results.json: OK
+results/requalification_budget_curves.json: OK
+results/transfer_decision_matrix.json: OK
+results/worked_example_results.json: OK
+=== ETAPE python -m src.benchmark_builder  début 2026-12-15T20:12:16Z
+Built PUB-SHIFT v1.0: SYNTH = 17280 | REAL = 540
+=== code 0 durée 11 s
+=== ETAPE python -m pytest  début 2026-12-15T20:12:27Z
+......                                                                   [100%]
+6 passed in 2.52s
+=== code 0 durée 3 s
+=== ETAPE python scripts/run_all_experiments.py  début 2026-12-15T20:12:30Z
+# ----
+# code de sortie : 0
+# durée (s)      : 1

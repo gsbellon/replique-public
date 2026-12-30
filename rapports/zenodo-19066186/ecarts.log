@@ -1,0 +1,88 @@
+# commande : ssh sd-92569 cd ~/work/z19066186 && sh ecarts.sh
+# début    : 2026-12-29T20:01:06Z
+# ----
+--- ca_diag_table (clé : 1 cellule(s))
+lignes de données : livré 9, régénéré 9
+sans homologue côté régénéré : []
+sans homologue côté livré : []
+hors critère ('alpha[Tennessee]',) col 5 1515.7496 1515.7652 relatif 1.03e-05
+hors critère ('alpha[Connecticut]',) col 5 1620.1732 1620.1668 relatif 3.95e-06
+hors critère ('alpha[Nevada]',) col 5 3856.9102 3856.4943 relatif 1.08e-04
+hors critère ('alpha[West Virginia]',) col 5 1971.6827 1971.8114 relatif 6.53e-05
+hors critère ('alpha[Montana]',) col 5 1550.4096 1550.3609 relatif 3.14e-05
+hors critère ('alpha[Illinois]',) col 5 1889.9089 1889.7474 relatif 8.55e-05
+valeurs numériques appariées : 63 ; au-delà du critère : 6 ; relatif maximal : 1.08e-04
+--- sudan_diag_table (clé : 1 cellule(s))
+lignes de données : livré 14, régénéré 14
+sans homologue côté régénéré : []
+sans homologue côté livré : []
+hors critère ('alpha[Burundi]',) col 0 0.3084 0.3077 relatif 2.27e-03
+hors critère ('alpha[Burundi]',) col 1 0.8360 0.8359 relatif 1.20e-04
+hors critère ('alpha[Burundi]',) col 2 -1.0837 -1.0826 relatif 1.02e-03
+hors critère ('alpha[Burundi]',) col 3 0.0897 0.0894 relatif 3.36e-03
+hors critère ('alpha[Burundi]',) col 4 2.4226 2.4246 relatif 8.25e-04
+hors critère ('alpha[Burundi]',) col 5 41314.1005 41914.0762 relatif 1.43e-02
+hors critère ('alpha[Cameroon]',) col 0 0.2646 0.2645 relatif 3.78e-04
+hors critère ('alpha[Cameroon]',) col 2 -0.1046 -0.1044 relatif 1.92e-03
+hors critère ('alpha[Cameroon]',) col 3 0.1183 0.1180 relatif 2.54e-03
+hors critère ('alpha[Cameroon]',) col 4 1.0550 1.0545 relatif 4.74e-04
+hors critère ('alpha[Cameroon]',) col 5 18294.9308 17962.1613 relatif 1.85e-02
+hors critère ('alpha[Benin]',) col 0 0.1913 0.1912 relatif 5.23e-04
+hors critère ('alpha[Benin]',) col 1 0.3343 0.3340 relatif 8.98e-04
+hors critère ('alpha[Benin]',) col 2 -0.2246 -0.2242 relatif 1.78e-03
+hors critère ('alpha[Benin]',) col 4 1.0814 1.0798 relatif 1.48e-03
+hors critère ('alpha[Benin]',) col 5 39594.9780 39875.3404 relatif 7.03e-03
+hors critère ('alpha[Congo, Dem. Rep.]',) col 0 -0.1668 -0.1667 relatif 6.00e-04
+hors critère ('alpha[Congo, Dem. Rep.]',) col 1 0.4114 0.4115 relatif 2.43e-04
+hors critère ('alpha[Congo, Dem. Rep.]',) col 2 -1.2907 -1.2935 relatif 2.16e-03
+hors critère ('alpha[Congo, Dem. Rep.]',) col 3 -0.0326 -0.0325 relatif 3.08e-03
+hors critère ('alpha[Congo, Dem. Rep.]',) col 4 0.3997 0.3998 relatif 2.50e-04
+hors critère ('alpha[Congo, Dem. Rep.]',) col 5 37242.3548 37142.4805 relatif 2.69e-03
+hors critère ('alpha[Central African Republic]',) col 0 -0.1216 -0.1215 relatif 8.23e-04
+hors critère ('alpha[Central African Republic]',) col 1 0.2567 0.2565 relatif 7.80e-04
+hors critère ('alpha[Central African Republic]',) col 2 -0.8185 -0.8181 relatif 4.89e-04
+hors critère ('alpha[Central African Republic]',) col 3 -0.0369 -0.0368 relatif 2.72e-03
+hors critère ('alpha[Central African Republic]',) col 4 0.2127 0.2125 relatif 9.41e-04
+hors critère ('alpha[Central African Republic]',) col 5 53376.2961 53685.3264 relatif 5.76e-03
+hors critère ('alpha[Niger]',) col 0 0.1184 0.1183 relatif 8.45e-04
+hors critère ('alpha[Niger]',) col 1 0.4191 0.4189 relatif 4.77e-04
+hors critère ('alpha[Niger]',) col 2 -0.5784 -0.5776 relatif 1.39e-03
+hors critère ('alpha[Niger]',) col 3 0.0284 0.0283 relatif 3.53e-03
+hors critère ('alpha[Niger]',) col 4 1.1822 1.1839 relatif 1.44e-03
+hors critère ('alpha[Niger]',) col 5 84888.2934 84962.8168 relatif 8.77e-04
+hors critère ('beta[beta5]',) col 5 24412.7901 24412.7083 relatif 3.35e-06
+hors critère ('beta[beta6]',) col 5 39437.0112 39436.8078 relatif 5.16e-06
+valeurs numériques appariées : 98 ; au-delà du critère : 36 ; relatif maximal : 1.85e-02
+--- ca_ppa_summary_table (clé : 1 cellule(s))
+lignes de données : livré 9, régénéré 9
+sans homologue côté régénéré : []
+sans homologue côté livré : []
+valeurs numériques appariées : 18 ; au-delà du critère : 0 ; relatif maximal : 0.00e+00
+--- sudan_ppa_summary_table (clé : 1 cellule(s))
+lignes de données : livré 9, régénéré 9
+sans homologue côté régénéré : []
+sans homologue côté livré : []
+valeurs numériques appariées : 18 ; au-delà du critère : 0 ; relatif maximal : 0.00e+00
+--- ca_sens_table (clé : 6 cellule(s))
+lignes de données : livré 9, régénéré 9
+sans homologue côté régénéré : []
+sans homologue côté livré : []
+hors critère ('2', '0.5', '-0.7', '0.7', '0.07', 'rho') col 1 0.0192865 0.0192914 relatif 2.54e-04
+hors critère ('2', '0.5', '-0.7', '0.7', '0.07', 'rho') col 2 0.6148704 0.6147986 relatif 1.17e-04
+hors critère ('2', '0.5', '-0.7', '0.7', '0.07', 'rho') col 3 0.6900487 0.6900835 relatif 5.04e-05
+hors critère ('2', '0.5', '-0.7', '0.7', '0.07', 'sigma2') col 1 84.4849990 84.4858128 relatif 9.63e-06
+hors critère ('2', '0.5', '-0.7', '0.7', '0.07', 'sigma2') col 2 1355.1640395 1355.1972011 relatif 2.45e-05
+hors critère ('2', '0.5', '-0.7', '0.7', '0.07', 'sigma2') col 3 1686.0818546 1686.1148914 relatif 1.96e-05
+hors critère ('2', '0.5', '-0.7', '0.7', '0.07', 'beta[1]') col 0 0.5642511 0.5642521 relatif 1.77e-06
+hors critère ('2', '0.5', '-0.7', '0.7', '0.07', 'beta[1]') col 1 0.0432198 0.0432292 relatif 2.17e-04
+hors critère ('2', '0.5', '-0.7', '0.7', '0.07', 'beta[1]') col 2 0.4826720 0.4826236 relatif 1.00e-04
+hors critère ('2', '0.5', '-0.7', '0.7', '0.07', 'beta[1]') col 3 0.6511151 0.6511700 relatif 8.43e-05
+valeurs numériques appariées : 36 ; au-delà du critère : 10 ; relatif maximal : 2.54e-04
+--- sudan_sens_table (clé : 6 cellule(s))
+lignes de données : livré 9, régénéré 9
+sans homologue côté régénéré : []
+sans homologue côté livré : []
+valeurs numériques appariées : 36 ; au-delà du critère : 0 ; relatif maximal : 0.00e+00
+# ----
+# code de sortie : 0
+# durée (s)      : 0

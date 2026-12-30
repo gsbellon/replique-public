@@ -1,0 +1,6 @@
+FROM localhost/replab-19066186-corr
+# Seconde correction « Hors paquet » (rapport) : run2 (image -corr) échoue à code/01_california_main.R après 10 767 s :
+# `ERROR: unable to load shared object '.../units/libs/units.so': libudunits2.so.0: cannot open shared object file` (run2_total.log, run2.log,
+# output/logs/20261226-223437_01_california_main_full.log). R/61_processed_california.R:12 appelle library(sf), paquet non déclaré, qui charge units.
+# `ldd` sur l'image -corr : bibliothèques système absentes pour sf (libproj.so.22, libgdal.so.30, libgeos_c.so.1) et units (libudunits2.so.0).
+RUN apt-get update && apt-get install -y --no-install-recommends libudunits2-0 libproj22 libgdal30 libgeos-c1v5 && rm -rf /var/lib/apt/lists/*

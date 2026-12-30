@@ -1,0 +1,95 @@
+run_timestamp: 2026-12-28 20:01:43 +0000
+script: code/01_california_main.R
+mode: full
+target: main
+mode_purpose: Manuscript-scale reproduction mode for paper tables/figures and reported numbers.
+r_version: R version 4.2.3 (2023-03-15)
+platform: Linux 6.12.111+deb13-amd64 x86_64
+seed_contract: global set.seed(20251022) and sc_spillover seed=20251022
+dependency_lock:
+- Rcpp==1.0.12
+- RcppArmadillo==0.12.4.1.0
+- Matrix==1.6.0
+- progress==1.2.2
+- dplyr==1.1.2
+- tidyr==1.3.0
+- ggplot2==3.5.2
+- stringr==1.5.0
+- knitr==1.43
+- rmarkdown==2.23
+- kableExtra==1.4.0
+- ggpattern==1.2.1
+- purrr==1.0.1
+- readr==2.1.4
+- glue==1.6.2
+- coda==0.19.4.1
+- mcmcse==1.5.0
+- posterior==1.6.1
+--- script output ---
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: 'kableExtra'
+
+The following object is masked from 'package:dplyr':
+
+    group_rows
+
+[seed-init] script=california_main global_seed=20251022 mode=full
+[Step 1] Sampling alpha via BSCM (horseshoe prior)...
+[Step 2] Sampling rho (and others) with fixed alpha_hat...
+[1] 0.185
+ 2.5% 97.5% 
+0.096 0.268 
+           Statistic Observed_Value_h_y_obs P_Value_P_h_y_obs
+1               Mean                131.500             0.906
+2            log-Var                  6.984             0.681
+3      Spatial Quad.              17844.720             0.802
+4 Corr($Y_0$, $w'Y$)                  0.945             0.631
+5              AC(1)                  0.894             0.976
+6              AC(2)                  0.810             0.980
+7           PVE(PC1)                  0.625             0.049
+8           Skewness                 -0.396             0.480
+9           Kurtosis                 -0.943             0.715
+\begin{table}[!h]
+\centering
+\caption{\label{tab:tab:ca_ppa}Prior Predictive Analysis Summary Table (California)}
+\centering
+\begin{tabular}[t]{lrr}
+\toprule
+Statistic & Observed & $P(h \leq h(y^{o}) | A)$\\
+\midrule
+Mean & 131.500 & 0.906\\
+log-Var & 6.984 & 0.681\\
+Spatial Quad. & 17844.720 & 0.802\\
+Corr($Y\_0$, $w'Y$) & 0.945 & 0.631\\
+AC(1) & 0.894 & 0.976\\
+\addlinespace
+AC(2) & 0.810 & 0.980\\
+PVE(PC1) & 0.625 & 0.049\\
+Skewness & -0.396 & 0.480\\
+Kurtosis & -0.943 & 0.715\\
+\bottomrule
+\end{tabular}
+\end{table}
+This is posterior version 1.6.1
+
+Attaching package: 'posterior'
+
+The following objects are masked from 'package:stats':
+
+    mad, sd, var
+
+The following objects are masked from 'package:base':
+
+    %in%, match
+

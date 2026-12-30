@@ -1,0 +1,5 @@
+FROM localhost/replab-19066186
+# Correction « Hors paquet » (rapport) : le paquet livré appelle limSolve (R/50_plots_paper.R:937, erreur `there is no package called 'limSolve'`,
+# run1_livre.log) et, via requireNamespace, nloptr, quadprog, e1071 et bayesplot, qu'aucun fichier du paquet (DEPENDENCY_LOCK.csv, code/00_setup.R,
+# README) ne déclare (paquets_utilises.log). Installés ici depuis l'instantané P3M du 2025-06-01 ; les dix-huit paquets du verrou ne sont pas touchés (vérifié par lance_build_corr.sh).
+RUN Rscript -e 'options(Ncpus = 2); install.packages(c("limSolve", "nloptr", "quadprog", "e1071", "bayesplot"), repos = "https://packagemanager.posit.co/cran/__linux__/jammy/2025-06-01", dependencies = TRUE)'

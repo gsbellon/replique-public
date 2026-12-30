@@ -1,0 +1,34 @@
+Execution mode: full
+Mode purpose: Manuscript-scale reproduction mode for paper tables/figures and reported numbers.
+All required packages are available.
+R version: R version 4.2.3 (2023-03-15)
+Platform: Linux 6.12.111+deb13-amd64 x86_64
+Package versions:
+- Rcpp: 1.0.12
+- RcppArmadillo: 0.12.4.1.0
+- Matrix: 1.6.0
+- progress: 1.2.2
+- dplyr: 1.1.2
+- tidyr: 1.3.0
+- ggplot2: 3.5.2
+- stringr: 1.5.0
+- knitr: 1.43
+- rmarkdown: 2.23
+- kableExtra: 1.4.0
+- ggpattern: 1.2.1
+- purrr: 1.0.1
+- readr: 2.1.4
+- glue: 1.6.2
+- coda: 0.19.4.1
+- mcmcse: 1.5.0
+- posterior: 1.6.1
+Exported CSV copies into data/nonproprietary/.
+Precompiling C++ modules once for this run...
+Completed: code/01_california_main.R
+Log: output/logs/20261228-200143_01_california_main_full.log
+Completed: code/02_sudan_main.R
+Log: output/logs/20261228-200143_02_sudan_main_full.log
+There were 14 warnings (use warnings() to see them)
+Full run completed: manuscript-scale outputs generated.
+Replication workflow completed.
+# code 0

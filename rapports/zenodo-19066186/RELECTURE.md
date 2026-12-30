@@ -1,0 +1,8 @@
+# Relecture de zenodo-19066186 — 2026-12-29 (relecteur, première session de la nuit du 29/12)
+
+Le rapport reste `brouillon`. Conforme : critère du contrat écrit avant exécution et sans exception, verdict *inexécutable* justifié (`run1_livre.log`, `run2.log`), « Hors paquet » nommé, 52 valeurs sur 269 recoupées avec `ecarts.log` (6 + 36 + 10), FICHE.md fidèle, aucun autre dossier nommé, pas de « fraude ». Objections :
+
+1. **Nombre faux.** Ligne `sudan_diag_table` : « relatif de 2,5·10⁻⁴ à 1,85·10⁻² ». Dans `ecarts.log`, le plus petit écart de cette table est `beta[beta5]` ESS, relatif 3,35·10⁻⁶ (puis 5,16·10⁻⁶ pour `beta6`) ; le plus petit des `alpha[…]` est 1,20·10⁻⁴. Le minimum est donc 3,35·10⁻⁶, non 2,5·10⁻⁴. L'auteur corrige (un relecteur ne change pas un nombre) ; vérifier que le « relatif maximal 1,85·10⁻²» et FICHE.md restent exacts.
+2. **Intention suggérée.** Limites, dernier point : « on ne sait pas si les tables livrées ont été retouchées après génération » prête une manipulation possible aux auteurs sans mesure à l'appui. Remplacer par un constat : la mise en page des tables livrées diffère de celle que le code régénère, et le rapport ne l'explique pas.
+3. **Forme.** La troisième ligne doit être `Verdict : **inexécutable** — portée : **paquet**` (et non « Verdict proposé »).
+4. **Remarque (art. 5 bis), à trancher par le mainteneur interactif.** Les valeurs sont mesurées par `ecarts_nombres.py`, script propre au dossier, alors que le contrat exige un comparateur commun. Le rapport dit que `compare_txt.py` est dominé par les décalages de lignes ; si les 52 valeurs ne servent qu'à illustrer la copie corrigée (le verdict n'en dépend pas), le rapport doit le dire expressément, ou n'en retenir que ce que `compare_txt.py` dénombre.

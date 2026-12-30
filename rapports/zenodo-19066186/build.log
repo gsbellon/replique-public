@@ -1,0 +1,41 @@
+# commande : ssh sd-92569 grep -nE "code de sortie|écart au verrou|^DEBUT|^FIN|sha256|^\[1\] \"R version|^(Rcpp|RcppArmadillo|Matrix|progress|dplyr|tidyr|ggplot2|stringr|knitr|rmarkdown|kableExtra|ggpattern|purrr|readr|glue|coda|mcmcse|posterior) " work/z19066186/build_total.log
+# début    : 2026-12-26T21:22:56Z
+# ----
+1:DEBUT 2026-12-26T21:06:30Z
+2:STEP 1/4: FROM docker.io/rocker/r-ver@sha256:22202dfb31f3a1b515936bac559a9f56b67585adce2c14d063f97478940d374a
+3324:code de sortie build : 0
+3325:[1] "R version 4.2.3 (2023-03-15)"
+3335:Matrix         Matrix         1.6-0     
+3336:Matrix         Matrix         1.5-3     
+3348:Rcpp           Rcpp           1.0.12    
+3349:RcppArmadillo  RcppArmadillo  0.12.4.1.0
+3385:coda           coda           0.19-4.1  
+3404:dplyr          dplyr          1.1.2     
+3426:ggpattern      ggpattern      1.2.1     
+3427:ggplot2        ggplot2        3.5.2     
+3431:glue           glue           1.6.2     
+3462:kableExtra     kableExtra     1.4.0     
+3464:knitr          knitr          1.43      
+3483:mcmcse         mcmcse         1.5-0     
+3509:posterior      posterior      1.6.1     
+3516:progress       progress       1.2.2     
+3521:purrr          purrr          1.0.1     
+3529:readr          readr          2.1.4     
+3540:rmarkdown      rmarkdown      2.23      
+3565:stringr        stringr        1.5.0     
+3579:tidyr          tidyr          1.3.0     
+3611:Copying blob sha256:0b9c994b0484c0bc61f9de7c28a58745a504704254c5e8ed12349ebee3393a66
+3612:Copying blob sha256:7fb14617a116b5f8987527cd0d836278508bb33b9512b7b9b0ab16768f1e895d
+3613:Copying blob sha256:229b2ed5bd940c1905fe89d1b1280e9690ce7ce33f38e6cb927070acdc479077
+3614:Copying blob sha256:d9ac4245eda5862f3c768486cd6f4e3dac21f8176178ebe2ec811499b5d0863f
+3615:Copying blob sha256:b35a07f707e98d1ac34e8d5d7602c296f53bf4bd07f95ad9da3d40a5ed1418f1
+3616:Copying blob sha256:52ef0ac52861340ae0ed4d6846b2bc5653d7cb50eae2e063a685d1a385c05a9f
+3617:Copying blob sha256:29595fc6d961910d39d40cc1bdddd351a78d7cb920a57d68e0beee0bf4f53c42
+3618:Copying blob sha256:869e66f40e98368ee78fdcddb4fa5d9273f903c34c707661059e4df46950811e
+3619:Copying blob sha256:437d64b36dcefb6d334c38e3e7a1ef0f9400918dbac79edbb10a04dabfa03008
+3620:Copying config sha256:0d37bba399bab75f778f85d2db3ba7d6f7ddb3c21b71d4f864d25210a8a236be
+3622:code de sortie save : 0
+3625:FIN 2026-12-26T21:19:09Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

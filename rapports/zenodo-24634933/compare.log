@@ -1,0 +1,170 @@
+# commande : ssh sd-92569 cat ~/work/z24634933/compare.log
+# début    : 2026-12-15T20:20:23Z
+# ----
+== data/processed/pub_shift_real.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== data/processed/pub_shift_synth.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== data/processed/worked_example.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== data_manifest.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/figures/Figure_A_error_and_coverage_by_threshold.png
+pkg/AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_A_error_and_coverage_by_threshold.png run/paper_outputs/figures/Figure_A_error_and_coverage_by_threshold.png differ: byte 173, line 3
+RESULTAT: differe (cmp)
+== paper_outputs/figures/Figure_A_error_and_coverage_by_threshold.tif
+RESULTAT: identique (cmp)
+== paper_outputs/figures/Figure_B_relabeling_budgets.png
+pkg/AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_B_relabeling_budgets.png run/paper_outputs/figures/Figure_B_relabeling_budgets.png differ: byte 149, line 3
+RESULTAT: differe (cmp)
+== paper_outputs/figures/Figure_B_relabeling_budgets.tif
+RESULTAT: identique (cmp)
+== paper_outputs/figures/Figure_C_threshold_reuse.png
+pkg/AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_C_threshold_reuse.png run/paper_outputs/figures/Figure_C_threshold_reuse.png differ: byte 137, line 3
+RESULTAT: differe (cmp)
+== paper_outputs/figures/Figure_C_threshold_reuse.tif
+RESULTAT: identique (cmp)
+== paper_outputs/figures/Figure_D_monitoring.png
+pkg/AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_D_monitoring.png run/paper_outputs/figures/Figure_D_monitoring.png differ: byte 138, line 3
+RESULTAT: differe (cmp)
+== paper_outputs/figures/Figure_D_monitoring.tif
+RESULTAT: identique (cmp)
+== paper_outputs/figures/Figure_E_reviewer_capacity.png
+pkg/AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_E_reviewer_capacity.png run/paper_outputs/figures/Figure_E_reviewer_capacity.png differ: byte 141, line 3
+RESULTAT: differe (cmp)
+== paper_outputs/figures/Figure_E_reviewer_capacity.tif
+RESULTAT: identique (cmp)
+== paper_outputs/number_register.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T10_public_notices.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T11_scope_check_against_holdout.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T11b_scope_check_counts.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T12_synthetic_test_bed.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T1_zero_error_sample_floors.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T2a_worked_example_slices_under_reuse.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T2b_worked_example_strategies.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T3_designed_shifts.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T4_relabeling_budgets.csv
+ligne 24, colonne Full requalification: '0.000 at coverage 0.583 (1,044 labels; exact test)' -> '0.000 at coverage 0.590 (1,044 labels; exact test)'
+ligne 25, colonne Full requalification: '0.000 at coverage 0.583 (1,044 labels; exact test)' -> '0.000 at coverage 0.590 (1,044 labels; exact test)'
+ligne 26, colonne Uniform: mean coverage: '0.469' -> '0.478'
+ligne 26, colonne Uniform: mean accepted-output error: '0.044' -> '0.042'
+ligne 26, colonne Uniform: draws above the bound: '22.9%' -> '22.2%'
+ligne 26, colonne Uniform: draws accepting nothing: '12.5%' -> '10.0%'
+ligne 26, colonne Slice-aware: mean coverage: '0.300' -> '0.305'
+ligne 26, colonne Slice-aware: mean accepted-output error: '0.069' -> '0.064'
+ligne 26, colonne Slice-aware: draws above the bound: '10.7%' -> '10.0%'
+ligne 26, colonne Slice-aware: draws accepting nothing: '30.0%' -> '25.0%'
+ligne 26, colonne Full requalification: '0.049 at coverage 0.347 (274 labels; heuristic rule)' -> '0.050 at coverage 0.339 (274 labels; heuristic rule)'
+ligne 27, colonne Uniform: mean coverage: '0.570' -> '0.572'
+ligne 27, colonne Slice-aware: mean coverage: '0.399' -> '0.409'
+ligne 27, colonne Slice-aware: mean accepted-output error: '0.051' -> '0.047'
+ligne 27, colonne Slice-aware: draws above the bound: '13.9%' -> '13.2%'
+ligne 27, colonne Slice-aware: draws accepting nothing: '10.0%' -> '5.0%'
+ligne 27, colonne Full requalification: '0.049 at coverage 0.347 (274 labels; heuristic rule)' -> '0.050 at coverage 0.339 (274 labels; heuristic rule)'
+ligne 28, colonne Uniform: mean coverage: '0.551' -> '0.546'
+ligne 28, colonne Uniform: mean accepted-output error: '0.033' -> '0.032'
+ligne 28, colonne Uniform: draws settled by the exact test: '2 of 40' -> '3 of 40'
+ligne 28, colonne Slice-aware: mean coverage: '0.513' -> '0.511'
+ligne 28, colonne Full requalification: '0.049 at coverage 0.347 (274 labels; heuristic rule)' -> '0.050 at coverage 0.339 (274 labels; heuristic rule)'
+ligne 29, colonne Uniform: mean coverage: '0.496' -> '0.498'
+ligne 29, colonne Full requalification: '0.049 at coverage 0.347 (274 labels; heuristic rule)' -> '0.050 at coverage 0.339 (274 labels; heuristic rule)'
+RESULTAT: differe (28)
+== paper_outputs/tables/T5_threshold_reuse.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T6a_monitoring_false_alarms.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T6b_monitoring_label_delay.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T6c_monitoring_audit_stream.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T7_reviewer_capacity.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T8_reviewer_error_and_audit_share.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== paper_outputs/tables/T9_graded_loss_weights.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== records/BETR_REAL_FR_Source_Procure.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== records/BETR_SYNTH_D0_Source.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/exploratory_post_lock.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/extra_diagnostics.json
+$.threshold_rule_in_budget_experiments.FR_Real_Combined_Targets.B_20.uniform_draws_deferring_everything: 5 -> 4
+$.threshold_rule_in_budget_experiments.FR_Real_Combined_Targets.B_20.slice_aware_flagged_stratum_deferred_entirely: 13 -> 11
+$.threshold_rule_in_budget_experiments.FR_Real_Combined_Targets.B_40.slice_aware_flagged_stratum_deferred_entirely: 7 -> 4
+$.threshold_rule_in_budget_experiments.FR_Real_Combined_Targets.B_80.uniform_draws_settled_by_test: 2 -> 3
+$.threshold_rule_in_budget_experiments.FR_Real_Combined_Targets.B_80.uniform_draws_settled_by_heuristic: 38 -> 37
+$.threshold_rule_in_budget_experiments.FR_Real_Combined_Targets.B_80.slice_aware_unflagged_stratum_deferred_entirely: 9 -> 10
+RESULTAT: differe (6)
+== results/monitoring_and_workflow_results.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/primary_transfer_results.json
+$.risk_coverage_curves.FR_Source_Procure[11].n_accepted: 38 -> 39
+$.risk_coverage_curves.FR_Source_Procure[27].coverage: 0.290909 -> 0.272727
+$.risk_coverage_curves.FR_Source_Procure[27].cluster_ci_95[1]: 0.17075 -> 0.181036
+$.risk_coverage_curves.FR_Source_Procure[27].n_accepted: 16 -> 15
+$.risk_coverage_curves.FR_Target_Extension_Correction[1].coverage: 0.962963 -> 0.981481
+$.risk_coverage_curves.FR_Target_Extension_Correction[1].selective_risk: 0.076923 -> 0.09434
+$.risk_coverage_curves.FR_Target_Extension_Correction[1].cluster_ci_95[1]: 0.166745 -> 0.188679
+$.risk_coverage_curves.FR_Target_Extension_Correction[1].n_accepted: 52 -> 53
+$.risk_coverage_curves.FR_Target_Extension_Correction[14].coverage: 0.074074 -> 0.092593
+$.risk_coverage_curves.FR_Target_Extension_Correction[14].cluster_ci_95[1]: 0.527129 -> 0.45072
+$.risk_coverage_curves.FR_Target_Extension_Correction[14].n_accepted: 4 -> 5
+$.risk_coverage_curves.FR_Target_Extension_Correction[16].coverage: 0.018519 -> 0.0
+$.risk_coverage_curves.FR_Target_Extension_Correction[16].selective_risk: type nombre -> null
+$.risk_coverage_curves.FR_Target_Extension_Correction[16].cluster_ci_95[0]: type nombre -> null
+$.risk_coverage_curves.FR_Target_Extension_Correction[16].cluster_ci_95[1]: type nombre -> null
+$.risk_coverage_curves.FR_Target_Extension_Correction[16].n_accepted: 1 -> 0
+$.risk_coverage_curves.FR_Target_Transport_Safety[2].coverage: 0.71875 -> 0.734375
+$.risk_coverage_curves.FR_Target_Transport_Safety[2].selective_risk: 0.369565 -> 0.382979
+$.risk_coverage_curves.FR_Target_Transport_Safety[2].cluster_ci_95[0]: 0.232558 -> 0.244887
+$.risk_coverage_curves.FR_Target_Transport_Safety[2].cluster_ci_95[1]: 0.512211 -> 0.533415
+$.risk_coverage_curves.FR_Target_Transport_Safety[2].n_accepted: 46 -> 47
+$.risk_coverage_curves.FR_Target_Transport_Safety[13].coverage: 0.265625 -> 0.25
+$.risk_coverage_curves.FR_Target_Transport_Safety[13].cluster_ci_95[1]: 0.161566 -> 0.17075
+$.risk_coverage_curves.FR_Target_Transport_Safety[13].n_accepted: 17 -> 16
+RESULTAT: differe (26)
+== results/requalification_budget_curves.json
+$.S6_Multilingual_Transport.B_200.Full_Target_Requalification.cp_ci_95[1]: 0.020859 -> 0.020625
+$.S6_Multilingual_Transport.B_200.Full_Target_Requalification.coverage_ci_95[0]: 0.526667 -> 0.536667
+$.S6_Multilingual_Transport.B_200.Full_Target_Requalification.coverage_ci_95[1]: 0.64 -> 0.646667
+$.S6_Multilingual_Transport.B_300.Full_Target_Requalification.n_accepted: 175 -> 177
+$.S6_Multilingual_Transport.B_300.Full_Target_Requalification.coverage: 0.583333 -> 0.59
+$.S6_Multilingual_Transport.B_300.Full_Target_Requalification.cp_upper_95: 0.016973 -> 0.016783
+$.S6_Multilingual_Transport.B_300.Full_Target_Requalification.cp_ci_95[1]: 0.020859 -> 0.020625
+$.S6_Multilingual_Transport.B_300.Full_Target_Requalification.coverage_ci_95[0]: 0.526667 -> 0.536667
+$.S6_Multilingual_Transport.B_300.Full_Target_Requalification.coverage_ci_95[1]: 0.64 -> 0.646667
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.n_accepted: 31 -> 32
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.coverage: 0.262712 -> 0.271186
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.cp_upper_95: 0.092114 -> 0.089368
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.cp_ci_95[1]: 0.112189 -> 0.108881
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.cluster_upper_95: 0.092114 -> 0.089368
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.cluster_ci_95[1]: 0.092114 -> 0.089368
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.coverage_ci_95[0]: 0.183333 -> 0.193277
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.coverage_ci_95[1]: 0.341886 -> 0.350427
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.mean_selective_risk: 0.043661 -> 0.042448
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.sd_selective_risk: 0.039815 -> 0.039908
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.zero_acceptance_rate: 0.125 -> 0.1
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.mean_coverage: 0.468644 -> 0.477966
+$.FR_Real_Combined_Targets.B_20.Limited_Recalibration.risk_violation_prob: 0.2286 -> 0.2222
+$.FR_Real_Combined_Targets.B_20.SGSR_Slice_Aware.mean_selective_risk: 0.069039 -> 0.064436
+... 77 autres différences non détaillées
+RESULTAT: differe (127)
+== results/transfer_decision_matrix.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== results/worked_example_results.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+== fichiers livrés (results, records, paper_outputs, data/processed) non écrits par l'exécution
+# ----
+# code de sortie : 0
+# durée (s)      : 0

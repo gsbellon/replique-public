@@ -1,0 +1,8 @@
+# commande : ssh sd-92569 cd work/z19066186/pkg/03-replication-package && grep -rIoiE '[a-z0-9._-]+@[a-z0-9.-]+' README.pdf DESCRIPTION LICENSE code R src RESULTS_MAPPING.csv MANIFEST.csv
+# début    : 2026-12-26T21:06:42Z
+# ----
+DESCRIPTION:Authors@R
+DESCRIPTION:you@example.com
+# ----
+# code de sortie : 0
+# durée (s)      : 0

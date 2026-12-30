@@ -1,0 +1,6 @@
+# commande : ssh sd-92569 curl -sS -m 30 -H "Accept: application/json" https://pub.orcid.org/v3.0/0009-0001-8573-1667/email
+# début    : 2026-12-15T20:13:25Z
+# ----
+{"last-modified-date":{"value":1772591740029},"email":[{"created-date":{"value":1764922116015},"last-modified-date":{"value":1772591740029},"source":{"source-orcid":{"uri":"https://orcid.org/0009-0001-8573-1667","path":"0009-0001-8573-1667","host":"orcid.org"},"source-client-id":null,"source-name":{"value":"Burak Oktenli"},"assertion-origin-orcid":null,"assertion-origin-client-id":null,"assertion-origin-name":null},"email":"bo236@georgetown.edu","path":null,"visibility":"public","verified":true,"primary":false,"put-code":null}],"path":"/0009-0001-8573-1667/email"}# ----
+# code de sortie : 0
+# durée (s)      : 1

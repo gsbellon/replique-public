@@ -1,0 +1,209 @@
+# commande : ssh sd-92569 sh work/telechargement_24634933.sh
+# début    : 2026-12-15T20:10:11Z
+# ----
+43a6512c5f60c573a5b49f64bc1797ec  pkg.zip
+ASMBI_Zenodo_Replication_Package_v1_3.zip
+pkg.zip: OK
+code extraction : 0
+-rw-rw-r-- 1 replab replab    12741 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/data_manifest.json
+-rw-rw-r-- 1 replab replab  1730810 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/data/processed/pub_shift_real.json
+-rw-rw-r-- 1 replab replab 55913441 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/data/processed/pub_shift_synth.json
+-rw-rw-r-- 1 replab replab  1195248 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/data/processed/worked_example.json
+-rw-rw-r-- 1 replab replab  1237009 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/data/raw/federal_register/fr_corpus_20261113.json
+-rw-rw-r-- 1 replab replab       90 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/data/raw/federal_register/fr_corpus_20261113.sha256
+-rw-rw-r-- 1 replab replab    42905 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/data/reference/public_notice_labels_initial.json
+-rw-rw-r-- 1 replab replab   250293 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_A_error_and_coverage_by_threshold.png
+-rw-rw-r-- 1 replab replab   269938 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_A_error_and_coverage_by_threshold.tif
+-rw-rw-r-- 1 replab replab   248775 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_B_relabeling_budgets.png
+-rw-rw-r-- 1 replab replab   309932 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_B_relabeling_budgets.tif
+-rw-rw-r-- 1 replab replab   117786 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_C_threshold_reuse.png
+-rw-rw-r-- 1 replab replab   151816 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_C_threshold_reuse.tif
+-rw-rw-r-- 1 replab replab   194980 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_D_monitoring.png
+-rw-rw-r-- 1 replab replab   206252 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_D_monitoring.tif
+-rw-rw-r-- 1 replab replab   221977 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_E_reviewer_capacity.png
+-rw-rw-r-- 1 replab replab   237666 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/figures/Figure_E_reviewer_capacity.tif
+-rw-rw-r-- 1 replab replab    12678 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/number_register.csv
+-rw-rw-r-- 1 replab replab     1063 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T10_public_notices.csv
+-rw-rw-r-- 1 replab replab      135 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T11b_scope_check_counts.csv
+-rw-rw-r-- 1 replab replab     1352 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T11_scope_check_against_holdout.csv
+-rw-rw-r-- 1 replab replab     1506 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T12_synthetic_test_bed.csv
+-rw-rw-r-- 1 replab replab      191 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T1_zero_error_sample_floors.csv
+-rw-rw-r-- 1 replab replab      299 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T2a_worked_example_slices_under_reuse.csv
+-rw-rw-r-- 1 replab replab     1530 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T2b_worked_example_strategies.csv
+-rw-rw-r-- 1 replab replab     2273 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T3_designed_shifts.csv
+-rw-rw-r-- 1 replab replab     5978 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T4_relabeling_budgets.csv
+-rw-rw-r-- 1 replab replab      470 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T5_threshold_reuse.csv
+-rw-rw-r-- 1 replab replab      411 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T6a_monitoring_false_alarms.csv
+-rw-rw-r-- 1 replab replab      406 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T6b_monitoring_label_delay.csv
+-rw-rw-r-- 1 replab replab      194 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T6c_monitoring_audit_stream.csv
+-rw-rw-r-- 1 replab replab     1208 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T7_reviewer_capacity.csv
+-rw-rw-r-- 1 replab replab      657 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T8_reviewer_error_and_audit_share.csv
+-rw-rw-r-- 1 replab replab      173 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/paper_outputs/tables/T9_graded_loss_weights.csv
+-rw-rw-r-- 1 replab replab    96179 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/platform_check/macos_python39/primary_transfer_results.json
+-rw-rw-r-- 1 replab replab   118694 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/platform_check/macos_python39/requalification_budget_curves.json
+-rw-rw-r-- 1 replab replab       55 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/pytest.ini
+-rw-rw-r-- 1 replab replab     8490 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/README.md
+-rw-rw-r-- 1 replab replab     3940 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/records/BETR_REAL_FR_Source_Procure.json
+-rw-rw-r-- 1 replab replab     4024 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/records/BETR_SYNTH_D0_Source.json
+-rw-rw-r-- 1 replab replab      147 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/requirements.txt
+-rw-rw-r-- 1 replab replab      442 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/results/exploratory_post_lock.json
+-rw-rw-r-- 1 replab replab    36389 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/results/extra_diagnostics.json
+-rw-rw-r-- 1 replab replab    16145 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/results/monitoring_and_workflow_results.json
+-rw-rw-r-- 1 replab replab    96164 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/results/primary_transfer_results.json
+-rw-rw-r-- 1 replab replab   118710 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/results/requalification_budget_curves.json
+-rw-rw-r-- 1 replab replab     5625 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/results/transfer_decision_matrix.json
+-rw-rw-r-- 1 replab replab     9052 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/results/worked_example_results.json
+-rw-rw-r-- 1 replab replab    16822 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/scripts/extra_diagnostics.py
+-rw-rw-r-- 1 replab replab     8697 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/scripts/fetch_federal_register.py
+-rw-rw-r-- 1 replab replab    39745 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/scripts/make_paper_outputs.py
+-rw-rw-r-- 1 replab replab    33345 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/scripts/run_all_experiments.py
+-rw-rw-r-- 1 replab replab     5103 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/SHA256SUMS.txt
+-rw-rw-r-- 1 replab replab    16065 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/src/assistants.py
+-rw-rw-r-- 1 replab replab    44856 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/src/benchmark_builder.py
+-rw-rw-r-- 1 replab replab     8750 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/src/calendar_utils.py
+-rw-rw-r-- 1 replab replab       95 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/src/__init__.py
+-rw-rw-r-- 1 replab replab    21614 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/src/monitoring_and_queue.py
+-rw-rw-r-- 1 replab replab    22223 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/src/requalification.py
+-rw-rw-r-- 1 replab replab    16916 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/src/statistics.py
+-rw-rw-r-- 1 replab replab     5998 Dec 15 21:10 ./AI_Evaluation_Transfer_Replication/tests/test_pub_shift_suite.py
+=== README.md
+# Evaluation transfer for document-analysis assistants: replication package
+
+Version 1.3 (results regenerated 28 November 2026).
+
+This package contains the code, data and stored results for a simulation study of what happens when an
+evaluation of a document-analysis assistant is reused in a different workflow. Every number, table and
+figure of the paper is produced by the scripts below from `results/*.json`.
+
+## What is in the package
+
+| Path | Content |
+|---|---|
+| `src/` | Assistant pipeline, test-bed generator, statistics, strategies, monitoring and workload model |
+| `scripts/run_all_experiments.py` | Runs every experiment and writes `results/*.json` and `records/*.json` |
+| `scripts/extra_diagnostics.py` | Records which threshold rule was used, decomposes errors on the public notices, sample floors, label revision |
+| `scripts/make_paper_outputs.py` | Builds the tables (CSV), figures (TIFF and PNG) and the number register from the results |
+| `scripts/fetch_federal_register.py` | How the public notices were collected (not needed to reproduce; the corpus is included) |
+| `tests/` | Six tests: calendar rules, date parsing, partition leakage, bounds, design effect, betting sequence |
+| `data/raw/federal_register/` | 540 U.S. Federal Register notices as returned by the public API, with SHA-256 |
+| `data/processed/` | Synthetic packets (17,280), public-notice packets (540) and the worked example (820) |
+| `data/reference/` | Initial reference labels of the public notices, kept so that the label revision can be audited |
+| `records/` | Two evaluation records written by the run |
+| `results/` | Stored results of the run reported in the paper |
+| `paper_outputs/` | Tables, figures and number register generated from `results/` |
+| `platform_check/` | Two result files from a second platform, for comparison (see below) |
+| `SHA256SUMS.txt` | Hashes of data, results and paper outputs |
+
+## Reproduce
+
+Linux, Python 3.12, exact versions in `requirements.txt`. Total run time is about seven minutes on one core.
+
+```
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m src.benchmark_builder          # rebuilds data/processed (byte-identical to the stored files)
+python -m pytest                         # 6 tests
+python scripts/run_all_experiments.py    # about 5 minutes; rewrites results/ and records/
+python scripts/extra_diagnostics.py      # about 1 minute; stops if the replay differs from results/
+python scripts/make_paper_outputs.py     # tables, figures, number register
+sha256sum -c SHA256SUMS.txt
+```
+
+All random draws use fixed seeds.
+
+## What reproduces where
+
+The synthetic test bed, the worked example, the Monte Carlo experiments and the workload model gave identical
+results on both platforms tried (Linux with Python 3.12; macOS with Python 3.9, NumPy 2.0.2, SciPy 1.13.1 and
+scikit-learn 1.6.1). On Linux the experiment results were also identical under scikit-learn 1.6.1, 1.8.0 and 1.9.1.
+
+The public-notice tier is less stable. Its classifier is trained on 32 notices, and one borderline source
+notice is classified differently on the second platform. Accepted counts, accepted errors and holdout readings
+of the three streams are the same on both platforms. The error rate of the source stream when every case is
+accepted is 0.200 on Linux and 0.218 on macOS, and the relabeling-budget rows for the public notices differ in
+the second or third decimal. The paper reports the Linux run. The two macOS result files are in
+`platform_check/macos_python39/`. Figure files can differ at byte level between matplotlib builds.
+
+## Reading the code: names used in the code and in the paper
+
+| In the code | In the paper |
+|---|---|
+| `selective_risk` | error among accepted outputs |
+| `coverage` | share of cases accepted |
+| `BETR`, `build_betr_record` | evaluation and transfer record |
+| `diagnose_transfer_scope` | scope check on unlabeled target inputs |
+| `Unconditional_Reuse` | reuse without new labels |
+| `Conservative_Fallback` | defer flagged cases and raise the threshold |
+| `Limited_Recalibration` | uniform relabeling |
+| `SGSR_Slice_Aware` | slice-aware relabeling (70% of labels to flagged cases, separate thresholds) |
+| `Full_Target_Requalification` | full requalification |
+| `Oracle_Slice_Reference` | reference that uses the true slices; not deployable |
+| `ltt_select_threshold` | fixed-sequence exact binomial test, with a heuristic fallback for small samples |
+| `validity_3state` | reading of a holdout: supported, contradicted or indeterminate |
+
+## Where the tables and figures of the article come from
+
+| In the article | File in `paper_outputs/` |
+|---|---|
+| Table 1 (designed shifts and component changes) | `tables/T3_designed_shifts.csv` |
+| Table 2 (worked example) | `tables/T2b_worked_example_strategies.csv` |
+| Table 3 (relabeling budgets, synthetic mixtures) | `tables/T4_relabeling_budgets.csv` |
+| Table 4 (monitoring) | `tables/T6a_monitoring_false_alarms.csv`, `tables/T6b_monitoring_label_delay.csv` |
+| Table 5 (public notices) | `tables/T10_public_notices.csv` |
+| Figure 1, Figure 2, Figure 3 | `figures/Figure_B_relabeling_budgets`, `figures/Figure_D_monitoring`, `figures/Figure_E_reviewer_capacity` |
+| Table S1 | `tables/T1_zero_error_sample_floors.csv` |
+| Table S2 | `tables/T12_synthetic_test_bed.csv` |
+| Table S3 | `results/extra_diagnostics.json`, key `public_notice_label_revision` |
+| Table S4 | `results/` compared with `platform_check/macos_python39/` |
+| Table S5 | `tables/T2a_worked_example_slices_under_reuse.csv` |
+| Table S6 | `tables/T9_graded_loss_weights.csv` |
+| Table S7, Table S8 | `tables/T11_scope_check_against_holdout.csv`, `tables/T11b_scope_check_counts.csv` |
+| Table S9 | `tables/T4_relabeling_budgets.csv` (all columns and rows) |
+| Table S10, Table S11 | `tables/T5_threshold_reuse.csv`, `tables/T6c_monitoring_audit_stream.csv` |
+| Table S12, Table S13 | `tables/T7_reviewer_capacity.csv`, `tables/T8_reviewer_error_and_audit_share.csv` |
+| Figure S1, Figure S2 | `figures/Figure_A_error_and_coverage_by_threshold`, `figures/Figure_C_threshold_reuse` |
+
+`paper_outputs/number_register.csv` maps numbers quoted in the text to the result file and key they come from.
+
+## Things a reader should know
+
+1. The assistant is a small rule-based and TF-IDF logistic-regression pipeline, chosen so that every failure
+   can be traced. No large language model is evaluated.
+2. The synthetic test bed and the assistant were written together. Failure rates on the designed shifts are
+   consequences of that design and serve to exercise the procedures; they are not estimates for fielded systems.
+3. The generator seeds each family, variant, task and domain separately. A family shares an identifier, an
+   agency template and a partition across domains, not the same underlying event.
+4. Threshold calibration uses an exact test when the sample allows it and a heuristic rule otherwise.
+   `results/extra_diagnostics.json` records how many draws were settled by each.
+5. Reference labels of the public notices are generated by rules from Federal Register API metadata and the
+   DATES clause. They were not hand-labeled. The rules were revised once after the first run: the initial
+   rules gave extension, reopening and correction notices a class that no source notice carried, so every
+   accepted output in that stream counted as an error by definition. The revised rules use one four-class
+   scheme for all streams and ignore API dates earlier than the publication date. The number of labels the
+   revision changed is recorded under `public_notice_label_revision` in the diagnostics, and the initial
+   labels are in `data/reference/`. Results on the public notices are therefore exploratory.
+6. The study was not preregistered. Settings are fixed in the code. Comments that mention a "Blueprint",
+   "locked" runs or hypotheses H1 to H4 refer to internal planning notes.
+7. Parameters of the reviewer workload model (minutes per case, reviewer error, costs) are assumptions.
+8. Generative AI tools assisted with writing and checking this code. Every stored result comes from running
+   the code as described above.
+
+## Data source and license
+
+Federal Register notices are works of the U.S. Government in the public domain. They were retrieved from
+`https://www.federalregister.gov/api/v1/documents.json` with a publication cutoff of 13 November 2026.
+The code license and a permanent archive location will be stated on publication.
+=== requirements.txt
+# Exact versions used for the stored results (Linux, Python 3.12).
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pytest==9.2.0
+=== fiche : description, relations, créateurs
+<p>This record archives the computational replication package (version 1.3) supporting the research manuscript "When Can a Prior Evaluation Travel? Labeling Budgets, Reviewer Capacity, and Requalification of Document-Analysis Assistants." The study examines the conditions under which prior evaluations of document-analysis assistants can be reused, with particular attention to acceptance sampling, distribution shift, labeling budgets, selective prediction, sequential monitoring, and reviewer workload.</p><p>The archive contains Python source code, fixed random seeds, a synthetic test bed of 17,280 notice packets, 540 notices collected from the U.S. Federal Register public API (publication cutoff: 13 November 2026), processed data, reference-label records, stored Monte Carlo and workload-model results, unit tests, tables, figures, and a SHA-256 manifest. It also preserves the initial public-notice reference labels and documents their subsequent revision. The README provides instructions for reproducing the analyses in the specified Linux/Python 3.12 environment and describes the observed cross-platform differences.</p><p>The evaluated assistant is a rule-based and TF-IDF logistic-regression pipeline, not a large language model. The synthetic experiments illustrate the behavior of the designed test bed rather than operational error rates. Public-notice reference labels were generated by rules, not independently annotated by humans, and revised after the initial run; this component is exploratory. Reviewer workload parameters are assumptions, not measurements of human performance. No field validation is claimed. The manuscript is intended for journal submission; this record is a research artifact, not a peer-reviewed journal article.</p>
+None
+[{'name': 'Oktenli, Burak', 'affiliation': 'Independent Researcher, Washington, DC, United States of America', 'orcid': '0009-0001-8573-1667'}]
+# ----
+# code de sortie : 0
+# durée (s)      : 35

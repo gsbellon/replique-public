@@ -1,0 +1,35 @@
+# commande : ssh sd-92569 cat work/z19066186/run_total.log; echo ----; tail -12 work/z19066186/logs/run1.log; echo ---- journal California; tail -12 work/z19066186/run1/output/logs/20261226-212750_01_california_main_full.log
+# début    : 2026-12-26T22:29:47Z
+# ----
+DEBUT 2026-12-26T21:27:22Z
+run1 : code 1 durée 1927 s
+FIN 2026-12-26T21:59:29Z
+----
+- coda: 0.19.4.1
+- mcmcse: 1.5.0
+- posterior: 1.6.1
+Exported CSV copies into data/nonproprietary/.
+Precompiling C++ modules once for this run...
+Error: Script failed: code/01_california_main.R (see output/logs/20261226-212750_01_california_main_full.log)
+In addition: Warning message:
+'xfun::attr()' is deprecated.
+Use 'xfun::attr2()' instead.
+See help("Deprecated") 
+Execution halted
+# code 1
+---- journal California
+
+The following object is masked from 'package:dplyr':
+
+    group_rows
+
+[seed-init] script=california_main global_seed=20251022 mode=full
+[Step 1] Sampling alpha via BSCM (horseshoe prior)...
+[Step 2] Sampling rho (and others) with fixed alpha_hat...
+[1] 0.185
+ 2.5% 97.5% 
+0.096 0.268 
+ERROR: there is no package called 'limSolve'
+# ----
+# code de sortie : 0
+# durée (s)      : 1

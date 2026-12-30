@@ -1,0 +1,5 @@
+Titre : When Can a Prior Evaluation Travel? Labeling Budgets, Reviewer Capacity, and Requalification of Document-Analysis Assistants — replication package v1.3 (Zenodo 24634933, `fiche_zenodo.json`)
+Créateurs : Oktenli, Burak — Independent Researcher, Washington, DC, United States of America ; ORCID 0009-0001-8573-1667 (`fiche_zenodo.json`)
+Article lié : aucun lien dans la fiche ; elle dit que le manuscrit est destiné à une soumission en revue
+Sujet : Le paquet contient le code Python, les données (17 280 paquets synthétiques, 540 avis du Federal Register) et les résultats d'une simulation sur la réutilisation de l'évaluation d'un assistant d'analyse de documents. La question est de savoir quand une évaluation antérieure peut servir dans un autre flux de travail (budgets d'étiquetage, capacité de relecture, requalification).
+Résultat : divergent, portée paquet, couverture régénération (31 des 40 fichiers réécrits identiques, dont tous ceux de la synthèse ; 4 fichiers CSV/JSON du volet des avis publics dépassent le critère, de 1 % à 50 % sur des taux à petits décomptes ; 5 PNG hors verdict).

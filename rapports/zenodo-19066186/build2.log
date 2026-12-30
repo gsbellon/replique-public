@@ -1,0 +1,14 @@
+# commande : ssh sd-92569 grep -nE "code de sortie|^DEBUT|^FIN|sha256sum|zenodo-19066186.tar|^[0-9a-f]{64}$|R version" work/z19066186/build_total.log
+# début    : 2026-12-26T21:27:21Z
+# ----
+1:DEBUT 2026-12-26T21:24:47Z
+88:c1a6856cea4e3ea4fa0d81fdcb58522d28c5fcb00289d539aeca0d2d5594a99b
+89:code de sortie build : 0
+90:[1] "R version 4.2.3 (2023-03-15)"
+388:code de sortie save : 0
+389:4beb99400ff3501a4141401105d765fafc9c591d79ad2fb1250ec911224ab86e  /home/replab/images/zenodo-19066186.tar
+390:c1a6856cea4e3ea4fa0d81fdcb58522d28c5fcb00289d539aeca0d2d5594a99b
+391:FIN 2026-12-26T21:25:17Z
+# ----
+# code de sortie : 0
+# durée (s)      : 0

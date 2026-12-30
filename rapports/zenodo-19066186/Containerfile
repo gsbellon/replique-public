@@ -1,0 +1,10 @@
+FROM docker.io/rocker/r-ver@sha256:22202dfb31f3a1b515936bac559a9f56b67585adce2c14d063f97478940d374a
+# Image de base : rocker/r-ver:4.2.3 (empreinte relevée par `podman pull`, image_base.log) ; R 4.2.3 comme DEPENDENCY_LOCK.csv du paquet.
+# Dépendances : versions exactes de DEPENDENCY_LOCK.csv (type "package") ; leurs dépendances viennent de l'instantané P3M du 2025-06-01
+# (jammy), les dix-huit paquets du verrou sont ensuite installés à la version exacte depuis l'archive CRAN, sans toucher au reste.
+# Réseau nécessaire à la construction seulement (apt, P3M, CRAN) ; les exécutions restent --network none.
+RUN apt-get update && apt-get install -y --no-install-recommends libxml2-dev libcurl4-openssl-dev libssl-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libtiff5-dev libjpeg-dev libglpk-dev libgmp-dev cmake && rm -rf /var/lib/apt/lists/*
+COPY installe.R /opt/installe.R
+RUN Rscript /opt/installe.R
+# Ajout après un premier essai (diag_mcmcse.log) : fftwtools, dépendance de mcmcse, a besoin de libfftw3 à l'exécution.
+RUN apt-get update && apt-get install -y --no-install-recommends libfftw3-3 libfftw3-dev && rm -rf /var/lib/apt/lists/*

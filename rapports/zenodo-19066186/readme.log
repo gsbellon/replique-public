@@ -1,0 +1,281 @@
+# commande : ssh sd-92569 pdftotext -layout work/z19066186/pkg/03-replication-package/README.pdf -
+# début    : 2026-12-26T21:05:07Z
+# ----
+# README
+
+## 1. Package Overview
+
+This package accompanies the paper:
+
+Identification and Bayesian Inference for Synthetic Control Methods with Spillover Effects
+
+It contains the code, bundled data, and output logs needed to reproduce the empirical,
+simulation, and diagnostic analyses in the paper.
+
+Main directories:
+− ‘code/‘: top−level replication scripts
+− ‘R/‘: supporting R functions
+− ‘src/‘: C++ code compiled through Rcpp
+− ‘data/‘: bundled input data and non−proprietary copies
+− ‘output/‘: generated figures, tables, and logs
+
+## 2. Execution Environment and Shell Assumptions
+
+Software:
+− R >= 4.2.0
+− C++ toolchain compatible with Rcpp
+− Required R packages listed in ‘DEPENDENCY_LOCK.csv‘
+
+Environment check command:
+
+‘‘‘bash
+Rscript code/00_setup.R
+‘‘‘
+
+POSIX shell (bash/zsh/sh) is the recommended execution environment.
+Equivalent PowerShell commands are provided below for Windows users.
+
+## 3. Execution Commands
+
+Canonical full reproduction command:
+
+POSIX:
+
+‘‘‘bash
+Rscript code/99_run_all.R full all
+‘‘‘
+
+PowerShell:
+
+‘‘‘powershell
+Rscript .\code\99_run_all.R full all
+‘‘‘
+
+Smoke test command:
+
+POSIX:
+‘‘‘bash
+Rscript code/99_run_all.R smoke all
+‘‘‘
+
+PowerShell:
+
+‘‘‘powershell
+Rscript .\code\99_run_all.R smoke all
+‘‘‘
+
+Using environment variables (optional):
+
+POSIX:
+
+‘‘‘bash
+SCSPILL_MODE=full SCSPILL_TARGET=all Rscript code/99_run_all.R
+‘‘‘
+
+PowerShell:
+
+‘‘‘powershell
+$env:SCSPILL_MODE = "full"
+$env:SCSPILL_TARGET = "all"
+Rscript .\code\99_run_all.R
+‘‘‘
+
+Expected runtime (full mode; hardware dependent):
+− ‘code/01_california_main.R‘: about 30 to 90 minutes
+− ‘code/02_sudan_main.R‘: about 60 to 180 minutes
+− ‘code/03_simulation_main.R‘: several hours
+− ‘code/04_geweke_main.R‘: several hours
+
+Simulation runtime controls (optional):
+− ‘SCSPILL_NWORKERS‘: number of workers used inside simulation loops
+− ‘SCSPILL_SIM_PROFILE=paper‘: uses the paper design pairs ‘(T,T_0)=(30,20)‘ and ‘(60,50)‘,
+  i.e., ‘(T0,T1)=(20,10)‘ and ‘(50,10)‘
+− ‘SCSPILL_SIM_RESUME=true‘: skip already generated simulation CSV files
+− ‘SCSPILL_CLEAN_OUTPUT=false‘: required with ‘code/99_run_all.R‘ if resume mode is used
+
+Example (fast restartable simulation−only run):
+
+POSIX:
+
+‘‘‘bash
+SCSPILL_CLEAN_OUTPUT=false SCSPILL_NWORKERS=4 SCSPILL_SIM_PROFILE=paper SCSPILL_SIM_RESUME=true
+  Rscript code/99_run_all.R full simulation
+‘‘‘
+
+PowerShell:
+
+‘‘‘powershell
+$env:SCSPILL_CLEAN_OUTPUT = "false"
+$env:SCSPILL_NWORKERS = "4"
+$env:SCSPILL_SIM_PROFILE = "paper"
+$env:SCSPILL_SIM_RESUME = "true"
+Rscript .\code\99_run_all.R full simulation
+‘‘‘
+
+## 4. Reproducibility and Randomness Control
+
+Current frozen package enforces fixed seeds in all main scripts:
+− California main: global seed 20251022, model seed 20251022
+− Sudan main: global seed 20251022, model seed 20251022
+− Simulation main: global seed 20251030 with deterministic per−scenario seeds
+− Geweke main: global seed 20251031
+
+Simulation settings in full mode:
+− Monte Carlo replications: 1000
+− MCMC posterior draws retained per simulation: 5000
+− Implemented as ‘mcmc_iter = 6000‘, ‘burn_iter = 1000‘
+− Small numerical differences may arise across operating systems and linear algebra backends.
+− In this package, such differences are most likely in Table S.2 (ESS) and Table S.6
+(prior−sensitivity quantiles).
+− These differences are usually limited to low−order digits and do not affect interpretation.
+
+## 5. Data Availability and Re−Acquisition Specifications
+
+All runtime inputs required for replication are already bundled in this package.
+No additional download is required to run the submitted package.
+
+Bundled runtime data:
+− ‘data/california_smoking.rda‘
+− ‘data/sudan_secession.rda‘
+
+Non−proprietary CSV copies are included under ‘data/nonproprietary/‘.
+
+Raw−source reconstruction details are provided below so that the extraction can be reproduced
+  without relying only on external links.
+
+### 5.1 World Bank DataBank (WDI)
+
+Source URL:
+− https://databank.worldbank.org/source/world−development−indicators
+
+Extraction settings:
+− Time: 2000 to 2015
+− Countries (ISO3): DZA, BEN, BWA, BFA, BDI, CPV, CMR, CAF, TCD, COD, COG, CIV, EGY, GAB, GMB,
+  GHA, GNB, KEN, MDG, MLI, MRT, MUS, MAR, NER, RWA, SEN, SYC, ZAF, SDN, TZA, TGO, TUN, UGA, ZMB
+− Series codes:
+− NY.GDP.PCAP.KD
+− NY.GDP.MKTP.KD
+− SP.POP.TOTL
+− NE.EXP.GNFS.ZS
+− TG.VAL.TOTL.GD.ZS
+− EG.CFT.ACCS.ZS
+− FP.CPI.TOTL.ZG
+− SM.POP.NETM
+− NE.TRD.GNFS.ZS
+Expected saved files in this package:
+− Folder: ‘data/raw/P_Data_Extract_From_World_Development_Indicators/‘
+− Data file: ‘24cc87ae−8d91−47e6−b829−e467008e1958_Data.csv‘
+− Metadata file: ‘24cc87ae−8d91−47e6−b829−e467008e1958_Series − Metadata.csv‘
+
+Note:
+− DataBank UI naming can change. If downloaded filenames differ, rename to the expected
+  filenames above before running preprocessing scripts.
+− Where an "Africa aggregate" selector is unavailable, select the listed ISO3 countries
+  explicitly.
+
+### 5.2 IMF Direction of Trade (IMTS)
+
+Source URL:
+− https://data.imf.org/en/datasets/IMF.STA:IMTS
+
+Extraction settings:
+− Dataset: IMF.STA:IMTS
+− Frequency: Annual
+− Time period: 2000 to 2010
+− Indicators:
+− Exports of goods, Free on board (FOB), US dollar
+− Imports of goods, Cost insurance freight (CIF), US dollar
+− Imports of goods, Free on board (FOB), US dollar
+− Trade balance goods, US dollar
+− Required columns in downloaded CSV:
+− COUNTRY
+− COUNTERPART_COUNTRY
+− INDICATOR
+− FREQUENCY
+− TIME_PERIOD
+− OBS_VALUE
+− SCALE
+
+Expected saved file in this package:
+− ‘data/raw/IMF_trade.csv‘
+
+### 5.3 FRED API (optional CPI backfill)
+
+Endpoint:
+− https://api.stlouisfed.org/fred/series/observations
+
+Used in:
+− ‘R/62_processed_sudan.R‘
+
+Series naming rule:
+− ‘FPCPITOTLZG{ISO3}‘
+
+Environment variable for API key:
+− ‘FRED_API‘
+
+Behavior:
+− FRED is only used for optional CPI backfill during preprocessing.
+− If ‘FRED_API‘ is not set, backfill is skipped.
+− The frozen package already includes runtime datasets, so FRED access is not required for
+  normal replication runs.
+
+### 5.4 Additional Raw Sources
+
+California panel source:
+− https://github.com/scunning1975/mixtape
+− Raw file included as ‘data/raw/smoking.dta‘ (and CSV copy ‘data/raw/smoking.csv‘)
+
+US state shapefile source:
+− U.S. Census Bureau TIGER/Line (via Data.gov catalog)
+− Raw files included in ‘data/raw/tl_2024_us_state/‘
+
+## 6. Outputs and Verification
+
+Main generated outputs:
+− Figures: ‘output/figures/‘
+− Tables: ‘output/tables/‘
+− Logs: ‘output/logs/‘
+
+Output mapping file:
+− ‘RESULTS_MAPPING.csv‘
+
+Master runner:
+− ‘code/99_run_all.R‘
+
+The master runner validates expected outputs after script execution.
+
+## 7. Package Inventory (MANIFEST.csv)
+
+Inventory file:
+− ‘MANIFEST.csv‘
+
+Generation script:
+− ‘code/07_build_manifest.R‘
+
+Regeneration command:
+
+‘‘‘bash
+Rscript code/07_build_manifest.R
+‘‘‘
+
+Column definitions:
+− ‘path‘: repository−relative file path or output specification pattern
+− ‘class‘: one of ‘code‘, ‘input_data‘, ‘generated_output‘, ‘documentation‘
+− ‘present_in_repo‘: whether the path exists in the bundled package
+− ‘bundled_at_submission‘: whether the file is physically bundled in the archive
+− ‘generated_by_editor‘: whether the file is expected to be generated by replication execution
+− ‘source‘: provenance flag
+− ‘actual_file‘ means an actual bundled file
+− ‘results_mapping_spec‘ means an expected output path from ‘RESULTS_MAPPING.csv‘
+
+## 8. Data Citations
+− Abadie, A., Diamond, A., and Hainmueller, J. (2010), Journal of the American Statistical
+  Association.
+− Cunningham, S. (2021), Causal Inference: The Mixtape.
+− World Bank, World Development Indicators.
+− International Monetary Fund, Direction of Trade Statistics (IMTS).
+− Federal Reserve Bank of St. Louis, FRED API.
+− U.S. Census Bureau, TIGER/Line Shapefile.
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,308 @@
+# commande : ssh sd-92569 cd ~/work/z19066186 && sh compare.sh
+# début    : 2026-12-29T20:00:39Z
+# ----
+--- ca_diag_table.tex (compare_txt.py --rtol 1e-6 --atol 1e-9)
+nombre de lignes: 28 -> 22
+ligne 1: texte '\\begin{table}[H]' -> '\\begin{table}[!h]'
+ligne 4: texte '\\label{tab:ca_diag}' -> '\\centering'
+ligne 5: texte '\\centering' -> '\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{'
+ligne 6: texte '\\footnotesize' -> '\\begin{tabular}[t]{lrrrrrrr}'
+ligne 7: texte '\\setlength{\\tabcolsep}{2pt}' -> '\\toprule'
+ligne 8: structure différente: '\\begin{tabular}[t]{lrrrrrrr}' -> 'Parameter & Mean & SD & $2.5\\%$ & $50\\%$ & $97.5\\%$ & ESS & $\\hat{R}$\\\\'
+ligne 9: texte '\\toprule' -> '\\midrule'
+ligne 10: structure différente: 'Parameter & Mean & SD & $2.5\\%$ & $50\\%$ & $97.5\\%$ & ESS & $\\hat{R}$\\\\' -> 'rho & 0.1847 & 0.0420 & 0.0957 & 0.1848 & 0.2677 & 43.9816 & 1.001\\\\'
+ligne 11: structure différente: '\\midrule' -> 'alpha[Tennessee] & -0.2580 & 0.1662 & -0.5880 & -0.2618 & 0.0091 & 1515.7652 & 1.000\\\\'
+ligne 12: texte 'rho &' -> 'alpha[Connecticut] &'
+ligne 12: 0.1847 -> 0.2176
+ligne 12: 0.0420 -> 0.1654
+ligne 12: 0.0957 -> -0.0308
+ligne 12: 0.1848 -> 0.2173
+ligne 12: 0.2677 -> 0.5435
+ligne 12: 43.9816 -> 1620.1668
+ligne 12: 1.001 -> 1.000
+ligne 13: texte 'alpha[Tennessee] &' -> 'alpha[Nevada] &'
+ligne 13: -0.2580 -> 0.1997
+ligne 13: 0.1662 -> 0.0366
+ligne 13: -0.5880 -> 0.1204
+ligne 13: -0.2618 -> 0.2015
+ligne 13: 0.0091 -> 0.2681
+ligne 13: 1515.7496 -> 3856.4943
+ligne 14: texte 'alpha[Connecticut] &' -> 'alpha[West Virginia] &'
+ligne 14: 0.2176 -> 0.1321
+ligne 14: 0.1654 -> 0.0950
+ligne 14: -0.0308 -> -0.0178
+ligne 14: 0.2173 -> 0.1361
+ligne 14: 0.5435 -> 0.3116
+ligne 14: 1620.1732 -> 1971.8114
+ligne 14: 1.000 -> 1.001
+ligne 15: structure différente: 'alpha[Nevada] & 0.1997 & 0.0366 & 0.1204 & 0.2015 & 0.2681 & 3856.9102 & 1.000\\\\' -> '\\addlinespace'
+ligne 16: texte 'alpha[West Virginia] &' -> 'alpha[Montana] &'
+ligne 16: 0.1321 -> 0.1183
+ligne 16: 0.0950 -> 0.1263
+ligne 16: -0.0178 -> -0.0307
+ligne 16: 0.1361 -> 0.0836
+ligne 16: 0.3116 -> 0.3993
+ligne 16: 1971.6827 -> 1550.3609
+ligne 16: 1.001 -> 1.000
+ligne 17: structure différente: '\\addlinespace' -> 'alpha[Illinois] & 0.1115 & 0.1168 & -0.0326 & 0.0856 & 0.3893 & 1889.7474 & 1.001\\\\'
+ligne 18: texte 'alpha[Montana] &' -> 'sigma2 &'
+ligne 18: 0.1183 -> 76.0961
+ligne 18: 0.1263 -> 4.3095
+ligne 18: -0.0307 -> 68.1694
+ligne 18: 0.0836 -> 75.9431
+ligne 18: 0.3993 -> 84.9599
+ligne 18: 1550.4096 -> 7415.0698
+... 11 autres différences non détaillées
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (61)
+code compare_txt : 1
+pkg/03-replication-package/data/paper_tables/ca_diag_table.tex run4/output/tables/ca_diag_table.tex differ: byte 15, line 1
+code cmp : 1
+--- ca_sens_table.tex (compare_txt.py --rtol 1e-6 --atol 1e-9)
+nombre de lignes: 27 -> 22
+ligne 1: texte '\\begin{table}[H]' -> '\\begin{table}[!h]'
+ligne 3: texte '\\caption{Prior Sensitivity Analysis (California Tobacco Tax)}' -> '\\caption{\\label{tab:tab:ca_sens}Prior Sensitivity Analysis (California)}'
+ligne 4: texte '\\label{tab:ca_sens}' -> '\\centering'
+ligne 5: texte '\\centering' -> '\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{'
+ligne 6: texte '\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{' -> '\\begin{tabular}[t]{rrrrrlrrrr}'
+ligne 7: texte '\\begin{tabular}[t]{rrrrrlrrrr}' -> '\\toprule'
+ligne 8: structure différente: '\\toprule' -> '$a_0$ & $b_0$ & $\\rho_{\\mathrm{lo}}$ & $\\rho_{\\mathrm{hi}}$ & $\\Delta\\rho$ & Parameter & Mean & SD & $2.5\\%$ &…'
+ligne 9: structure différente: '$a_0$ & $b_0$ & $\\rho_{\\mathrm{lo}}$ & $\\rho_{\\mathrm{hi}}$ & $\\Delta\\rho$ & Parameter & Mean  & SD  & 2.5\\% &…' -> '\\midrule'
+ligne 10: structure différente: '\\midrule' -> '3 & 1.0 & -0.5 & 0.5 & 0.05 & rho & 0.4968491 & 0.0031053 & 0.4884527 & 0.4999165\\\\'
+ligne 11: texte '& rho &' -> '& sigma2 &'
+ligne 11: 0.4968491 -> 1774.4801797
+ligne 11: 0.0031053 -> 96.1709457
+ligne 11: 0.4884527 -> 1596.2061721
+ligne 11: 0.4999165 -> 1972.7777152
+ligne 12: structure différente: '3 & 1.0 & -0.5 & 0.5 & 0.05 & sigma2 & 1774.4801696 & 96.1709452 & 1596.2061629 & 1972.7777037\\\\' -> '3 & 1.0 & -0.5 & 0.5 & 0.05 & beta[1] & 0.8648020 & 0.0250859 & 0.8159419 & 0.9143218\\\\'
+ligne 13: structure différente: '3 & 1.0 & -0.5 & 0.5 & 0.05 & beta[1] & 0.8648020 & 0.0250859 & 0.8159419 & 0.9143218\\\\' -> '5 & 1.0 & -0.3 & 0.3 & 0.03 & rho & 0.2980091 & 0.0019977 & 0.2926308 & 0.2999507\\\\'
+ligne 14: texte '& rho &' -> '& sigma2 &'
+ligne 14: 0.2980091 -> 2390.5653694
+ligne 14: 0.0019977 -> 129.0438905
+ligne 14: 0.2926308 -> 2150.5123794
+ligne 14: 0.2999507 -> 2656.2601841
+ligne 15: structure différente: '5 & 1.0 & -0.3 & 0.3 & 0.03 & sigma2 & 2390.5653685 & 129.0438905 & 2150.5123786 & 2656.2601831\\\\' -> '\\addlinespace'
+ligne 16: structure différente: '\\addlinespace' -> '5 & 1.0 & -0.3 & 0.3 & 0.03 & beta[1] & 1.2450636 & 0.0285566 & 1.1891587 & 1.3010971\\\\'
+ligne 17: structure différente: '5 & 1.0 & -0.3 & 0.3 & 0.03 & beta[1] & 1.2450636 & 0.0285566 & 1.1891587 & 1.3010971\\\\' -> '2 & 0.5 & -0.7 & 0.7 & 0.07 & rho & 0.6539277 & 0.0192914 & 0.6147986 & 0.6900835\\\\'
+ligne 18: texte '& rho &' -> '& sigma2 &'
+ligne 18: 0.6539283 -> 1511.6332085
+ligne 18: 0.0192865 -> 84.4858128
+ligne 18: 0.6148704 -> 1355.1972011
+ligne 18: 0.6900487 -> 1686.1148914
+ligne 19: structure différente: '2 & 0.5 & -0.7 & 0.7 & 0.07 & sigma2 & 1511.6318669 & 84.4849990 & 1355.1640395 & 1686.0818546\\\\' -> '2 & 0.5 & -0.7 & 0.7 & 0.07 & beta[1] & 0.5642521 & 0.0432292 & 0.4826236 & 0.6511700\\\\'
+ligne 20: structure différente: '2 & 0.5 & -0.7 & 0.7 & 0.07 & beta[1] & 0.5642511 & 0.0432198 & 0.4826720 & 0.6511151\\\\' -> '\\bottomrule'
+ligne 21: texte '\\bottomrule' -> '\\end{tabular}}'
+ligne 22: texte '\\end{tabular}}' -> '\\end{table}'
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (34)
+code compare_txt : 1
+pkg/03-replication-package/data/paper_tables/ca_sens_table.tex run4/output/tables/ca_sens_table.tex differ: byte 15, line 1
+code cmp : 1
+--- ca_ppa_summary_table.tex (compare_txt.py --rtol 1e-6 --atol 1e-9)
+nombre de lignes: 26 -> 21
+ligne 1: texte '\\begin{table}[H]' -> '\\begin{table}[!h]'
+ligne 3: texte '\\caption{Prior Predictive Analysis Summary Table (California Tobacco Tax)}' -> '\\caption{\\label{tab:tab:ca_ppa}Prior Predictive Analysis Summary Table (California)}'
+ligne 4: texte '\\label{tab:ca_ppa}' -> '\\centering'
+ligne 5: texte '\\centering' -> '\\begin{tabular}[t]{lrr}'
+ligne 6: texte '\\begin{tabular}[t]{lrr}' -> '\\toprule'
+ligne 7: texte '\\toprule' -> 'Statistic & Observed & $P(h \\leq h(y^{o}) | A)$\\\\'
+ligne 8: texte 'Statistic & Observed & $P(h \\leq h(y^{o}) | A)$\\\\' -> '\\midrule'
+ligne 9: structure différente: '\\midrule' -> 'Mean & 131.500 & 0.906\\\\'
+ligne 10: texte 'Mean &' -> 'log-Var &'
+ligne 10: 131.500 -> 6.984
+ligne 10: 0.906 -> 0.681
+ligne 11: texte 'log-Var &' -> 'Spatial Quad. &'
+ligne 11: 6.984 -> 17844.720
+ligne 11: 0.681 -> 0.802
+ligne 12: texte 'Spatial Quad. &' -> "Corr($Y\\_0$, $w'Y$) &"
+ligne 12: 17844.720 -> 0.945
+ligne 12: 0.802 -> 0.631
+ligne 13: structure différente: "Corr($Y_0$, $w'Y$) & 0.945 & 0.631\\\\" -> 'AC(1) & 0.894 & 0.976\\\\'
+ligne 14: structure différente: 'AC(1) & 0.894 & 0.976\\\\' -> '\\addlinespace'
+ligne 15: structure différente: '\\addlinespace' -> 'AC(2) & 0.810 & 0.980\\\\'
+ligne 16: structure différente: 'AC(2) & 0.810 & 0.980\\\\' -> 'PVE(PC1) & 0.625 & 0.049\\\\'
+ligne 17: texte 'PVE(PC1) &' -> 'Skewness &'
+ligne 17: 0.625 -> -0.396
+ligne 17: 0.049 -> 0.480
+ligne 18: texte 'Skewness &' -> 'Kurtosis &'
+ligne 18: -0.396 -> -0.943
+ligne 18: 0.480 -> 0.715
+ligne 19: structure différente: 'Kurtosis & -0.943 & 0.715\\\\' -> '\\bottomrule'
+ligne 20: texte '\\bottomrule' -> '\\end{tabular}'
+ligne 21: texte '\\end{tabular}' -> '\\end{table}'
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (31)
+code compare_txt : 1
+pkg/03-replication-package/data/paper_tables/ca_ppa_summary_table.tex run4/output/tables/ca_ppa_summary_table.tex differ: byte 15, line 1
+code cmp : 1
+--- sudan_diag_table.tex (compare_txt.py --rtol 1e-6 --atol 1e-9)
+nombre de lignes: 33 -> 28
+ligne 3: texte '\\caption{MCMC Posterior Summary and Diagnostics (Sudan Split)}' -> '\\caption{\\label{tab:tab:sudan_diag}MCMC Posterior Summary and Diagnostics (Sudan Split)}'
+ligne 4: texte '\\label{tab:sudan_diag}' -> '\\centering'
+ligne 5: texte '\\centering' -> '\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{'
+ligne 6: texte '\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{' -> '\\begin{tabular}[t]{lrrrrrrr}'
+ligne 7: texte '\\begin{tabular}[t]{lrrrrrrr}' -> '\\toprule'
+ligne 8: structure différente: '\\toprule' -> 'Parameter & Mean & SD & $2.5\\%$ & $50\\%$ & $97.5\\%$ & ESS & $\\hat{R}$\\\\'
+ligne 9: structure différente: 'Parameter & Mean & SD & $2.5\\%$ & $50\\%$ & $97.5\\%$ & ESS & $\\hat{R}$\\\\' -> '\\midrule'
+ligne 10: structure différente: '\\midrule' -> 'rho & 0.4274 & 0.0642 & 0.2941 & 0.4295 & 0.5498 & 387.7632 & 1\\\\'
+ligne 11: texte 'rho &' -> 'alpha[Burundi] &'
+ligne 11: 0.4274 -> 0.3077
+ligne 11: 0.0642 -> 0.8359
+ligne 11: 0.2941 -> -1.0826
+ligne 11: 0.4295 -> 0.0894
+ligne 11: 0.5498 -> 2.4246
+ligne 11: 387.7632 -> 41914.0762
+ligne 12: texte 'alpha[Burundi] &' -> 'alpha[Cameroon] &'
+ligne 12: 0.3084 -> 0.2645
+ligne 12: 0.8360 -> 0.3380
+ligne 12: -1.0837 -> -0.1044
+ligne 12: 0.0897 -> 0.1180
+ligne 12: 2.4226 -> 1.0545
+ligne 12: 41314.1005 -> 17962.1613
+ligne 13: texte 'alpha[Cameroon] &' -> 'alpha[Benin] &'
+ligne 13: 0.2646 -> 0.1912
+ligne 13: 0.3380 -> 0.3340
+ligne 13: -0.1046 -> -0.2242
+ligne 13: 0.1183 -> 0.0678
+ligne 13: 1.0550 -> 1.0798
+ligne 13: 18294.9308 -> 39875.3404
+ligne 14: texte 'alpha[Benin] &' -> 'alpha[Congo, Dem. Rep.] &'
+ligne 14: 0.1913 -> -0.1667
+ligne 14: 0.3343 -> 0.4115
+ligne 14: -0.2246 -> -1.2935
+ligne 14: 0.0678 -> -0.0325
+ligne 14: 1.0814 -> 0.3998
+ligne 14: 39594.9780 -> 37142.4805
+ligne 15: structure différente: 'alpha[Congo, Dem. Rep.] & -0.1668 & 0.4114 & -1.2907 & -0.0326 & 0.3997 & 37242.3548 & 1\\\\' -> '\\addlinespace'
+ligne 16: structure différente: '\\addlinespace' -> 'alpha[Central African Republic] & -0.1215 & 0.2565 & -0.8181 & -0.0368 & 0.2125 & 53685.3264 & 1\\\\'
+ligne 17: texte 'alpha[Central African Republic] &' -> 'alpha[Niger] &'
+ligne 17: -0.1216 -> 0.1183
+ligne 17: 0.2567 -> 0.4189
+ligne 17: -0.8185 -> -0.5776
+ligne 17: -0.0369 -> 0.0283
+ligne 17: 0.2127 -> 1.1839
+ligne 17: 53376.2961 -> 84962.8168
+ligne 18: texte 'alpha[Niger] &' -> 'sigma2 &'
+ligne 18: 0.1184 -> 46351.6870
+ligne 18: 0.4191 -> 3717.6091
+ligne 18: -0.5784 -> 39616.2438
+... 43 autres différences non détaillées
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (93)
+code compare_txt : 1
+pkg/03-replication-package/data/paper_tables/sudan_diag_table.tex run4/output/tables/sudan_diag_table.tex differ: byte 39, line 3
+code cmp : 1
+--- sudan_sens_table.tex (compare_txt.py --rtol 1e-6 --atol 1e-9)
+nombre de lignes: 27 -> 22
+ligne 3: texte '\\caption{Prior Sensitivity Analysis (Sudan Split)}' -> '\\caption{\\label{tab:tab:sudan_sens}Prior Sensitivity Analysis (Sudan Split)}'
+ligne 4: texte '\\label{tab:sudan_sens}' -> '\\centering'
+ligne 5: texte '\\centering' -> '\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{'
+ligne 6: texte '\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{' -> '\\begin{tabular}[t]{rrrrrlrrrr}'
+ligne 7: texte '\\begin{tabular}[t]{rrrrrlrrrr}' -> '\\toprule'
+ligne 8: texte '\\toprule' -> 'a0 & b0 & rho\\_lo & rho\\_hi & step\\_rho & param & mean & sd & q025 & q975\\\\'
+ligne 9: texte 'a0 & b0 & rho\\_lo & rho\\_hi & step\\_rho & param & mean & sd & q025 & q975\\\\' -> '\\midrule'
+ligne 10: structure différente: '\\midrule' -> '3 & 1.0 & -0.5 & 0.5 & 0.05 & rho & 0.0000003 & 0.0000017 & -0.0000024 & 0.0000025\\\\'
+ligne 11: texte '& rho &' -> '& sigma2 &'
+ligne 11: 0.0000003 -> 0.0054748
+ligne 11: 0.0000017 -> 0.0004059
+ligne 11: -0.0000024 -> 0.0047372
+ligne 11: 0.0000025 -> 0.0063262
+ligne 12: structure différente: '3 & 1.0 & -0.5 & 0.5 & 0.05 & sigma2 & 0.0054748 & 0.0004059 & 0.0047372 & 0.0063262\\\\' -> '3 & 1.0 & -0.5 & 0.5 & 0.05 & beta[1] & 0.9999998 & 0.0000016 & 0.9999967 & 1.0000030\\\\'
+ligne 13: structure différente: '3 & 1.0 & -0.5 & 0.5 & 0.05 & beta[1] & 0.9999998 & 0.0000016 & 0.9999967 & 1.0000030\\\\' -> '5 & 1.0 & -0.3 & 0.3 & 0.03 & rho & -0.0000003 & 0.0000014 & -0.0000025 & 0.0000030\\\\'
+ligne 14: texte '& rho &' -> '& sigma2 &'
+ligne 14: -0.0000003 -> 0.0054130
+ligne 14: 0.0000014 -> 0.0003992
+ligne 14: -0.0000025 -> 0.0046855
+ligne 14: 0.0000030 -> 0.0062497
+ligne 15: structure différente: '5 & 1.0 & -0.3 & 0.3 & 0.03 & sigma2 & 0.0054130 & 0.0003992 & 0.0046855 & 0.0062497\\\\' -> '\\addlinespace'
+ligne 16: structure différente: '\\addlinespace' -> '5 & 1.0 & -0.3 & 0.3 & 0.03 & beta[1] & 1.0000002 & 0.0000015 & 0.9999971 & 1.0000031\\\\'
+ligne 17: structure différente: '5 & 1.0 & -0.3 & 0.3 & 0.03 & beta[1] & 1.0000002 & 0.0000015 & 0.9999971 & 1.0000031\\\\' -> '2 & 0.5 & -0.7 & 0.7 & 0.07 & rho & -0.0000004 & 0.0000015 & -0.0000019 & 0.0000012\\\\'
+ligne 18: texte '& rho &' -> '& sigma2 &'
+ligne 18: -0.0000004 -> 0.0027566
+ligne 18: 0.0000015 -> 0.0002052
+ligne 18: -0.0000019 -> 0.0023831
+ligne 18: 0.0000012 -> 0.0031867
+ligne 19: structure différente: '2 & 0.5 & -0.7 & 0.7 & 0.07 & sigma2 & 0.0027566 & 0.0002052 & 0.0023831 & 0.0031867\\\\' -> '2 & 0.5 & -0.7 & 0.7 & 0.07 & beta[1] & 1.0000003 & 0.0000013 & 0.9999979 & 1.0000028\\\\'
+ligne 20: structure différente: '2 & 0.5 & -0.7 & 0.7 & 0.07 & beta[1] & 1.0000003 & 0.0000013 & 0.9999979 & 1.0000028\\\\' -> '\\bottomrule'
+ligne 21: texte '\\bottomrule' -> '\\end{tabular}}'
+ligne 22: texte '\\end{tabular}}' -> '\\end{table}'
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (33)
+code compare_txt : 1
+pkg/03-replication-package/data/paper_tables/sudan_sens_table.tex run4/output/tables/sudan_sens_table.tex differ: byte 39, line 3
+code cmp : 1
+--- sudan_ppa_summary_table.tex (compare_txt.py --rtol 1e-6 --atol 1e-9)
+nombre de lignes: 26 -> 21
+ligne 3: texte '\\caption{Prior Predictive Analysis Summary Table (Sudan Split)}' -> '\\caption{\\label{tab:tab:sudan_ppa}Prior Predictive Analysis Summary Table (Sudan Split)}'
+ligne 4: texte '\\label{tab:sudan_ppa}' -> '\\centering'
+ligne 5: texte '\\centering' -> '\\begin{tabular}[t]{lrr}'
+ligne 6: texte '\\begin{tabular}[t]{lrr}' -> '\\toprule'
+ligne 7: texte '\\toprule' -> 'Statistic & Observed & $P(h \\leq h(y^{o}) | A)$\\\\'
+ligne 8: texte 'Statistic & Observed & $P(h \\leq h(y^{o}) | A)$\\\\' -> '\\midrule'
+ligne 9: structure différente: '\\midrule' -> 'Mean & 2142.779 & 0.806\\\\'
+ligne 10: texte 'Mean &' -> 'log-Var &'
+ligne 10: 2142.779 -> 15.666
+ligne 10: 0.806 -> 0.625
+ligne 11: texte 'log-Var &' -> 'Spatial Quad. &'
+ligne 11: 15.666 -> 7464968.100
+ligne 11: 0.625 -> 0.614
+ligne 12: texte 'Spatial Quad. &' -> "Corr($Y\\_0$, $w'Y$) &"
+ligne 12: 7464968.100 -> 0.799
+ligne 12: 0.614 -> 0.750
+ligne 13: structure différente: "Corr($Y_0$, $w'Y$) & 0.799 & 0.750\\\\" -> 'AC(1) & 0.892 & 0.339\\\\'
+ligne 14: structure différente: 'AC(1) & 0.892 & 0.339\\\\' -> '\\addlinespace'
+ligne 15: structure différente: '\\addlinespace' -> 'AC(2) & 0.786 & 0.294\\\\'
+ligne 16: structure différente: 'AC(2) & 0.786 & 0.294\\\\' -> 'PVE(PC1) & 0.823 & 0.503\\\\'
+ligne 17: texte 'PVE(PC1) &' -> 'Skewness &'
+ligne 17: 0.823 -> 0.145
+ligne 17: 0.503 -> 0.923
+ligne 18: texte 'Skewness &' -> 'Kurtosis &'
+ligne 18: 0.145 -> -1.312
+ligne 18: 0.923 -> 0.501
+ligne 19: structure différente: 'Kurtosis & -1.312 & 0.501\\\\' -> '\\bottomrule'
+ligne 20: texte '\\bottomrule' -> '\\end{tabular}'
+ligne 21: texte '\\end{tabular}' -> '\\end{table}'
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (30)
+code compare_txt : 1
+pkg/03-replication-package/data/paper_tables/sudan_ppa_summary_table.tex run4/output/tables/sudan_ppa_summary_table.tex differ: byte 39, line 3
+code cmp : 1
+=== fichiers de output/tables régénérés
+total 48
+-rw-r--r-- 1 replab replab 1100 Dec 28 22:01 ca_diag_table.tex
+-rw-r--r-- 1 replab replab  270 Dec 29 05:34 ca_ppa_summary_table.csv
+-rw-r--r-- 1 replab replab  525 Dec 29 05:34 ca_ppa_summary_table.tex
+-rw-r--r-- 1 replab replab  953 Dec 28 23:06 ca_sensitivity.csv
+-rw-r--r-- 1 replab replab 1209 Dec 28 23:06 ca_sens_table.tex
+drwxr-xr-x 2 replab replab 4096 Dec 28 21:01 mc_result
+-rw-r--r-- 1 replab replab 2106 Dec 29 10:28 sudan_diag_table.csv
+-rw-r--r-- 1 replab replab 1512 Dec 29 10:28 sudan_diag_table.tex
+-rw-r--r-- 1 replab replab  276 Dec 29 19:37 sudan_ppa_summary_table.csv
+-rw-r--r-- 1 replab replab  532 Dec 29 19:37 sudan_ppa_summary_table.tex
+-rw-r--r-- 1 replab replab 1038 Dec 29 15:48 sudan_sensitivity.csv
+-rw-r--r-- 1 replab replab 1141 Dec 29 15:48 sudan_sens_table.tex
+=== figures régénérées (sha256sum, information ; hors verdict)
+651174c7961fb4420a2a48fcc64745f828c6ab782b932bbb365b3d6cc3483b85  run4/output/figures/fig_ca_diag.png
+94f5738bbc292e8a43b56df73719aea845544981665cb00d1933b5f07927ba5b  run4/output/figures/fig_ca_panelA.pdf
+5d4ddf27e033b768cda13606764cb77c41f900b9be84e8bec01a456fe2422e32  run4/output/figures/fig_ca_panelB.pdf
+e306824cd22d87b9295e220b44633d51bcdc34e8001bdbbdf855233670c64b7c  run4/output/figures/fig_ca_panel_spillover.pdf
+664213bcea0ba32bcd46426427d374841b67e11712f1d626e85c2b538fce8fb4  run4/output/figures/fig_ca_prior_predictive.pdf
+f35bd82d3d49ab4bc768da9ce39b99ac7026c5888b8a60fff8a6eb294220385e  run4/output/figures/fig_ca_weight.pdf
+3dc00914110c7e7e1cd7fd640c56bef4b82d57f02803a616a27851a10828368e  run4/output/figures/fig_sudan_diag.png
+56bca0525be7416f98750b6a44183fa33370643bcb3d68b0838ede55167f9d61  run4/output/figures/fig_sudan_panelA.pdf
+cdb82d10e81cefc8f4fe9bcbc8a6dc8bb8fa0470c030d26c7cf0d1940c83531e  run4/output/figures/fig_sudan_panelB.pdf
+5bcd58006b5b8c1bd3e7cfb6ca44640234944d097d0013359fefade134181e5c  run4/output/figures/fig_sudan_panel_spillover.pdf
+bf0ffc3b6561190fce9bdc3d67dfd6657426a5404c695cce783a6f047d3ecce5  run4/output/figures/fig_sudan_prior_predictive.pdf
+c61db4cc805fd26019cf5b5cfa2583b242ce7d29a81d65b37411a481daad84af  run4/output/figures/fig_sudan_trade.pdf
+710f052a367f0a7d8a8c61bae10e431a2498be6dd79cddebe6967a29753f94d4  run4/output/figures/fig_sudan_weight.pdf
+=== journaux régénérés
+total 24
+-rw-rw-r-- 1 replab replab 2588 Dec 26 22:05 20260213-024047_01_california_main_full.log
+-rw-rw-r-- 1 replab replab 2040 Dec 26 22:05 20260213-024047_02_sudan_main_full.log
+-rw-rw-r-- 1 replab replab 3907 Dec 26 22:05 20260304-213120_03_simulation_main_full.log
+-rw-rw-r-- 1 replab replab 2082 Dec 26 22:05 20260305-133828_04_geweke_main_full.log
+-rw-r--r-- 1 replab replab 2571 Dec 29 05:34 20261228-200143_01_california_main_full.log
+-rw-r--r-- 1 replab replab 2055 Dec 29 19:37 20261228-200143_02_sudan_main_full.log
+# ----
+# code de sortie : 0
+# durée (s)      : 0

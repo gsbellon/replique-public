@@ -1,0 +1,11 @@
+# commande : ssh sd-92569 podman run --rm --network none --cap-drop all --security-opt no-new-privileges --read-only --tmpfs /tmp -e HOME=/tmp localhost/replab-19066186 Rscript -e 'print(requireNamespace("mcmcse")); print(.libPaths())'
+# début    : 2026-12-26T21:24:37Z
+# ----
+Loading required namespace: mcmcse
+[1] FALSE
+[1] "/usr/local/lib/R/site-library" "/usr/local/lib/R/library"     
+Failed with error:  'unable to load shared object '/usr/local/lib/R/site-library/fftwtools/libs/fftwtools.so':
+  libfftw3.so.3: cannot open shared object file: No such file or directory'
+# ----
+# code de sortie : 0
+# durée (s)      : 1

@@ -1,0 +1,21 @@
+# commande : ssh sd-92569 cd ~/work/z24634933 && sh ecarts.sh
+# début    : 2026-12-15T20:20:46Z
+# ----
+fichiers écrits par l'exécution : 41 (dont la ligne finale « livrés non écrits » : 1)
+csv/json identiques (comparateurs communs) : 26
+figures .tif identiques (cmp) : 5
+fichiers qui diffèrent : 9
+5
+RESULTAT: differe (28)
+RESULTAT: differe (6)
+RESULTAT: differe (26)
+RESULTAT: differe (127)
+== empreintes des PNG (livré puis régénéré)
+sha256sum: 'pkg/AI_Evaluation_Transfer_Replication/paper_outputs/figures/*.png': No such file or directory
+sha256sum: 'run/paper_outputs/figures/*.png': No such file or directory
+== fichiers livrés absents de l'exécution
+39
+0
+# ----
+# code de sortie : 0
+# durée (s)      : 0
