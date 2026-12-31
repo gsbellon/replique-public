@@ -1,0 +1,152 @@
+# commande : ssh sd-92569 cd ~/work/z25843002/pkg/Myerson_Completion_Replication_v2.0.0 && cat README.md reproduce_all.sh verify_quick.sh counterexample7/reproduce.sh simple5_6/reproduce.sh
+# début    : 2026-12-31T20:00:50Z
+# ----
+# Replication materials: The Limits of Myerson Completion
+
+Proposed release 2.0.0, 31 December 2026, for the revised paper by Eyal Sulganik.
+
+This bundle preserves the earlier computational materials and adds the checks
+for simple graph-restricted games up to six players and the seven-player
+nonrepresentation result. It is intended to accompany the revised manuscript.
+It has not been deposited in Zenodo as of the preparation date.
+
+## What the parts establish
+
+- `original/` — original release (unchanged): target enumeration, weighted
+  game catalog, exact power completion through six players, proper-base
+  exhaustiveness, and small cases. Some of the original positive witnesses
+  have nonbinary restricted worth; they are retained for the record. The
+  original release also includes an earlier five-player example. The example
+  in the submitted and revised manuscript (including its Banzhaf values) is
+  verified by `simple5_6/current_five_player_example.py`.
+- `properness6/` — exhaustive tests that a specified proper six-player target
+  has no normalized proper simple graph-restricted representation, even
+  allowing an improper weighted base. Both programs find 22,257,061 proper
+  restricted games and zero matches.
+- `simple5_6/` — strengthened positive result: 66/66 and 1,996/1,996 target
+  vector types, respectively, with connected graphs and simple restricted
+  games. Every certificate contains its quota, weights and graph. The Python
+  verifier computes every restricted coalition's worth and counts pivotal
+  orders, verifying every target exactly. Six six-player vectors require
+  improper weighted bases; `six_cases.csv` gives valid simple restrictions.
+- `counterexample7/` — two exhaustive integer-arithmetic implementations on
+  44,313 complete simple base rules in a fixed order and 1,866,256 connected
+  labeled graphs. Each checks 82,699,402,128 pairs, with zero matches for the
+  proper target vector (52,52,52,52,52,157,3)/420. The Python script verifies
+  the target and graph count. The two search programs were developed during
+  the same AI-assisted investigation, not by independent external researchers.
+
+## Running the checks
+
+From the extracted bundle's root, on Linux or another compatible Unix-like
+system, with Python 3.10+ (standard library only):
+
+    bash verify_quick.sh
+
+This verifies the original distributed catalogs and certificates, the
+strengthened positive certificates through n=6, and the n=7 target vector.
+It does not run the exhaustive negative searches.
+
+For complete reproduction, use GCC with C++17 and OpenMP support, plus Python:
+
+    bash reproduce_all.sh
+
+This also regenerates the original enumeration, reruns both six-player
+proper-final exclusions and the renewed simple-restriction search, and
+reproduces the two seven-player exhaustive checks. Running time depends on
+the computer. On 31 December 2026 the two seven-player programs took
+approximately 52 and 44 seconds, respectively, using eight OpenMP threads.
+The full bundle also includes other searches and therefore takes longer.
+The saved logs are expected results, not inputs to the searches.
+
+The C++ and Python code, catalogs, and checkable witnesses are included;
+there is no need to save every individual tested base–graph pair. The
+reproduction scripts create or update temporary outputs in the extracted
+working copies; keep the archived ZIP intact.
+
+## Scope of verification
+
+Positive representations are checked by separately computing their restricted
+games and exact pivotal counts. The negative results require exhaustive
+enumeration; the underlying mathematical reductions appear in the manuscript
+and in each pertinent README. Reproducibility does not establish independent
+third-party replication or formal verification of the implementations.
+
+## Release and provenance
+
+This proposed version supersedes the earlier replication package
+(https://zenodo.org/records/23076760) while retaining its historical files
+in original/. The verified release is self-contained. For an additional
+cross-check, a separately supplied archive was rerun; its result log and
+the scope and limitations of that test are in additional_check/. No
+manuscript or private correspondence is included. The software license
+proposed for this release is MIT, consistent with the original release.
+To verify the archived files before execution, run
+sha256sum -c SHA256SUMS from the extracted root. The release metadata is
+provided in .zenodo.json and CITATION.cff; the new version DOI is
+assigned at deposit.
+
+In the two archived verification logs, machine-specific absolute paths have
+been replaced by relative paths and the interpreter name python3. No
+computational code, input data, or numerical results have been altered.
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+echo 'Original exhaustive search'
+(cd original && python3 scripts/run_full.py)
+echo 'Revised simple-restriction search'
+(cd simple5_6 && bash reproduce.sh && python3 current_five_player_example.py)
+echo 'Six-player proper-final searches'
+(
+  cd properness6
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  g++ -O3 -std=c++17 six_player_proper_final_check.cpp -o "$tmp/check"
+  "$tmp/check" | tee "$tmp/check.log"
+  grep -Fq 'RESULT all 1111 bases: grandCoalitionHasWinner=35834250 properFinal=22257061 matchingProperFinal=0' "$tmp/check.log"
+  g++ -O3 -std=c++17 six_player_proper_final_independent.cpp -o "$tmp/independent"
+  "$tmp/independent" | tee "$tmp/independent.log"
+  grep -Fq 'weighted types=1111' "$tmp/independent.log"
+  grep -Fq 'normalized=35519382 proper=22257061 matches=0' "$tmp/independent.log"
+)
+echo 'Seven-player counterexample (two exhaustive searches)'
+(cd counterexample7 && bash reproduce.sh)
+echo 'Full reproduction completed.'
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+echo 'Original certificates and small cases'
+(cd original && python3 scripts/run_quick.py)
+echo 'Revised simple-restriction certificates'
+(cd simple5_6 && python3 check.py && python3 current_five_player_example.py)
+echo 'Seven-player target and graph count'
+(cd counterexample7 && python3 target_proper.py)
+echo 'Quick verification completed (not the exhaustive negative searches).'
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-8}
+python3 target_proper.py | tee "$tmp/target_proper.log"
+diff -u target_proper.log "$tmp/target_proper.log"
+for file in verify independent; do
+  g++ -std=c++17 -O3 -fopenmp "$file.cpp" -o "$tmp/$file"
+  "$tmp/$file" | tee "$tmp/$file.log"
+  diff -u "$file.log" "$tmp/$file.log"
+done
+echo 'All outputs reproduced exactly.'
+set -eu
+mkdir -p tmp
+g++ -O3 -std=c++17 search.cpp -o tmp/search
+for n in 5 6; do
+ g++ -O3 -std=c++17 -DNPLAYERS=$n enumerate_targets.cpp -o tmp/gen
+ tmp/gen tmp/new$n.csv
+ cmp tmp/new$n.csv targets_n$n.csv
+ tmp/search $n > tmp/r$n
+ cmp tmp/r$n r$n
+done
+python3 check.py
+# ----
+# code de sortie : 0
+# durée (s)      : 0

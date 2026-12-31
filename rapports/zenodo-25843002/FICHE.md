@@ -1,0 +1,5 @@
+Titre : Replication materials for The Limits of Myerson Completion: Exact Shapley–Shubik Power Representation Beyond Weighted Voting (Zenodo 25843002, version 2.0.0, publié le 2026-12-31, `fiche_zenodo.json`)
+Créateurs : Sulganik, Eyal — Reichman University — pas d'ORCID dans la fiche (`fiche_zenodo.json`)
+Article lié : aucun lien dans la fiche (la fiche et le README parlent d'un article révisé, sans DOI)
+Sujet : Du code C++ et Python en arithmétique entière exacte énumère des jeux de vote et vérifie la représentation de l'indice de pouvoir de Shapley–Shubik par des jeux simples restreints par un graphe, jusqu'à six joueurs, ainsi qu'un contre-exemple à sept joueurs. La question de recherche : jusqu'où la complétion de Myerson représente-t-elle exactement les pouvoirs au-delà du vote pondéré.
+Résultat : reproduit (proposé), portée paquet, couverture régénération : deux exécutions de `verify_quick.sh` et `reproduce_all.sh` sortent avec le code 0 et leurs journaux ne diffèrent des journaux livrés que par des chemins, un nom de dossier temporaire et une durée (`RAPPORT.md`, `compare.log`).

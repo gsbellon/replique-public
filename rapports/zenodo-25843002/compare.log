@@ -1,0 +1,93 @@
+# commande : ssh sd-92569 cd ~/work/z25843002 && sh compare.sh
+# début    : 2026-12-31T22:00:17Z
+# ----
+=== run1 : reproduce_all.sh contre full_verification_31Dec2026.log
+ligne 2: texte './original/code/enumerate_targets.cpp -o ./original/build/targets_n5' -> '/work/original/code/enumerate_targets.cpp -o /work/original/build/targets_n5'
+ligne 3: texte './original/code/enumerate_targets.cpp -o ./original/build/targets_n6' -> '/work/original/code/enumerate_targets.cpp -o /work/original/build/targets_n6'
+ligne 4: texte './original/code/enumerate_weighted.cpp -o ./original/build/weighted_n5' -> '/work/original/code/enumerate_weighted.cpp -o /work/original/build/weighted_n5'
+ligne 5: texte './original/code/enumerate_weighted.cpp -o ./original/build/weighted_n6' -> '/work/original/code/enumerate_weighted.cpp -o /work/original/build/weighted_n6'
+ligne 6: texte './original/code/search_representations.cpp -o ./original/build/search_n5' -> '/work/original/code/search_representations.cpp -o /work/original/build/search_n5'
+ligne 7: texte './original/code/search_representations.cpp -o ./original/build/search_n6' -> '/work/original/code/search_representations.cpp -o /work/original/build/search_n6'
+ligne 8: texte '$ ./original/build/targets_n5 ./original/build/reproduced-m7nk6hbj/targets_n5.csv' -> '$ /work/original/build/targets_n5 /work/original/build/reproduced-3axc3yf1/targets_n5.csv'
+ligne 9: texte 'output=./original/build/reproduced-m7nk6hbj/targets_n5.csv' -> 'output=/work/original/build/reproduced-3axc3yf1/targets_n5.csv'
+ligne 10: texte '$ ./original/build/weighted_n5 ./original/build/reproduced-m7nk6hbj/weighted_games_n5.csv' -> '$ /work/original/build/weighted_n5 /work/original/build/reproduced-3axc3yf1/weighted_games_n5.csv'
+ligne 31: texte 'output=./original/build/reproduced-m7nk6hbj/weighted_games_n5.csv' -> 'output=/work/original/build/reproduced-3axc3yf1/weighted_games_n5.csv'
+ligne 32: texte '$ ./original/build/search_n5 ./original/build/reproduced-m7nk6hbj/targets_n5.csv ./original/build/reproduced-m…' -> '$ /work/original/build/search_n5 /work/original/build/reproduced-3axc3yf1/targets_n5.csv /work/original/build/…'
+ligne 34: texte '$ ./original/build/targets_n6 ./original/build/reproduced-m7nk6hbj/targets_n6.csv' -> '$ /work/original/build/targets_n6 /work/original/build/reproduced-3axc3yf1/targets_n6.csv'
+ligne 35: texte 'output=./original/build/reproduced-m7nk6hbj/targets_n6.csv' -> 'output=/work/original/build/reproduced-3axc3yf1/targets_n6.csv'
+ligne 36: texte '$ ./original/build/weighted_n6 ./original/build/reproduced-m7nk6hbj/weighted_games_n6.csv' -> '$ /work/original/build/weighted_n6 /work/original/build/reproduced-3axc3yf1/weighted_games_n6.csv'
+ligne 57: texte 'output=./original/build/reproduced-m7nk6hbj/weighted_games_n6.csv' -> 'output=/work/original/build/reproduced-3axc3yf1/weighted_games_n6.csv'
+ligne 58: texte '$ ./original/build/search_n6 ./original/build/reproduced-m7nk6hbj/targets_n6.csv ./original/build/reproduced-m…' -> '$ /work/original/build/search_n6 /work/original/build/reproduced-3axc3yf1/targets_n6.csv /work/original/build/…'
+ligne 76: texte '$ python3 ./original/code/verify_small_dimensions.py' -> '$ /usr/local/bin/python3 /work/original/code/verify_small_dimensions.py'
+ligne 82: texte '$ python3 ./original/code/verify_certificates.py ./original/build/reproduced-m7nk6hbj' -> '$ /usr/local/bin/python3 /work/original/code/verify_certificates.py /work/original/build/reproduced-3axc3yf1'
+ligne 88: 19.1 -> 33.1
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (19)
+code compare_txt : 1
+=== run1 : verify_quick.sh contre quick_verification_31Dec2026.log
+ligne 2: texte '$ python3 ./original/code/verify_small_dimensions.py' -> '$ /usr/local/bin/python3 /work/original/code/verify_small_dimensions.py'
+ligne 8: texte '$ python3 ./original/code/verify_examples.py' -> '$ /usr/local/bin/python3 /work/original/code/verify_examples.py'
+ligne 15: texte '$ python3 ./original/code/verify_certificates.py ./original/data' -> '$ /usr/local/bin/python3 /work/original/code/verify_certificates.py /work/original/data'
+ligne 20: texte '$ python3 ./original/scripts/check_hashes.py' -> '$ /usr/local/bin/python3 /work/original/scripts/check_hashes.py'
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (4)
+code compare_txt : 1
+=== run1 : diff -rq pkg et run1
+Only in run1/original: build
+Only in run1/original/code: __pycache__
+Only in run1/simple5_6: tmp
+code diff : 1
+=== run2 : reproduce_all.sh contre full_verification_31Dec2026.log
+ligne 2: texte './original/code/enumerate_targets.cpp -o ./original/build/targets_n5' -> '/work/original/code/enumerate_targets.cpp -o /work/original/build/targets_n5'
+ligne 3: texte './original/code/enumerate_targets.cpp -o ./original/build/targets_n6' -> '/work/original/code/enumerate_targets.cpp -o /work/original/build/targets_n6'
+ligne 4: texte './original/code/enumerate_weighted.cpp -o ./original/build/weighted_n5' -> '/work/original/code/enumerate_weighted.cpp -o /work/original/build/weighted_n5'
+ligne 5: texte './original/code/enumerate_weighted.cpp -o ./original/build/weighted_n6' -> '/work/original/code/enumerate_weighted.cpp -o /work/original/build/weighted_n6'
+ligne 6: texte './original/code/search_representations.cpp -o ./original/build/search_n5' -> '/work/original/code/search_representations.cpp -o /work/original/build/search_n5'
+ligne 7: texte './original/code/search_representations.cpp -o ./original/build/search_n6' -> '/work/original/code/search_representations.cpp -o /work/original/build/search_n6'
+ligne 8: texte '$ ./original/build/targets_n5 ./original/build/reproduced-m7nk6hbj/targets_n5.csv' -> '$ /work/original/build/targets_n5 /work/original/build/reproduced-jiw4xs1j/targets_n5.csv'
+ligne 9: texte 'output=./original/build/reproduced-m7nk6hbj/targets_n5.csv' -> 'output=/work/original/build/reproduced-jiw4xs1j/targets_n5.csv'
+ligne 10: texte '$ ./original/build/weighted_n5 ./original/build/reproduced-m7nk6hbj/weighted_games_n5.csv' -> '$ /work/original/build/weighted_n5 /work/original/build/reproduced-jiw4xs1j/weighted_games_n5.csv'
+ligne 31: texte 'output=./original/build/reproduced-m7nk6hbj/weighted_games_n5.csv' -> 'output=/work/original/build/reproduced-jiw4xs1j/weighted_games_n5.csv'
+ligne 32: texte '$ ./original/build/search_n5 ./original/build/reproduced-m7nk6hbj/targets_n5.csv ./original/build/reproduced-m…' -> '$ /work/original/build/search_n5 /work/original/build/reproduced-jiw4xs1j/targets_n5.csv /work/original/build/…'
+ligne 34: texte '$ ./original/build/targets_n6 ./original/build/reproduced-m7nk6hbj/targets_n6.csv' -> '$ /work/original/build/targets_n6 /work/original/build/reproduced-jiw4xs1j/targets_n6.csv'
+ligne 35: texte 'output=./original/build/reproduced-m7nk6hbj/targets_n6.csv' -> 'output=/work/original/build/reproduced-jiw4xs1j/targets_n6.csv'
+ligne 36: texte '$ ./original/build/weighted_n6 ./original/build/reproduced-m7nk6hbj/weighted_games_n6.csv' -> '$ /work/original/build/weighted_n6 /work/original/build/reproduced-jiw4xs1j/weighted_games_n6.csv'
+ligne 57: texte 'output=./original/build/reproduced-m7nk6hbj/weighted_games_n6.csv' -> 'output=/work/original/build/reproduced-jiw4xs1j/weighted_games_n6.csv'
+ligne 58: texte '$ ./original/build/search_n6 ./original/build/reproduced-m7nk6hbj/targets_n6.csv ./original/build/reproduced-m…' -> '$ /work/original/build/search_n6 /work/original/build/reproduced-jiw4xs1j/targets_n6.csv /work/original/build/…'
+ligne 76: texte '$ python3 ./original/code/verify_small_dimensions.py' -> '$ /usr/local/bin/python3 /work/original/code/verify_small_dimensions.py'
+ligne 82: texte '$ python3 ./original/code/verify_certificates.py ./original/build/reproduced-m7nk6hbj' -> '$ /usr/local/bin/python3 /work/original/code/verify_certificates.py /work/original/build/reproduced-jiw4xs1j'
+ligne 88: 19.1 -> 33.3
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (19)
+code compare_txt : 1
+=== run2 : verify_quick.sh contre quick_verification_31Dec2026.log
+ligne 2: texte '$ python3 ./original/code/verify_small_dimensions.py' -> '$ /usr/local/bin/python3 /work/original/code/verify_small_dimensions.py'
+ligne 8: texte '$ python3 ./original/code/verify_examples.py' -> '$ /usr/local/bin/python3 /work/original/code/verify_examples.py'
+ligne 15: texte '$ python3 ./original/code/verify_certificates.py ./original/data' -> '$ /usr/local/bin/python3 /work/original/code/verify_certificates.py /work/original/data'
+ligne 20: texte '$ python3 ./original/scripts/check_hashes.py' -> '$ /usr/local/bin/python3 /work/original/scripts/check_hashes.py'
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: differe (4)
+code compare_txt : 1
+=== run2 : diff -rq pkg et run2
+Only in run2/original: build
+Only in run2/original/code: __pycache__
+Only in run2/simple5_6: tmp
+code diff : 1
+=== codes de sortie et durées
+code build : 0
+run1 sha256sum -c SHA256SUMS : code 0
+run1 verify_quick.sh : code 0
+run1 reproduce_all.sh : code 0
+run1 durée 451 s
+run2 sha256sum -c SHA256SUMS : code 0
+run2 verify_quick.sh : code 0
+run2 reproduce_all.sh : code 0
+run2 durée 461 s
+FIN 2026-12-31T20:17:20Z
+=== sha256 des paquets livrés (logs/run1.0_sha256.log)
+0
+simple5_6/weighted_games_n6.csv: OK
+verify_quick.sh: OK
+# ----
+# code de sortie : 0
+# durée (s)      : 0

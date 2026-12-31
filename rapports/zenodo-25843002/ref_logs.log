@@ -1,0 +1,244 @@
+# commande : ssh sd-92569 cd ~/work/z25843002/pkg/Myerson_Completion_Replication_v2.0.0 && cat full_verification_31Dec2026.log SHA256SUMS additional_check/README.md
+# début    : 2026-12-31T20:01:03Z
+# ----
+Original exhaustive search
+$ c++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -pedantic -DNPLAYERS=5 ./original/code/enumerate_targets.cpp -o ./original/build/targets_n5
+$ c++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -pedantic -DNPLAYERS=6 ./original/code/enumerate_targets.cpp -o ./original/build/targets_n6
+$ c++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -pedantic -DNPLAYERS=5 ./original/code/enumerate_weighted.cpp -o ./original/build/weighted_n5
+$ c++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -pedantic -DNPLAYERS=6 ./original/code/enumerate_weighted.cpp -o ./original/build/weighted_n6
+$ c++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -pedantic -DNPLAYERS=5 ./original/code/search_representations.cpp -o ./original/build/search_n5
+$ c++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -pedantic -DNPLAYERS=6 ./original/code/search_representations.cpp -o ./original/build/search_n6
+$ ./original/build/targets_n5 ./original/build/reproduced-m7nk6hbj/targets_n5.csv
+n=5 labeled_simple=7579 simple_ssi_types=66 output=./original/build/reproduced-m7nk6hbj/targets_n5.csv
+$ ./original/build/weighted_n5 ./original/build/reproduced-m7nk6hbj/weighted_games_n5.csv 20
+n=5 max_weight=1 weighted_types=15
+n=5 max_weight=2 weighted_types=39
+n=5 max_weight=3 weighted_types=75
+n=5 max_weight=4 weighted_types=99
+n=5 max_weight=5 weighted_types=117
+n=5 max_weight=6 weighted_types=117
+n=5 max_weight=7 weighted_types=117
+n=5 max_weight=8 weighted_types=117
+n=5 max_weight=9 weighted_types=117
+n=5 max_weight=10 weighted_types=117
+n=5 max_weight=11 weighted_types=117
+n=5 max_weight=12 weighted_types=117
+n=5 max_weight=13 weighted_types=117
+n=5 max_weight=14 weighted_types=117
+n=5 max_weight=15 weighted_types=117
+n=5 max_weight=16 weighted_types=117
+n=5 max_weight=17 weighted_types=117
+n=5 max_weight=18 weighted_types=117
+n=5 max_weight=19 weighted_types=117
+n=5 max_weight=20 weighted_types=117
+n=5 final_weighted_types=117 proper_weighted_types=62 weighted_ssi_types=53 output=./original/build/reproduced-m7nk6hbj/weighted_games_n5.csv
+$ ./original/build/search_n5 ./original/build/reproduced-m7nk6hbj/targets_n5.csv ./original/build/reproduced-m7nk6hbj/weighted_games_n5.csv ./original/build/reproduced-m7nk6hbj/witnesses_n5.csv ./original/build/reproduced-m7nk6hbj/proper_base_gaps_n5.csv
+n=5 all_graphs=1024 connected_graphs=728 main_recovered=66/66 proper_recovered=66/66 proper_gaps=0 completion_connected_ordinal=388 main_pairs_tested=45396 proper_pairs_tested=63488
+$ ./original/build/targets_n6 ./original/build/reproduced-m7nk6hbj/targets_n6.csv
+n=6 labeled_simple=7828352 simple_ssi_types=1996 output=./original/build/reproduced-m7nk6hbj/targets_n6.csv
+$ ./original/build/weighted_n6 ./original/build/reproduced-m7nk6hbj/weighted_games_n6.csv 20
+n=6 max_weight=1 weighted_types=21
+n=6 max_weight=2 weighted_types=71
+n=6 max_weight=3 weighted_types=189
+n=6 max_weight=4 weighted_types=346
+n=6 max_weight=5 weighted_types=573
+n=6 max_weight=6 weighted_types=755
+n=6 max_weight=7 weighted_types=951
+n=6 max_weight=8 weighted_types=1053
+n=6 max_weight=9 weighted_types=1111
+n=6 max_weight=10 weighted_types=1111
+n=6 max_weight=11 weighted_types=1111
+n=6 max_weight=12 weighted_types=1111
+n=6 max_weight=13 weighted_types=1111
+n=6 max_weight=14 weighted_types=1111
+n=6 max_weight=15 weighted_types=1111
+n=6 max_weight=16 weighted_types=1111
+n=6 max_weight=17 weighted_types=1111
+n=6 max_weight=18 weighted_types=1111
+n=6 max_weight=19 weighted_types=1111
+n=6 max_weight=20 weighted_types=1111
+n=6 final_weighted_types=1111 proper_weighted_types=566 weighted_ssi_types=536 output=./original/build/reproduced-m7nk6hbj/weighted_games_n6.csv
+$ ./original/build/search_n6 ./original/build/reproduced-m7nk6hbj/targets_n6.csv ./original/build/reproduced-m7nk6hbj/weighted_games_n6.csv ./original/build/reproduced-m7nk6hbj/witnesses_n6.csv ./original/build/reproduced-m7nk6hbj/proper_base_gaps_n6.csv
+n=6 graphs_checked=2048 connected_seen=988 main_recovered=1563 proper_recovered=986
+n=6 graphs_checked=4096 connected_seen=2414 main_recovered=1843 proper_recovered=1406
+n=6 graphs_checked=6144 connected_seen=3710 main_recovered=1882 proper_recovered=1471
+n=6 graphs_checked=8192 connected_seen=5564 main_recovered=1926 proper_recovered=1555
+n=6 graphs_checked=10240 connected_seen=7054 main_recovered=1945 proper_recovered=1641
+n=6 graphs_checked=12288 connected_seen=8714 main_recovered=1978 proper_recovered=1734
+n=6 graphs_checked=14336 connected_seen=10504 main_recovered=1983 proper_recovered=1873
+n=6 graphs_checked=16384 connected_seen=12424 main_recovered=1989 proper_recovered=1944
+n=6 graphs_checked=18432 connected_seen=13914 main_recovered=1990 proper_recovered=1969
+n=6 graphs_checked=20480 connected_seen=15574 main_recovered=1996 proper_recovered=1975
+n=6 graphs_checked=22528 connected_seen=17364 main_recovered=1996 proper_recovered=1976
+n=6 graphs_checked=24576 connected_seen=19284 main_recovered=1996 proper_recovered=1976
+n=6 graphs_checked=26624 connected_seen=21074 main_recovered=1996 proper_recovered=1987
+n=6 graphs_checked=28672 connected_seen=22994 main_recovered=1996 proper_recovered=1990
+n=6 graphs_checked=30720 connected_seen=24784 main_recovered=1996 proper_recovered=1990
+n=6 graphs_checked=32768 connected_seen=26704 main_recovered=1996 proper_recovered=1990
+n=6 all_graphs=32768 connected_graphs=26704 main_recovered=1996/1996 proper_recovered=1990/1996 proper_gaps=6 completion_connected_ordinal=15417 main_pairs_tested=17128287 proper_pairs_tested=18546688
+$ python3 ./original/code/verify_small_dimensions.py
+n=1 exhaustive small-dimension check: PASS (1 simple games, 1 target SSI types, 1 weighted-game types)
+n=2 exhaustive small-dimension check: PASS (4 simple games, 2 target SSI types, 3 weighted-game types)
+n=3 exhaustive small-dimension check: PASS (18 simple games, 4 target SSI types, 8 weighted-game types)
+n=4 exhaustive small-dimension check: PASS (166 simple games, 11 target SSI types, 25 weighted-game types)
+For n=1,...,4, weighted games already realize every simple-game SSI type.
+$ python3 ./original/code/verify_certificates.py ./original/build/reproduced-m7nk6hbj
+n=5 certificate verification: PASS (66 targets, 117 bases, 66 connected-graph witnesses, 0 proper-base gaps)
+n=6 certificate verification: PASS (1996 targets, 1111 bases, 1996 connected-graph witnesses, 6 proper-base gaps)
+All 2,062 positive witnesses verified with exact integer arithmetic.
+The six negative proper-base results are reproduced by the full search.
+All regenerated catalogs and certificates match the release bytes.
+Full exhaustive reproduction: PASS (19.1 seconds)
+Revised simple-restriction search
+n=5 labeled_simple=7579 simple_ssi_types=66 output=tmp/new5.csv
+n=6 labeled_simple=7828352 simple_ssi_types=1996 output=tmp/new6.csv
+1 1 1
+2 2 2
+3 4 4
+4 11 11
+['T6_0437', '(24, 96, 96, 96, 204, 204)', 7, '[1, 2, 2, 2, 5, 5]', '12 13 14 15 16 25 26 35 36 45 46', '[24, 96, 96, 96, 204, 204]', 0, 0, 720]
+['T6_1209', '(48, 96, 96, 96, 192, 192)', 5, '[1, 2, 2, 2, 3, 3]', '12 13 14 25 26 35 36 45 46 56', '[48, 96, 96, 96, 192, 192]', 0, 0, 720]
+['T6_1749', '(72, 84, 84, 84, 84, 312)', 11, '[1, 2, 2, 5, 5, 9]', '14 15 16 23 25 26 34 36', '[72, 84, 84, 84, 84, 312]', 0, 0, 720]
+['T6_1824', '(72, 96, 108, 108, 108, 228)', 16, '[3, 4, 5, 6, 7, 8]', '13 14 15 23 25 34 36', '[108, 72, 228, 108, 108, 96]', 0, 0, 720]
+['T6_1858', '(84, 84, 84, 84, 96, 288)', 6, '[1, 1, 2, 2, 3, 5]', '13 14 15 16 23 24 25 26 36 46', '[84, 84, 84, 84, 96, 288]', 0, 0, 720]
+['T6_1930', '(84, 96, 96, 96, 96, 252)', 9, '[2, 3, 3, 4, 4, 6]', '12 13 14 15 23 25 26 34 36 46 56', '[84, 96, 96, 96, 96, 252]', 0, 0, 720]
+proper n=7 target [624, 624, 624, 624, 624, 1884, 36]
+Section 4.1 example verified 12 13 14 15 23 24 25 36 46 56
+Current five-player example: PASS
+Pivotal counts: [22, 22, 22, 22, 32] /120
+Raw Banzhaf counts: [5, 5, 5, 5, 7] and [4, 4, 4, 4, 6]
+Minimal winning coalitions of restricted game: 145, 235, 1234
+Six-player proper-final searches
+all weighted types 1111; improper 545
+graphs 8192/32768
+graphs 16384/32768
+graphs 24576/32768
+graphs 32768/32768
+RESULT all 1111 bases: grandCoalitionHasWinner=35834250 properFinal=22257061 matchingProperFinal=0
+weighted types=1111
+normalized=35519382 proper=22257061 matches=0
+Seven-player counterexample (two exhaustive searches)
+Minimal winners: 146 156 246 256 346 356 1236 1234 1235 4567
+Proper: yes
+1 [0, 0, 2, 6, 4, 1, 0] 624 52
+2 [0, 0, 2, 6, 4, 1, 0] 624 52
+3 [0, 0, 2, 6, 4, 1, 0] 624 52
+4 [0, 0, 3, 8, 4, 0, 0] 624 52
+5 [0, 0, 3, 8, 4, 0, 0] 624 52
+6 [0, 0, 6, 17, 13, 3, 0] 1884 157
+7 [0, 0, 0, 1, 0, 0, 0] 36 3
+Connected labeled graphs: 1866256
+Pairs: 82699402128
+games 44313
+connected 1866256 pairs 82699402128 filter 194847856 matches 0
+Nonempty winning families: 44313
+Connected graphs: 1866256
+Pairs: 82699402128
+Passed two coordinates: 58571353
+Matches: 0
+All outputs reproduced exactly.
+Full reproduction completed.
+65915f6d98e111eb082c82cf8a7ca35c7d39f50099231b87f9775e94e8df2d38  .zenodo.json
+fe043ac4c59cf25eb70f19226adcc86e34f63478cf8b1d16eb769f81cb6cfb42  CITATION.cff
+75c1d9b14bdc5a528375f23d0e8328a3cad8f213082dc8ef38b0fdcb87517978  LICENSE
+12edf44eaf43d3ffd7e478621f11ffe794d1b9308d96a61c3e3c8ed0b84d1de4  README.md
+ed74fd9281c0fbc6bdfaa319b158ecf2f0d7085b19e228b0f8216634bc375e6d  additional_check/README.md
+23b78ec200d7d9d2e27b2ae1b92a3ab93c7cd633f6021677ba45f4264bd7b0f2  additional_check/rerun.log
+d1a53dd5a4f974e585fef1f2be1f3300ad71a97ce00daaac9b4b3550123558b0  counterexample7/README.txt
+a28e4074ccdfdcd821189c75f114cb086d0c1e745dabe9ffff13112fd5f6adfb  counterexample7/independent.cpp
+c0ca89072cde77cd5e5f88f2b827d77ac4f04c078e4d6bb1eddd1bc9428f7590  counterexample7/independent.log
+e33e17a067fa02ebdf4001a64a95a24d6e1c9eca9f94a966d6f40f3874d391c5  counterexample7/reproduce.sh
+8fd70183a675c373a9e7eb8d4ea99cedf2c33fc8a87e185f8f188f7dd2db87b8  counterexample7/target_proper.log
+c2560b33e3ae3c4683b77787eceaaeaa986fb3ed1e107be9b325c3bed55c6b0f  counterexample7/target_proper.py
+5ea202c5d25cf10ae9c8a755c7e411b3183ded47666ebb8218cf79fa9434e277  counterexample7/verify.cpp
+750e99132d557b58e381de7f40fe203592f003530e69c6c364fecfe9b267a23c  counterexample7/verify.log
+7f45433764c5e28f3a195cf6e3bcb9c88fdf2db9d3fb986de1872435417acd47  full_verification_31Dec2026.log
+b4b61ae92a1cb431ef1a2d6c2e5c08cd1ed75ebe3482a6d6de00509606cbb323  original/.github/workflows/verify.yml
+e22a6e896f55c497ccd10241e22ec1fa79fbe87b6ea0991bc3bd713e8015398d  original/.gitignore
+6c4f7c4ace3554e85ec523d221c70871ec7370ce9db325fb1e2f8e04232d2af6  original/.zenodo.json
+804b80d2591967eff7c808da04466c91aa317dfb559f4b5c6ad72f3ea38e7ce2  original/CITATION.cff
+ce02c543731cb982f49c044a8c5d71dfd273657e99f0f5623cd00b2287a7ddc8  original/DATA_DICTIONARY.md
+75c1d9b14bdc5a528375f23d0e8328a3cad8f213082dc8ef38b0fdcb87517978  original/LICENSE
+d7e523d8d416ea9caf3b4fc547421ee8eb8e9321c590709ba57e997c4e303655  original/METHODS.md
+78497064d417ab4d567911c90f4949b39311a88a7e287321815dd6b919cd2a07  original/Makefile
+17103f047dd825eaab7c9e34c89ba4a93b1920ec4d482b8224f82c3f1bae93cd  original/README.md
+3da02001f8a48e85be614cc5c9444a3464ee22d19ca0af9041a971622619d270  original/SHA256SUMS
+92fbe2820b5546b82f3f7d31db6d3b898080af1b2a8b43549b1027c2ad37ba2f  original/UPLOAD_GUIDE.md
+9ae629171889feac2a562ab25e9e15890ce5d148dd2934d78a9f0741baac3d98  original/code/common.hpp
+85ae9485c489a0e97fa0036c055c27fb349d44cdef3397f9648c069145581d93  original/code/enumerate_targets.cpp
+51fd7467c3940d4f0e4e18d0797b9a6d26087bebc9db273343bba3fe9a90e2d0  original/code/enumerate_weighted.cpp
+13031bb42736309ca17ea42efdc4c7b2cdec5783e8324e8d3bf6ea5515353fab  original/code/exact.py
+b71f4fd66e37c55f6371f0996619aca0e6244620528c3fc52701786de2b72956  original/code/search_representations.cpp
+d61b1f80eb69a37a0e3045985038df0242ab5cd4473723eec74e586b08dbf662  original/code/verify_certificates.py
+39b1f3f7f2e50961cbfac48de74acb4565c0f077d6dc721db55612ef7cdfdbdb  original/code/verify_examples.py
+dceb9fac5ef31732f7ca72102cb9b9dc7a7a5339eff5027c27f4b7f5eb5e362f  original/code/verify_small_dimensions.py
+1a7773413dd3808071c6b02d11875b957d67e0d5f1d5c82b07025162e5706b3c  original/data/proper_base_gaps_n5.csv
+88c5839505205d5111d45fe21cc7c6522912752b8d1d40cf93bd5d2227e5c0d7  original/data/proper_base_gaps_n6.csv
+7de3f2258bf697cc627bb7221e05cd1eb86e893cadc43de80e43c6c3808135bb  original/data/targets_n5.csv
+014b62df0ccf3e9a32c0dd0d273c9cda251024533472fa9550868609e645103f  original/data/targets_n6.csv
+9cf454f3f4830cc791dd886f2d27c4f0b066afc52b39356021235fa49f02d2ff  original/data/weighted_games_n5.csv
+f69316f2c20b07a98e1cb263218fde1d3665fd61c9d8b0ea0b473dd989ddbe83  original/data/weighted_games_n6.csv
+d493c2e0a88fe24215c2a47c8a493259748a1375210e5bcd8c289da3cdc25a09  original/data/witnesses_n5.csv
+01121aaece4da8acf0cc3123ecd06f37208b521e19e808cf8c69b065fb8d66c4  original/data/witnesses_n6.csv
+c80daf0216d6a31327d28917ce4ec14bd9d9b165548dd5f146515ad3b8eca921  original/results/expected_results.txt
+d3c5b0bd76aa6e17eee1a5fb9168aee98fa47c8d81ce72951bddec856a0e352b  original/results/reference_run.txt
+173e31f14da4fa065508a6b28803ec3e73edb88a5d82466f49f350b2c2979234  original/scripts/check_hashes.py
+2b70886810152dcd89c4812306c605ec3212f215a5ff7e231234ff995d5e0b9c  original/scripts/make_checksums.py
+0abec08f777b290d23ebf469c97ab9ffe2ff5815bc2b1ab8dda3d44dc82f00b5  original/scripts/run_full.py
+143124fe950841bb13c5571d7ca2f2960eadc74f6cd4b8033a2698ebe1643615  original/scripts/run_quick.py
+92d4869012906ca42e1c56408ebdf895b10df4085782a6c5e1c5edc49b73035c  properness6/README_six_player_proper_final.md
+4a2693d5b73b40dd3588cdb800b49f4be765fea850eb3bd32ed1234f73a2c7ef  properness6/six_player_proper_final_check.cpp
+76dfef85531ee92a71f10d41e1434ecef9ca67da7eff9e2a8e715590d066b08c  properness6/six_player_proper_final_independent.cpp
+b0f0b43469a540f03c6d86997a9ab999b7f9fc7968091c71a5927a26919a4e0a  properness6/six_player_proper_final_independent_result.txt
+71a06f758fd18f19492c7f557d5e55f693e4bc1d366b81df8c42cb7131d675b3  properness6/six_player_proper_final_result.txt
+943f33ad3b96cf225c79f9228c4066ea35c547431faf3fec2249285ac4737828  quick_verification_31Dec2026.log
+7f52af52ecc02418232fb6b75cc8117e604ad7a1c5a260e103457f925b9b2798  reproduce_all.sh
+75c1d9b14bdc5a528375f23d0e8328a3cad8f213082dc8ef38b0fdcb87517978  simple5_6/LICENSE
+5769b91311a6916563578e96b6b5659b79795c3a9fe99e22f38c0fe6d4d0e542  simple5_6/README.txt
+0c6cd3fdbbee6e9446aaefd590e0a8a81661c22452178f1b4361e98e297cf3cc  simple5_6/check.py
+9ae629171889feac2a562ab25e9e15890ce5d148dd2934d78a9f0741baac3d98  simple5_6/common.hpp
+e501cb9a9cf1bdb4f567fba2576912e2117fcfd3f36eeeb4b9d7426dcdf5e66b  simple5_6/current_five_player_example.py
+85ae9485c489a0e97fa0036c055c27fb349d44cdef3397f9648c069145581d93  simple5_6/enumerate_targets.cpp
+340ace7d3d36c94e8aa5eb4bd2cbf1f27026a722a26fb2da631d3675f7c286ac  simple5_6/r5
+46d4c0f0b7c512df265a66b6dab9711878e58a5cec3fb9eea570d2efd37bd159  simple5_6/r6
+6f9553d6a37307689c557fc3090c9ed1c94d4a9ded23e2ca629340f3bf23a574  simple5_6/reproduce.sh
+ba22c51dea7c68a1c0cd0174ef89bc577e8a1e15d5ef108126113fc2ed0e2755  simple5_6/search.cpp
+f9dbda525e63bb7c9a2c73b2c6045846e6fd6647da3f6cf5e35a6a4f0c891706  simple5_6/simple_certificates_5.csv
+65c1d55df8fd8dc10d94b24b02fa6605f95a6f8b619ccbc305fb017a7845d02a  simple5_6/simple_certificates_6.csv
+80ecf3d0986247c456c126da98fd14d4b7172563d420a70cb49745941014f03a  simple5_6/six_cases.csv
+7de3f2258bf697cc627bb7221e05cd1eb86e893cadc43de80e43c6c3808135bb  simple5_6/targets_n5.csv
+014b62df0ccf3e9a32c0dd0d273c9cda251024533472fa9550868609e645103f  simple5_6/targets_n6.csv
+666c006323c033af5f0d169d67b41042d950a436d8d55eadff73548e9067055e  simple5_6/verification.log
+9cf454f3f4830cc791dd886f2d27c4f0b066afc52b39356021235fa49f02d2ff  simple5_6/weighted_games_n5.csv
+f69316f2c20b07a98e1cb263218fde1d3665fd61c9d8b0ea0b473dd989ddbe83  simple5_6/weighted_games_n6.csv
+ba52b0de861b7b9cbbb77579a25ff75f503ea5282fd584dcacfcb86b89b3ec78  verify_quick.sh
+# Additional verification record
+
+A separately supplied archive, myerson_completion_verification_package.zip,
+was checked and executed on 31 December 2026. All 15 entries in its integrity
+manifest passed. The full run reproduced the explicit examples, the five-
+and six-player completion counts, the properness exclusion and the
+seven-player exclusion. Its three disjoint graph ranges cover all 1,866,256
+connected graphs; the total reported pair count is 82,699,402,128 and the
+number of exact matches is zero. The unanimity base is initialized but not
+screened by the third search's inner loop; it cannot match because its
+restricted game on a connected graph is unanimity, with uniform power.
+
+SHA-256 of the supplied ZIP:
+077bef887e278959b3d2d24595bbf18b1df8a3e0ed3cc784d143bf5ebac8f50b
+
+The additional code is not redistributed here because its licensing was
+not specified. The supplied implementation also packs signed integer
+lanes using left shifts of potentially negative values, which is undefined
+behavior under C++17 and a portability concern. The supplied program
+completed successfully on the test compiler, but its output is corroboration,
+not a substitute for the two self-contained seven-player searches in
+../counterexample7/. The reproducible results in this release do not
+depend on that third implementation. The exact positive witnesses selected
+by the parallel search may differ from run to run; the relevant criterion
+is their independently recomputed pivotal counts. The attached run log is
+an audit record, not an input, and does not constitute independent external
+peer replication.
+# ----
+# code de sortie : 0
+# durée (s)      : 0

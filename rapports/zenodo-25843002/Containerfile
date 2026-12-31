@@ -1,0 +1,5 @@
+FROM docker.io/library/python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+# Image de base : python:3.13-slim-bookworm (Python 3.10+ exigé par le README). Le README exige aussi GCC C++17 avec OpenMP :
+# g++ de Debian bookworm, installé par apt (réseau à la construction seulement ; exécutions --network none).
+# Versions résolues relevées par dpkg -l dans /opt/versions.txt.
+RUN apt-get update && apt-get install -y --no-install-recommends g++ make && rm -rf /var/lib/apt/lists/* && (dpkg -l g++ gcc libgomp1 make; g++ --version; python3 --version) > /opt/versions.txt 2>&1

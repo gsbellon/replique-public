@@ -1,0 +1,83 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-31T20:00:41Z
+# ----
+ad82a7cc4637ca0761e8a1bb19cee862  pkg.zip
+code extraction : 0
+-rw-rw-r-- 1 replab replab   1610 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/additional_check/README.md
+-rw-rw-r-- 1 replab replab   4296 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/additional_check/rerun.log
+-rw-rw-r-- 1 replab replab    972 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/CITATION.cff
+-rw-rw-r-- 1 replab replab   3763 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/counterexample7/independent.cpp
+-rw-rw-r-- 1 replab replab    122 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/counterexample7/independent.log
+-rw-rw-r-- 1 replab replab   2775 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/counterexample7/README.txt
+-rw-rw-r-- 1 replab replab    468 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/counterexample7/reproduce.sh
+-rw-rw-r-- 1 replab replab    345 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/counterexample7/target_proper.log
+-rw-rw-r-- 1 replab replab   1113 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/counterexample7/target_proper.py
+-rw-rw-r-- 1 replab replab   2016 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/counterexample7/verify.cpp
+-rw-rw-r-- 1 replab replab     75 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/counterexample7/verify.log
+-rw-rw-r-- 1 replab replab   8877 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/full_verification_31Dec2026.log
+-rw-rw-r-- 1 replab replab   1070 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/LICENSE
+-rw-rw-r-- 1 replab replab    694 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/CITATION.cff
+-rw-rw-r-- 1 replab replab   5468 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/code/common.hpp
+-rw-rw-r-- 1 replab replab   2775 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/code/enumerate_targets.cpp
+-rw-rw-r-- 1 replab replab   5725 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/code/enumerate_weighted.cpp
+-rw-rw-r-- 1 replab replab   5626 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/code/exact.py
+-rw-rw-r-- 1 replab replab  18795 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/code/search_representations.cpp
+-rw-rw-r-- 1 replab replab   7556 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/code/verify_certificates.py
+-rw-rw-r-- 1 replab replab   2496 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/code/verify_examples.py
+-rw-rw-r-- 1 replab replab   2479 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/code/verify_small_dimensions.py
+-rw-rw-r-- 1 replab replab   2898 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/DATA_DICTIONARY.md
+-rw-rw-r-- 1 replab replab     62 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/data/proper_base_gaps_n5.csv
+-rw-rw-r-- 1 replab replab    373 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/data/proper_base_gaps_n6.csv
+-rw-rw-r-- 1 replab replab   3038 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/data/targets_n5.csv
+-rw-rw-r-- 1 replab replab 104156 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/data/targets_n6.csv
+-rw-rw-r-- 1 replab replab   6997 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/data/weighted_games_n5.csv
+-rw-rw-r-- 1 replab replab  75936 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/data/weighted_games_n6.csv
+-rw-rw-r-- 1 replab replab   9515 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/data/witnesses_n5.csv
+-rw-rw-r-- 1 replab replab 331802 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/data/witnesses_n6.csv
+-rw-rw-r-- 1 replab replab    475 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/.github/workflows/verify.yml
+-rw-rw-r-- 1 replab replab     54 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/.gitignore
+-rw-rw-r-- 1 replab replab   1070 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/LICENSE
+-rw-rw-r-- 1 replab replab   1214 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/Makefile
+-rw-rw-r-- 1 replab replab   5218 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/METHODS.md
+-rw-rw-r-- 1 replab replab   5116 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/README.md
+-rw-rw-r-- 1 replab replab   1340 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/results/expected_results.txt
+-rw-rw-r-- 1 replab replab    653 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/results/reference_run.txt
+-rw-rw-r-- 1 replab replab   1015 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/scripts/check_hashes.py
+-rw-rw-r-- 1 replab replab   1030 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/scripts/make_checksums.py
+-rw-rw-r-- 1 replab replab   4912 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/scripts/run_full.py
+-rw-rw-r-- 1 replab replab    812 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/scripts/run_quick.py
+-rw-rw-r-- 1 replab replab   2794 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/SHA256SUMS
+-rw-rw-r-- 1 replab replab   2024 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/UPLOAD_GUIDE.md
+-rw-rw-r-- 1 replab replab    662 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/original/.zenodo.json
+-rw-rw-r-- 1 replab replab   2158 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/properness6/README_six_player_proper_final.md
+-rw-rw-r-- 1 replab replab   3572 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/properness6/six_player_proper_final_check.cpp
+-rw-rw-r-- 1 replab replab   3528 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/properness6/six_player_proper_final_independent.cpp
+-rw-rw-r-- 1 replab replab     66 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/properness6/six_player_proper_final_independent_result.txt
+-rw-rw-r-- 1 replab replab    212 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/properness6/six_player_proper_final_result.txt
+-rw-rw-r-- 1 replab replab   3262 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/quick_verification_31Dec2026.log
+-rw-rw-r-- 1 replab replab   4754 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/README.md
+-rw-rw-r-- 1 replab replab   1013 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/reproduce_all.sh
+-rw-rw-r-- 1 replab replab   7020 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/SHA256SUMS
+-rw-rw-r-- 1 replab replab   2800 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/check.py
+-rw-rw-r-- 1 replab replab   5468 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/common.hpp
+-rw-rw-r-- 1 replab replab   2011 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/current_five_player_example.py
+-rw-rw-r-- 1 replab replab   2775 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/enumerate_targets.cpp
+-rw-rw-r-- 1 replab replab   1070 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/LICENSE
+-rw-rw-r-- 1 replab replab   2114 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/r5
+-rw-rw-r-- 1 replab replab  87296 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/r6
+-rw-rw-r-- 1 replab replab   1575 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/README.txt
+-rw-rw-r-- 1 replab replab    271 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/reproduce.sh
+-rw-rw-r-- 1 replab replab   1460 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/search.cpp
+-rw-rw-r-- 1 replab replab   6532 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/simple_certificates_5.csv
+-rw-rw-r-- 1 replab replab 248363 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/simple_certificates_6.csv
+-rw-rw-r-- 1 replab replab    865 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/six_cases.csv
+-rw-rw-r-- 1 replab replab   3038 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/targets_n5.csv
+-rw-rw-r-- 1 replab replab 104156 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/targets_n6.csv
+-rw-rw-r-- 1 replab replab    976 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/verification.log
+-rw-rw-r-- 1 replab replab   6997 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/weighted_games_n5.csv
+-rw-rw-r-- 1 replab replab  75936 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/simple5_6/weighted_games_n6.csv
+-rw-rw-r-- 1 replab replab    442 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/verify_quick.sh
+-rw-rw-r-- 1 replab replab    959 Dec 31 21:00 ./Myerson_Completion_Replication_v2.0.0/.zenodo.json
+# ----
+# code de sortie : 0
+# durée (s)      : 0

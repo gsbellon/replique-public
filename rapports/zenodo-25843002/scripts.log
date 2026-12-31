@@ -1,0 +1,199 @@
+# commande : ssh sd-92569 cd ~/work/z25843002/pkg/Myerson_Completion_Replication_v2.0.0 && cat original/scripts/run_full.py original/results/expected_results.txt counterexample7/target_proper.log
+# début    : 2026-12-31T20:00:54Z
+# ----
+#!/usr/bin/env python3
+"""Compile, regenerate all catalogs/search certificates, and compare bytes."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+
+GENERATED_FILES = [
+    "targets_n5.csv",
+    "targets_n6.csv",
+    "weighted_games_n5.csv",
+    "weighted_games_n6.csv",
+    "witnesses_n5.csv",
+    "witnesses_n6.csv",
+    "proper_base_gaps_n5.csv",
+    "proper_base_gaps_n6.csv",
+]
+
+
+def run(command: list[str], cwd: Path) -> None:
+    print("$ " + " ".join(command), flush=True)
+    subprocess.run(command, cwd=cwd, check=True)
+
+
+def compile_programs(root: Path) -> dict[tuple[str, int], Path]:
+    compiler = os.environ.get("CXX", "c++")
+    build = root / "build"
+    build.mkdir(exist_ok=True)
+    sources = {
+        "targets": root / "code" / "enumerate_targets.cpp",
+        "weighted": root / "code" / "enumerate_weighted.cpp",
+        "search": root / "code" / "search_representations.cpp",
+    }
+    binaries: dict[tuple[str, int], Path] = {}
+    for name, source in sources.items():
+        for n in (5, 6):
+            binary = build / f"{name}_n{n}"
+            run(
+                [
+                    compiler,
+                    "-std=c++17",
+                    "-O3",
+                    "-DNDEBUG",
+                    "-Wall",
+                    "-Wextra",
+                    "-pedantic",
+                    f"-DNPLAYERS={n}",
+                    str(source),
+                    "-o",
+                    str(binary),
+                ],
+                root,
+            )
+            binaries[name, n] = binary
+    return binaries
+
+
+def generate(root: Path, output: Path, binaries: dict[tuple[str, int], Path]) -> None:
+    output.mkdir(parents=True, exist_ok=True)
+    for n in (5, 6):
+        targets = output / f"targets_n{n}.csv"
+        weighted = output / f"weighted_games_n{n}.csv"
+        witnesses = output / f"witnesses_n{n}.csv"
+        gaps = output / f"proper_base_gaps_n{n}.csv"
+        run([str(binaries["targets", n]), str(targets)], root)
+        run([str(binaries["weighted", n]), str(weighted), "20"], root)
+        run(
+            [
+                str(binaries["search", n]),
+                str(targets),
+                str(weighted),
+                str(witnesses),
+                str(gaps),
+            ],
+            root,
+        )
+
+
+def compare_with_reference(root: Path, generated: Path) -> None:
+    failures: list[str] = []
+    for filename in GENERATED_FILES:
+        reference = root / "data" / filename
+        candidate = generated / filename
+        if not reference.exists():
+            failures.append(f"missing reference file: data/{filename}")
+        elif reference.read_bytes() != candidate.read_bytes():
+            failures.append(f"byte mismatch: data/{filename}")
+    if failures:
+        raise RuntimeError("\n".join(failures))
+    print("All regenerated catalogs and certificates match the release bytes.")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="keep regenerated files in this directory instead of a temporary one",
+    )
+    parser.add_argument(
+        "--skip-compare",
+        action="store_true",
+        help="generate and verify files without comparing them to data/",
+    )
+    args = parser.parse_args()
+
+    root = Path(__file__).resolve().parents[1]
+    started = time.perf_counter()
+    binaries = compile_programs(root)
+
+    temporary: tempfile.TemporaryDirectory[str] | None = None
+    if args.output is None:
+        (root / "build").mkdir(exist_ok=True)
+        temporary = tempfile.TemporaryDirectory(
+            prefix="reproduced-", dir=root / "build"
+        )
+        output = Path(temporary.name)
+    else:
+        output = args.output.resolve()
+        if output.exists():
+            for filename in GENERATED_FILES:
+                candidate = output / filename
+                if candidate.exists():
+                    candidate.unlink()
+
+    try:
+        generate(root, output, binaries)
+        run([sys.executable, str(root / "code" / "verify_small_dimensions.py")], root)
+        run(
+            [sys.executable, str(root / "code" / "verify_certificates.py"), str(output)],
+            root,
+        )
+        if not args.skip_compare:
+            compare_with_reference(root, output)
+        elapsed = time.perf_counter() - started
+        print(f"Full exhaustive reproduction: PASS ({elapsed:.1f} seconds)")
+        if args.output is not None:
+            print(f"Regenerated files retained at {output}")
+    finally:
+        if temporary is not None:
+            temporary.cleanup()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, subprocess.CalledProcessError, RuntimeError) as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        sys.exit(1)
+MYERSON COMPLETION REPLICATION PACKAGE — EXPECTED RESULTS
+Version 1.0.0
+
+small dimensions:
+  n=1: 1 nontrivial labeled simple game and 1 SSI type
+  n=2: 4 nontrivial labeled simple games and 2 SSI types
+  n=3: 18 nontrivial labeled simple games, 4 simple-game SSI types,
+       8 weighted-game types, and complete weighted SSI coverage
+  n=4: 166 nontrivial labeled simple games, 11 simple-game SSI types,
+       25 weighted-game types, and complete weighted SSI coverage
+
+quantity                                      n=5          n=6
+nontrivial labeled simple games               7,579        7,828,352
+weighted-game types                           117          1,111
+proper weighted-game types                    62           566
+SSI types from weighted games                 53           536
+SSI types from all simple games               66           1,996
+all labeled graphs                            1,024        32,768
+connected labeled graphs                      728          26,704
+connected-graph completion witnesses          66/66        1,996/1,996
+proper-base + all-graph coverage               66/66        1,990/1,996
+proper-base gaps                              0            6
+
+The positive certificate set contains 2,062 rows in total.
+The n=6 negative check visits 566 x 32,768 = 18,546,688 proper-base/graph pairs.
+Minimal winners: 146 156 246 256 346 356 1236 1234 1235 4567
+Proper: yes
+1 [0, 0, 2, 6, 4, 1, 0] 624 52
+2 [0, 0, 2, 6, 4, 1, 0] 624 52
+3 [0, 0, 2, 6, 4, 1, 0] 624 52
+4 [0, 0, 3, 8, 4, 0, 0] 624 52
+5 [0, 0, 3, 8, 4, 0, 0] 624 52
+6 [0, 0, 6, 17, 13, 3, 0] 1884 157
+7 [0, 0, 0, 1, 0, 0, 0] 36 3
+Connected labeled graphs: 1866256
+Pairs: 82699402128
+# ----
+# code de sortie : 0
+# durée (s)      : 0
