@@ -1,0 +1,5 @@
+Titre : Code for: The explained-variance rule for choosing the number of principal components when the dimension is comparable to the sample size (Zenodo 25761579, `fiche_zenodo.json`)
+Créateurs : Singh, Surjeet Kaur Gurpreet — ORCID 0009-0008-3823-2524 (contact : SIES College of Arts, Science and Commerce, Mumbai) ; Tapadia, Sandhya AnilKumar — ORCID 0000-0003-0229-1182 ; Khanduja, Dr. Daljeet Kaur — ORCID 0009-0008-9898-1594 (`fiche_zenodo.json`)
+Article lié : aucun DOI dans la fiche ; le README dit « manuscript submitted to Statistics & Probability Letters »
+Sujet : Des scripts Python (numpy, scipy) simulent des tables de la règle de la variance expliquée pour choisir le nombre de composantes principales quand la dimension est comparable à la taille de l'échantillon. La question de recherche : cette règle reste-t-elle valide quand p/n n'est pas petit.
+Résultat : reproduit, portée paquet, couverture régénération : les trois JSON (`results_table1/2/3.json`) régénérés sont identiques à l'octet aux fichiers livrés (`RAPPORT.md`, `compare3.log`).

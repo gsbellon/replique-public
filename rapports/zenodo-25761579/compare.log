@@ -1,0 +1,64 @@
+# commande : ssh sd-92569 cd ~/work/z25761579 && sh compare.sh
+# début    : 2026-12-30T20:00:27Z
+# ----
+################ run1 contre le livré
+--- results_table1.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_json : 0
+code cmp : 0
+--- results_table2.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_json : 0
+code cmp : 0
+--- results_table3.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_json : 0
+code cmp : 0
+################ run2 contre le livré
+--- results_table1.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_json : 0
+code cmp : 0
+--- results_table2.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_json : 0
+code cmp : 0
+--- results_table3.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_json : 0
+code cmp : 0
+################ run1 contre run2 (tolérance nulle)
+RESULTAT: identique (atol=0.0, rtol=0.0)
+results_table1 : code compare_json 0
+RESULTAT: identique (atol=0.0, rtol=0.0)
+results_table2 : code compare_json 0
+RESULTAT: identique (atol=0.0, rtol=0.0)
+results_table3 : code compare_json 0
+60c5c1057f2cc50747db840c2057858e920a33b8b5179dc917856e92546d7b85  zip/code/results_table1.json
+6806ec4ed21e430d8fac7a59977ff0e82120e7a20df987d9b99eaf7eabab3515  zip/code/results_table2.json
+b611e790c8b45b06fcb8dec29493b77687f2aeabb4b53977bf221166f795eba2  zip/code/results_table3.json
+60c5c1057f2cc50747db840c2057858e920a33b8b5179dc917856e92546d7b85  run1/results_table1.json
+6806ec4ed21e430d8fac7a59977ff0e82120e7a20df987d9b99eaf7eabab3515  run1/results_table2.json
+b611e790c8b45b06fcb8dec29493b77687f2aeabb4b53977bf221166f795eba2  run1/results_table3.json
+60c5c1057f2cc50747db840c2057858e920a33b8b5179dc917856e92546d7b85  run2/results_table1.json
+6806ec4ed21e430d8fac7a59977ff0e82120e7a20df987d9b99eaf7eabab3515  run2/results_table2.json
+b611e790c8b45b06fcb8dec29493b77687f2aeabb4b53977bf221166f795eba2  run2/results_table3.json
+=== journaux
+total 56
+-rw-rw-r-- 1 replab replab 235 Dec 30 06:52 run1.appendix_B_heavy_tails.log
+-rw-rw-r-- 1 replab replab 534 Dec 30 08:09 run1.appendix_D_spikes_sqrt_p.log
+-rw-rw-r-- 1 replab replab 917 Dec 30 04:52 run1.boundary_case.log
+-rw-rw-r-- 1 replab replab 233 Dec 29 23:00 run1.table1.log
+-rw-rw-r-- 1 replab replab 191 Dec 30 00:12 run1.table2.log
+-rw-rw-r-- 1 replab replab 135 Dec 30 06:18 run1.table2_spike_check.log
+-rw-rw-r-- 1 replab replab 453 Dec 30 02:43 run1.table3.log
+-rw-rw-r-- 1 replab replab 235 Dec 30 06:52 run2.appendix_B_heavy_tails.log
+-rw-rw-r-- 1 replab replab 534 Dec 30 08:09 run2.appendix_D_spikes_sqrt_p.log
+-rw-rw-r-- 1 replab replab 917 Dec 30 04:52 run2.boundary_case.log
+-rw-rw-r-- 1 replab replab 233 Dec 29 23:00 run2.table1.log
+-rw-rw-r-- 1 replab replab 191 Dec 30 00:12 run2.table2.log
+-rw-rw-r-- 1 replab replab 135 Dec 30 06:18 run2.table2_spike_check.log
+-rw-rw-r-- 1 replab replab 453 Dec 30 02:43 run2.table3.log
+# ----
+# code de sortie : 0
+# durée (s)      : 0

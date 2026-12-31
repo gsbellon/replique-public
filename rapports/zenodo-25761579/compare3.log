@@ -1,0 +1,27 @@
+# commande : ssh sd-92569 cd ~/work/z25761579 && sh compare3.sh
+# début    : 2026-12-31T02:00:21Z
+# ----
+--- results_table1.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_json : 0
+code cmp : 0
+--- results_table2.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_json : 0
+code cmp : 0
+--- results_table3.json
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_json : 0
+code cmp : 0
+60c5c1057f2cc50747db840c2057858e920a33b8b5179dc917856e92546d7b85  zip/code/results_table1.json
+6806ec4ed21e430d8fac7a59977ff0e82120e7a20df987d9b99eaf7eabab3515  zip/code/results_table2.json
+b611e790c8b45b06fcb8dec29493b77687f2aeabb4b53977bf221166f795eba2  zip/code/results_table3.json
+60c5c1057f2cc50747db840c2057858e920a33b8b5179dc917856e92546d7b85  run3/results_table1.json
+6806ec4ed21e430d8fac7a59977ff0e82120e7a20df987d9b99eaf7eabab3515  run3/results_table2.json
+b611e790c8b45b06fcb8dec29493b77687f2aeabb4b53977bf221166f795eba2  run3/results_table3.json
+-rw-r--r-- 1 replab replab 1090 2026-12-31 01:31:45.241666690 +0100 run3/results_table1.json
+-rw-r--r-- 1 replab replab  810 2026-12-31 00:01:20.885614445 +0100 run3/results_table2.json
+-rw-r--r-- 1 replab replab 2517 2026-12-31 01:02:58.652896613 +0100 run3/results_table3.json
+# ----
+# code de sortie : 0
+# durée (s)      : 1

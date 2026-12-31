@@ -1,0 +1,73 @@
+# commande : ssh sd-92569 sh work/telechargement_25761579.sh
+# début    : 2026-12-29T20:06:22Z
+# ----
+e93f343480ec220750212512663dbf6c  ev_rule_code.zip
+192c46e0fad2d92b8e654ab05aa0252d  results_table1.json
+989f8e895e781507083ae5cd4f9a9de1  requirements.txt
+53745f270ddea3c630b1f9ee720183fb  README.md
+136fba1b73b2c225e4b8399d566e54bf  table2_spike_check.py
+e0e26f8e6192740797c161136d7d7649  ev_rule_sim.py
+78d1258cf8f991c4d30b57f2d74276f0  appendix_B_heavy_tails.py
+dc2c952c21c083b909b65aa803491e5e  boundary_case.py
+7f127f8ae220fa15ed16f7f8abab98a7  LICENSE
+c77d4e8eecf94101691aa15b5f320dd9  appendix_D_spikes_sqrt_p.py
+b4c7f31d6fa7aa104d5ea16bfbbcd95d  results_table2.json
+9729f31c37ed80e53d48c35e527dd23b  results_table3.json
+ev_rule_code.zip: OK
+results_table1.json: OK
+requirements.txt: OK
+README.md: OK
+table2_spike_check.py: OK
+ev_rule_sim.py: OK
+appendix_B_heavy_tails.py: OK
+boundary_case.py: OK
+LICENSE: OK
+appendix_D_spikes_sqrt_p.py: OK
+results_table2.json: OK
+results_table3.json: OK
+code extraction : 0
+-rw-rw-r-- 1 replab replab 5769 Dec 29 21:07 ./code/ev_rule_sim.py
+-rw-rw-r-- 1 replab replab 1561 Dec 29 21:07 ./code/extra/appendix_B_heavy_tails.py
+-rw-rw-r-- 1 replab replab 1130 Dec 29 21:07 ./code/extra/appendix_D_spikes_sqrt_p.py
+-rw-rw-r-- 1 replab replab 1318 Dec 29 21:07 ./code/extra/boundary_case.py
+-rw-rw-r-- 1 replab replab  943 Dec 29 21:07 ./code/extra/table2_spike_check.py
+-rw-rw-r-- 1 replab replab 1134 Dec 29 21:07 ./code/LICENSE
+-rw-rw-r-- 1 replab replab 1891 Dec 29 21:07 ./code/README.md
+-rw-rw-r-- 1 replab replab   12 Dec 29 21:07 ./code/requirements.txt
+-rw-rw-r-- 1 replab replab 1090 Dec 29 21:07 ./code/results_table1.json
+-rw-rw-r-- 1 replab replab  810 Dec 29 21:07 ./code/results_table2.json
+-rw-rw-r-- 1 replab replab 2517 Dec 29 21:07 ./code/results_table3.json
+=== README.md
+# Code: explained-variance rule when p/n is not small
+
+**Authors:** Surjeet Kaur Gurpreet Singh, Sandhya Anilkumar Tapadia (corresponding author), Daljeet Kaur Khanduja.
+**Licence:** MIT (see `LICENSE`). **Companion to:** the manuscript submitted to *Statistics & Probability Letters*.
+
+Code for "The explained-variance rule for choosing the number of principal components when the dimension is comparable to the sample size". Requirements: Python 3, numpy, scipy (tested with numpy 2.5.3 and scipy 1.18.1). Seeds are fixed, so runs are reproducible.
+
+## Main text
+
+`ev_rule_sim.py` reproduces the tables of Section 4. Each run writes `results_<table>.json` (prediction, simulated mean and standard deviation). The three JSON files in this folder are the output of the runs below.
+
+    python ev_rule_sim.py table1 300 1600   # Table 1: pervasive components, p = 1600, 300 replications (about 5 min)
+    python ev_rule_sim.py table2 300 1000   # Table 2: bounded spikes and the two edge rules, p = 1000 (about 1.5 min)
+    python ev_rule_sim.py table3 200 800    # Table 3: non-Gaussian data, p = 800 (about 1.5 min)
+
+## Scripts in `extra/`
+
+Each script is stand-alone, prints its results to the screen, and reproduces one item of the paper or the online appendix.
+
+| Script | Reproduces |
+|---|---|
+| `boundary_case.py` | The boundary case tau = s_m: the probabilities and standard deviations quoted in Remark 1 (Proposition 1). |
+| `table2_spike_check.py` | The check in Section 4 that the downward gap in Table 2 comes from the spikes (runs Table 2's setting with and without spikes). Uses `ev_rule_sim.py`. |
+| `appendix_B_heavy_tails.py` | Appendix B, Tables A1 and A2: Gaussian, t3 and t2.5 entries. |
+| `appendix_D_spikes_sqrt_p.py` | Appendix D, Table A4: signal eigenvalues of order sqrt(p). |
+
+Table A3 of the online appendix is Table 3 and is produced by `ev_rule_sim.py table3`.
+=== requirements.txt
+numpy
+scipy
+# ----
+# code de sortie : 0
+# durée (s)      : 60

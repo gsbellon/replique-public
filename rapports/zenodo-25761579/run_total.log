@@ -1,0 +1,18 @@
+DEBUT 2026-12-29T20:08:47Z
+run1 table1 : code 124 durée 7200 s
+run2 table1 : code 124 durée 7200 s
+run1 table2 : code 124 durée 7201 s
+run2 table2 : code 124 durée 7201 s
+run1 table3 : code 124 durée 7200 s
+run2 table3 : code 124 durée 7200 s
+run2 boundary_case : code 0 durée 6238 s
+run1 boundary_case : code 0 durée 6247 s
+run2 table2_spike_check : code 124 durée 7201 s
+run2 appendix_B_heavy_tails : code 1 durée 1 s
+run1 table2_spike_check : code 124 durée 7201 s
+run1 appendix_B_heavy_tails : code 1 durée 1 s
+run2 appendix_D_spikes_sqrt_p : code 0 durée 4576 s
+run2 durée totale 39617 s
+run1 appendix_D_spikes_sqrt_p : code 0 durée 4571 s
+run1 durée totale 39621 s
+FIN 2026-12-30T07:09:08Z

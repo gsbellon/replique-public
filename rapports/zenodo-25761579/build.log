@@ -1,0 +1,41 @@
+# commande : ssh sd-92569 cd ~/work/z25761579 && sh lance_build.sh
+# début    : 2026-12-29T20:07:58Z
+# ----
+STEP 1/2: FROM docker.io/library/python@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
+STEP 2/2: RUN pip install --no-cache-dir numpy==2.5.3 scipy==1.18.1 && pip freeze > /opt/freeze.txt
+Collecting numpy==2.5.3
+  Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy==1.18.1
+  Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 107.0 MB/s  0:00:00
+Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 107.4 MB/s  0:00:00
+Installing collected packages: numpy, scipy
+
+Successfully installed numpy-2.5.3 scipy-1.18.1
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+COMMIT replab-25761579
+--> 9da36da264a9
+Successfully tagged localhost/replab-25761579:latest
+9da36da264a93722534587be295bf067a2da8a25f7b3f28f9f2ae3e6602a73c9
+code de sortie build : 0
+Python 3.13.18
+numpy==2.5.3
+scipy==1.18.1
+Copying blob sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530
+Copying blob sha256:4a8147b5796f3e7a29ed304fabdba66bf8bb85569df5a9da876f4b1ba47ca1e2
+Copying blob sha256:c6402831a234783a6ee71674626773b634d11de4ba8cf6965ea7278a467dc690
+Copying blob sha256:b27989fcfcaee264d91c9980a3cb75c827fa2f75f65c19b7ba7fec713d77b694
+Copying blob sha256:12acb38753742857fcb59d4b6553e8838ccbc87307a666041be35f6ca1f767b2
+Copying config sha256:9da36da264a93722534587be295bf067a2da8a25f7b3f28f9f2ae3e6602a73c9
+Writing manifest to image destination
+code de sortie save : 0
+b2860812ce705c7ad6c5cc478759487e2563a4191eaee5dd20bc3dcbef9152e9  /home/replab/images/zenodo-25761579.tar
+9da36da264a93722534587be295bf067a2da8a25f7b3f28f9f2ae3e6602a73c9
+# ----
+# code de sortie : 0
+# durée (s)      : 27

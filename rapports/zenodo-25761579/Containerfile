@@ -1,0 +1,5 @@
+FROM docker.io/library/python@sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6
+# Image de base : python:3.13-slim-bookworm, désignée par son empreinte.
+# Dépendances : requirements.txt du paquet ne donne que « numpy » et « scipy » ; le README dit « tested with numpy 2.5.3 and scipy 1.18.1 » :
+# ces versions exactes sont épinglées ici. Versions résolues relevées par pip freeze (/opt/freeze.txt). Réseau nécessaire à la construction seulement.
+RUN pip install --no-cache-dir numpy==2.5.3 scipy==1.18.1 && pip freeze > /opt/freeze.txt

@@ -1,0 +1,6 @@
+DEBUT 2026-12-30T20:00:59Z
+ls: cannot access 'run3/results_table*.json': No such file or directory
+run3 table2 : code 0 durée 10822 s
+run3 table3 : code 0 durée 14519 s
+run3 table1 : code 0 durée 16246 s
+FIN 2026-12-31T00:31:45Z
