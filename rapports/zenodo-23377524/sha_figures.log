@@ -1,0 +1,21 @@
+# commande : ssh sd-92569 cd ~/work/z23377524 && sha256sum pkg/results/figures/* run/results/figures/*
+# début    : 2027-01-01T00:00:51Z
+# ----
+9ee7475e93fe84e02e3ec01fde3c9432aaafedec35ecb35d08a53a7d537a54a7  pkg/results/figures/belief_dist_K10_lambda1.pdf
+9e73853d81b449b1dfd4701248452bcdf722bd64372f153e6b20a6b9bf3686be  pkg/results/figures/belief_dist_K10_lambda1_with_signal.pdf
+dbd64ae3f036df690d0b75b0107582ec78849f966188d7574a6fc554b8dee9b2  pkg/results/figures/diag03.pdf
+eee3a0e1a3172bb8392e0d96feaf549006dc7401960550629f10303aefe7480e  pkg/results/figures/diag06.pdf
+5d3d8449b6f76b44d718c14f1f143f56aeb336cbf855ede752886b8e06c079f8  pkg/results/figures/diag09.pdf
+6745feedcaaafd3fa7fb98f535b19dedf3a39dce1974e6337c7efd1bbc2b1acc  pkg/results/figures/eqm_combined.pdf
+32ec2e46b34533b2edc44bc87c54b54389bfd5d0ae27fd097cdbcc6c538f963a  pkg/results/figures/viral_accuracy_evol_example.pdf
+a21da8c12f061b54c03d30014c856e97ca1a9a1ecf4f0d3e4fbccbfdd0c31434  pkg/results/figures/zoom_in_touchpoint.pdf
+dade3cf05082c96d27371e94962cfd2a6ef76c4aac00f75eff974de9baddc02f  pkg/results/figures/zoom_in_touchpoint.png
+0c7336f7c0ee3e4523c4d45c3bac4bc5bce32db46d789304fa38d76533329bd1  run/results/figures/diag03.pdf
+102c02b4725f5a4db2fbb17436fd4db084f83483f82f3913bf51b22005bb3c40  run/results/figures/diag06.pdf
+e73a8ad470402d6f181e8364f17ac42d8cceba0b5c52b029129c0f15c9d7358a  run/results/figures/diag09.pdf
+763cb35ac5fb450c6ab1b91a8cff1aebc60463ae4ca0eb0a3952d063e22b781a  run/results/figures/viral_accuracy_evol_example.pdf
+205c6f330e52623337d27be5059ad076a98549a9dd438d278cd4d51fe49625d1  run/results/figures/zoom_in_touchpoint.pdf
+5d8dcd841cae987403b1601385211d40148043db7e7defaf1571e6075e2fe127  run/results/figures/zoom_in_touchpoint.png
+# ----
+# code de sortie : 0
+# durée (s)      : 0

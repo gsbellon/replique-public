@@ -1,0 +1,50 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2026-12-25T20:12:50Z
+# ----
+70790f2938e01b9b650f55421d361cd0  pkg.zip
+code extraction : 0
+./code/config.R
+./code/fig01_inflow_accuracy_lambda1.R
+./code/fig02_inflow_accuracy_touchpoint.R
+./code/fig03_inflow_accuracy_three_lambdas.R
+./code/lib_eqm_search.R
+./code/lib_limit_eqm_analysis.R
+./code/lib_sim_checkpoints.R
+./code/lib_touchpoint.R
+./code/post01_analyze_limit_eqm.R
+./code/post02_tables_per_K.R
+./code/post03_table1.R
+./code/post04_figure4_eqm_combined.R
+./code/post05_figure5_belief_dist.R
+./code/post06_figure6_belief_dist_with_signal.R
+./code/post07_text_numbers.R
+./code/sim01_pure_strategy_sweep.R
+./code/sim02_retest_boundary_cases.R
+./code/sim03_limit_eqm_grid.R
+./code/sim04_confirmation_at_pstar.R
+./code/sim05_refine_pstar.R
+./code/sim06_dense_K10_lambda092.R
+./data/job_manifest.csv
+./results/dense_K10_lambda092.csv
+./results/eqm_table.csv
+./results/figures/belief_dist_K10_lambda1.pdf
+./results/figures/belief_dist_K10_lambda1_with_signal.pdf
+./results/figures/diag03.pdf
+./results/figures/diag06.pdf
+./results/figures/diag09.pdf
+./results/figures/eqm_combined.pdf
+./results/figures/viral_accuracy_evol_example.pdf
+./results/figures/zoom_in_touchpoint.pdf
+./results/figures/zoom_in_touchpoint.png
+./results/full_tables_per_K.csv
+./results/grid_table.csv
+./results/tables/table1_standalone.pdf
+./results/tables/table1_standalone.tex
+./results/tables/table_diagnostics.tex
+./results/tables/table_eqm_all.tex
+./results/text_numbers_section3_4.txt
+./run_all.R
+./sessionInfo.txt
+# ----
+# code de sortie : 0
+# durée (s)      : 0

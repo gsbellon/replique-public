@@ -1,0 +1,22 @@
+# commande : ssh sd-92569 cat ~/work/z23377524/run_total.log
+# début    : 2027-01-01T00:00:50Z
+# ----
+DEBUT 2026-12-25T20:15:16Z
+=== smoke début : 2026-12-25T20:15:16Z
+=== smoke code : 0 ; durée (s) : 113
+SMOKE TEST MODE: tiny sample sizes, output to simulation_output_smoke_test/
+=== étape 1 début : 2026-12-25T20:17:09Z
+=== étape 1 code : 0 ; durée (s) : 11
+=== étapes 4-8 début : 2026-12-25T20:17:20Z
+=== étapes 4-8 code : 0 ; durée (s) : 126171
+FIN-PARTIEL 4-8 2026-12-27T07:20:11Z
+=== étapes 2-3 début : 2026-12-27T07:20:11Z
+=== étapes 2-3 code : 124 ; durée (s) : 400001
+=== étapes 9-14 début : 2026-12-31T22:26:52Z
+=== étapes 9-14 code : 1 ; durée (s) : 2
+Error: stage 3 output incomplete: the last retest run did not reach 'Retest complete'
+Execution halted
+FIN 2026-12-31T22:26:54Z
+# ----
+# code de sortie : 0
+# durée (s)      : 1

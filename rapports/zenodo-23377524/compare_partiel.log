@@ -1,0 +1,15 @@
+# commande : ssh sd-92569 cd ~/work/z23377524 && sh compare_partiel.sh
+# début    : 2026-12-27T20:01:27Z
+# ----
+=== grid_table.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code 0
+=== eqm_table.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code 0
+=== dense_K10_lambda092.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code 0
+# ----
+# code de sortie : 0
+# durée (s)      : 1

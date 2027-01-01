@@ -1,0 +1,18 @@
+# commande : ssh sd-92569 sleep 120; cat work/z23377524/run_total.log; tail -5 work/z23377524/smoke.stdout
+# début    : 2026-12-25T20:16:52Z
+# ----
+DEBUT 2026-12-25T20:15:16Z
+=== smoke début : 2026-12-25T20:15:16Z
+=== smoke code : 0 ; durée (s) : 113
+SMOKE TEST MODE: tiny sample sizes, output to simulation_output_smoke_test/
+=== étape 1 début : 2026-12-25T20:17:09Z
+=== étape 1 code : 0 ; durée (s) : 11
+=== étapes 4-8 début : 2026-12-25T20:17:20Z
+[2026-12-25 20:17:08]   launching: /usr/local/lib/R/bin/Rscript --vanilla --encoding=UTF-8 code/sim06_dense_K10_lambda092.R
+[2026-12-25 20:17:08]   progress can be followed in logs/stage07_20261225_201517_2_stdout.log (or the driver's own log inside simulation_output_smoke_test/)
+[2026-12-25 20:17:09]   stage 7 output present (6 dense-pass chunk(s) present)
+[2026-12-25 20:17:09]   stage 7 done in 0.0 min
+[2026-12-25 20:17:09] === run_all.R finished in 1.9 min ===
+# ----
+# code de sortie : 0
+# durée (s)      : 120

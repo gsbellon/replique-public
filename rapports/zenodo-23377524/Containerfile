@@ -1,0 +1,10 @@
+FROM docker.io/rocker/r-ver:4.6.0@sha256:a3c049a16b67a01f893c106a1c8e7c878f739a541bda1fa01e42c3507aa232e9
+# Image de base : rocker/r-ver:4.6.0 (image_base.log : empreinte du manifeste ; R 4.6.0 comme le README du paquet).
+# Les quatre paquets nommés par le README (rootSolve 1.8.2.4, ggplot2 4.0.3, patchwork 1.3.2, cowplot 1.2.0) sont installés
+# en versions exactes (remotes::install_version, upgrade = "never") ; leurs dépendances viennent de l'instantané CRAN de l'image.
+# Les versions résolues sont relevées par lance_build.sh (build.log) et dites au rapport.
+# Pas de pdflatex : l'aperçu table1_standalone.pdf est facultatif (README), il sera dit hors verdict.
+# Réseau nécessaire à la construction seulement (apt, CRAN) ; les exécutions restent --network none.
+RUN apt-get update && apt-get install -y --no-install-recommends libcairo2-dev libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev libpng-dev libtiff5-dev libjpeg-dev libcurl4-openssl-dev libssl-dev libxml2-dev && rm -rf /var/lib/apt/lists/*
+RUN Rscript -e 'options(Ncpus = 4); install.packages("remotes"); for (p in list(c("rootSolve","1.8.2.4"), c("ggplot2","4.0.3"), c("patchwork","1.3.2"), c("cowplot","1.2.0"))) remotes::install_version(p[1], version = p[2], upgrade = "never"); miss <- c("rootSolve","ggplot2","patchwork","cowplot")[!(c("rootSolve","ggplot2","patchwork","cowplot") %in% rownames(installed.packages()))]; if (length(miss)) stop(paste("manquants :", paste(miss, collapse=" ")))'
+ENV LC_ALL=C.UTF-8

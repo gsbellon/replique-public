@@ -1,0 +1,43 @@
+# commande : ssh sd-92569 cd ~/work/z25846776 && sh compare.sh
+# début    : 2027-01-01T02:00:37Z
+# ----
+=== conditional.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_csv : 0
+=== enumerated.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_csv : 0
+=== stress.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_csv : 0
+=== checks36.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_csv : 0
+=== end36.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_csv : 0
+=== gaps36.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_csv : 0
+=== large36.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_csv : 0
+=== rolling36.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_csv : 0
+=== sweep36.csv
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+code compare_csv : 0
+=== octet par octet (sha256sum)
+74c4507046ed1f79330ee298236886ef706c7c38252cbe12bdaf8b80157d8fe8  pkg/reference/conditional.csv
+74c4507046ed1f79330ee298236886ef706c7c38252cbe12bdaf8b80157d8fe8  run/independent/conditional.csv
+64e865422925032bbd4b62011c99c408c9032f2983b64ae5e26bb5f7f1b176c7  pkg/reference/enumerated.csv
+64e865422925032bbd4b62011c99c408c9032f2983b64ae5e26bb5f7f1b176c7  run/independent/enumerated.csv
+715f86cc2563930d743cdcc00e0af6ed074ce3b23977f77bf22689fd3b297fb7  pkg/reference/stress.csv
+715f86cc2563930d743cdcc00e0af6ed074ce3b23977f77bf22689fd3b297fb7  run/independent/stress.csv
+=== SHA256SUMS avant et après
+0
+0
+# ----
+# code de sortie : 1
+# durée (s)      : 1

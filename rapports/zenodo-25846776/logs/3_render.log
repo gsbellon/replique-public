@@ -1,0 +1,119 @@
+Package integrity OK
+Running verify
+OK: data shapes, units, cut-count advantages, monthly aggregation and rounding limits.
+cost0 95.1872 176 95.1872
+cost1000 101.0683 66 104.9969
+cost250 97.6149 96 99.0435
+cost50 95.6745 133 96.0703
+cost5000 134.4908 29 143.1218
+expanding 121.8954 75 121.8954
+fixed 190.5856 0 190.5856
+fixedB 192.1355 0 192.1355
+greedy 190.8739 0 190.8739
+greedy90 95.7985 195 95.7985
+hold0 95.1738 169 95.1738
+lag90 101.8681 186 101.8681
+quarter90 103.554 99 103.554
+roll180 100.7375 140 100.7375
+roll30 83.0885 259 83.0885
+roll90 93.2648 187 93.2648
+swap90 93.881 190 93.881
+OK: profiles, equal-bit checks, calendar splits and second city.
+OK: profile equality summaries, original ablations, fresh sensitivity panels, fee and storage tests.
+OK: threshold runs, edge reuse, template agreement, paired ties, correction lags, register budget and signed corrections.
+OK: 2400 budget cases, 170 rental problems, exact path lengths and timing samples.
+OK: 58,608 class checks, 196 cost comparisons, independent tie checks, label bounds and 588 timed trials.
+S6 validated, including all 2,304 matched exact monthly decisions.
+Running witness36
+n,d,k,x,h = 7 7 2 1 6 products [144, 240, 720] lengths [3, 5, 6] missing 4
+n,d,k,x,h = 9 6 2 6 5 products [36, 48, 120] lengths [9, 11] missing 10
+n,d,k,x,h = 11 9 2 2 8 products [2880, 4320, 10080, 40320] lengths [9, 11, 13] missing 12
+Running summary36
+      cut_change  increase
+rule                      
+C             32        28
+E             31        23
+204 decision checks, 1020 algorithm outputs, original feasible pairs unchanged: 64
+Running tables36
+Running tables35
+Means {'equal': 227.03015476222922, 'exact': 190.58559523825, 'greedy': 190.87389285747918, 'guard': 185.94784523852084, 'none': 439.6733809519166, 'swap': 190.41648809554167} wins/ties/losses for minimax 13 13 22
+Largest gain removed ('mix8', np.int64(2000), np.int64(1)) -1.6582249243191463
+Running verify
+OK: data shapes, units, cut-count advantages, monthly aggregation and rounding limits.
+cost0 95.1872 176 95.1872
+cost1000 101.0683 66 104.9969
+cost250 97.6149 96 99.0435
+cost50 95.6745 133 96.0703
+cost5000 134.4908 29 143.1218
+expanding 121.8954 75 121.8954
+fixed 190.5856 0 190.5856
+fixedB 192.1355 0 192.1355
+greedy 190.8739 0 190.8739
+greedy90 95.7985 195 95.7985
+hold0 95.1738 169 95.1738
+lag90 101.8681 186 101.8681
+quarter90 103.554 99 103.554
+roll180 100.7375 140 100.7375
+roll30 83.0885 259 83.0885
+roll90 93.2648 187 93.2648
+swap90 93.881 190 93.881
+OK: profiles, equal-bit checks, calendar splits and second city.
+OK: profile equality summaries, original ablations, fresh sensitivity panels, fee and storage tests.
+OK: threshold runs, edge reuse, template agreement, paired ties, correction lags, register budget and signed corrections.
+OK: 2400 budget cases, 170 rental problems, exact path lengths and timing samples.
+OK: 58,608 class checks, 196 cost comparisons, independent tie checks, label bounds and 588 timed trials.
+S6 validated, including all 2,304 matched exact monthly decisions.
+Running tables
+test original units method
+equal     227.03015
+exact     190.58560
+greedy    190.87389
+guard     185.94785
+none      439.67338
+swap      190.41649
+dtype: float64
+ratios method
+equal     0.546571
+exact     0.455958
+greedy    0.456799
+guard     0.445887
+none      1.000000
+swap      0.455644
+dtype: float64
+equal 33 1 14
+greedy 6 38 4
+swap 1 44 3
+train original units method
+equal     143.07937
+exact      59.91708
+greedy     61.24507
+guard      75.40816
+none      292.24311
+swap       60.14549
+dtype: float64
+ratios method
+equal     0.545339
+exact     0.231596
+greedy    0.236772
+guard     0.293524
+none      1.000000
+swap      0.232304
+dtype: float64
+equal 47 1 0
+greedy 10 38 0
+swap 4 44 0
+ceiling train original units 5 43 0 0.23113387978142078
+ceiling test original units 2 43 3 -1.0318214285714287
+count train original units 10 38 0 1.3279918032786886
+count test original units 6 38 4 0.288297619047619
+equal train original units 3 45 0 0.12150273224043716
+equal test original units 2 45 1 -0.2577738095238095
+Month comparisons 55 466 55
+Threshold violations 45 15 20 13
+Running tables31
+Running plots
+Running plots31
+Running show32
+Running show33
+Running graphical_abstract
+Completed render in /work/figures

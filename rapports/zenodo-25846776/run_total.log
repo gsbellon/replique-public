@@ -1,0 +1,96 @@
+DEBUT 2027-01-01T00:03:04Z
+STEP 1/3: FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:139b4d7d7a59d354cc889099e972f4b3e1652b71ee03209024e74c76660d8ac7
+STEP 2/3: COPY requirements.txt /tmp/requirements.txt
+--> 194492a25dff
+STEP 3/3: RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt && python -m pip freeze > /opt/versions.txt 2>&1 && python --version >> /opt/versions.txt 2>&1
+Collecting numpy==2.3.5 (from -r /tmp/requirements.txt (line 1))
+  Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting pandas==2.2.3 (from -r /tmp/requirements.txt (line 2))
+  Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+Collecting scipy==1.17.0 (from -r /tmp/requirements.txt (line 3))
+  Downloading scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting matplotlib==3.10.8 (from -r /tmp/requirements.txt (line 4))
+  Downloading matplotlib-3.10.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (52 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3->-r /tmp/requirements.txt (line 2))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2020.1 (from pandas==2.2.3->-r /tmp/requirements.txt (line 2))
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.3->-r /tmp/requirements.txt (line 2))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.10.8->-r /tmp/requirements.txt (line 4))
+  Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib==3.10.8->-r /tmp/requirements.txt (line 4))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.10.8->-r /tmp/requirements.txt (line 4))
+  Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.10.8->-r /tmp/requirements.txt (line 4))
+  Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib==3.10.8->-r /tmp/requirements.txt (line 4))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=8 (from matplotlib==3.10.8->-r /tmp/requirements.txt (line 4))
+  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib==3.10.8->-r /tmp/requirements.txt (line 4))
+  Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 120.5 MB/s eta 0:00:00
+Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 111.7 MB/s eta 0:00:00
+Downloading scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.0/35.0 MB 114.1 MB/s eta 0:00:00
+Downloading matplotlib-3.10.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 106.4 MB/s eta 0:00:00
+Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (383 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 119.0 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 141.0 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 87.6 MB/s eta 0:00:00
+Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: pytz, tzdata, pyparsing, pillow, packaging, numpy, kiwisolver, fonttools, cycler, scipy, python-dateutil, contourpy, pandas, matplotlib
+Successfully installed contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 kiwisolver-1.5.1 matplotlib-3.10.8 numpy-2.3.5 packaging-26.4 pandas-2.2.3 pillow-13.0.0 pyparsing-3.3.4 python-dateutil-4.0.0 pytz-2026.6 scipy-1.17.0 tzdata-2026.6
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+COMMIT replab-25846776
+--> b181409f6a9e
+Successfully tagged localhost/replab-25846776:latest
+b181409f6a9e66686f1214fb52e50b928108370c29605ad125549113c793153c
+code build : 0
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.10.8
+numpy==2.3.5
+packaging==26.4
+pandas==2.2.3
+pillow==13.0.0
+pyparsing==3.3.4
+python-dateutil==4.0.0
+pytz==2026.6
+scipy==1.17.0
+tzdata==2026.6
+Python 3.12.16
+Copying blob sha256:ec942b7e34ffedd8bc90eaa194d0b91defc1448e9ba4e797e025c7fcb0bbc7c2
+Copying blob sha256:8ca34f78e3ad2524d3ee99d3b3e2de845d8121471bed663e34e824d5034a6822
+Copying blob sha256:7f994399561c73214bff221ee3589890af6e0759b9849c7d1851957f2d2e3bf3
+Copying blob sha256:5aaee08f4c362a8feac4765509abfb2a794241a9116ae2ad893d8e87c8f113f6
+Copying blob sha256:73dfb2b17b532f86cdfae8b5466e261f44e4d6b7189a53eafa81eab4d8ec00da
+Copying blob sha256:a18f439c7556d7850228e50139d09993ef9e4cf73999fdb4bcdcf4ada7fd10ed
+Copying config sha256:b181409f6a9e66686f1214fb52e50b928108370c29605ad125549113c793153c
+Writing manifest to image destination
+2b955b3f89b7474bbcb5999f25ffd7c9174b502862a76f02a7a618c01bd5c30d  /home/replab/images/zenodo-25846776.tar
+b181409f6a9e66686f1214fb52e50b928108370c29605ad125549113c793153c
+sha256sum -c avant : code 0
+check : code 0 ; durée 2 s
+validation : code 0 ; durée 97 s
+render : code 0 ; durée 24 s
+sha256sum -c après : code 0
+FIN 2027-01-01T00:05:57Z

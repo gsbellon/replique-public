@@ -1,0 +1,93 @@
+Package integrity OK
+Running witness36
+n,d,k,x,h = 7 7 2 1 6 products [144, 240, 720] lengths [3, 5, 6] missing 4
+n,d,k,x,h = 9 6 2 6 5 products [36, 48, 120] lengths [9, 11] missing 10
+n,d,k,x,h = 11 9 2 2 8 products [2880, 4320, 10080, 40320] lengths [9, 11, 13] missing 12
+Running audit36
+Through d=50: 1275 1128
+through h= 4 [22228, 0, 0]
+through h= 5 [28168, 501, 0]
+through h= 6 [33726, 1150, 0]
+through h= 7 [38754, 1843, 0]
+through h= 8 [42964, 2584, 166]
+through h= 20 [54885, 5067, 1041]
+7 7 2 1 h 6 [144, 240, 720] [3, 5, 6]
+9 6 2 6 h 5 [36, 48, 120] [9, 11]
+11 9 2 2 h 8 [2880, 4320, 10080, 40320] [9, 11, 13]
+Additional masked cases 5112 feasible 1043
+.
+timeout {'ok': 680, 'infeasible': 40}
+                ms     L  labels  suffix_total
+method                                        
+B       111.304177   553   12084             0
+BS       59.845500    36    2406          1694
+G        87.458492   553   11449             0
+GS       68.651900    36    2290          1694
+P       517.684613  2814  100530             0
+S       112.384584    36    2722          1694
+G B ms lower/equal/worse 43 0 29 median ratio 0.9634924522482222
+G B L lower/equal/worse 5 67 0 median ratio 1.0
+G B labels lower/equal/worse 40 32 0 median ratio 0.9428104575163399
+GS BS ms lower/equal/worse 30 0 42 median ratio 1.026070373556904
+GS BS L lower/equal/worse 16 56 0 median ratio 1.0
+GS BS labels lower/equal/worse 34 38 0 median ratio 1.0
+BS S ms lower/equal/worse 58 0 14 median ratio 0.7973807210308714
+BS S L lower/equal/worse 42 30 0 median ratio 0.9166666666666666
+BS S labels lower/equal/worse 72 0 0 median ratio 0.793221237374481
+BS P ms lower/equal/worse 55 0 17 median ratio 0.7292933707044893
+BS P L lower/equal/worse 72 0 0 median ratio 0.1
+BS P labels lower/equal/worse 72 0 0 median ratio 0.10425623259854977
+build 0.7854900639931555 4
+end G B 16 0.9932726465837944
+end GS BS 13 1.022718574781634
+end BS P 17 0.946513232287078
+lag 0 {'exact': 95.17384523809524, 'greedy': 97.32382142857143, 'local': 95.31908333333332}
+greedy W/T/L 15 26 7 loo gain 1.6152948328267482 2.399610942249241 max ('x2', np.int64(3000), np.int64(2)) 27.28
+local W/T/L 2 41 5 loo gain -0.13088145896656547 0.22663829787234033 max ('x1.5', np.int64(3000), np.int64(2)) 13.122857142857143
+lag 14 {'exact': 102.90502380952381, 'greedy': 103.5040357142857, 'local': 102.27839285714286}
+greedy W/T/L 9 29 10 loo gain -0.31079635258358723 0.9557082066869301 max ('x2', np.int64(3000), np.int64(2)) 43.360000000000014
+local W/T/L 2 41 5 loo gain -0.6904194528875385 -0.3176534954407294 max ('x2', np.int64(3000), np.int64(4)) 2.3714285714285808
+lag 30 {'exact': 113.39642857142856, 'greedy': 115.14269047619045, 'local': 113.7479761904762}
+greedy W/T/L 14 27 7 loo gain 1.346492401215805 2.03679027355623 max ('x1.1', np.int64(3000), np.int64(2)) 20.535428571428575
+local W/T/L 6 38 4 loo gain 0.23544072948328282 0.3968389057750762 max ('x1.5', np.int64(3000), np.int64(2)) 5.80857142857144
+lag 60 {'exact': 131.6185357142857, 'greedy': 132.91847619047618, 'local': 131.76740476190477}
+greedy W/T/L 9 29 10 loo gain 0.7858358662613985 1.4853495440729485 max ('x2', np.int64(1000), np.int64(4)) 25.46285714285714
+local W/T/L 4 40 4 loo gain 0.05833434650455871 0.20778115501519717 max ('x1.1', np.int64(3000), np.int64(2)) 4.4040000000000035
+B/G 300 GS/BS 240
+Running enumerate36
+large 64 2 1953 24 OK
+large 64 3 39711 24 OK
+large 64 4 595665 24 OK
+large 96 2 4465 24 OK
+large 96 3 138415 24 OK
+large 96 4 3183545 24 OK
+end 24 3 1771 10 OK
+end 24 4 8855 10 OK
+end 48 3 16215 10 OK
+end 48 4 178365 10 OK
+end 64 3 39711 10 OK
+end 64 4 595665 10 OK
+Running stress36
+64 2 OK
+64 3 OK
+64 4 OK
+96 2 OK
+96 3 OK
+96 4 OK
+Running summary36
+      cut_change  increase
+rule                      
+C             32        28
+E             31        23
+204 decision checks, 1020 algorithm outputs, original feasible pairs unchanged: 64
+Running compare36
+checks36.csv 1320 rows agree (timing fields excluded)
+end36.csv 300 rows agree (timing fields excluded)
+gaps36.csv 1540 rows agree (timing fields excluded)
+large36.csv 720 rows agree (timing fields excluded)
+rolling36.csv 6912 rows agree (timing fields excluded)
+sweep36.csv 3500 rows agree (timing fields excluded)
+stress.csv 72 rows agree (timing fields excluded)
+conditional.csv 1540 rows agree (timing fields excluded)
+enumerated.csv 204 rows agree (timing fields excluded)
+Completed validation in /work/independent

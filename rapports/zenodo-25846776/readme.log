@@ -1,0 +1,255 @@
+# commande : ssh sd-92569 cd ~/work/z25846776/pkg && cat README.md code/requirements.txt reproduce.py
+# début    : 2027-01-01T00:02:23Z
+# ----
+# Capped sequential allocation | V3.6 replication
+
+Replication software for **Exact algorithms and robust record partitioning for capped sequential allocation under order uncertainty** by Ayman A. Dawod, Mohammad Rasmi Al-Mousa and Ahmad Qazza. See CITATION.cff for the software authors and version. No raw rental data, identifiers, participant files or submission material are included. The archive does not transmit data.
+
+## Quick start
+
+From the extracted directory, create a clean environment with Python 3.12, activate it and install the pinned dependencies. The commands below illustrate a Linux shell.
+
+    python -m venv env
+    . env/bin/activate
+    python -m pip install -r code/requirements.txt
+    python reproduce.py check
+    python reproduce.py validation --output independent
+    python reproduce.py render --output figures
+    python reproduce.py extension --output new_tests --bike /path/to/bike.zip
+    python reproduce.py full --output rerun --bike /path/to/bike.zip --seoul /path/to/seoul.zip
+
+Choose one mode as needed. The validation mode rechecks the corrected Theorem 10 examples, recomputes spectra, compares selection with enumeration and reruns the post hoc minimum-risk stress test. It starts from the six archived S6 input tables, regenerates the synthetic portfolios and needs no rental files. Allow several minutes. Use extension or full to regenerate the six S6 tables first from the generators and original input data. The same additional validation runs automatically in both modes. See RESULTS.md for scope and timing limitations.
+ 
+ The check mode verifies digests and saved results. The render mode also regenerates figures and table fragments from those results. Neither mode requires raw data. The full mode recomputes the experiments with the original UCI downloads linked below. Use a new output directory for each run. Keep assertions enabled. Timing and memory depend on the environment. The full run may take several hours. No script downloads data or submits results. See RESULTS.md for the crosswalk, RIGHTS.md for attribution and code/requirements.txt for dependencies.
+
+## Manual alternative in execution order
+
+Use a fresh copy, Python 3.12.16 on Linux, dependencies in code/requirements.txt, assertions enabled. Use the unmodified archives from UCI as explained below. Run from the unzipped root. Benchmarks may take several minutes, particularly when tracing allocations. The first two checks work without external data. Test, timing and table outputs use the working directory.
+
+    python -m venv env
+    . env/bin/activate
+    python -m pip install -r code/requirements.txt
+    python code/verify.py
+    python code/tests32.py
+    mkdir output
+    cd output
+    python ../code/checks.py
+    python ../code/rounding.py
+    python ../code/check26.py
+    python ../code/transport.py /path/to/bike.zip
+    python ../code/calendar31.py /path/to/bike.zip
+    python ../code/seoul31.py /path/to/seoul.zip
+    python ../code/lab31.py
+    python ../code/uniform31.py
+    python ../code/tie32.py
+    python ../code/fresh32.py
+    python ../code/plan32.py /path/to/bike.zip
+    python ../code/bench32.py
+    python ../code/direct.py
+    python ../code/minimal.py
+    python ../code/check33.py
+    python ../code/stats.py
+    python ../code/history.py /path/to/bike.zip
+    python ../code/replay33.py /path/to/bike.zip
+    python ../code/registry33.py /path/to/bike.zip
+    python ../code/testbits34.py
+    python ../code/office34.py /path/to/bike.zip
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python ../code/clock34.py
+    python ../code/classes35.py
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python ../code/bench35.py /path/to/bike.zip
+    python ../code/test36.py
+    python ../code/gaps36.py
+    python ../code/sweep36.py
+    python ../code/large36.py
+    python ../code/end36.py
+    python ../code/rolling36.py /path/to/bike.zip
+    python ../code/witness36.py
+    python ../code/audit36.py
+    python ../code/enumerate36.py
+    python ../code/stress36.py
+    python ../code/summary36.py
+    python ../code/tables36.py
+    python ../code/tables35.py
+    python ../code/verify.py .
+    python ../code/tables.py
+    python ../code/tables31.py
+    python ../code/plots.py
+    python ../code/plots31.py
+    python ../code/show32.py
+    python ../code/show33.py
+    python ../code/graphical_abstract.py
+
+
+To regenerate tables and figures only, copy reference/*.csv into an empty directory and run tables36.py and tables35.py followed by the last seven rendering commands there. The filenames with earlier release suffixes are stable for script compatibility.
+
+## What changed for the two-sided bound
+
+- labels35.py implements Theorem 9. solve(n, cost, feasible, beta_bar, K=None, exact_eq=False, balanced=True, stats=None) returns the nominal cost and increasing cut tuple, or two None values. Pass balanced=False for ordinary products on the same structural graph. With a mutable stats dictionary the method records peak and total retained forward labels and suffix counts. Each count includes a unit root or terminal where relevant. No suffix lists are needed in prefix states. In bits34.py, use the keyword balanced=True in solve_robust_bit_constrained to recompute the two-sided search for each risk mask.
+- testbits34.py and office34.py compare both solvers and thresholded tie recovery to enumeration. classes35.py exhausts unmasked state tests through n=12 independently using combinations of cuts, including the three-class example. The zero in blocks_zero_if_free is a sentinel, not a zero-block path.
+- bench35.py times selection on 100 generated and 96 Capital cases. The mask admits every forward edge. Keys in bench35.csv identify the scenario, instance (seeded replication or Capital cap), K (-1 for free), code length, rule and method. Code length for the generated cases is the realized length of four uniformly sampled cuts. See S5.12 for the full protocol. The three timed runs exclude precomputed edge costs. KiB is a separate peak traced allocation, not total native solver memory. HiGHS times may vary substantially. Baseline ordinary labels and split labels are functional variants of the same Python implementation. Each solver is checked against bits34.py, plus enumeration where indicated. MILP ties may differ. The cross-run verifier therefore compares objectives and feasible lengths for MILP, and also compares deterministic choices for the exact methods.
+- Figure 2 and Table S1 are regenerated from timings.csv. fig2runs.csv holds 588 individual measurements. Method 0 is thresholds (endpoint) or rebuilding (table). Method 1 is mixed subsets or reuse. The tabulated entries are the medians of seven per-input medians. Figures 1 and 3 and the other reported benchmark series are retained where their input and model are unchanged. Paired33 and policy33 supply Tables S3 and S4. Earlier speed31 and bench32 measurements support backward checks only. The archived clock log predates the updated endpoint comparison. Re-running clock34.py regenerates all three timing series including the current endpoint benchmark. Tables S17 and S18 use bench35.csv. Run tables35.py to produce times35.tex, labels35.tex and memory35.tex. The displayed numbers in manuscript prose refer to the supplied run and are hardware-dependent.
+
+## Budget tests and exact selection
+
+- bits34.py (Proposition 3) implements exact nominal search, exact robust selection and a numerical MILP comparator. Integers or fractions are recommended for costs and nonnegative risks. Use a square array with indices 0 to n, and a Boolean mask of allowed arcs with the same shape. Supply an integer beta_bar, K=None for unrestricted count, and exact_eq=True only to require an exact length. minimum_bits(n, feasible) returns the minimum label length for a free count. A fixed-length index assumes known block sizes and distinct identifiers. No raw record encoding is implemented.
+- Use solve_bit_rcsp(n, cost, feasible, beta_bar, K, exact_eq) for (cost, cuts). Use solve_robust_bit_constrained(n, cost, risk, feasible, beta_bar, K, exact_eq) for (cost, risk, cuts). Infeasibility returns None for all fields. The cut vector is in increasing order. A final tie compares that vector in reverse. MILP may choose another tie and uses floating point. Checking an incumbent with integers establishes feasibility only. Use the RCSP solver as the reference. Large instances can require many labels.
+- testbits34.py generates bit_checks.csv using testbits_oracle.py. K=-1 or cuts=-1 in scenario columns signifies a free count. changed indicates a difference between nominal and robust cut vectors. Each row represents a case that passed its assertions. office34.py generates office34.csv, where used is missing if infeasible, sum is the nominal training sum, risk is the training peak over the band, peak is the test peak and violations counts test days above 300. It also checks the six minimum lengths and the first-block breakpoint for Table 4. transport.py compares nominal costs and exact tie recovery for the 96 constrained fits in Table 3.
+- Validation logs record selected checks. Results for unchanged experiments are retained from the earlier work. Scripts with a release suffix refer to their introduction into this code base.
+
+## Algorithms and scenarios
+
+- factor.py implements Theorem 4. envelopes(x,v,H,a,b) returns two lists on 0 through H. Here a,b denote entering sums. profile returns twice the difference. All use Python integers. incremental33.py implements Corollary 2. grow(x,v,H) yields (i,j,width_vector) with zero-based half-open indices for nonsingletons, as singleton widths are zero. build aggregates nominal totals and worst band risks. Use a common integer unit and a nonnegative integer grid limit.
+- direct.py checks both envelopes with a direct-payment oracle and ordered widths on three horizons. minimal.py enumerates shortest witnesses and all minimizing replacements. check33.py compares 10,665 nonsingleton intervals. These scripts print assertion counts.
+- bench33.py writes paired33.csv with medians in ms and peak traced allocations in KiB, including H up to 2048 on scaled inputs with a one-unit perturbation. policy33.py writes policy33.csv with per-run build, solve and total times in ms. Use medians within panel then quartiles across panels. Both assert exact equality for the outputs described in S4.
+- stats.py reconstructs the 3200 matched settings with the generator of S5 and saves residual.csv. RU and EU are exact mean template peaks conditional on surviving full-band or endpoint risk minimization. The name uniform refers to the nominal matched-length set. Panel contrasts are printed. No holdout is used to choose the class.
+- history.py independently recovers Table 5 from the UCI Capital archive with factor.py and writes frontier.csv. replay33.py constructs one-way and alternating rounded pairs and checks every three-cut template across the grid by an independent payment recursion. It writes replay33.csv. The alternate direction is a constructed stress test. Registry delay analysis uses unrounded records instead.
+- registry33.py produces monthly registry33.csv and aggregate registry_summary.csv. The simulated period is the 350 complete 2012 test days. All policies honor the same membership ceilings within a setting. Register bits include a four-bit count, one initial template index, and an effective month plus index per change. No cost for holding calibration data is estimated. The fee 250 is in width units.
+- profile32.py implements both parts of Theorem S2. profile(x,v,top,a,b,method) takes integer claims, upper grid endpoint and incoming paired prefixes. Methods are heap, sweep, ordered (default). tests32.py checks all three with independent permutations, third-steps, random profiles and masked selection. bench32.csv gives milliseconds and traced KiB, five paired instances per cell, seed 32046.
+- core.py and robust.py preserve exact costs in cost, best, stress_dp and bypass. Pass integer scales, fractions.Fraction, or decimal values. Float values are interpreted as decimals through str(), which cannot undo previous roundoff. Store non-integer rational arrays as dtype=object. Ensure sums are in range before using NumPy int64, or use Python integer / Fraction arrays for label computations. The profile implementation bounds output width by twice top. It checks the top before allocating. The largest practical grid is limited by memory. Both passes of bypass honor the optional mask. Empty feasible sets yield an infinite objective and no path.
+- tie32.py reconstructs all original records using seed 3102, matches random_tie.csv and produces endpoints.csv by direct last-item differences. The columns lowend, lowfull, reverse, lowfullLast represent lower-cap mean test widths for endpoint-only, robust first, last nominal and robust last. maxend, maxfull, maxlast and maxfullLast replace the mean by the maximum over all test records and all caps. risk0, risk1 and risklast are training risks. different, understated, strict and rtie count changes, underestimated endpoint risk, strictly reduced training risk and residual robust ties. The generator takes all subsets up to size five, the maximum block length in eight positions and three cuts.
+- fresh32.py uses Design32.txt with seed 32045. fresh32.csv records 200 panels x 16 settings x 6 choices. cells32.csv averages over 100 panels per regime, orientation, training size, cap and rule. Fit and test samples do not overlap. Reversal acts on each list, never on the assignment to the fit or test group. Switching is checked on original sequences. The uniform peak is the expectation of the maximum for a single template drawn uniformly, held across all test records. For each SE first average paired differences across 16 settings, then take the sample SD across panels in one regime divided by 10.
+- calendar31.py keeps deterministic zero-charge refitting in cost0. hold0 instead retains the incumbent on equality even at zero charge. Positive fees always retain it at equality. plan32.py calculates planning32.csv via last-item overlap recurrences. Tolerances are illustrative. Neither planning nor sensitivity output represents a program in operation.
+- robust.py implements Proposition S1, imports the full cap envelopes, and implements the two-label recursion of Theorem 8 and the optional second pass for a deterministic final tie. The arrays are integer grid values in the moderate numeric range of these examples. Use wider representations or checked integer arithmetic on larger inputs.
+- lab31.py produces half_grid.csv (6,416 direct tests, seed 3101), two_ledgers.csv (200 collections, seed 3102) and speed31.csv (45 inputs, seed 3103). For speed31, one_visits and one_peak_states always describe the one-dimensional traversal, repeated on each paired timing row. The time is the median of three measured runs after a warm-up. Allocations are measured separately. The one-dimensional routine computes a width from the endpoints. The two-dimensional reference routine returns endpoints and then subtracts.
+- uniform31.py regenerates the same synthetic samples. random_tie.csv contains test means for lexicographic, robust and exact uniform-over-ties choices at cap 50 and the low endpoint. No random sampling of tie winners is used. The nominally optimal set is either unrestricted (free) or filtered to the default membership length (bits). The original script lab31.py independently checks the choice using its objective and counts test totals over 24 new records. The two scripts are compared by verify.py.
+- calendar31.py uses the Capital ZIP. temporal.csv tabulates monthly totals in scaled units. Divide by scale before pooling and by dates for a daily mean. A switch is a change of positions from the preceding month, excluding the initial free selection. The budget column is enforced only for fixedB and cost* methods. lag90 withholds 14 complete days. The worst width in ties.csv takes a maximum over all design records and all real caps in a band, using exact integer interpolation. safe_drop is a cap decrease in original units. calendar_base.csv includes a retrospective lower bound that uses the test period itself, never used to choose test policies. influence.csv has month resampling percentiles (NumPy seed 39127) and deletion diagnostics.
+- seoul31.py writes seoul.csv. Divide total and uncut by q before taking averages across ratios. The primary contrast is frozen against last90. Tables and plots in the manuscript are descriptive stress tests. The prices in the cost calculation are hypothetical.
+
+## Figures and TeX inputs
+
+Article Figures 1, 2, 3 use Fig1, Fig2 and Fig11. Supplement Figures S1, S2, S3 use Fig5, Fig12 and Fig8. The plot programs also regenerate additional diagnostics that are not included in the article. tables.py generates diag and results, tables31.py generates tie and seoultable, show32.py generates ablation, panel and fresh, and show33.py generates pair33, all33 and reg33. File stems are unchanged from earlier scripts.
+
+### Data access
+
+The Seoul archive is [Seoul Bike Sharing Demand](https://doi.org/10.24432/C5F62R), S. Easwaramoorthy, UCI, 2020. Obtain [the original ZIP](https://archive.ics.uci.edu/static/public/560/seoul+bike+sharing+demand.zip) as seoul.zip. The Capital archive and instructions appear below. Both rental sources are made available by UCI under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The included statistics are aggregate adaptations from constructed scenarios. No individual mobility data are in this archive. Each reader checks the ZIP digest. The internal Seoul_design.txt records the split chosen after inspecting the first series, before downloading the second dataset. It was not publicly registered.
+
+## UCI
+
+Obtain the [Bike Sharing Dataset](https://doi.org/10.24432/C5W894), Hadi Fanaee-T, UCI Machine Learning Repository, 2013, CC BY 4.0. Original archive at https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip . Keep the archive unchanged and name it bike.zip. Use the paths in the commands above.
+
+The transport script checks SHA-256, sorts and filters hour.csv and constructs the four scenarios in Section 6. It solves 96 count-only and 96 bit-constrained mixed-integer programs with SciPy/HiGHS. The final verification compares the deterministic CSV results to reference/ and checks month and unit consistency. Machine timings are not compared. The earlier plots.py builds Fig1 to Fig5. The LaTeX fragments are diag.tex and results.tex. No UCI counts are redistributed. Aggregate scenario outputs from UCI are adaptations computed as described in the paper. Attribute the underlying records as above, see https://creativecommons.org/licenses/by/4.0/ .
+
+### Units and interpretation
+
+- transport.csv and months.csv store integer-scale widths, totals and thresholds, including their averages. storage.csv records integer-scale differences of sums (greedy minus selected), training denominator 305 and test denominator 350. Divide monetary-like quantities by q = 1, 10, 2, 1 for mix8, x1.1, x1.5, x2 respectively. Cap labels, counts, cut positions, ratios and bit lengths are already in reporting units. The scripts tables.py and plots.py apply these conversions. 'equal' in transport.csv means equally spaced. 'equal' in storage.csv means equal bit length. 'guard' means minimax then minimum mean. 'none' is repeated for each K as its comparator.
+- diagnostics.csv counts days with adjacent violations, violating cells in the training sum and uncut sensitive training days. No personal identifier is used. A date in 2012 is scored with the positions chosen on 2011 days.
+- checks.csv contains assertion counts. timings.csv has paired per-input medians (Figure 2 and Table S1). rounding.csv reports one row per replicate and resolution (Table S2). over_C and cost_diff_C are signed excess over tolerance and mean cost change divided by C. guarded.csv and scaling.csv are regression tests for the restricted case, using the earlier check26.py. The latter's method columns count matrix evaluations, not seconds. Synthetic seeds are 3001, 3002, 3003, 26001, 26002. Exact kernels use Python integers and NumPy int64 output arrays sized for these examples. Check bounds before using very large inputs.
+
+## Integrity
+
+SHA256SUMS lists files in this release excluding itself. On Linux run sha256sum -c SHA256SUMS from the archive root. Run code/verify.py without arguments to check reference outputs. No network access is needed for the synthetic runs or for rendering after dependencies are installed. Third-party datasets and libraries retain their respective terms.
+
+The retrospective break-even calculation in S5.10 uses unrounded registry_summary.csv entries. tables35.py regenerates calendar35.csv as well as three TeX fragments.
+
+## V3.6 experiments and graphical abstract
+
+Use extension mode on Linux to recompute S6 and the graphical abstract in a new folder. It uses only the Bike Sharing ZIP and never reads saved results. Full mode computes all experiments in sequence and compares any available reference files only after computation. The generator scripts no longer take thresholds or inputs from reference results. Do not mix working directories. The saved validation logs document earlier stages of development. The current checks are executable in code/verify.py.
+
+In labels36.py pass method(name,n,cost,feasible,budget,K,exact_eq,stats=stats) with an empty stats dictionary. The cost and mask matrices have indices 0 through n. K is the cut count or None for free count. P uses product keys, B applies fixed-count extrema, G includes the second-largest product test, S groups suffix-equivalent keys, BS and GS combine filters and grouping. G is only distinct for exact lengths. Returned cuts are increasing, with ties compared from the last cut backwards. All ceilings and lengths count membership bits only.
+
+For the graphical abstract run graphical_abstract.py beside large36.csv. It enumerates the introductory example and reads six complete 96-position, four-cut equality cases. The outputs are a vector PDF and a preview PNG. OpenAI Codex (GPT-6, OpenAI) assisted with plotting code. No general-purpose image generator was used. Benchmark timers use POSIX signals. The reference run completed within limits. Inspect status and rerun timed out cases separately before comparing to the published complete tables.
+
+After an extension run, optionally execute python code/compare36.py new_tests to compare all nine S6 CSV files against the archived values, excluding time fields. This separate check reads the reference files and has no role in generating the new results.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+matplotlib==3.10.8
+"""Reproduction entry point. Requires Python 3.12 and code/requirements.txt."""
+from pathlib import Path
+import argparse, hashlib, os, subprocess, sys
+ROOT = Path(__file__).resolve().parent
+CODE = ROOT / "code"
+REF = ROOT / "reference"
+def digest(file):
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+def integrity(skip=False):
+    for line in (ROOT / "SHA256SUMS").read_text().splitlines():
+        expected, name = line.split("  ", 1)
+        if skip and name.startswith('reference/'):continue
+        if digest(ROOT / name) != expected:
+            raise SystemExit("Changed file: " + name)
+    print("Package integrity OK", flush=True)
+def run(folder, script, *args):
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OPENBLAS_NUM_THREADS="1",
+               OMP_NUM_THREADS="1", MPLBACKEND="Agg")
+    print("Running", script, flush=True)
+    subprocess.run([sys.executable, str(CODE / (script + ".py")), *map(str, args)],
+                   cwd=folder, env=env, check=True)
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('task', choices=['check','render','full','extension','validation'])
+    p.add_argument('--output',type=Path,help='New directory for render, validation, extension or full')
+    p.add_argument('--bike',type=Path)
+    p.add_argument('--seoul',type=Path)
+    a = p.parse_args()
+    if not __debug__ or os.getenv('PYTHONOPTIMIZE'):
+        p.error('Use a Python interpreter with assertions enabled.')
+    integrity(a.task in ('extension','full'))
+    if a.task in ('render','check'):run(ROOT, 'verify')
+    if a.task in ('check','render'):
+        run(REF, 'witness36')
+        run(REF, 'summary36')
+    if a.task == 'check':
+        return
+    if not a.output or a.output.exists():
+        p.error('Choose --output with a new directory path.')
+    data = {}
+    if a.task in ('full','extension'):
+        for key, expected in [
+           ('bike','b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401'),
+           ('seoul','139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4')]:
+            if a.task == 'extension' and key=='seoul':continue
+            z = getattr(a, key)
+            if not z or not z.is_file() or digest(z) != expected:
+                p.error('Supply the original UCI archive with --' + key)
+            data[key] = z.resolve()
+    d = a.output.resolve()
+    d.mkdir(parents=True)
+    if a.task == 'validation':
+        from shutil import copyfile
+        for f in REF.glob('*36.csv'):
+            copyfile(f,d/f.name)
+    if a.task == 'render':
+        from shutil import copyfile
+        for f in REF.glob('*.csv'):
+            copyfile(f,d/f.name)
+    elif a.task=='full':
+        run(ROOT, 'tests32')
+        for name in ('checks rounding check26 transport calendar31 seoul31 lab31 uniform31 '
+                     'tie32 fresh32 plan32 bench32 direct minimal check33 stats history '
+                     'replay33 registry33 testbits34 office34 clock34 classes35 bench35').split():
+            args = []
+            if name in ('transport','calendar31','plan32','history','replay33','registry33','office34','bench35'):
+                args = [data['bike']]
+            elif name == 'seoul31':
+                args = [data['seoul']]
+            run(d,name,*args)
+    if a.task in ('full','extension'):
+        for script in ('test36','gaps36','sweep36','large36','end36'):
+            run(d,script)
+        run(d,'rolling36',data['bike'])
+    if a.task in ('full','extension','validation'):
+        for script in ('witness36','audit36','enumerate36','stress36','summary36'):
+            run(d,script)
+    if a.task=='validation':
+        run(d,'compare36','.')
+        print('Completed validation in',d)
+        return
+    run(d,'tables36')
+    if a.task=='extension':
+        run(d,'graphical_abstract')
+        print('Completed extension in',d)
+        return
+    run(d,'tables35')
+    run(d,'verify','.')
+    for script in ('tables','tables31','plots','plots31','show32','show33','graphical_abstract'):
+        run(d,script)
+    for name in ('Fig1 Fig2 Fig5 Fig8 Fig11 Fig12 FigS4 CAOR_Graphical_Abstract').split():
+        if not (d/(name+'.pdf')).is_file():
+            raise RuntimeError('Missing figure ' + name)
+    print('Completed',a.task,'in',d)
+if __name__ == '__main__':
+    main()
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,9 @@
+# commande : ssh sd-92569 sleep 90; cat work/z23377524/run_total.log; tail -3 work/z23377524/smoke.stderr
+# début    : 2026-12-25T20:15:19Z
+# ----
+DEBUT 2026-12-25T20:15:16Z
+=== smoke début : 2026-12-25T20:15:16Z
+SMOKE TEST MODE: tiny sample sizes, output to simulation_output_smoke_test/
+# ----
+# code de sortie : 0
+# durée (s)      : 91

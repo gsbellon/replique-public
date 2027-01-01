@@ -1,0 +1,36 @@
+Package integrity OK
+Running verify
+OK: data shapes, units, cut-count advantages, monthly aggregation and rounding limits.
+cost0 95.1872 176 95.1872
+cost1000 101.0683 66 104.9969
+cost250 97.6149 96 99.0435
+cost50 95.6745 133 96.0703
+cost5000 134.4908 29 143.1218
+expanding 121.8954 75 121.8954
+fixed 190.5856 0 190.5856
+fixedB 192.1355 0 192.1355
+greedy 190.8739 0 190.8739
+greedy90 95.7985 195 95.7985
+hold0 95.1738 169 95.1738
+lag90 101.8681 186 101.8681
+quarter90 103.554 99 103.554
+roll180 100.7375 140 100.7375
+roll30 83.0885 259 83.0885
+roll90 93.2648 187 93.2648
+swap90 93.881 190 93.881
+OK: profiles, equal-bit checks, calendar splits and second city.
+OK: profile equality summaries, original ablations, fresh sensitivity panels, fee and storage tests.
+OK: threshold runs, edge reuse, template agreement, paired ties, correction lags, register budget and signed corrections.
+OK: 2400 budget cases, 170 rental problems, exact path lengths and timing samples.
+OK: 58,608 class checks, 196 cost comparisons, independent tie checks, label bounds and 588 timed trials.
+S6 validated, including all 2,304 matched exact monthly decisions.
+Running witness36
+n,d,k,x,h = 7 7 2 1 6 products [144, 240, 720] lengths [3, 5, 6] missing 4
+n,d,k,x,h = 9 6 2 6 5 products [36, 48, 120] lengths [9, 11] missing 10
+n,d,k,x,h = 11 9 2 2 8 products [2880, 4320, 10080, 40320] lengths [9, 11, 13] missing 12
+Running summary36
+      cut_change  increase
+rule                      
+C             32        28
+E             31        23
+204 decision checks, 1020 algorithm outputs, original feasible pairs unchanged: 64

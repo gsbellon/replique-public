@@ -1,0 +1,12 @@
+# commande : ssh sd-92569 nproc; free -g; df -h ~; podman ps --format "{{.Names}} {{.Status}}"
+# début    : 2026-12-25T20:12:59Z
+# ----
+8
+               total        used        free      shared  buff/cache   available
+Mem:              62           1          27           0          34          60
+Swap:             12           0          12
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md1        928G   89G  792G  11% /
+# ----
+# code de sortie : 0
+# durée (s)      : 1

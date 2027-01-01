@@ -1,0 +1,50 @@
+# commande : ssh sd-92569 cd ~/work/z23377524/run && tail -n 25 logs/run_all_log.txt; tail -n 6 logs/stage04_20261225_201721_2_stdout.log; ls -la simulation_output/pure_sweep_results | grep retest; head -n 12 sessionInfo.txt
+# début    : 2027-01-01T00:00:52Z
+# ----
+[2026-12-27 07:19:35]   stage 4 output present (172 files)
+[2026-12-27 07:19:35]   stage 5 output present (26 confirmation file(s) present for all 18 mixed rows)
+[2026-12-27 07:19:35]   stage 6 output present (last refinement run complete)
+[2026-12-27 07:19:35]   stage 7 output present (19 dense-pass chunk(s) present)
+[2026-12-27 07:19:35]   sourcing: code/post01_analyze_limit_eqm.R
+[2026-12-27 07:20:11]   stage 8 output present (3 files)
+[2026-12-27 07:20:11]   stage 8 done in 0.6 min
+[2026-12-27 07:20:11] === run_all.R finished in 2102.8 min ===
+[2026-12-27 07:20:11] Outputs: results/eqm_table.csv, results/full_tables_per_K.csv, results/tables/*.tex, results/figures/*.pdf|png, results/text_numbers_section3_4.txt
+[2026-12-27 07:20:12] === run_all.R start: stages 2..3 ===
+[2026-12-27 07:20:12]   R version 4.6.0 (2026-04-24); workers for the simulation stages: 13 (VIRAL_N_CORES=13)
+[2026-12-27 07:20:12] --- stage 2/14: Pure-strategy equilibrium sweep (~8 h) ---
+[2026-12-27 07:20:12]   launching: /usr/local/lib/R/bin/Rscript --vanilla --encoding=UTF-8 code/sim01_pure_strategy_sweep.R
+[2026-12-27 07:20:12]   progress can be followed in logs/stage02_20261227_072012_2_stdout.log (or the driver's own log inside simulation_output/)
+[2026-12-29 22:33:46]   stage 2 output present (49 files)
+[2026-12-29 22:33:46]   stage 2 done in 3793.6 min
+[2026-12-29 22:33:46] --- stage 3/14: High-precision retest of boundary cases (~20 h) ---
+[2026-12-29 22:33:47]   stage 2 output present (49 files)
+[2026-12-29 22:33:47]   launching: /usr/local/lib/R/bin/Rscript --vanilla --encoding=UTF-8 code/sim02_retest_boundary_cases.R
+[2026-12-29 22:33:47]   progress can be followed in logs/stage03_20261227_072012_2_stdout.log (or the driver's own log inside simulation_output/)
+[2026-12-31 22:26:54] === run_all.R start: stages 9..14 ===
+[2026-12-31 22:26:54]   R version 4.6.0 (2026-04-24); workers for the simulation stages: 7 (VIRAL_N_CORES=7)
+[2026-12-31 22:26:54] --- stage 9/14: Per-K table with left-limit rows (CSV) ---
+[2026-12-31 22:26:54]   stage 2 output present (49 files)
+[2026-12-31 22:26:54] ERROR: stage 3 output incomplete: the last retest run did not reach 'Retest complete'
+[2026-12-26 16:52:22]   done job 168  A K=6 lambda=0.98 p=0.169295 (interior)  50.8 min  frac<1/2 @ last cp = 0.3443
+[2026-12-26 16:52:22]   done job 167  A K=6 lambda=0.98 p=0.153295 (interior)  51.0 min  frac<1/2 @ last cp = 0.3464
+[2026-12-26 17:22:34]   done job 169  A K=6 lambda=0.98 p=0.351778 (interior)  36.1 min  frac<1/2 @ last cp = 0.3111
+[2026-12-26 17:24:44]   done job 170  A K=6 lambda=0.98 p=0.366778 (interior)  35.4 min  frac<1/2 @ last cp = 0.3076
+[2026-12-26 17:24:59]   done job 171  A K=6 lambda=0.98 p=0.371778 (touch)  34.6 min  frac<1/2 @ last cp = 0.3067
+[2026-12-26 17:24:59] === Grid stage finished in 21.13 h: 171 ok, 0 skipped, 0 failed, 0 worker errors, 0 files missing ===
+-rw-r--r-- 1 replab replab   1894 Dec 31 20:12 retest_log.txt
+Session information captured on 2026-09-26 on the machine and R installation used for the authors' run of stages 4-7 (September 25, 2026) and of stages 1 and 8-14 (the files in results/), with the packages used by the package scripts loaded. Stages 2-3 were run on the same machine and R installation on September 9-11, 2026 (see README.txt).
+
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS Tahoe 26.6.2
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+# ----
+# code de sortie : 0
+# durée (s)      : 0
