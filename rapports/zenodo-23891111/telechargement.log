@@ -1,0 +1,444 @@
+# commande : ssh sd-92569 sh work/telechargement_23891111.sh
+# début    : 2026-12-31T04:00:49Z
+# ----
+curl: (22) The requested URL returned error: 429
+9704efe5b1e8924f5e96ea4037a0bea4  README.md
+760edbe8ef97f9ae83cf1951f19cfebb  Replication_Package.zip
+curl: (22) The requested URL returned error: 429
+curl: (22) The requested URL returned error: 429
+curl: (22) The requested URL returned error: 429
+curl: (22) The requested URL returned error: 429
+README.md: OK
+Replication_Package.zip: OK
+extraction : 0
+-rw-rw-r-- 1 replab replab  15301 Dec 31 05:00 ./Replication_Package/All/assemble_steady_state_outputs.jl
+-rw-rw-r-- 1 replab replab  46483 Dec 31 05:00 ./Replication_Package/All/build_steady_state_tables.jl
+-rw-rw-r-- 1 replab replab   2357 Dec 31 05:00 ./Replication_Package/All/empirical_markup/GUIDE.md
+-rw-rw-r-- 1 replab replab    540 Dec 31 05:00 ./Replication_Package/All/empirical_markup/input/theta_ALLsectors.csv
+-rw-rw-r-- 1 replab replab   2439 Dec 31 05:00 ./Replication_Package/All/empirical_markup/run_empirical_markup.do
+-rw-rw-r-- 1 replab replab   4986 Dec 31 05:00 ./Replication_Package/All/EXHIBIT_MAP.csv
+-rw-rw-r-- 1 replab replab   2311 Dec 31 05:00 ./Replication_Package/All/generate_passthrough_figures.jl
+-rw-rw-r-- 1 replab replab   2796 Dec 31 05:00 ./Replication_Package/All/LICENSE_NOTICE.txt
+-rw-rw-r-- 1 replab replab  18616 Dec 31 05:00 ./Replication_Package/All/LICENSE.txt
+-rw-rw-r-- 1 replab replab  74687 Dec 31 05:00 ./Replication_Package/All/Manifest.toml
+-rw-rw-r-- 1 replab replab   3795 Dec 31 05:00 ./Replication_Package/All/monetary_policy/build_monetary_policy_outputs.jl
+-rw-rw-r-- 1 replab replab   5008 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/full_model_mit/firmsim_forward.jl
+-rw-rw-r-- 1 replab replab   4824 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/full_model_mit/firmsim_pricingmoment.jl
+-rw-rw-r-- 1 replab replab   6536 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/full_model_mit/solve_fullmodel_transition_Menu2.jl
+-rw-rw-r-- 1 replab replab   5495 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/full_model_mit/VFI_backward.jl
+-rw-rw-r-- 1 replab replab   5473 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/full_model_mit/VFI_newsperiod_Menu.jl
+-rw-rw-r-- 1 replab replab    532 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/check_required_args.jl
+-rw-rw-r-- 1 replab replab   7301 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/constructgrid.jl
+-rw-rw-r-- 1 replab replab   8376 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/DistressObjects.jl
+-rw-rw-r-- 1 replab replab   1299 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/DistressUtils.jl
+-rw-rw-r-- 1 replab replab    711 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/f_chokeprice.jl
+-rw-rw-r-- 1 replab replab    228 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/f_chokepricexact.jl
+-rw-rw-r-- 1 replab replab    175 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/f_chokepricexact_omeg.jl
+-rw-rw-r-- 1 replab replab   6758 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/firmsim.jl
+-rw-rw-r-- 1 replab replab   5506 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/firmsim_stochastic.jl
+-rw-rw-r-- 1 replab replab    283 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/fti.jl
+-rw-rw-r-- 1 replab replab   2097 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/load_or_save_SS.jl
+-rw-rw-r-- 1 replab replab   1151 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/max_price.jl
+-rw-rw-r-- 1 replab replab    330 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/pprimecases.jl
+-rw-rw-r-- 1 replab replab   4212 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/pricing_moments.jl
+-rw-rw-r-- 1 replab replab   1011 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/rouwen.jl
+-rw-rw-r-- 1 replab replab    577 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/sim_exog.jl
+-rw-rw-r-- 1 replab replab   2610 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/sim_markov.jl
+-rw-rw-r-- 1 replab replab   3386 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/solve_fullmodel_SS.jl
+-rw-rw-r-- 1 replab replab    797 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/tauchengrid_expand.jl
+-rw-rw-r-- 1 replab replab    928 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/tauchengrid.jl
+-rw-rw-r-- 1 replab replab    881 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/tauchen.jl
+-rw-rw-r-- 1 replab replab   9572 Dec 31 05:00 ./Replication_Package/All/monetary_policy/calvo_plus/shared/VFI_noaggshock.jl
+-rw-rw-r-- 1 replab replab   4978 Dec 31 05:00 ./Replication_Package/All/monetary_policy/configurations.jl
+-rw-rw-r-- 1 replab replab    676 Dec 31 05:00 ./Replication_Package/All/monetary_policy/GUIDE.md
+-rw-rw-r-- 1 replab replab  74687 Dec 31 05:00 ./Replication_Package/All/monetary_policy/Manifest.toml
+-rw-rw-r-- 1 replab replab   5255 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/full_model_mit/firmsim_forward.jl
+-rw-rw-r-- 1 replab replab   4824 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/full_model_mit/firmsim_pricingmoment.jl
+-rw-rw-r-- 1 replab replab   9532 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/full_model_mit/solve_fullmodel_transition_Menu2.jl
+-rw-rw-r-- 1 replab replab   4289 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/full_model_mit/VFI_backward.jl
+-rw-rw-r-- 1 replab replab   4276 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/full_model_mit/VFI_newsperiod_Menu.jl
+-rw-rw-r-- 1 replab replab    532 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/check_required_args.jl
+-rw-rw-r-- 1 replab replab   7285 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/constructgrid.jl
+-rw-rw-r-- 1 replab replab   8348 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/DistressObjects.jl
+-rw-rw-r-- 1 replab replab   1299 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/DistressUtils.jl
+-rw-rw-r-- 1 replab replab    711 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/f_chokeprice.jl
+-rw-rw-r-- 1 replab replab    228 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/f_chokepricexact.jl
+-rw-rw-r-- 1 replab replab    175 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/f_chokepricexact_omeg.jl
+-rw-rw-r-- 1 replab replab   6151 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/firmsim.jl
+-rw-rw-r-- 1 replab replab   5506 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/firmsim_stochastic.jl
+-rw-rw-r-- 1 replab replab    283 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/fti.jl
+-rw-rw-r-- 1 replab replab   2225 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/load_or_save_SS.jl
+-rw-rw-r-- 1 replab replab    384 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/max_price.jl
+-rw-rw-r-- 1 replab replab    330 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/pprimecases.jl
+-rw-rw-r-- 1 replab replab   4212 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/pricing_moments.jl
+-rw-rw-r-- 1 replab replab   1011 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/rouwen.jl
+-rw-rw-r-- 1 replab replab    443 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/sim_exog.jl
+-rw-rw-r-- 1 replab replab   2610 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/sim_markov.jl
+-rw-rw-r-- 1 replab replab   3386 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/solve_fullmodel_SS.jl
+-rw-rw-r-- 1 replab replab    797 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/tauchengrid_expand.jl
+-rw-rw-r-- 1 replab replab    928 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/tauchengrid.jl
+-rw-rw-r-- 1 replab replab    881 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/tauchen.jl
+-rw-rw-r-- 1 replab replab   7626 Dec 31 05:00 ./Replication_Package/All/monetary_policy/menu_cost/shared/VFI_noaggshock.jl
+-rw-rw-r-- 1 replab replab   1466 Dec 31 05:00 ./Replication_Package/All/monetary_policy/Project.toml
+-rw-rw-r-- 1 replab replab   6846 Dec 31 05:00 ./Replication_Package/All/monetary_policy/run_exercise.jl
+-rw-rw-r-- 1 replab replab  28748 Dec 31 05:00 ./Replication_Package/All/output/identification/f_adjust_p2575.png
+-rw-rw-r-- 1 replab replab  23516 Dec 31 05:00 ./Replication_Package/All/output/identification/omega_IV_demand_p2575.png
+-rw-rw-r-- 1 replab replab  25370 Dec 31 05:00 ./Replication_Package/All/output/identification/psi_cor_TFP_p_p2575.png
+-rw-rw-r-- 1 replab replab  25632 Dec 31 05:00 ./Replication_Package/All/output/identification/rhon_rho_demand_p2575.png
+-rw-rw-r-- 1 replab replab  27436 Dec 31 05:00 ./Replication_Package/All/output/identification/rhoz_rho_TFP_p2575.png
+-rw-rw-r-- 1 replab replab  25064 Dec 31 05:00 ./Replication_Package/All/output/identification/sign_SD_demand_p2575.png
+-rw-rw-r-- 1 replab replab  32329 Dec 31 05:00 ./Replication_Package/All/output/identification/sigz_SD_TFP_p2575.png
+-rw-rw-r-- 1 replab replab  24980 Dec 31 05:00 ./Replication_Package/All/output/monetary_policy/IRF_Model1A_factor3_T40_2026.png
+-rw-rw-r-- 1 replab replab    236 Dec 31 05:00 ./Replication_Package/All/output/monetary_policy/Table_8_Monetary_Nonneutrality.tex
+-rw-rw-r-- 1 replab replab    196 Dec 31 05:00 ./Replication_Package/All/output/monetary_policy/Table_9_Monetary_Nonneutrality_Calvo.tex
+-rw-rw-r-- 1 replab replab    633 Dec 31 05:00 ./Replication_Package/All/output/steady_state/Baseline_Prose_Results.csv
+-rw-rw-r-- 1 replab replab     63 Dec 31 05:00 ./Replication_Package/All/output/steady_state/Colombia_Prose_Results.csv
+-rw-rw-r-- 1 replab replab  39987 Dec 31 05:00 ./Replication_Package/All/output/steady_state/Figure_1_Passthrough.pdf
+-rw-rw-r-- 1 replab replab 191519 Dec 31 05:00 ./Replication_Package/All/output/steady_state/Figure_2_Hazard.png
+-rw-rw-r-- 1 replab replab  12400 Dec 31 05:00 ./Replication_Package/All/output/steady_state/Figure_3_Markup_Distribution.pdf
+-rw-rw-r-- 1 replab replab  18470 Dec 31 05:00 ./Replication_Package/All/output/steady_state/Figure_A3_Passthrough_DRS.pdf
+-rw-rw-r-- 1 replab replab  12519 Dec 31 05:00 ./Replication_Package/All/output/steady_state/Figure_A4_DRS_Markup_Distribution.pdf
+-rw-rw-r-- 1 replab replab    771 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_1_External_Parameters.tex
+-rw-rw-r-- 1 replab replab   1728 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_2_Internal_Calibration.tex
+-rw-rw-r-- 1 replab replab   1425 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_3_Elasticity_Literature.tex
+-rw-rw-r-- 1 replab replab    744 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_4_Untargeted_Pricing_Moments.tex
+-rw-rw-r-- 1 replab replab   1940 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_5_Colombia_Calibration.tex
+-rw-rw-r-- 1 replab replab   2195 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_6_Broad_Targets.tex
+-rw-rw-r-- 1 replab replab   3027 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_7_Klenow_Willis.tex
+-rw-rw-r-- 1 replab replab   1911 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_A1_Target_Size.tex
+-rw-rw-r-- 1 replab replab   2315 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_A2_DRS.tex
+-rw-rw-r-- 1 replab replab   1774 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_A3_Correlated_Shocks.tex
+-rw-rw-r-- 1 replab replab   2025 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_A4_Leptokurtic.tex
+-rw-rw-r-- 1 replab replab   1966 Dec 31 05:00 ./Replication_Package/All/output/steady_state/tables/Table_A5_CES.tex
+-rw-rw-r-- 1 replab replab   1466 Dec 31 05:00 ./Replication_Package/All/Project.toml
+-rw-rw-r-- 1 replab replab  15899 Dec 31 05:00 ./Replication_Package/All/README.md
+-rw-rw-r-- 1 replab replab    710 Dec 31 05:00 ./Replication_Package/All/replication_scope.jl
+-rw-rw-r-- 1 replab replab   1850 Dec 31 05:00 ./Replication_Package/All/run_identification.jl
+-rw-rw-r-- 1 replab replab   3458 Dec 31 05:00 ./Replication_Package/All/run_monetary_policy.jl
+-rw-rw-r-- 1 replab replab   5451 Dec 31 05:00 ./Replication_Package/All/run_steady_state.jl
+-rw-rw-r-- 1 replab replab   1515 Dec 31 05:00 ./Replication_Package/All/steady_state/baseline/constructgrid.jl
+-rw-rw-r-- 1 replab replab   1701 Dec 31 05:00 ./Replication_Package/All/steady_state/baseline/f_hazard.jl
+-rw-rw-r-- 1 replab replab   6074 Dec 31 05:00 ./Replication_Package/All/steady_state/baseline/firmsim.jl
+-rw-rw-r-- 1 replab replab   5235 Dec 31 05:00 ./Replication_Package/All/steady_state/baseline/firmsim_stochastic.jl
+-rw-rw-r-- 1 replab replab   9670 Dec 31 05:00 ./Replication_Package/All/steady_state/baseline/main_solveSS_batch.jl
+-rw-rw-r-- 1 replab replab   6021 Dec 31 05:00 ./Replication_Package/All/steady_state/baseline/parameters.jl
+-rw-rw-r-- 1 replab replab   5834 Dec 31 05:00 ./Replication_Package/All/steady_state/baseline/solve_model.jl
+-rw-rw-r-- 1 replab replab   7414 Dec 31 05:00 ./Replication_Package/All/steady_state/baseline/VFI_noaggshock.jl
+-rw-rw-r-- 1 replab replab   3146 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/collect_draws.jl
+-rw-rw-r-- 1 replab replab   1515 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/constructgrid.jl
+-rw-rw-r-- 1 replab replab   1701 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/f_hazard.jl
+-rw-rw-r-- 1 replab replab   6033 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/firmsim.jl
+-rw-rw-r-- 1 replab replab   5367 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/firmsim_stochastic.jl
+-rw-rw-r-- 1 replab replab   9104 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/main_solveSS_batch.jl
+-rw-rw-r-- 1 replab replab   6021 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/parameters.jl
+-rw-rw-r-- 1 replab replab    420 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/slurm/backup_main.sbatch
+-rw-rw-r-- 1 replab replab    362 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/slurm/collect.sbatch
+-rw-rw-r-- 1 replab replab    982 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/slurm/config.sh
+-rw-rw-r-- 1 replab replab    365 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/slurm/make_bundle.sh
+-rw-rw-r-- 1 replab replab    585 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/slurm/precompile.sbatch
+-rw-rw-r-- 1 replab replab    332 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/slurm/setup_login.sh
+-rw-rw-r-- 1 replab replab    411 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/slurm/solve_draws.sbatch
+-rw-rw-r-- 1 replab replab    728 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/slurm/submit_full.sh
+-rw-rw-r-- 1 replab replab   1186 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/slurm/sync.sh
+-rw-rw-r-- 1 replab replab   5719 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/sobol_common.jl
+-rw-rw-r-- 1 replab replab   3129 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/sobol_identification_figures.jl
+-rw-rw-r-- 1 replab replab    469 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/sobol_labels.jl
+-rw-rw-r-- 1 replab replab    230 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/sobol_set.jl
+-rw-rw-r-- 1 replab replab   2745 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/solve_draw.jl
+-rw-rw-r-- 1 replab replab   5618 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/solve_model.jl
+-rw-rw-r-- 1 replab replab   7414 Dec 31 05:00 ./Replication_Package/All/steady_state/cluster/VFI_noaggshock.jl
+-rw-rw-r-- 1 replab replab   3712 Dec 31 05:00 ./Replication_Package/All/steady_state/colombia/EHU_moments.jl
+-rw-rw-r-- 1 replab replab   5388 Dec 31 05:00 ./Replication_Package/All/steady_state/colombia/main_solveSS_correlated_Colombia.jl
+-rw-rw-r-- 1 replab replab   5593 Dec 31 05:00 ./Replication_Package/All/steady_state/colombia/solve_model.jl
+-rw-rw-r-- 1 replab replab   1173 Dec 31 05:00 ./Replication_Package/All/steady_state/common/correlated/constructgrid.jl
+-rw-rw-r-- 1 replab replab   5911 Dec 31 05:00 ./Replication_Package/All/steady_state/common/correlated/firmsim.jl
+-rw-rw-r-- 1 replab replab   3216 Dec 31 05:00 ./Replication_Package/All/steady_state/common/correlated/firmsim_stochastic.jl
+-rw-rw-r-- 1 replab replab    689 Dec 31 05:00 ./Replication_Package/All/steady_state/common/correlated/f_sim_correlated.jl
+-rw-rw-r-- 1 replab replab   3307 Dec 31 05:00 ./Replication_Package/All/steady_state/common/correlated/tauchen_var.jl
+-rw-rw-r-- 1 replab replab   7265 Dec 31 05:00 ./Replication_Package/All/steady_state/common/correlated/VFI_noaggshock.jl
+-rw-rw-r-- 1 replab replab    609 Dec 31 05:00 ./Replication_Package/All/steady_state/common/data/baley_blanco_hazard.csv
+-rw-rw-r-- 1 replab replab   1230 Dec 31 05:00 ./Replication_Package/All/steady_state/common/empirical_markup.jl
+-rw-rw-r-- 1 replab replab   6867 Dec 31 05:00 ./Replication_Package/All/steady_state/common/FHS_regression_independent.jl
+-rw-rw-r-- 1 replab replab   1777 Dec 31 05:00 ./Replication_Package/All/steady_state/common/f_markup_plot.jl
+-rw-rw-r-- 1 replab replab    409 Dec 31 05:00 ./Replication_Package/All/steady_state/common/max_price.jl
+-rw-rw-r-- 1 replab replab    501 Dec 31 05:00 ./Replication_Package/All/steady_state/common/output_paths.jl
+-rw-rw-r-- 1 replab replab   2904 Dec 31 05:00 ./Replication_Package/All/steady_state/common/pricing_moments_kimball.jl
+-rw-rw-r-- 1 replab replab   1113 Dec 31 05:00 ./Replication_Package/All/steady_state/common/rouwen.jl
+-rw-rw-r-- 1 replab replab    469 Dec 31 05:00 ./Replication_Package/All/steady_state/common/sim_markov.jl
+-rw-rw-r-- 1 replab replab   6727 Dec 31 05:00 ./Replication_Package/All/steady_state/correlated/FHS_regression.jl
+-rw-rw-r-- 1 replab replab   6525 Dec 31 05:00 ./Replication_Package/All/steady_state/correlated/main_solveSS_correlated_batch.jl
+-rw-rw-r-- 1 replab replab   5712 Dec 31 05:00 ./Replication_Package/All/steady_state/correlated/solve_model.jl
+-rw-rw-r-- 1 replab replab   1125 Dec 31 05:00 ./Replication_Package/All/steady_state/drs/constructgrid.jl
+-rw-rw-r-- 1 replab replab   6108 Dec 31 05:00 ./Replication_Package/All/steady_state/drs/FHS_regression.jl
+-rw-rw-r-- 1 replab replab   4840 Dec 31 05:00 ./Replication_Package/All/steady_state/drs/firmsim.jl
+-rw-rw-r-- 1 replab replab   5721 Dec 31 05:00 ./Replication_Package/All/steady_state/drs/firmsim_stochastic.jl
+-rw-rw-r-- 1 replab replab   8759 Dec 31 05:00 ./Replication_Package/All/steady_state/drs/main_steadystate_DRS_batch.jl
+-rw-rw-r-- 1 replab replab   1994 Dec 31 05:00 ./Replication_Package/All/steady_state/drs/pricing_moments.jl
+-rw-rw-r-- 1 replab replab   5210 Dec 31 05:00 ./Replication_Package/All/steady_state/drs/solve_model.jl
+-rw-rw-r-- 1 replab replab   6943 Dec 31 05:00 ./Replication_Package/All/steady_state/drs/VFI_noaggshock_DRS.jl
+-rw-rw-r-- 1 replab replab   3050 Dec 31 05:00 ./Replication_Package/All/steady_state/GUIDE.md
+-rw-rw-r-- 1 replab replab   1641 Dec 31 05:00 ./Replication_Package/All/steady_state/leptokurtic/constructgrid.jl
+-rw-rw-r-- 1 replab replab   6024 Dec 31 05:00 ./Replication_Package/All/steady_state/leptokurtic/firmsim.jl
+-rw-rw-r-- 1 replab replab   3280 Dec 31 05:00 ./Replication_Package/All/steady_state/leptokurtic/firmsim_stochastic.jl
+-rw-rw-r-- 1 replab replab   5965 Dec 31 05:00 ./Replication_Package/All/steady_state/leptokurtic/main_steadystate_lepto.jl
+-rw-rw-r-- 1 replab replab    673 Dec 31 05:00 ./Replication_Package/All/steady_state/leptokurtic/sim_markov_lepto.jl
+-rw-rw-r-- 1 replab replab   5663 Dec 31 05:00 ./Replication_Package/All/steady_state/leptokurtic/solve_model_lepto.jl
+-rw-rw-r-- 1 replab replab   7868 Dec 31 05:00 ./Replication_Package/All/steady_state/leptokurtic/VFI_noaggshock_lepto.jl
+=== README.md
+# Replication package
+
+**Reviving Micro Real Rigidities: The Importance of Demand Shocks**  
+S. Borağan Aruoba, Eugene Oue, Felipe Saffie, and Jonathan L. Willis
+
+## Data Availability Statement
+
+The Compustat extract from WRDS and the firm-year markup vector calculated
+from it are not distributed. 
+The model exercises (steady state and monetary policy) do not require
+Compustat data or the markup vector.
+
+### Compustat North America: Fundamentals Quarterly
+
+We use S&P Global Market Intelligence’s quarterly firm accounts for fiscal
+years 1980–2000. Access requires an Wharton Research Data Services (WRDS) account
+and a subscription that covers Compustat North America. For access and/or pricing, 
+contact your institution's data administrator or WRDS.
+
+1. Sign in to the Compustat North America: Fundamentals Quarterly query.
+   Select the entire company universe, including active and inactive firms.
+   Retain fiscal years 1980–2000. Our Stata script applies the final restriction using `fyearq`.
+2. Select industrial format (`indfmt=INDL`), consolidated statements
+   (`consol=C`), domestic population (`popsrc=D`), standardized data
+   (`datafmt=STD`), and U.S. dollars (`curcdq=USD`). Do not filter on
+   company status (`costat`).
+3. Request `gvkey`, `datadate`, `fyearq`, `fqtr`, `saleq`, `cogsq`,
+   and `naics`, along with the five filter variables above. Download in Stata
+   format and save as `empirical_markup/data/compustat_quarterly.dta`,
+   relative to `All/`. 
+
+### Industry elasticities (De Loecker, Eeckhout, and Unger, 2020)
+
+The empirical markup construct uses industry elasticities from De Loecker, Eeckhout, and Unger (2020), 
+which is included in this package as [theta_ALLsectors.csv](empirical_markup/input/theta_ALLsectors.csv).
+It contains the two-digit industry code (`ind2d`) and the estimated output
+elasticity of cost of goods sold (`theta_c`).
+To obtain the original Stata table, download the public
+[RMP_DLEU.zip](https://dataverse.harvard.edu/api/access/datafile/3733286)
+from [Harvard Dataverse, version 1.1](https://doi.org/10.7910/DVN/5GH8XO),
+and open `data/PF/theta_ALLsectors.dta`. 
+The download is free and is released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+### U.S. CPI price-adjustment hazard (Baley and Blanco, 2019)
+
+The empirical price-adjustment hazard in Figure 2 is taken from Baley and Blanco (2019).
+The numbers are extracted from their replication package and distributed as [baley_blanco_hazard.csv](steady_state/common/data/baley_blanco_hazard.csv).
+only the filename has changed.
+
+To obtain the source series, open [Baley and Blanco’s replication archive](https://doi.org/10.3886/E231534V1),
+which is available with an ICPSR account sign in to ICPSR. The original series is `data/Fig3_Steady_State_Stats/USPriceStatistics.csv`.
+The first 18 entries in the `hazard` column correspond to months 1–18.
+
+### Rights and license
+
+- We certify that the author(s) of the manuscript have legitimate access to
+  and permission to use the data used in this manuscript.
+- We certify that the author(s) of the manuscript have documented permission
+  to redistribute/publish the data contained within this replication package.
+
+Original author-owned materials are licensed under **CC BY 4.0**; see
+[LICENSE.txt](LICENSE.txt) and [LICENSE_NOTICE.txt](LICENSE_NOTICE.txt).
+Third-party data and software retain their own terms.
+
+## Software and Hardware Requirements
+
+### Software requirements
+
+**Julia 1.12.2.** The runners install the dependencies automatically
+and require internet access on first installation.
+
+**Stata 17 or later**. Only built-in Stata commands are used. 
+Stata is not needed for the steady-state run if you supply a processed vector with `--markup-file=PATH`,
+or for the monetary-policy run.
+
+The table lists the direct Julia dependencies included in the
+[steady-state codes](Project.toml) and the
+[monetary-policy codes](monetary_policy/Project.toml). Both use the
+same 29 packages at the versions shown.
+
+| Julia package | Version | Julia package | Version |
+|---|---|---|---|
+| [Alert](https://github.com/haberdashPI/Alert.jl) | 1.2.1 | [MAT](https://github.com/JuliaIO/MAT.jl) | 0.11.4 |
+| [CSV](https://github.com/JuliaData/CSV.jl) | 0.10.15 | [NamedDims](https://github.com/JuliaArrays/NamedDims.jl) | 1.2.3 |
+| [DataFrames](https://github.com/JuliaData/DataFrames.jl) | 1.8.1 | [NLsolve](https://github.com/JuliaNLSolvers/NLsolve.jl) | 4.5.1 |
+| [DelimitedFiles](https://github.com/JuliaData/DelimitedFiles.jl) | 1.9.1 | [Optim](https://github.com/JuliaNLSolvers/Optim.jl) | 1.13.3 |
+| [Distributions](https://github.com/JuliaStats/Distributions.jl) | 0.25.122 | [Parameters](https://github.com/mauro3/Parameters.jl) | 0.12.3 |
+| [FileIO](https://github.com/JuliaIO/FileIO.jl) | 1.18.0 | [Plots](https://github.com/JuliaPlots/Plots.jl) | 1.41.2 |
+| [FixedEffectModels](https://github.com/FixedEffects/FixedEffectModels.jl) | 1.12.0 | [QuantEcon](https://github.com/QuantEcon/QuantEcon.jl) | 0.17.1 |
+| [GLM](https://github.com/JuliaStats/GLM.jl) | 1.9.0 | [Random](https://docs.julialang.org/en/v1.12/stdlib/Random/) | 1.11.0 |
+| [JLD](https://github.com/JuliaIO/JLD.jl) | 0.13.5 | [Revise](https://github.com/timholy/Revise.jl) | 3.12.3 |
+| [JLD2](https://github.com/JuliaIO/JLD2.jl) | 0.6.3 | [ShiftedArrays](https://github.com/JuliaArrays/ShiftedArrays.jl) | 2.0.0 |
+| [KernelDensity](https://github.com/JuliaStats/KernelDensity.jl) | 0.6.11 | [Sobol](https://github.com/stevengj/Sobol.jl) | 1.5.0 |
+| [LaTeXStrings](https://github.com/JuliaStrings/LaTeXStrings.jl) | 1.4.0 | [SpecialFunctions](https://github.com/JuliaMath/SpecialFunctions.jl) | 2.7.2 |
+| [LazyGrids](https://github.com/JuliaArrays/LazyGrids.jl) | 1.1.0 | [StatsBase](https://github.com/JuliaStats/StatsBase.jl) | 0.34.9 |
+| [LazyStack](https://github.com/mcabbott/LazyStack.jl) | 0.1.3 | [XLSX](https://github.com/JuliaData/XLSX.jl) | 0.12.0 |
+| [LinearAlgebra](https://docs.julialang.org/en/v1.12/stdlib/LinearAlgebra/) | 1.12.0 |  |  |
+
+The scripts also use the Julia standard libraries Dates (1.11.0), Pkg (1.12.0),
+Printf (1.11.0), Serialization (1.11.0), and Statistics (1.11.1).
+The [steady-state manifest](Manifest.toml) and
+[monetary-policy manifest](monetary_policy/Manifest.toml) record the full
+dependency trees, including indirect dependencies.
+
+### Hardware and execution time
+
+The steady-state and monetary-policy runtime estimates refer to a machine with an Intel Core Ultra 9 285K processor (3.70 GHz) and 192 GB RAM.
+
+| Run | Approximate execution time |
+|---|---:|
+| All steady-state results, main text and appendix (`--scope=all`), excluding the Sobol draws for Figures A1–A2 | 3 hours |
+| All monetary-policy results | 14 hours |
+
+The 2,000 steady-state Sobol draws for Figures A1–A2 take an estimated
+30 days when run sequentially (see the
+[Sobol guide](steady_state/GUIDE.md#sobol-guide)).
+
+Execution times vary with hardware. Initial package installation and data
+acquisition require additional time.
+
+### Random-number generation
+
+The scripts set the seeds automatically. The table below shows where each seed
+is assigned and how the corresponding simulation uses it.
+
+| Exercise | Seed assignment and use |
+|---|---|
+| Baseline, broad-target, Klenow–Willis, size-target, and CES steady states | [Baseline parameters](steady_state/baseline/parameters.jl) set `options["seed"]` to `1234`. The [baseline solver](steady_state/baseline/solve_model.jl) initializes a local `Xoshiro` generator from that option for each solve. |
+| Decreasing returns to scale (DRS), Colombia, and correlated-shock steady states | The [DRS](steady_state/drs/solve_model.jl), [Colombia](steady_state/colombia/solve_model.jl), and [correlated-shock](steady_state/correlated/solve_model.jl) solvers each initialize a local `Xoshiro` generator from `options["seed"]`, with a default of `1234`. |
+| Leptokurtic steady state | The [driver](steady_state/leptokurtic/main_steadystate_lepto.jl) sets `seed = 20240101`. The [solver](steady_state/leptokurtic/solve_model_lepto.jl) uses `MersenneTwister(seed)` for shock paths and `MersenneTwister(seed+1)` for initial prices (`20240102`). |
+| Steady-state Sobol draws | The [parameter file](steady_state/cluster/parameters.jl) sets `options["seed"]` to `1234`. The [draw routine](steady_state/cluster/sobol_common.jl) resets the seed for every parameter draw, and the [solver](steady_state/cluster/solve_model.jl) initializes its local `Xoshiro` generator from the same option. |
+| Monetary-policy exercises | The [configuration](monetary_policy/configurations.jl) sets `COMMON_SOLVER.seed` to `1234`. The [exercise runner](monetary_policy/run_exercise.jl) applies it with `Random.seed!(CFG.solver.seed)` before each solve. |
+
+The 2,000 Sobol parameter points are deterministic given the bounds, parameter order, and the number of points as specified in [Sobol settings](steady_state/cluster/sobol_set.jl).
+The [draw routine](steady_state/cluster/sobol_common.jl) constructs the sequence, so a given draw index selects the same point across
+jobs and subsets. 
+
+## Instructions for the Replicator
+
+Run commands from `All/`.
+
+**Steady state.** Supply the licensed Compustat extract described above,
+then run the following command in Stata:
+
+```stata
+do empirical_markup/run_empirical_markup.do
+```
+
+There are two ways to supply the markup vector to the Julia steady-state model:
+
+- **Use the Stata output.** Run the Stata script above with the licensed
+  Compustat extract. It writes the markup vector to
+  `empirical_markup/output/markup_data.csv`, replacing any previous version.
+  Then run `run_steady_state.jl`. Julia reads that CSV by default; the optional
+  `--markup=rebuilt` flag makes this choice explicit. Julia does not run Stata.
+- **Use an existing markup vector.** Skip Stata and run `run_steady_state.jl`
+  with `--markup-file=PATH` instead of `--markup=rebuilt`. Replace `PATH` with
+  the path to your CSV, which must have a single column named `markup_data`.
+
+Use markups from real data to reproduce the **published results**.
+The monetary-policy command and the Sobol command for Figures A1–A2
+run independently; neither needs Stata or the results from `run_steady_state.jl`.
+
+| Runner | Produces |
+|---|---|
+| `julia --project=. run_steady_state.jl --markup=rebuilt` | Steady-state model tables and figures in `output/steady_state/` |
+| `julia --project=. run_monetary_policy.jl` | All transition-model results: Figure 4 and Tables 8–9 in `output/monetary_policy/` |
+| `julia --project=. run_identification.jl` | Figures A1–A2 in `output/identification/` |
+
+For instructions on running a subset of Sobol draws, collecting and plotting the
+results, or using the optional bswift scripts, see the
+[Sobol guide](steady_state/GUIDE.md#sobol-guide).
+
+The standard scripts default to **`--scope=main`**. For steady-state appendix
+results, use `--scope=all` (main text and appendix) or `--scope=appendix`.
+[EXHIBIT_MAP.csv](EXHIBIT_MAP.csv) lists every exhibit and prose result, its generating script, and
+output location. 
+
+Guides: [steady state](steady_state/GUIDE.md),
+[monetary policy](monetary_policy/GUIDE.md), and
+[empirical markups](empirical_markup/GUIDE.md).
+
+## Outputs
+
+All paths are relative to `All/`. Final figures and tables, as well as and the two CSVs containing numerical results reported in the text of the paper are
+included under `output/` as the paper’s reference outputs; the scripts regenerate them with the same names.
+[EXHIBIT_MAP.csv](EXHIBIT_MAP.csv) gives every
+exhibit's exact filename and generating script. It also lists in-text-only
+statistics and gives calculations and source tables for derived text numbers.
+
+| Output | Location |
+|---|---|
+| Tables 1–7 and A1–A5 | `output/steady_state/tables/Table_*.tex` |
+| Figures 1–3 and A3–A4 | `output/steady_state/Figure_*` (PDF, except Figure 2: PNG) |
+| Baseline prose statistics | [Baseline_Prose_Results.csv](output/steady_state/Baseline_Prose_Results.csv) |
+| Colombia prose statistic | [Colombia_Prose_Results.csv](output/steady_state/Colombia_Prose_Results.csv) |
+| Tables 8–9, including monetary-policy statistics quoted in the text | [Table 8](output/monetary_policy/Table_8_Monetary_Nonneutrality.tex), [Table 9](output/monetary_policy/Table_9_Monetary_Nonneutrality_Calvo.tex) |
+| Figure 4 | `output/monetary_policy/IRF_Model1A_factor3_T40_2026.png` |
+| Figures A1–A2 (seven panels) | `output/identification/*_p2575.png` |
+| Firm-year markups from the last Stata run | `empirical_markup/output/markup_data.csv` |
+
+The baseline CSV stores adjustment costs/revenue, annual growth dispersion,
+mean model markup, and the monthly price-regression decomposition; the Colombia
+CSV stores the average size of price changes.
+
+
+## References
+
+- S&P Global Market Intelligence. *Compustat North America: Fundamentals
+  Quarterly*. Wharton Research Data Services,
+  [dataset query](https://wrds-www.wharton.upenn.edu/pages/get-data/compustat-capital-iq-standard-poors/compustat/north-america-daily/fundamentals-quarterly/).
+- De Loecker, Jan, Jan Eeckhout, and Gabriel Unger. 2020. “The Rise of Market
+  Power and the Macroeconomic Implications.” *Quarterly Journal of Economics*
+  135(2): 561–644. [doi:10.1093/qje/qjz041](https://doi.org/10.1093/qje/qjz041).
+  Data: *Replication Data for: “The Rise of Market Power and the Macroeconomic
+  Implications”*. Harvard Dataverse, V1.1 (2020).
+  [doi:10.7910/DVN/5GH8XO](https://doi.org/10.7910/DVN/5GH8XO);
+  [RMP_DLEU.zip](https://dataverse.harvard.edu/api/access/datafile/3733286).
+
+- Baley, Isaac, and Andrés Blanco. 2019. “Firm Uncertainty Cycles and the
+  Propagation of Nominal Shocks.” *American Economic Journal: Macroeconomics*
+  11(1): 276–337. [doi:10.1257/mac.20170402](https://doi.org/10.1257/mac.20170402).
+  Replication data, version 1: American Economic Association (publisher),
+  openICPSR (distributor). [doi:10.3886/E231534V1](https://doi.org/10.3886/E231534V1).
+
+- Foster, Lucia, John Haltiwanger, and Chad Syverson (FHS). 2008.
+  “Reallocation, Firm Turnover, and Efficiency: Selection on Productivity or
+  Profitability?” *American Economic Review* 98(1): 394–425.
+  [doi:10.1257/aer.98.1.394](https://doi.org/10.1257/aer.98.1.394).
+  U.S. firm-dynamics moments.
+- Vavra, Joseph. 2014. “Inflation Dynamics and Time-Varying Volatility: New
+  Evidence and an Ss Interpretation.” *Quarterly Journal of Economics*
+  129(1): 215–258. [doi:10.1093/qje/qjt027](https://doi.org/10.1093/qje/qjt027).
+  U.S. pricing moments.
+- Davis, Steven J., John Haltiwanger, Ron Jarmin, and Javier Miranda. 2006.
+  “Volatility and Dispersion in Business Growth Rates: Publicly Traded versus
+  Privately Held Firms.” *NBER Macroeconomics Annual* 21: 107–180.
+  [Published chapter](https://www.nber.org/system/files/chapters/c11178/c11178.pdf).
+  Firm growth dispersion.
+- Eslava, Marcela, John Haltiwanger, Adriana Kugler, and Maurice Kugler. 2013.
+  “Trade and Market Selection: Evidence from Manufacturing Plants in Colombia.”
+  *Review of Economic Dynamics* 16(1): 135–158.
+  [doi:10.1016/j.red.2012.10.009](https://doi.org/10.1016/j.red.2012.10.009).
+  Colombian comparison moments.
+- Eslava, Marcela, John Haltiwanger, and Nicolas Urdaneta. 2024. “The Size and
+  Life-Cycle Growth of Plants: The Role of Productivity, Demand, and Wedges.”
+  *Review of Economic Studies* 91(1): 259–300.
+  [doi:10.1093/restud/rdad029](https://doi.org/10.1093/restud/rdad029).
+  Colombian calibration moments.
+- Julio, Juan Manuel, Héctor Manuel Zárate, and Manuel Darío Hernández. 2011.
+  “Rigideces de precios al consumidor en Colombia.” In *Formación de precios
+  y salarios en Colombia*, vol. I, chapter 4: 103–151. Banco de la República.
+  [Chapter and download](https://repositorio.banrep.gov.co/handle/20.500.12134/348).
+  Colombian price-adjustment evidence.
+# ----
+# code de sortie : 0
+# durée (s)      : 9

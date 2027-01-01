@@ -1,0 +1,37 @@
+Replication scope: main text only
+All current monetary-policy exercises contribute to main-text Figure 4 and Tables 8--9.
+Started Baseline at 06:00:21
+Solving steady state: Baseline
+Solving monetary-policy transition: Baseline
+Baseline: impact=0.74932674, half-life=2.88424732, CIR=3.07516659
+Finished Baseline in 31116.4 seconds
+Started Broad Moments at 14:38:57
+Solving steady state: Broad Moments
+Solving monetary-policy transition: Broad Moments
+Broad Moments: impact=0.68843845, half-life=3.33573279, CIR=3.15162782
+Finished Broad Moments in 28948.5 seconds
+Started KW1 Broad at 22:41:26
+Solving steady state: KW1 Broad
+Solving monetary-policy transition: KW1 Broad
+KW1 Broad: impact=0.63813672, half-life=2.35801600, CIR=2.04321013
+Finished KW1 Broad in 838.7 seconds
+Started CES at 22:55:25
+Solving steady state: CES
+Solving monetary-policy transition: CES
+CES: impact=0.64786447, half-life=1.94958542, CIR=2.17694026
+Finished CES in 18463.6 seconds
+Started Calvo 2 at 04:03:08
+Solving steady state: Calvo 2
+Solving monetary-policy transition: Calvo 2
+Calvo 2: impact=0.95714751, half-life=7.49879903, CIR=9.71801543
+Finished Calvo 2 in 5387.3 seconds
+Started Calvo 3 at 05:32:56
+Solving steady state: Calvo 3
+Solving monetary-policy transition: Calvo 3
+Calvo 3: impact=0.97044340, half-life=16.06658862, CIR=20.02584451
+Finished Calvo 3 in 30599.8 seconds
+Generated: /work/output/monetary_policy/IRF_Model1A_factor3_T40_2026.png
+Generated: /work/output/monetary_policy/Table_8_Monetary_Nonneutrality.tex
+Generated: /work/output/monetary_policy/Table_9_Monetary_Nonneutrality_Calvo.tex
+Monetary-policy replication completed in 115359.1 seconds.
+Draft outputs: /work/output/monetary_policy

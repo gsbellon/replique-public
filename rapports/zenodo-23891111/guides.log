@@ -1,0 +1,123 @@
+# commande : ssh sd-92569 cd ~/work/z23891111/zip/Replication_Package/All && cat monetary_policy/GUIDE.md run_monetary_policy.jl replication_scope.jl && grep -n "Table_8\|Table_9\|IRF_Model\|monetary" EXHIBIT_MAP.csv
+# début    : 2026-12-31T04:01:08Z
+# ----
+# Monetary-policy guide
+
+From `All/`, run:
+
+```text
+julia --project=. run_monetary_policy.jl
+```
+
+This solves all transition models and produces Figure 4 and Tables 8–9 in
+`output/monetary_policy/`.
+
+## Random-number generation
+
+`COMMON_SOLVER.seed = 1234` in `configurations.jl` controls the seed for all
+transition exercises. `run_exercise.jl` calls `Random.seed!(CFG.solver.seed)`
+before constructing the grid and solving each exercise. The root runner
+does this automatically in each exercise's Julia process.
+
+To change the seed, edit `seed` in `COMMON_SOLVER`; keep `1234` when
+reproducing the paper, together with the specified Julia version and pinned
+dependencies.
+module MonetaryPolicyReplication
+
+using Dates
+using Pkg
+using Printf
+
+# Default: "main" (main text only); "all" is also accepted.
+# All current monetary-policy exercises are needed for main-text results.
+# A command-line --scope=all or --scope=main overrides this setting.
+const REPLICATION_SCOPE = "main"
+
+const PACKAGE_DIR = joinpath(@__DIR__, "monetary_policy")
+const OUTPUT_DIR = abspath(get(ENV, "MONETARY_POLICY_OUTPUT_DIR",
+                              joinpath(@__DIR__, "output", "monetary_policy")))
+
+include(joinpath(PACKAGE_DIR, "configurations.jl"))
+using .MonetaryPolicyConfigurations
+include(joinpath(@__DIR__, "replication_scope.jl"))
+using .ReplicationScope
+
+function julia_process(script, workdir, args=String[])
+    command = Cmd(vcat(Base.julia_cmd().exec,
+                       ["--project=$(PACKAGE_DIR)", "--threads=auto", script], args))
+    return addenv(command, "MONETARY_POLICY_WORK_DIR" => workdir,
+                          "MONETARY_POLICY_OUTPUT_DIR" => OUTPUT_DIR)
+end
+
+function run_monetary_policy()
+    if "--help" in ARGS
+        println("""
+        Reproduce Figure 4 and Tables 8--9:
+          julia --project=. run_monetary_policy.jl [--scope=all|main]
+
+        main: main text only (default); all: main text and appendix.
+        All current exercises contribute to the main text, so both scopes
+        reproduce Figure 4 and Tables 8--9 and run the same six exercises.
+        Edit REPLICATION_SCOPE in this script to change the default.
+        Optional: --exercise=NAME (repeat to select several exercises).
+        Names: $(join(sort(collect(keys(EXERCISES))), ", ")).
+        Only complete draft figures/tables are written. Other results print
+        to the terminal; numerical working files are temporary.
+        """)
+        return
+    end
+    all(arg -> startswith(arg, "--exercise=") || startswith(arg, "--scope="), ARGS) ||
+        error("Supported options: --help, --scope=all|main, and --exercise=NAME.")
+    scope = replication_scope(ARGS; default=REPLICATION_SCOPE)
+    requested = [split(arg, "="; limit=2)[2] for arg in ARGS if startswith(arg, "--exercise=")]
+    exercises = isempty(requested) ? vcat(MENU_EXERCISES, CALVO_EXERCISES) : unique(requested)
+    for name in exercises
+        haskey(EXERCISES, name) || error("Unknown exercise '$name'.")
+    end
+
+    println("Replication scope: ", scope == "all" ? "main text and appendix" : "main text only")
+    println("All current monetary-policy exercises contribute to main-text Figure 4 and Tables 8--9.")
+    Pkg.activate(PACKAGE_DIR)
+    get(ENV, "SKIP_INSTANTIATE", "0") == "1" || Pkg.instantiate()
+    mkpath(OUTPUT_DIR)
+    started = time()
+    mktempdir() do workdir
+        for name in exercises
+            println("Started $(EXERCISES[name].label) at $(Dates.format(now(), "HH:MM:SS"))")
+            flush(stdout)
+            elapsed = @elapsed run(julia_process(
+                joinpath(PACKAGE_DIR, "run_exercise.jl"), workdir, [name]))
+            @printf("Finished %s in %.1f seconds\n", EXERCISES[name].label, elapsed)
+            flush(stdout)
+        end
+        run(julia_process(joinpath(PACKAGE_DIR, "build_monetary_policy_outputs.jl"), workdir))
+    end
+    @printf("Monetary-policy replication completed in %.1f seconds.\n", time() - started)
+    println("Draft outputs: ", OUTPUT_DIR)
+end
+
+end
+
+MonetaryPolicyReplication.run_monetary_policy()
+module ReplicationScope
+
+export replication_scope
+
+# The main runners pass the selected scope to their worker processes via ENV.
+function replication_scope(args=String[]; default=get(ENV, "REPLICATION_SCOPE", "all"), allow_appendix=false)
+    choices = allow_appendix ? ("all", "main", "appendix") : ("all", "main")
+    usage = join(["--scope=$choice" for choice in choices], ", ")
+    options = filter(arg -> startswith(arg, "--scope="), args)
+    length(options) <= 1 || error("Pass --scope only once. Choose $usage.")
+    scope = isempty(options) ? default : split(only(options), "="; limit=2)[2]
+    scope in choices || error("Unknown replication scope '$scope'. Choose $usage.")
+    return scope
+end
+
+end
+9:Table 8,run_monetary_policy.jl,monetary_policy/run_exercise.jl;monetary_policy/build_monetary_policy_outputs.jl,output/monetary_policy/Table_8_Monetary_Nonneutrality.tex
+10:Table 9,run_monetary_policy.jl,monetary_policy/run_exercise.jl;monetary_policy/build_monetary_policy_outputs.jl,output/monetary_policy/Table_9_Monetary_Nonneutrality_Calvo.tex
+19:Figure 4,run_monetary_policy.jl,monetary_policy/build_monetary_policy_outputs.jl,output/monetary_policy/IRF_Model1A_factor3_T40_2026.png
+# ----
+# code de sortie : 0
+# durée (s)      : 0

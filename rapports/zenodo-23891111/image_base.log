@@ -1,0 +1,16 @@
+# commande : ssh sd-92569 podman pull docker.io/library/julia:1.12.2 && podman image inspect --format "{{.Digest}} {{.Id}} {{index .RepoTags 0}}" docker.io/library/julia:1.12.2
+# début    : 2026-12-31T04:01:19Z
+# ----
+Trying to pull docker.io/library/julia:1.12.2...
+Getting image source signatures
+Copying blob sha256:14c8a474a2ebe4de0ffe9347791343708e7a9280edfab035d9d47ec5445b6445
+Copying blob sha256:e987787d89376a395d6f5283856c66ba5bf585a63dbe12c8abd8503a03c31fef
+Copying blob sha256:cfef7656fab117dd116e632a4a6ddb25db99780115cdd963e1968920751c2f94
+Copying blob sha256:1733a4cd59540b3470ff7a90963bcdea5b543279dd6bdaf022d7883fdad221e5
+Copying config sha256:92dd7292e224db22bfc83fd90a2884afd1cd3401f978834f86cefbf8eaea6c60
+Writing manifest to image destination
+92dd7292e224db22bfc83fd90a2884afd1cd3401f978834f86cefbf8eaea6c60
+sha256:2439560d508d999ab9359984994c41347831a0b3c5857d960ef4670348b0d5e2 92dd7292e224db22bfc83fd90a2884afd1cd3401f978834f86cefbf8eaea6c60 docker.io/library/julia:1.12.2
+# ----
+# code de sortie : 0
+# durée (s)      : 23

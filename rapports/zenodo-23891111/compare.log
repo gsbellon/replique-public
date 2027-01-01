@@ -1,0 +1,24 @@
+# commande : ssh sd-92569 cd ~/work/z23891111 && sh compare.sh
+# début    : 2027-01-01T20:00:26Z
+# ----
+total 36
+-rw-r--r-- 1 replab replab 24980 Jan  1 15:02 IRF_Model1A_factor3_T40_2026.png
+-rw-r--r-- 1 replab replab   236 Jan  1 15:02 Table_8_Monetary_Nonneutrality.tex
+-rw-r--r-- 1 replab replab   196 Jan  1 15:02 Table_9_Monetary_Nonneutrality_Calvo.tex
+=== Table_8_Monetary_Nonneutrality.tex
+cmp code 0
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+compare_txt code 0
+=== Table_9_Monetary_Nonneutrality_Calvo.tex
+cmp code 0
+représentations différentes d'un même nombre, hors différences : 0 ligne(s)
+RESULTAT: identique (atol=1e-09, rtol=1e-06)
+compare_txt code 0
+=== IRF_Model1A_factor3_T40_2026.png (hors verdict)
+d9de2dbcaf668417a372b21480eb47296d7060a1ccd6f71fbfa3635d10e30448  zip/Replication_Package/All/output/monetary_policy/IRF_Model1A_factor3_T40_2026.png
+d9de2dbcaf668417a372b21480eb47296d7060a1ccd6f71fbfa3635d10e30448  run/output/monetary_policy/IRF_Model1A_factor3_T40_2026.png
+cmp code 0
+# ----
+# code de sortie : 0
+# durée (s)      : 0
