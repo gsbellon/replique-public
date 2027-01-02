@@ -1,0 +1,8 @@
+nmf_topic, n=113: original AMI 0.427, ARI 0.302; mapped AMI 0.347, ARI 0.197
+  Held-out mapping: 66/113 matches, 5 unmapped (kept in denominator)
+lda_topic, n=113: original AMI 0.517, ARI 0.405; mapped AMI 0.417, ARI 0.290
+  Held-out mapping: 70/113 matches, 5 unmapped (kept in denominator)
+BERTopic_mcs25, n=113: original AMI 0.011, ARI 0.003; mapped AMI 0.022, ARI 0.007
+BERTopic_mcs40, n=113: original AMI 0.011, ARI 0.003; mapped AMI 0.022, ARI 0.007
+BERTopic_mcs60 with noise, n=113: original AMI 0.034, ARI -0.004; mapped AMI 0.041, ARI -0.007
+BERTopic_mcs60 assigned only, n=50: original AMI 0.123, ARI 0.103; mapped AMI 0.124, ARI 0.092

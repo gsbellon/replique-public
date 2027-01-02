@@ -1,0 +1,76 @@
+# commande : ssh sd-92569 cd ~/work/z25888159/pkg && cat README.md requirements-results.txt docs/REPRODUCIBILITY_SCOPE.md
+# début    : 2027-01-02T04:02:08Z
+# ----
+# Protein-interaction network analysis of rare-variant evidence in autism spectrum disorder
+## Reproducibility materials — version 1.0
+Roman Solc, Hrdlicka Museum of Man, Faculty of Science, Charles University, Prague, Czech Republic. ORCID: 0000-0003-2322-6689.
+
+These materials accompany the secondary analysis described in the manuscript *Protein-interaction network analysis of rare-variant evidence in autism spectrum disorder: modest seed recovery and no support in primary external genetic comparisons*.
+
+**Scope:** 34 manuscript statistical result tables, aggregate figure-1 histogram counts, original analytical source scripts and portable scripts for verifying reported results and regenerating six figure displays. It deliberately does not redistribute third-party source files or restricted/detailed intermediate data. It does not provide complete independent raw-to-results reproduction.
+
+## Quick start (Linux, macOS, or WSL; Python 3.12)
+Unpack this archive and run from its root. The results-only route needs no network after dependencies are installed. Dependencies are obtained separately; none are included here.
+
+```bash
+python3 -B code/verify_package.py
+python3 -m venv ../ASD_results_venv
+source ../ASD_results_venv/bin/activate
+python -m pip install -r requirements-results.txt
+python -B code/verify_package.py
+python -B code/verify_results.py
+python -B code/regenerate_figures.py --out ../ASD_regenerated_figures
+```
+
+The package verifier checks the complete shipped file inventory (except the root manifest itself). Keep environments, outputs and Python caches outside the extracted release directory; unexpected files are rejected. The results verifier checks all 34 table hashes/dimensions and recounts selected manuscript-level claims (30 checks); this is not a new inference using original genetic, interaction or expression data. The figure script generates six PNG and SVG figure displays from the supplied data. Read `docs/REPRODUCIBILITY_SCOPE.md` before attempting further reproduction.
+
+## Contents
+- `results/`: S01–S34 with table index (dimensions, SHA-256) and explicit column-scope record. Six tables omit some source-linked details without changing any retained values, tests or classifications.
+- `figure_support/`: 35 histogram bins for each of the two frozen 10,000-permutation mean LOSO nulls, sufficient to draw Figure 1. No permutation-level or source-level data included.
+- `code/`: portable result validation, figure generation and manual source-file identity check. `code/historical/` provides the original 40 source scripts for methodological inspection, not a self-contained executable pipeline. The two identity policies in that directory describe permitted exact-member transport variants.
+- `inputs/source_acquisition.csv`: provider links, exact historical fingerprints, versions, acquisition/identity limitations; none of those inputs are included.
+- `docs/`: scope, attribution and recorded environment information. `licenses/`: component-specific terms for author-controlled code, results and documentation. No third-party data or software licenses are re-granted.
+
+## Optional input identity check
+Obtain the relevant inputs independently under their providers' terms and put them in a separate directory with canonical filenames. Then run:
+
+```bash
+python -B code/verify_local_inputs.py --inputs /path/to/authorized_inputs --report ../ASD_input_identity.json
+```
+
+This reports missing/rejected files and exact identity matches. Missing historic mapping files must remain missing; the current providers' replacement files are not treated as identical. A digest match does not establish access rights or analytical reproducibility. This command never downloads or substitutes data.
+
+## Citation and licenses
+For the persistent identifier and citation, use the DOI and version displayed in the Zenodo record accompanying this archive. The manuscript is a separate work. Consult the license scope and source attribution before using or redistributing these materials; neither this README nor any historical script authorizes redistribution of third-party resources. The component-specific terms take effect upon public release of these materials.
+numpy==2.3.5
+pandas==2.2.3
+matplotlib==3.10.8
+# Reproducibility scope
+
+## 1. Result-table and display reproduction
+The manuscript was prepared from frozen analyses. The present package provides 34 result CSVs. The table index and hashes refer to the actual included files; the column-scope record identifies six limited projections. Every retained field has the original value and order. The 70 histogram count rows are an additional aggregate display-only representation of two already computed 10,000-permutation null distributions (35 bins each); no new permutations or biological calculations were performed.
+ 
+The results-only scripts are separate from the historical analysis code. Thirty checks recount selected claims and verify all supplied tables. Figure 1 uses the exact historical histogram bin counts rather than distributing the null sequence itself. Figures 2, 3, 4 and supplementary Figure S1 use S04, S06, S13 and S24, respectively. Figure 5 recalculates Spearman correlations of the six percentile axes from S17, not the underlying raw axes; these reproduce the frozen matrix numerically. A preparation-stage run with Python 3.12.16 and the versions in `requirements-results.txt` passed 30/30 and generated all six PNGs with pixel equality to the archived figure images. A subsequent verification of a freshly unpacked candidate in a filesystem-isolated, network-syscall-denied Linux sandbox (same installed Python and library versions, no access to the original project files or source inputs) again passed 30/30 and reproduced all six archived PNGs pixel-for-pixel. The inventory checker was strengthened after an extra nested manifest escaped the previous checker; deliberate missing, modified, extra and symbolic-link file tests now fail as expected. Source-identity and transport logic was tested with synthetic fixtures only in that isolated run. Rendering in other environments can differ because of plotting libraries/fonts; check plotted values rather than requiring identical image bytes on other systems. These results-only tests do not independently verify the original statistical inference.
+
+## 2. Historical analyses and code
+The historical source tree contains 40 original, byte-preserved archived scripts: 21 analytical leaf scripts, 19 original drivers, transport/identity and publication scripts. No scientific parameters or historical script hashes were changed. Generic historical paths (including /mnt/data) and directory layouts are retained. The historical scripts can create source-derived or detailed result files when operated legitimately by a reader who has the necessary data; those files are not part of this package and may not be redistributed contrary to provider terms.
+
+The historical staged-leaf replay was previously executed on authorized local inputs under WSL. Recorded D3 and Run03–08 fingerprints matched the prior replay, with D4 and adaptive classifications assessed separately. The staged alternative used frozen intermediate analytical members and an expression-matrix fallback. Provider checks later established exact decompressed Nowakowski content and exact PGC GWAS member identity despite changed archive containers. V3.1 added a locally assembled compatibility route only for exact historical analytical mapping members and was tested synthetically. Physical assembly and a full public no-fallback execution with that route were not performed. Historical scripts are provided for inspection and possible authorized local work. No staged blobs, old composite archives, complete historical manifests, binaries or private fallback data are included. In particular, `code/historical/run_leaf_replay.py` is archived source; it requires omitted staged blobs and configuration and will not run as supplied, and its optional private fallback is not part of the results-only route. Do not run that launcher as a public reconstruction recipe.
+
+## 3. Source acquisition
+See `inputs/source_acquisition.csv` (22 records). All third-party inputs are excluded, even where an open license would permit sharing. The filename, byte count and SHA-256 describe the historical object, not proof it remains independently obtainable. Use provider sites and the cited publications; a candidate retrieval URL is informational, not guaranteed to match historical bytes. The local identity checker does no retrieval and never accepts a different file on the basis of its filename.
+
+Special exact identity cases:
+- PGC 2019 ASD: the original archive or the exact two specified members under a different wrapper; the physical standalone V3 identity check previously passed.
+- MAGMA EUR and NCBI37.3: exact historic analytical members only. Current synonym and gene-location files differ, and public reacquisition of the historical files is unresolved. A local compatibility container may be assembled only from legitimately acquired exact members (archived helper `build_mapping_containers.py`, tested synthetically previously); it is not the original archive.
+- Nowakowski expression: exact compressed bytes or the one pinned exact decompressed-content alternative, not arbitrary substitution. 
+- STRING P700 HGNC network is a historical derived file, not a provider download, and exact independent rebuild is unverified.
+- Exact HGNC/Complex Portal/Reactome snapshots are not guaranteed by release labels alone; source file IDs/hashes and date evidence are distinguished in the register. Tan's inherited gnomAD constraint subrelease is not established.
+
+The recorded historical scientific environment and figure environment are archival references, not a promise that an entire historical dependency stack can be installed from current repositories. The separate results-only requirements are the versions used for the preparation checks; local packages and software retain their own licenses. For historical analyses, imports also identify numba, networkx, SciPy, openpyxl and standard-library modules; MAGMA v1.10 (Linux static) is external. No dependency binaries are included.
+
+## 4. Limits and access
+No third-party source data, source-specific detailed derived tables, frozen input weights, gene-level GWAS or MAGMA data, complete memberships, raw/derived expression matrices or historical mapping files are distributed. Source references and legitimate access routes are documented. Neither the availability of the sources nor the included code and aggregate statistics guarantee complete independent source-to-results reconstruction. Requests for unavailable historical inputs should be directed to the source owners; no assurance of redistribution or sharing on request is made.
+# ----
+# code de sortie : 0
+# durée (s)      : 0

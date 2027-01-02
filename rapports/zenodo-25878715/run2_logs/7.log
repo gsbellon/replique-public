@@ -1,0 +1,5 @@
+NMF changes after maximum-overlap alignment: 742/5566 (13.3%).
+AMI across the two NMF partitions on assigned entries: 0.8319
+Spaced NMF ID to baseline ID: {0: 0, 1: 1, 2: 6, 3: 11, 4: 9, 5: 5, 6: 14, 7: 7, 8: 8, 9: 4, 10: 2, 11: 19, 12: 12, 13: 13, 14: 3, 15: 15, 16: 16, 17: 18, 18: 10, 19: 17}
+spaced_topic, n=113: original AMI 0.440, ARI 0.301; mapped AMI 0.348, ARI 0.191
+spaced_lda, n=113: original AMI 0.487, ARI 0.389; mapped AMI 0.359, ARI 0.264

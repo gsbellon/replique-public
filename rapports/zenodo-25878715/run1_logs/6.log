@@ -1,0 +1,7 @@
+201 blind annotations across 11 registers
+dictionary: 136/201 (67.7%), kappa 0.624569
+nmf: 131/201 (65.2%), kappa 0.597252
+NMF minus dictionary: -2.5 percentage points, paired entry bootstrap 95% CI [-10.4, +5.5]
+Logistic regression: pooled kira, kole_azat into kucuk_sinif
+stratified: 154/201 (76.6%), macro-F1 0.689
+grouped: 104/201 (51.7%), macro-F1 0.382

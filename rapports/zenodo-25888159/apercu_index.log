@@ -1,0 +1,13 @@
+# commande : ssh sd-92569 cd ~/work/z25888159/pkg && head -4 results/table_index.csv && head -3 manifest.csv
+# début    : 2027-01-02T04:02:31Z
+# ----
+table,file,rows,columns,sha256,projection
+S01,S01_Table_global_LOSO.csv,4,10,aa2a9addf0359b5cfcd36e51e0e238011d47922c50dabdb0773075ccb04a56e5,Frozen statistical result table
+S02,S02_Table_functional_recount.csv,9,4,78733154b1d5b97cd3dbfec68581a99e9fe7898a26c89e152a098470117bcfc3,Frozen statistical result table
+S03,S03_B3C_crossnetwork_functional_replication.csv,5006,24,0c2bfc9f65ef67d20e85cc7011ab1a9126c9d6d61c4b2ba1ec15643b906196e4,Frozen statistical result table
+path,bytes,sha256,license_scope
+README.md,4206,5d61ca58718545f2a1200ab0a20e8ce626d068b6de4bf8e2812ff987642e519f,CC_BY_4_0_AUTHOR_METADATA_DOCS_EXCEPT_THIRD_PARTY
+code/historical/01_rebuild_genetic_evidence.py,5900,f83e22c8674259873a8dc0df89e8ed5ae478386dac128b6bf190c1cde2e07315,MIT_AUTHOR_CODE
+# ----
+# code de sortie : 0
+# durée (s)      : 0

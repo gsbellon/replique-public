@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/work/linebreak_check.py", line 17, in <module>
+    import source_rules
+  File "/work/source_rules.py", line 10, in <module>
+    import fitz
+ModuleNotFoundError: No module named 'fitz'

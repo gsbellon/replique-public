@@ -1,0 +1,71 @@
+# commande : ssh sd-92569 cd ~/work/z25888159 && sh compare.sh
+# début    : 2027-01-02T06:00:16Z
+# ----
+== empreintes des tables contre table_index.csv
+tables identiques : 34 ; différentes : 0
+== logs du paquet
+--- logs/1.log
+PASS: 92 packaged files verified (excluding root manifest only).
+--- logs/2.log
+{
+  "scope": "Statistical-table integrity, selected manuscript-level recount and figure support; no raw data, no biological inference, no source-to-results replay",
+  "checks": {
+    "all_34_tables_hash_and_dimensions": true,
+    "total_rows_7441": true,
+    "functional_landscape_5006": true,
+    "tier1_family_27": true,
+    "tier2_family_173": true,
+    "pooled_BH_stringent_zero": true,
+    "robust_109_of_200": true,
+    "incremental_positive_both_186": true,
+    "added_tier2_25_tier1_zero": true,
+    "reporting_units_12": true,
+    "reporting_units_10_robust_8_postdriver": true,
+    "spatial_both_4": true,
+    "exploratory_3_none_robust": true,
+    "expression_eligible_1400": true,
+    "expression_107_107_105_4": true,
+    "expression_primary_context_8_7_9": true,
+    "185_profiles": true,
+    "six_axis_pareto_91_4": true,
+    "seven_axis_pareto_34_26_6": true,
+    "external_five_primary_negative": true,
+    "D_BH_three_only": true,
+    "LOSO_mean_values_agree_S01_S32": true,
+    "LOSO_shift_and_null_standardization": true,
+    "LOSO_reported_mean_p_agree": true,
+    "LOSO_posthoc_all_same_primary": true,
+    "degree_diagnostic_difference": true,
+    "C6_effective_dimension": true,
+    "C6_eigenvalues": true,
+    "figure1_HuRI_35_bins_10000": true,
+    "figure1_huMAP3_35_bins_10000": true
+  },
+  "passed": 30,
+  "total": 30,
+  "effective_dimension_recount": 3.6517075713988913
+}
+--- logs/3.log
+== verify_results.json : nombre de contrôles vrais / faux
+vrais : 30
+faux  : 0
+== figures
+total 1012
+-rw-r--r-- 1 replab replab 160119 Jan  2 05:03 Fig_cross_scale_concordance.png
+-rw-r--r-- 1 replab replab  13877 Jan  2 05:03 Fig_cross_scale_concordance.svg
+-rw-r--r-- 1 replab replab 139688 Jan  2 05:03 Fig_dimension_dependence.png
+-rw-r--r-- 1 replab replab  37528 Jan  2 05:03 Fig_dimension_dependence.svg
+-rw-r--r-- 1 replab replab  77256 Jan  2 05:03 Fig_global_LOSO.png
+-rw-r--r-- 1 replab replab  29951 Jan  2 05:03 Fig_global_LOSO.svg
+-rw-r--r-- 1 replab replab 160281 Jan  2 05:03 Fig_incremental_network_effect.png
+-rw-r--r-- 1 replab replab  40365 Jan  2 05:03 Fig_incremental_network_effect.svg
+-rw-r--r-- 1 replab replab 114576 Jan  2 05:03 Fig_primary_external_tests.png
+-rw-r--r-- 1 replab replab  12090 Jan  2 05:03 Fig_primary_external_tests.svg
+-rw-r--r-- 1 replab replab 208203 Jan  2 05:03 Fig_reporting_units.png
+-rw-r--r-- 1 replab replab  18778 Jan  2 05:03 Fig_reporting_units.svg
+png : 6 ; svg : 6
+== paquet inchangé
+pkg et run identiques
+# ----
+# code de sortie : 0
+# durée (s)      : 0

@@ -1,0 +1,5 @@
+Paired register bootstrap, 5000 replicates, seed 42
+nmf minus dictionary: +2.7 percentage points, 95% interval [-6.7, 10.6]
+gpt minus nmf: +9.7 percentage points, 95% interval [0.0, 20.6]
+claude minus nmf: +7.1 percentage points, 95% interval [-1.0, 16.8]
+claude minus gpt: -2.7 percentage points, 95% interval [-6.9, 2.7]

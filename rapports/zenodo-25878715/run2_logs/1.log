@@ -1,0 +1,51 @@
+Index minus introduction: {'3': -1, '19': 20, '90': 9} Arabic markers: 502
+Corpus: 5568 rows, 5566 assigned, 5116 dated and assigned
+Figure 3 group and T14: total rows and literal istiglal flags
+all (0, 4, 9, 16) 1248 13
+all (14,) 144 84
+dated (0, 4, 9, 16) 1232 13
+dated (14,) 140 81
+Folio metadata with an Arabic marker: 502
+  T03: 102/102
+  T07: 109/112
+  T14: 133/144
+Figure 3: 151/431 in 1680–1699 (register 90), 0/155 in 1700–1719 (register 138).
+Separate model reference, 201 entries. Logistic regression pools 3 rentals and 3 slavery entries.
+  dictionary_label: 136/201 (67.7%)
+  nmf_label: 131/201 (65.2%)
+  logistic_stratified: 154/201 (76.6%)
+  logistic_grouped: 104/201 (51.7%)
+Appendix E: changed labels between Sol and Astra: R011, R025, R026, R042, R109, R111
+Table 3: matches, percent agreement, kappa, macro-F1 over 12 classes (gpt = Sol)
+  astra: 84/113  74.3%  0.703  0.677
+  gpt: 78/113  69.0%  0.643  0.632
+  claude: 75/113  66.4%  0.616  0.636
+  nmf: 67/113  59.3%  0.531  0.472
+  dictionary: 64/113  56.6%  0.506  0.436
+Separate post hoc priority rules: hits, historian matches among hits, overall matches, kappa
+  kole_azat: (5, 5, 69, 0.557)
+  kira: (17, 1, 59, 0.464)
+Table 4: assigned, shared with expert, method only, expert only
+  expert: (26, 26, 0, 0)
+  nmf: (25, 17, 8, 9)
+  gpt: (30, 22, 8, 4)
+  astra: (29, 22, 7, 4)
+  claude: (29, 22, 7, 4)
+Sensitivity only, excluding four named leasebacks from transfer membership:
+{'expert': 26, 'nmf': 22, 'gpt': 26, 'astra': 25, 'claude': 25}
+Figure 3 topic rule applied to the 113 pilot rows: 20 shared with expert: 16
+Line breaks: 742/5566 changed aligned NMF topics, 31 dictionary changes.
+  Direct 4169, filled 946, missing 453.
+  Agreement with historian: dictionary 64/113, projected NMF 63/113.
+  Projected transfers 22, shared with historian 16.
+Table 5: selected, shared with historian, NMF only, historian only
+  baseline: (25, 17, 8, 9)
+  spaced: (22, 16, 6, 10)
+  exclude_four_leasebacks: (22, 17, 5, 9)
+  unit_l1: (30, 22, 8, 4)
+  four_topic_group: (20, 16, 4, 10)
+Held-out coherence: 11/12 NMF wins
+Space-preserving holdouts: NMF higher in 12/12, mean 0.611 vs. 0.507.
+Original means:
+  NMF: 0.598
+  LDA: 0.503

@@ -1,0 +1,193 @@
+# commande : ssh sd-92569 python3 -I -c "import zipfile,sys; z=zipfile.ZipFile(\"work/liste_zips_c2/25878715.zip\"); [print(\"#####\",n,chr(10)+z.read(n).decode()[:2200]) for n in (\"linebreak_check.py\",\"blind_scores.py\",\"plot_figures.py\")]; print(z.read(\"checksums.sha256\").decode()[:400])"
+# début    : 2027-01-01T22:01:55Z
+# ----
+##### linebreak_check.py 
+"""Verify the line-break sensitivity analysis on saved assignments or by full refit.
+
+python linebreak_check.py
+python linebreak_check.py --volumes ../volumes
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import linear_sum_assignment
+from sklearn.metrics import adjusted_mutual_info_score
+
+import source_rules
+from check import check
+from partition_scores import original_category, report_partition
+from rebuild import DATA, extract_volumes, verify_priority_rules
+from topic_refit import BODY_SHA256, refit
+
+
+def spaced_join(text):
+    text = re.sub(r"-\s*\n\s*", "", text)
+    text = re.sub(r"\s*\n\s*", " ", text)
+    return re.sub(r"[ \t]{3,}", "  ", text).strip()
+
+
+def recompute(folder, frozen):
+    """Repeat the baseline extraction, then alter only the line-joining rule."""
+    baseline = extract_volumes(folder)
+    bodies = baseline["Hüküm"].tolist()
+    digest = hashlib.sha256(json.dumps(bodies, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    check(digest, BODY_SHA256, "baseline body fingerprint")
+    verify_priority_rules(bodies)
+    old_join = source_rules.join_lines
+    try:
+        source_rules.join_lines = spaced_join
+        alternative = extract_volumes(folder)
+    finally:
+        source_rules.join_lines = old_join
+    if not baseline[["Dosya", "Varak No"]].equals(alternative[["Dosya", "Varak No"]]):
+        raise ValueError("Source identifiers or their order changed.")
+    dates = source_rules.extract_dates(alternative)
+    new_bodies = alternative["Hüküm"]
+    results = {
+        "body_changed": (new_bodies != baseline["Hüküm"]).astype(int),
+        "spaced_dictionary": new_bodies.map(source_rules.classify),
+        "spaced_date_kind": dates.tarih_kaynak.fillna("").map(
+            {"": "missing", "ileri-dolgu": "filled", "arapça": "direct", "rakam": "direct"}
+        ),
+        "spaced_ce_year": dates.miladi_yil.fillna(-1).astype(int),
+        "spaced_ah_year": dates.hicri_yil_dolgulu.fillna(-1).astype(int),
+        "spaced_topic": refit(new_bodies.tolist(), "nmf"),
+        "spaced_lda": refit(new_bodies.tolist(), "lda"),
+    }
+    for k
+##### blind_scores.py 
+"""Recalculate section 4.2 using the 201 blind language-model annotations.
+
+python blind_scores.py
+    Score stored labels, including the original out-of-fold predictions.
+python blind_scores.py /path/to/private_input.xlsx
+    Also refit both logistic regressions from text using topic_refit.py's
+    full-corpus input schema. Only the 201 entries are used in these fits.
+
+The dictionary and NMF use 12 codes. Logistic regression merges the two
+classes with fewer than five examples, yielding an 11-class task. Preserve
+the order of blind.csv for the random folds and the paired bootstrap.
+"""
+
+import argparse
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import cohen_kappa_score, f1_score
+from sklearn.model_selection import GroupKFold, StratifiedKFold, cross_val_predict
+from sklearn.pipeline import make_pipeline
+from threadpoolctl import threadpool_limits
+
+from topic_refit import REFERENCE, STOP, load_bodies, normalize
+
+
+# Frozen assignment of NMF components 0..19 to the shared legal categories.
+TOPIC_TO_CODE = [
+    "satis_hucceti", "ilam", "tereke", "kira", "satis_hucceti",
+    "tereke", "vasi", "aile", "muhasebe", "satis_hucceti",
+    "dava", "diger", "dava", "aile", "satis_hucceti",
+    "kole_azat", "satis_hucceti", "borc", "diger", "diger",
+]
+
+
+def read_labels():
+    frame = pd.read_csv(REFERENCE.with_name("blind.csv"))
+    if len(frame) != 201 or frame.source_row.nunique() != 201 or frame.isna().any().any():
+        raise ValueError("Expected 201 unique, fully labeled source rows.")
+    topics = pd.read_csv(REFERENCE).set_index("source_row").loc[frame.source_row, "nmf_topic"]
+    mapped = topics.map(dict(enumerate(TOPIC_TO_CODE)))
+    if not np.array_equal(mapped, frame.nmf_label):
+        raise ValueError("NMF labels do not match the original topic crosswalk.")
+    return frame
+
+
+def baselines(frame):
+    reference = frame.blind_label.to_numpy()
+    matches = {}
+    for method in ("dictionary", "nmf"):
+        predictions = frame[method + "_label"].to_numpy()
+        matches[method] = (predictions == reference).
+##### plot_figures.py 
+"""Rebuild the three manuscript figures from the archived, text-free CSV files.
+
+Run with Python 3.10+ and Matplotlib (tested with 3.10.6).
+Example: python plot_figures.py --data data --output figures
+"""
+import argparse
+import csv
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Rectangle
+
+
+ROOT = Path(__file__).resolve().parent
+WIDTH = 6.35 * 72  # points at the intended manuscript width
+INK = "#122B40"
+MUTED = "#426074"
+TEAL = "#005F67"
+OCHRE = "#9D451B"
+LINE = "#C5D3DA"
+SHADE = LinearSegmentedColormap.from_list(
+    "percentage", ["#EBF3F6", "#AED7DF", "#71B3C2", "#21667F", "#103653"])
+GROUPS = [
+    ("Four-topic group", (0, 4, 9, 16)),
+    ("Rentals and waqf transactions", (3, 8, 14)),
+    ("Adjudication", (1, 10, 12, 17)),
+    ("Judicial inspections", (11,)),
+    ("Inheritance and guardianship", (2, 5, 6)),
+    ("Family", (7, 13)),
+    ("Slavery", (15,)),
+    ("Administration and agency", (18, 19)),
+]
+
+
+def rows(folder, name):
+    with (folder / name).open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def page(height):
+    fig = plt.figure(figsize=(WIDTH / 72, height / 72), dpi=400, facecolor="white")
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, WIDTH), ylim=(height, 0))
+    ax.set_axis_off()
+    return fig, ax
+
+
+def label(ax, x, y, text, size=8, color=INK, bold=False, align="center"):
+    ax.text(x, y, text, color=color, ha=align, va="center", fontsize=size,
+            fontweight="bold" if bold else "normal", linespacing=1.07)
+
+
+def rule(ax, y, xmin=3, xmax=WIDTH - 3, color=LINE, lw=.5):
+    ax.plot([xmin, xmax], [y, y], color=color, lw=lw, solid_capstyle="butt")
+
+
+def cell(ax, x, y, w, h, value, digits, size):
+    face = SHADE(value / 100) if value else "#F6F8FA"
+    ax.add_patch(Rectangle((x + .28, y + .28), w - .56, h - .56, fc=face, ec="none"))
+    color = "white" if value >= 63 else INK
+    if not value:
+        color = "#536C7A" if digits else "#8095A2"
+    text = f"{value:.{digits}f}" if value else ("0.0" if digits else "·")
+  
+b030c403b5a53d4d200baee2f7a65cf09511c4c3fbe0a84406ba9dd955b29588  CITATION.cff
+66dee57fb058146019120300ed315bfbfabc5288ae50bad0659b95ec580040f4  README.md
+18d694374540282b1ad4396e796d34a474be062003f3e61bee8cf51a58c5497c  astra/README.md
+1c5206c4bd2c370e0b1e0d813cd3de93704ee53bf1a74a4008a8e6f610de9ff0  astra/checksums.sha256
+e8ee7a1fb3698bb03430c0d13a55014f03dd018b590f8c02f87a834287563bbd  astra/ex
+# ----
+# code de sortie : 0
+# durée (s)      : 0

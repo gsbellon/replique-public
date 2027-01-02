@@ -1,0 +1,51 @@
+# commande : ssh sd-92569 sh work/telecharge_extrait.sh
+# début    : 2027-01-01T22:02:33Z
+# ----
+curl: (22) The requested URL returned error: 429
+1e56cc243e37fc21adebd9dfad1afd46  pkg.zip
+code extraction : 0
+-rw-rw-r-- 1 replab replab    806 Jan  1 23:02 ./astra/checksums.sha256
+-rw-rw-r-- 1 replab replab   7348 Jan  1 23:02 ./astra/explanations-tr.json
+-rw-rw-r-- 1 replab replab  10922 Jan  1 23:02 ./astra/pilot.csv
+-rw-rw-r-- 1 replab replab   1971 Jan  1 23:02 ./astra/pilot_prompt.md
+-rw-rw-r-- 1 replab replab   3501 Jan  1 23:02 ./astra/predictions-1.json
+-rw-rw-r-- 1 replab replab   3345 Jan  1 23:02 ./astra/predictions-2.json
+-rw-rw-r-- 1 replab replab   3965 Jan  1 23:02 ./astra/README.md
+-rw-rw-r-- 1 replab replab   2086 Jan  1 23:02 ./astra/reasons_prompt.md
+-rw-rw-r-- 1 replab replab   6425 Jan  1 23:02 ./astra/rescore.py
+-rw-rw-r-- 1 replab replab   7707 Jan  1 23:02 ./astra/results.json
+-rw-rw-r-- 1 replab replab  11641 Jan  1 23:02 ./astra/run.json
+-rw-rw-r-- 1 replab replab   4936 Jan  1 23:02 ./blind_scores.py
+-rw-rw-r-- 1 replab replab  23424 Jan  1 23:02 ./check.py
+-rw-rw-r-- 1 replab replab   3484 Jan  1 23:02 ./checksums.sha256
+-rw-rw-r-- 1 replab replab    512 Jan  1 23:02 ./CITATION.cff
+-rw-rw-r-- 1 replab replab   8769 Jan  1 23:02 ./coherence_refit.py
+-rw-rw-r-- 1 replab replab   9735 Jan  1 23:02 ./data/blind.csv
+-rw-rw-r-- 1 replab replab   1795 Jan  1 23:02 ./data/coherence.csv
+-rw-rw-r-- 1 replab replab   1134 Jan  1 23:02 ./data/coherence_spaced.csv
+-rw-rw-r-- 1 replab replab 266563 Jan  1 23:02 ./data/component_scale.csv
+-rw-rw-r-- 1 replab replab   1495 Jan  1 23:02 ./data/crosswalk.csv
+-rw-rw-r-- 1 replab replab    527 Jan  1 23:02 ./data/edition_counts.csv
+-rw-rw-r-- 1 replab replab 235514 Jan  1 23:02 ./data/entry_index.csv
+-rw-rw-r-- 1 replab replab    133 Jan  1 23:02 ./data/grid.csv
+-rw-rw-r-- 1 replab replab 214362 Jan  1 23:02 ./data/linebreak_targets.csv
+-rw-rw-r-- 1 replab replab  10922 Jan  1 23:02 ./data/pilot.csv
+-rw-rw-r-- 1 replab replab  53542 Jan  1 23:02 ./data/refit_targets.csv
+-rw-rw-r-- 1 replab replab    973 Jan  1 23:02 ./data/sources.csv
+-rw-rw-r-- 1 replab replab   6025 Jan  1 23:02 ./data/top_terms.csv
+-rw-rw-r-- 1 replab replab   6537 Jan  1 23:02 ./data/transfer_notes.csv
+-rw-rw-r-- 1 replab replab   4668 Jan  1 23:02 ./extended_checks.py
+-rw-rw-r-- 1 replab replab   4625 Jan  1 23:02 ./linebreak_check.py
+-rw-rw-r-- 1 replab replab   4622 Jan  1 23:02 ./partition_scores.py
+-rw-rw-r-- 1 replab replab   1971 Jan  1 23:02 ./pilot_prompt.md
+-rw-rw-r-- 1 replab replab   9934 Jan  1 23:02 ./plot_figures.py
+-rw-rw-r-- 1 replab replab  14497 Jan  1 23:02 ./README.md
+-rw-rw-r-- 1 replab replab   4241 Jan  1 23:02 ./rebuild.py
+-rw-rw-r-- 1 replab replab    197 Jan  1 23:02 ./refit_requirements.txt
+-rw-rw-r-- 1 replab replab   2753 Jan  1 23:02 ./register_intervals.py
+-rw-rw-r-- 1 replab replab  18539 Jan  1 23:02 ./source_rules.py
+-rw-rw-r-- 1 replab replab   3174 Jan  1 23:02 ./topic_quality.py
+-rw-rw-r-- 1 replab replab   6877 Jan  1 23:02 ./topic_refit.py
+# ----
+# code de sortie : 0
+# durée (s)      : 21

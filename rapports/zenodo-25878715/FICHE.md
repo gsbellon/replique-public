@@ -1,0 +1,5 @@
+Titre : Topic discovery and historical counts in the Eyüp court registers — replication code and derived data (Zenodo 25878715, version 19.0.0 ; `fiche_zenodo.json`)
+Créateurs : Şahin, Baha Mücahid — Istanbul University — ORCID 0000-0002-2832-2701 ; Söylemez, Mücahit — Istanbul University — ORCID 0009-0009-0059-616X
+Article lié : aucun lien dans la fiche (manuscrit non désigné par un DOI de revue)
+Sujet : Du code Python vérifie et rescore, sur 5 568 entrées de douze registres de tribunal d'Eyüp, des classifications de modèles (dont des prédictions figées) face à un codage d'historien, avec modèles thématiques et intervalles bootstrap. La question de recherche, d'après le titre : la découverte de thèmes et les décomptes historiques dans ces registres.
+Résultat : reproduit (proposé), portée paquet, couverture contrôles internes : neuf commandes du README sortent avec le code 0, `astra/results.json` est régénéré identique au livré et les valeurs annoncées sont retrouvées dans les sorties ; les volumes PDF ne sont pas exécutés (`RAPPORT.md`, `compare.log`).

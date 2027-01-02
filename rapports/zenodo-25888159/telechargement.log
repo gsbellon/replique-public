@@ -1,0 +1,102 @@
+# commande : ssh sd-92569 rm -rf ~/work/z25888159 && mkdir -p ~/work/z25888159/pkg && cd ~/work/z25888159 && curl -sS -f --retry 5 --retry-delay 10 -m 300 -o a.zip https://zenodo.org/api/records/25888159/files/ASD_reproducibility_v1.0.zip/content && md5sum a.zip && python3 -I -c "import zipfile; zipfile.ZipFile(\"a.zip\").extractall(\"pkg\")" && cd pkg && find . -type f | sort | head -150
+# début    : 2027-01-02T04:01:45Z
+# ----
+curl: (22) The requested URL returned error: 429
+curl: (22) The requested URL returned error: 429
+a57599764c49cd39cd567b215a1cfe22  a.zip
+./code/historical/01_rebuild_genetic_evidence.py
+./code/historical/02_rebuild_primary_networks.py
+./code/historical/03_prepare_bod19.py
+./code/historical/04_null_worker.py
+./code/historical/05_combine_10000.py
+./code/historical/06_refine_nodes_worker.py
+./code/historical/07_adaptive_combine.py
+./code/historical/08_node_robustness.py
+./code/historical/09_modules.py
+./code/historical/10_finalize.py
+./code/historical/B2_build_universe_and_communities.py
+./code/historical/B2_freeze_annotations.py
+./code/historical/B3C_analysis.py
+./code/historical/B4C_analysis.py
+./code/historical/B5C_analysis.py
+./code/historical/B7C_analysis.py
+./code/historical/B8C_analysis.py
+./code/historical/B8C_context_build.py
+./code/historical/B9C_analysis.py
+./code/historical/C5_analysis.py
+./code/historical/C6_analysis.py
+./code/historical/computational_input_route/assemble_replay_inputs.py
+./code/historical/computational_input_route/build_mapping_containers.py
+./code/historical/computational_input_route/d3_input_identity.py
+./code/historical/computational_input_route/gwas_member_policy.json
+./code/historical/computational_input_route/mapping_member_policy.json
+./code/historical/computational_input_route/original_driver_templates/ASD_D3_replay.py
+./code/historical/computational_input_route/original_driver_templates/ASD_P03_run03.py
+./code/historical/computational_input_route/original_driver_templates/ASD_P03_run04.py
+./code/historical/computational_input_route/original_driver_templates/ASD_P03_run05.py
+./code/historical/computational_input_route/original_driver_templates/ASD_P03_run06.py
+./code/historical/computational_input_route/original_driver_templates/ASD_P03_run07.py
+./code/historical/computational_input_route/original_driver_templates/ASD_P03_run08.py
+./code/historical/computational_input_route/original_driver_templates/portable_replay_FIXED.py
+./code/historical/computational_input_route/prepare_candidate_launcher.py
+./code/historical/input_content_identity.py
+./code/historical/manuscript_reproduction/generate_figures.py
+./code/historical/manuscript_reproduction/generate_final_expression_tables.py
+./code/historical/manuscript_reproduction/generate_manuscript_tables.py
+./code/historical/manuscript_reproduction/run_manuscript_outputs.py
+./code/historical/manuscript_reproduction/verify_publication_results.py
+./code/historical/run_leaf_replay.py
+./code/regenerate_figures.py
+./code/verify_local_inputs.py
+./code/verify_package.py
+./code/verify_results.py
+./docs/historical_figure_environment.txt
+./docs/historical_scientific_environment.txt
+./docs/REPRODUCIBILITY_SCOPE.md
+./docs/SOURCE_ATTRIBUTIONS.md
+./figure_support/figure1_histogram_bins.csv
+./inputs/source_acquisition.csv
+./licenses/LICENSE_SCOPE.md
+./licenses/MIT_AUTHOR_CODE.txt
+./manifest.csv
+./README.md
+./requirements-results.txt
+./results/column_scope.csv
+./results/S01_Table_global_LOSO.csv
+./results/S02_Table_functional_recount.csv
+./results/S03_B3C_crossnetwork_functional_replication.csv
+./results/S04_Table_1_reporting_units_integrated.csv
+./results/S05_B9C_crossnetwork_program_robustness.csv
+./results/S06_B7C_supported_programs.csv
+./results/S07_B9C_Tier1_reporting_unit_postdriver_recalibration.csv
+./results/S08_B5C_Tier1_crossnetwork_spatial_annotation.csv
+./results/S09_B6C_prespecified_crossnetwork_node_candidates.csv
+./results/S10_Table_S_B8_all_context_tests.csv
+./results/S11_Table_S_B8_context_family_summary.csv
+./results/S12_Table_S_B8_implementation_sensitive_tests.csv
+./results/S13_Table_3_cross_network_concordance.csv
+./results/S14_C3_concordance_summary.csv
+./results/S15_C4_concordance_summary.csv
+./results/S16_C5_crossnetwork_pair_concordance.csv
+./results/S17_Table_S_C6_profiles_primary_expression_185.csv
+./results/S18_C6_dependence_summary.csv
+./results/S19_C6_profile_stability_summary.csv
+./results/S20_Table_S_C6_7D_profiles_primary_expression_34.csv
+./results/S21_Table_S_C6_expression_dimension_comparison.csv
+./results/S22_Table_S_C6_7D_spearman_primary_expression.csv
+./results/S23_Table_S_C6_7D_spearman_historical_expression.csv
+./results/S24_Table_2_primary_external_tests.csv
+./results/S25_C8_primary_model.csv
+./results/S26_C8_secondary_endpoint_results.csv
+./results/S27_C8_sensitivity_results.csv
+./results/S28_C9_global_test.csv
+./results/S29_D7_reporting_unit_summary.csv
+./results/S30_D8_H_D1_gene_sensitivity.csv
+./results/S31_D8_program_sensitivity.csv
+./results/S32_LOSO_mean_null_effect_summary.csv
+./results/S33_LOSO_fixed_model_seed_subsets.csv
+./results/S34_LOSO_degree_only_diagnostic.csv
+./results/table_index.csv
+# ----
+# code de sortie : 0
+# durée (s)      : 20

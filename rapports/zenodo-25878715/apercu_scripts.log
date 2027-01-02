@@ -1,0 +1,99 @@
+# commande : ssh sd-92569 python3 -I -c "import zipfile,sys; z=zipfile.ZipFile(\"work/liste_zips_c2/25878715.zip\"); print(z.read(\"refit_requirements.txt\").decode()); [print(\"#####\",n,chr(10)+z.read(n).decode()[:1500]) for n in (\"register_intervals.py\",\"partition_scores.py\")]"
+# début    : 2027-01-01T22:01:35Z
+# ----
+# Tested under CPython 3.13.9 on Windows, x86-64.
+numpy==2.3.5
+openpyxl==3.1.5
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.16.3
+threadpoolctl==3.5.0
+PyMuPDF==1.28.0
+gensim==4.4.0
+matplotlib==3.10.6
+
+##### register_intervals.py 
+"""Reproduce the paired, register-clustered intervals for the 113-entry pilot.
+
+Run with Python and NumPy. The fixed pilot predictions are read from data/pilot.csv.
+The estimate is an entry-weighted agreement difference in percentage points.
+"""
+
+import csv
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+
+PILOT = Path(__file__).resolve().parent / "data" / "pilot.csv"
+SEED = 42
+REPLICATES = 5_000
+COMPARISONS = (
+    ("nmf", "dictionary", (-6.7, 10.6)),
+    ("gpt", "nmf", (0.0, 20.6)),
+    ("claude", "nmf", (-1.0, 16.8)),
+    ("claude", "gpt", (-6.9, 2.7)),
+)
+
+
+def paired_interval(rows, candidate, baseline):
+    """Resample whole registers, preserving the two predictions for each entry."""
+    differences = defaultdict(list)
+    for row in rows:
+        expert = row["expert_label"]
+        first = row[f"{candidate}_label"]
+        second = row[f"{baseline}_label"]
+        if not all((expert, first, second, row["register"])):
+            raise ValueError(f"Missing label or register for {row['id']}")
+        differences[row["register"]].append(int(first == expert) - int(second == expert))
+
+    # Match the original analysis's lexical group order (1.txt, 10.txt, ...).
+    groups = [differences[name] for name in sorted(differences)]
+    if len(groups) != 11:
+        raise ValueError("The pilot must cover 11 registers.")
+    totals = np.array([sum(group) for group in groups])
+    sizes = np.array([len(group) for group in groups])
+    draws = np.rando
+##### partition_scores.py 
+"""Recompute partition comparisons from the pilot's saved topic IDs, without refitting.
+
+Run with Python and scikit-learn. Only the topic-to-class mappings use folds.
+The original unsupervised models were fitted to the full corpus. The number of
+distinct groups in these 113 records can be smaller than the full model's k.
+"""
+
+import csv
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from sklearn.metrics import adjusted_mutual_info_score, adjusted_rand_score
+
+
+PILOT = Path(__file__).resolve().parent / "data" / "pilot.csv"
+
+
+def original_category(value):
+    """Normalize case as in the expert reference, retaining slash details."""
+    return value.strip().replace("İ", "i").replace("I", "ı").lower()
+
+
+def register_predictions(topics, labels, registers):
+    """Learn the most frequent mapped label for each topic on other registers."""
+    predictions = [None] * len(topics)
+    for held_out in sorted(set(registers)):
+        counts = defaultdict(Counter)
+        for topic, label, register in zip(topics, labels, registers):
+            if register != held_out and topic >= 0:
+                counts[topic][label] += 1
+        # Resolve ties by the lexical order of the training labels alone.
+        mapping = {
+            topic: min(freq, key=lambda label: (-freq[label], label))
+            for topic, freq in counts.items()
+        }
+        for index, register in enumerate(registers):
+            if register == held_out:
+                predictions[index] = m
+# ----
+# code de sortie : 0
+# durée (s)      : 0

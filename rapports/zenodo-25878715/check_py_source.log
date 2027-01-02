@@ -1,0 +1,442 @@
+# commande : ssh sd-92569 python3 -I -c "import zipfile; print(zipfile.ZipFile(\"work/liste_zips_c2/25878715.zip\").read(\"check.py\").decode())"
+# début    : 2027-01-01T22:01:29Z
+# ----
+"""Recompute the main counts from frozen, text-free data. Python standard library only."""
+import argparse
+import csv
+import hashlib
+import runpy
+from collections import Counter, defaultdict
+from pathlib import Path
+from statistics import mean
+
+
+ROOT = Path(__file__).resolve().parent
+CLASSES = ("satis_hucceti", "kira", "tereke", "vakif", "dava", "ilam",
+           "aile", "vasi", "borc", "kole_azat", "muhasebe", "diger")
+TOPIC_LABELS = ("satis_hucceti", "ilam", "tereke", "kira", "satis_hucceti",
+                "tereke", "vasi", "aile", "muhasebe", "satis_hucceti", "dava",
+                "diger", "dava", "aile", "satis_hucceti", "kole_azat", "satis_hucceti",
+                "borc", "diger", "diger")
+GROUPS = {
+    "Four-topic group": (0, 4, 9, 16),
+    "Rentals and waqf transactions": (3, 8, 14),
+    "Adjudication": (1, 10, 12, 17),
+    "Judicial inspections": (11,),
+    "Inheritance and guardianship": (2, 5, 6),
+    "Family": (7, 13),
+    "Slavery": (15,),
+    "Administration and agency": (18, 19),
+}
+LEASEBACKS = frozenset(("R049", "R056", "R058", "R105"))
+
+
+def read(name):
+    with (ROOT / "data" / name).open(encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def check(actual, expected, label):
+    if actual != expected:
+        raise ValueError(f"{label}: expected {expected}, computed {actual}")
+
+
+def save(out, name, rows):
+    if out is None:
+        return
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / name).open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=rows[0].keys(), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def agreement(rows, first, second):
+    pairs = Counter((row[first], row[second]) for row in rows)
+    left = Counter(row[first] for row in rows)
+    right = Counter(row[second] for row in rows)
+    matches = sum(pairs[c, c] for c in CLASSES)
+    n = len(rows)
+    chance = sum(left[c] * right[c] for c in CLASSES) / n**2
+    kappa = (matches / n - chance) / (1 - chance)
+    f1 = {c: 2 * pairs[c, c] / (left[c] + right[c]) if left[c] + right[c] else 0
+          for c in CLASSES}
+    return matches, kappa, f1
+
+
+def keyword_checks(pilot):
+    print("Separate post hoc priority rules: hits, historian matches among hits, overall matches, kappa")
+    for label, expected in [("kole_azat", (5, 5, 69, .557)), ("kira", (17, 1, 59, .464))]:
+        flag = label + "_hit"
+        identified = [r for r in pilot if int(r[flag])]
+        supported = sum(r["expert_label"] == label for r in identified)
+        if label == "kole_azat":
+            check([r["id"] for r in identified], ["R051", "R052", "R090", "R093", "R101"],
+                  "manumission substring matches")
+        rows = [dict(r, augmented=label if int(r[flag]) else r["dictionary_label"]) for r in pilot]
+        matches, kappa, _ = agreement(rows, "expert_label", "augmented")
+        result = len(identified), supported, matches, round(kappa, 3)
+        check(result, expected, label + " priority")
+        print(f"  {label}: {result}")
+
+
+def blind_checks(blind):
+    check((len(blind), len({r["source_row"] for r in blind})), (201, 201), "reference size")
+    sizes = Counter(r["blind_label"] for r in blind)
+    rare = {c: n for c, n in sizes.items() if n < 5}
+    check(rare, {"kira": 3, "kole_azat": 3}, "classes pooled for logistic regression")
+    pooled = ["kucuk_sinif" if r["blind_label"] in rare else r["blind_label"] for r in blind]
+    check((len(sizes), len(set(pooled))), (12, 11), "separate reference class counts")
+    print("Separate model reference, 201 entries. Logistic regression pools 3 rentals and 3 slavery entries.")
+    for method, expected in [("dictionary_label", 136), ("nmf_label", 131),
+                             ("logistic_stratified", 154), ("logistic_grouped", 104)]:
+        target = pooled if method.startswith("logistic") else [r["blind_label"] for r in blind]
+        correct = sum(r[method] == label for r, label in zip(blind, target))
+        check(correct, expected, method)
+        print(f"  {method}: {correct}/201 ({correct/201:.1%})")
+
+
+def pilot_checks(entries, out):
+    pilot = read("pilot.csv")
+    check(len(pilot), 113, "pilot size")
+    check({r["id"] for r in pilot}, {f"R{i:03d}" for i in range(1, 114)}, "pilot IDs")
+    check(len({r["source_row"] for r in pilot}), 113, "unique source rows")
+    blind = read("blind.csv")
+    blind_checks(blind)
+    check(len({r["source_row"] for r in pilot} & {r["source_row"] for r in blind}), 4, "overlap")
+    books = {r["sicil"] for r in entries.values()} - {"49"}
+    check({r["sicil"] for r in pilot}, books, "pilot registers")
+    check({r["register"] for r in blind}, books, "model reference registers")
+    for row in pilot + blind:
+        source = entries[row["source_row"]]
+        check(row.get("sicil", row["register"]), source["sicil"], "register join")
+        check(row["dictionary_label"], source["dictionary_label"], "dictionary join")
+        check(row["nmf_label"], TOPIC_LABELS[source["topic"]], "NMF crosswalk")
+    for row in pilot:
+        check(int(row["nmf_topic"]), entries[row["source_row"]]["topic"], "pilot input")
+    # Join the two frozen Astra outputs by record ID. Keep the original pilot intact.
+    scoring = runpy.run_path(str(ROOT / "astra" / "rescore.py"))
+    rows = scoring["load"]()
+    check([{k: v for k, v in row.items() if k != "astra_label"} for row in rows],
+          pilot, "identical pilot data")
+    pilot = rows
+    comparison = scoring["analyze"](pilot)
+    changed = [dict(id=r["id"], sicil=r["sicil"], sol=r["gpt_label"],
+                    astra=r["astra_label"], historian=r["expert_label"])
+               for r in pilot if r["gpt_label"] != r["astra_label"]]
+    check(all(r["astra"] == r["historian"] for r in changed), True, "Appendix E")
+    save(out, "astra_changes.csv", changed)
+    save(out, "pilot_with_astra.csv", pilot)
+    print("Appendix E: changed labels between Sol and Astra:", ", ".join(comparison["changed"]))
+    print("Table 3: matches, percent agreement, kappa, macro-F1 over 12 classes (gpt = Sol)")
+    performance = []
+    for method, expected in [("astra", (84, .703, .677)), ("gpt", (78, .643, .632)), ("claude", (75, .616, .636)),
+                             ("nmf", (67, .531, .472)), ("dictionary", (64, .506, .436))]:
+        hits, kappa, f1 = agreement(pilot, "expert_label", method + "_label")
+        macro = mean(f1.values())
+        check((hits, round(kappa, 3), round(macro, 3)), expected, method)
+        print(f"  {method}: {hits}/113  {100*hits/113:.1f}%  {kappa:.3f}  {macro:.3f}")
+        performance.append({"method": method, "matches": hits, "kappa": kappa,
+                            "macro_f1": macro, **f1})
+    save(out, "agreement.csv", performance)
+    keyword_checks(pilot)
+    matrix = Counter((r["expert_label"], r["nmf_label"]) for r in pilot)
+    save(out, "nmf_confusion.csv", [
+        {"expert_label": code, **{n: matrix[code, n] for n in CLASSES}} for code in CLASSES
+    ])
+    shared = [r for r in pilot if r["gpt_label"] == r["claude_label"]]
+    disputed = [r for r in shared if r["expert_label"] != r["gpt_label"]]
+    check((len(shared), len(disputed), sum(r["nmf_label"] == r["gpt_label"] for r in disputed)),
+          (104, 31, 15), "shared assignments")
+    print("Table 4: assigned, shared with expert, method only, expert only")
+    selected = {m: {r["id"] for r in pilot if r[m + "_label"] == "satis_hucceti"}
+                for m in ("expert", "nmf", "gpt", "astra", "claude")}
+    expert = selected["expert"]
+    details = []
+    for method, expected in [("expert", (26, 26, 0, 0)), ("nmf", (25, 17, 8, 9)),
+                             ("gpt", (30, 22, 8, 4)), ("astra", (29, 22, 7, 4)), ("claude", (29, 22, 7, 4))]:
+        chosen = selected[method]
+        observed = len(chosen), len(chosen & expert), len(chosen - expert), len(expert - chosen)
+        check(observed, expected, method)
+        print(f"  {method}: {observed}")
+        for rid in sorted(chosen | expert):
+            details.append({"method": method, "id": rid, "expert_transfer": int(rid in expert),
+                            "method_transfer": int(rid in chosen)})
+    save(out, "transfer_membership.csv", details)
+    exclusions = LEASEBACKS
+    leasebacks = [r for r in pilot if r["id"] in exclusions]
+    check([(r["id"], int(r["nmf_topic"])) for r in leasebacks],
+          [("R049", 14), ("R056", 14), ("R058", 14), ("R105", 18)], "leaseback topics")
+    check({r["expert_label"] for r in leasebacks}, {"borc"}, "leaseback expert code")
+    adjusted = {m: len(s - exclusions) for m, s in selected.items()}
+    check(adjusted, {"expert": 26, "nmf": 22, "gpt": 26, "astra": 25, "claude": 25}, "leaseback exclusion")
+    print("Sensitivity only, excluding four named leasebacks from transfer membership:")
+    print(adjusted)
+    series_set = {r["id"] for r in pilot if int(r["nmf_topic"]) in GROUPS["Four-topic group"]}
+    print("Figure 3 topic rule applied to the 113 pilot rows:",
+          len(series_set), "shared with expert:", len(series_set & expert))
+    check((len(series_set), len(series_set & expert)), (20, 16), "topic rule in pilot")
+    save(out, "transfer_sensitivity.csv", [
+        {"id": r["id"], "nmf_topic": r["nmf_topic"], "named_leaseback": int(r["id"] in exclusions),
+         "in_four_topics": int(r["id"] in series_set),
+         **{m: int(r["id"] in ids) for m, ids in selected.items()},
+         **{m + "_excluding_four": int(r["id"] in ids - exclusions) for m, ids in selected.items()}}
+        for r in pilot
+    ])
+    counts = defaultdict(Counter)
+    for row in pilot:
+        label = row["original_code"].strip().replace("İ", "i").replace("I", "ı").lower()
+        counts[label][int(row["nmf_topic"])] += 1
+    retained = {k: v for k, v in counts.items() if sum(v.values()) >= 2}
+    check((len(counts), len(retained), sum(sum(v.values()) for v in retained.values()),
+           sum(max(v.values()) for v in retained.values())), (29, 19, 103, 63), "Figure 2")
+    save(out, "figure2_counts.csv", [
+        {"category": label, "n": sum(c.values()), **{f"T{i:02}": c[i] for i in range(20)}}
+        for label, c in retained.items()
+    ])
+
+
+def corpus_checks(out):
+    rows = read("entry_index.csv")
+    targets = read("refit_targets.csv")
+    check(len(rows), 5568, "entry count")
+    check(len(targets), len(rows), "topic vector size")
+    for i, (row, target) in enumerate(zip(rows, targets)):
+        check((row["source_row"], target["source_row"]), (str(i), str(i)), "ordered record ID")
+        row["topic"] = int(target["nmf_topic"])
+    check(Counter(r["date_kind"] for r in rows),
+          Counter(direct=4123, filled=993, missing=452), "date status")
+    topics = Counter(r["topic"] for r in rows)
+    check(topics[-1], 2, "unassigned")
+    dated = [r for r in rows if r["ce_year"] and r["topic"] >= 0]
+    check(len(dated), 5116, "dated and assigned")
+    print(f"Corpus: {len(rows)} rows, {len(rows)-topics[-1]} assigned, {len(dated)} dated and assigned")
+    print("Figure 3 group and T14: total rows and literal istiglal flags")
+    expected = {"all": [(1248, 13), (144, 84)], "dated": [(1232, 13), (140, 81)]}
+    for sample, subset in [("all", rows), ("dated", dated)]:
+        for j, group in enumerate((GROUPS["Four-topic group"], (14,))):
+            members = [r for r in subset if r["topic"] in group]
+            observed = len(members), sum(int(r["istiglal_literal"]) for r in members)
+            check(observed, expected[sample][j], f"literal counts {sample} {group}")
+            print(sample, group, *observed)
+    per_book = defaultdict(Counter)
+    for row in rows:
+        c = per_book[row["sicil"], row["topic"]]
+        c["n"] += 1
+        c["flag"] += int(row["arabic_marker"])
+    save(out, "language_marker_by_register_topic.csv", [
+        {"sicil": key[0], "topic": key[1], "n": c["n"], "arabic_marker": c["flag"]}
+        for key, c in sorted(per_book.items(), key=lambda pair: (int(pair[0][0]), pair[0][1]))
+    ])
+    markers = [
+        {"topic": topic, "n": n, "arabic_marker": sum(int(r["arabic_marker"])
+         for r in rows if r["topic"] == topic)} for topic, n in sorted(topics.items())
+    ]
+    save(out, "topic_counts.csv", markers)
+    total_markers = sum(item["arabic_marker"] for item in markers)
+    check(total_markers, 502, "Arabic markers")
+    check({r["sicil"] for r in rows if int(r["arabic_marker"])},
+          {"3", "19", "37", "49", "61", "74", "82", "90"}, "registers carrying markers")
+    print("Folio metadata with an Arabic marker:", total_markers)
+    for item in markers:
+        if item["topic"] in (3, 7, 14):
+            check((item["arabic_marker"], item["n"]),
+                  {3: (102, 102), 7: (109, 112), 14: (133, 144)}[item["topic"]], "markers by topic")
+            print(f'  T{item["topic"]:02}: {item["arabic_marker"]}/{item["n"]}')
+    periods = defaultdict(list)
+    for row in dated:
+        periods[int(float(row["ce_year"])) // 20 * 20].append(row)
+    series = []
+    mix = []
+    diagnostics = []
+    for period, group in sorted(periods.items()):
+        if len(group) < 50:
+            continue
+        shares = {name: 100 * sum(r["topic"] in ids for r in group) / len(group)
+                  for name, ids in GROUPS.items()}
+        check(round(sum(shares.values()), 6), 100.0, "exhaustive groups")
+        direct = sum(r["date_kind"] == "direct" for r in group)
+        four = sum(r["topic"] in GROUPS["Four-topic group"] for r in group)
+        books = Counter(int(r["sicil"]) for r in group)
+        diagnostics.append((period, len(group), direct, four, tuple(sorted(books))))
+        for book, n in sorted(books.items()):
+            part = [r for r in group if int(r["sicil"]) == book]
+            mix.append({"start": period, "sicil": book, "n": n,
+                        "direct": sum(r["date_kind"] == "direct" for r in part),
+                        "filled": sum(r["date_kind"] == "filled" for r in part),
+                        "four_topic_n": sum(r["topic"] in GROUPS["Four-topic group"] for r in part)})
+        series.append({"start": period, "n": len(group), "direct": direct,
+                       "filled": len(group) - direct, "four_topic_n": four,
+                       "sicils": ", ".join(sorted({r["sicil"] for r in group}, key=int)), **shares})
+    check(diagnostics, [
+        (1580, 318, 94, 51, (3,)), (1600, 587, 241, 340, (19,)),
+        (1620, 623, 514, 210, (19, 37)), (1640, 663, 613, 247, (49, 61)),
+        (1660, 981, 903, 223, (74, 82, 90)), (1680, 431, 351, 151, (90,)),
+        (1700, 155, 150, 0, (138,)), (1720, 147, 141, 2, (138, 163)),
+        (1740, 1211, 1116, 8, (175, 182))
+    ], "Figure 3 periods, direct dates, four-topic counts and register mix")
+    print("Figure 3: 151/431 in 1680–1699 (register 90), 0/155 in 1700–1719 (register 138).")
+    direct_rows = []
+    for period, group in sorted(periods.items()):
+        keep = [r for r in group if r["date_kind"] == "direct"]
+        direct_rows.append({"start": period, "n_direct": len(keep),
+                            **{k: sum(r["topic"] in ids for r in keep) for k,ids in GROUPS.items()}})
+    check([r["Four-topic group"] for r in direct_rows],
+          [12,134,169,242,214,120,0,2,7], "directly dated four-topic entries")
+    save(out, "figure3_direct_counts.csv", direct_rows)
+    save(out, "figure3_periods.csv", series)
+    save(out, "figure3_register_mix.csv", mix)
+    return {r["source_row"]: r for r in rows}
+
+
+def linebreak_checks(entries, out):
+    alternate = read("linebreak_targets.csv")
+    check([r["source_row"] for r in alternate], list(entries), "alternative source IDs")
+    dates = Counter(r["spaced_date_kind"] for r in alternate)
+    check(dates, Counter(direct=4169, filled=946, missing=453), "spaced date provenance")
+    baseline = list(entries.values())
+    paired = list(zip(baseline, alternate))
+    shared = [(b, a) for b, a in paired if b["topic"] >= 0 and int(a["spaced_topic"]) >= 0]
+    changed = sum(b["topic"] != int(a["aligned_topic"]) for b, a in shared)
+    dictionary = sum(b["dictionary_label"] != a["spaced_dictionary"] for b, a in paired)
+    status = sum(b["date_kind"] != a["spaced_date_kind"] for b, a in paired)
+    year = sum(b["ce_year"] != a["spaced_ce_year"] for b, a in paired)
+    check((len(shared), changed, dictionary, status, year), (5566, 742, 31, 69, 14),
+          "line-break sensitivity")
+    check(sum(int(a["body_changed"]) for a in alternate), 5565, "body changes")
+    check(sum(bool(a["spaced_ce_year"]) for _, a in shared), 5115, "spaced dated assignments")
+    print(f"Line breaks: {changed}/{len(shared)} changed aligned NMF topics, {dictionary} dictionary changes.")
+    print(f"  Direct {dates['direct']}, filled {dates['filled']}, missing {dates['missing']}.")
+    pilot = read("pilot.csv")
+    for row in pilot:
+        test = alternate[int(row["source_row"])]
+        row["spaced_dictionary"] = test["spaced_dictionary"]
+        t = int(test["aligned_topic"])
+        row["projected"] = TOPIC_LABELS[t] if t >= 0 else "unassigned"
+    matches = [agreement(pilot, "expert_label", label)[0] for label in ("spaced_dictionary", "projected")]
+    check(matches, [64, 63], "pilot matches after spacing")
+    expert, initial, projected = [
+        {r["id"] for r in pilot if r[key] == "satis_hucceti"}
+        for key in ("expert_label", "nmf_label", "projected")
+    ]
+    check((len(projected), len(projected & expert), len(projected & initial)), (22, 16, 21),
+          "spaced transfer comparison")
+    print(f"  Agreement with historian: dictionary {matches[0]}/113, projected NMF {matches[1]}/113.")
+    print(f"  Projected transfers {len(projected)}, shared with historian {len(projected & expert)}.")
+    save(out, "linebreak_pilot.csv", [
+        {key: row[key] for key in ("id", "expert_label", "dictionary_label", "spaced_dictionary",
+                                  "nmf_label", "projected")} for row in pilot
+    ])
+    four = {r["id"] for r in pilot if int(r["nmf_topic"]) in GROUPS["Four-topic group"]}
+    scale = read("component_scale.csv")
+    check([r["source_row"] for r in scale], list(entries), "component-scale input order")
+    check([int(r["original_topic"]) for r in scale],
+          [r["topic"] for r in entries.values()], "original component assignments")
+    check(sum(r["unit_l1_topic"] != r["original_topic"] for r in scale), 758, "scaling changes")
+    for label, expected in (("original", 3076), ("unit_l1", 3092)):
+        check(sum(float(r[label + "_dominant_share"]) >= .5 for r in scale),
+              expected, "dominant share threshold")
+    rescaled = {r["id"] for r in pilot if int(scale[int(r["source_row"])]["unit_l1_topic"])
+                in (0, 4, 9, 14, 16)}
+    notes = read("transfer_notes.csv")
+    check(len(notes), 34, "Appendix D")
+    check({r["id"] for r in notes}, expert | initial, "union of the two baseline sets")
+    book = {r["id"]: r for r in pilot}
+    for row in notes:
+        for key in ("source_row", "original_code", "expert_label", "nmf_topic", "nmf_label"):
+            check(row[key], book[row["id"]][key], "frozen membership")
+    crosswalk = read("crosswalk.csv")
+    lookups = {(r["source"], r["label_or_topic"]): r["class"] for r in crosswalk}
+    check(len(lookups), 49, "expert categories and NMF topics")
+    for r in pilot:
+        label = r["original_code"].strip().replace("İ","i").replace("I","ı").lower()
+        check(lookups["historian", label], r["expert_label"], "historian's mapping")
+    for i, label in enumerate(TOPIC_LABELS):
+        check(lookups["NMF", f"T{i:02}"], label, "NMF mapping")
+    table = []
+    print("Table 5: selected, shared with historian, NMF only, historian only")
+    for rule, selected, expected in [
+        ("baseline", initial, (25, 17, 8, 9)),
+        ("spaced", projected, (22, 16, 6, 10)),
+        ("exclude_four_leasebacks", initial - LEASEBACKS, (22, 17, 5, 9)),
+        ("unit_l1", rescaled, (30, 22, 8, 4)),
+        ("four_topic_group", four, (20, 16, 4, 10))
+    ]:
+        result = (len(selected), len(selected & expert), len(selected - expert), len(expert - selected))
+        check(result, expected, rule)
+        table.append(dict(zip(("rule", "selected", "shared", "nmf_only", "historian_only"),
+                              (rule, *result))))
+        print(f"  {rule}: {result}")
+    save(out, "table5.csv", table)
+
+
+def heldout_checks():
+    folds = defaultdict(dict)
+    for row in read("coherence.csv"):
+        if row["test"] == "LORO":
+            check(int(row["train_test_overlap_rows"]), 0, "overlapping rows")
+            folds[row["split"]][row["model"]] = float(row["c_v"])
+    wins = sum(v["NMF"] > v["LDA"] for v in folds.values())
+    check((len(folds), wins), (12, 11), "held-out comparisons")
+
+    print(f"Held-out coherence: {wins}/{len(folds)} NMF wins")
+    spaced = defaultdict(dict)
+    for row in read("coherence_spaced.csv"):
+        spaced[row["split"]][row["model"]] = float(row["c_v"])
+    check((len(spaced), sum(v["NMF"] > v["LDA"] for v in spaced.values())),
+          (12, 12), "space-preserving holdouts")
+    for name, expected in (("NMF", .611), ("LDA", .507)):
+        check(round(mean(v[name] for v in spaced.values()), 3), expected, "spaced mean")
+    print("Space-preserving holdouts: NMF higher in 12/12, mean 0.611 vs. 0.507.")
+    print("Original means:")
+    for model in ["NMF", "LDA"]:
+        print(f"  {model}: {mean(v[model] for v in folds.values()):.3f}")
+
+
+def edition_checks(out):
+    """Compare the printed introductions with the numbered entries used in the corpus."""
+    by_register = defaultdict(list)
+    for row in read("entry_index.csv"):
+        by_register[row["sicil"]].append(row)
+    summary = []
+    differences = {}
+    for item in read("edition_counts.csv"):
+        key = item["sicil"]
+        rows = by_register[key]
+        total = len(rows)
+        flagged = sum(int(x["arabic_marker"]) for x in rows)
+        check(total, int(item["numbered_entries"]), f"register {key} index")
+        check(flagged, int(item["arabic_markers"]), f"register {key} tags")
+        delta = total - int(item["introduction_count"])
+        if delta:
+            differences[key] = delta
+        summary.append(dict(item, difference=delta))
+    check(differences, {"3": -1, "19": 20, "90": 9}, "index minus introduction")
+    check(sum(int(row["arabic_markers"]) for row in summary), 502, "marker count")
+    dated = by_register["182"][754]
+    check(tuple(dated[k] for k in ("folio", "date_kind", "ah_year", "ce_year")),
+          ("85b-1", "direct", "1163", "1749"), "register 182 entry 755")
+    print("Index minus introduction:", differences, "Arabic markers: 502")
+    save(out, "edition_comparison.csv", summary)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="Write UTF-8 tables to this directory.")
+    args = parser.parse_args()
+    for line in (ROOT / "checksums.sha256").read_text(encoding="utf-8").splitlines():
+        fingerprint, name = line.split("  ", 1)
+        check(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), fingerprint, name)
+    edition_checks(args.output)
+    entries = corpus_checks(args.output)
+    pilot_checks(entries, args.output)
+    linebreak_checks(entries, args.output)
+    heldout_checks()
+
+
+if __name__ == "__main__":
+    main()
+
+# ----
+# code de sortie : 0
+# durée (s)      : 0

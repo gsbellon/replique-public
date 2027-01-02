@@ -1,0 +1,8 @@
+astra 84/113 74.3% kappa=0.703 macro-F1=0.677
+gpt 78/113 69.0% kappa=0.643 macro-F1=0.632
+claude 75/113 66.4% kappa=0.616 macro-F1=0.636
+nmf 67/113 59.3% kappa=0.531 macro-F1=0.472
+dictionary 64/113 56.6% kappa=0.506 macro-F1=0.436
+Astra vs Sol {'difference_pp': 5.3097345132743365, 'astra_only_matches': ['R011', 'R025', 'R026', 'R042', 'R109', 'R111'], 'other_only_matches': [], 'mcnemar_exact_iid_only': 0.03125, 'same_label': 107}
+Transfer decisions vs historian {'total': 29, 'shared': 22, 'only_model': ['R012', 'R036', 'R049', 'R056', 'R058', 'R073', 'R105'], 'only_historian': ['R007', 'R023', 'R034', 'R068'], 'excluding_leasebacks': 25}
+All three agree: 100 of which differ from historian: 27

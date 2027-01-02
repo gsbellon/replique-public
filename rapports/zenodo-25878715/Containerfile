@@ -1,0 +1,6 @@
+FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:139b4d7d7a59d354cc889099e972f4b3e1652b71ee03209024e74c76660d8ac7
+# Image de base : python:3.12.16-slim-bookworm (README : « Python 3.10 or newer » ; testé par les auteurs sous 3.13.9).
+# Dépendances : refit_requirements.txt du paquet en entier (README : « python -m pip install -r refit_requirements.txt »). Un premier essai sans PyMuPDF ni gensim, jugés à tort nécessaires aux seuls volumes PDF, a échoué à `linebreak_check.py` (import de fitz) : voir CRITERE.md, addendum.
+# Réseau nécessaire à la construction seulement (pip) ; les exécutions restent --network none.
+COPY requirements.txt /tmp/requirements.txt
+RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt && python -m pip freeze > /opt/versions.txt 2>&1 && python --version >> /opt/versions.txt 2>&1

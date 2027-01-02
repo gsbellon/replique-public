@@ -1,0 +1,33 @@
+# commande : ssh sd-92569 cd ~/work/z25888159/pkg && wc -l code/*.py && grep -n -i -E "tol|isclose|allclose|abs\(|expected|argparse|add_argument|sys.exit|png|svg" code/verify_results.py code/regenerate_figures.py code/verify_package.py | head -120
+# début    : 2027-01-02T04:02:16Z
+# ----
+   67 code/regenerate_figures.py
+   37 code/verify_local_inputs.py
+   34 code/verify_package.py
+   75 code/verify_results.py
+  213 total
+code/verify_results.py:3:import argparse, csv, hashlib, json
+code/verify_results.py:13:    if len(files)!=1: raise ValueError(f'Expected exactly one table S{n:02d}')
+code/verify_results.py:20:    return bool(np.allclose(a,b,rtol=0,atol=1e-10,equal_nan=True))
+code/verify_results.py:22:    parser=argparse.ArgumentParser(description=__doc__)
+code/verify_results.py:23:    parser.add_argument('--json',type=Path,help='Optional output file outside the release directory')
+code/verify_results.py:52:        'expression_primary_context_8_7_9':sorted(s11[s11.analysis_tier=='primary_B3C_Tier1'].programs_supported_primary.tolist())==[7,8,9],
+code/regenerate_figures.py:3:import argparse
+code/regenerate_figures.py:10:parser=argparse.ArgumentParser(description=__doc__)
+code/regenerate_figures.py:11:parser.add_argument("--out",type=Path,required=True)
+code/regenerate_figures.py:16:    if len(files)!=1: raise ValueError(f"Expected one table S{n:02d}")
+code/regenerate_figures.py:18:plt.rcParams.update({"font.size":10,"svg.fonttype":"none","axes.spines.top":False,"axes.spines.right":False})
+code/regenerate_figures.py:21:    for ext in ["svg","png"]:
+code/regenerate_figures.py:53:        val=c.iloc[i,j];ax.text(j,i,f"{val:.2f}",ha="center",va="center",color="white" if abs(val)>.65 else "black")
+code/verify_package.py:10:    expected={}
+code/verify_package.py:15:        if n in expected: raise ValueError('Duplicate manifest path: '+n)
+code/verify_package.py:16:        expected[n]=r
+code/verify_package.py:21:            if f.is_symlink(): raise ValueError('Unexpected symbolic link: '+f.relative_to(BASE).as_posix())
+code/verify_package.py:24:            if f.is_symlink() or not f.is_file(): raise ValueError('Unexpected file type: '+rel)
+code/verify_package.py:26:    if files!=set(expected): raise ValueError(f'File inventory differs: missing={sorted(set(expected)-files)}, extra={sorted(files-set(expected))}')
+code/verify_package.py:27:    for name,r in expected.items():
+code/verify_package.py:32:    print(f'PASS: {len(expected)} packaged files verified (excluding root manifest only).')
+code/verify_package.py:34:if __name__=='__main__': sys.exit(main())
+# ----
+# code de sortie : 0
+# durée (s)      : 1
